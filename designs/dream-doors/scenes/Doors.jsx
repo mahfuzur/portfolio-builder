@@ -212,7 +212,7 @@ export function doors(m) {
     rows: Math.ceil(n / r.per),
     rowH: 45,
     step: 39 + Math.max(...m.doors.map((d) => used(d.title, metas(d), d.points, PHONE))),
-    pairStep: n === 1 ? Math.max(54, 24 + two.depth) : 39 + two.depth,
+    pairStep: n === 1 ? Math.max(78, 24 + two.depth) : 39 + two.depth,
     wrap: r2(r.per * r.col),
     focus: n === 1 ? 20 : -42 + r.col,
     tallDrop: -10,
