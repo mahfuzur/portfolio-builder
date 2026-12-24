@@ -191,8 +191,8 @@ export default function Console({ resume, settings }) {
 
   useEffect(() => {
     if (palette) paletteRef.current?.focus()
-    // on touch screens focusing would open the keyboard over the page
-    else if (window.matchMedia('(pointer: fine)').matches) inputRef.current?.focus({ preventScroll: true })
+    // on touch screens focusing would open the keyboard over the page; inside a gallery frame it would take focus from the gallery
+    else if (window.self === window.top && window.matchMedia('(pointer: fine)').matches) inputRef.current?.focus({ preventScroll: true })
   }, [palette])
 
   const shown = m.commands.filter(([c, d]) => (c + ' ' + d).toLowerCase().includes(query.toLowerCase()))

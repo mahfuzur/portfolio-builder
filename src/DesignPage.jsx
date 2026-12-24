@@ -1,15 +1,7 @@
-// The live demo of one design, filled with the résumé in content/resume.json.
+// One design filled with one résumé, and the page head that goes with it.
+// The gallery's demo pages and a person's own site both render this.
 import Head from 'next/head'
-import { DESIGNS, findDesign } from '../../../designs'
-import { loadResume } from '../../../lib/resume.mjs'
-
-export function getStaticPaths() {
-  return { paths: DESIGNS.map((d) => ({ params: { slug: d.slug } })), fallback: false }
-}
-
-export function getStaticProps({ params }) {
-  return { props: { slug: params.slug, resume: loadResume() } }
-}
+import { findDesign } from '../designs'
 
 export default function DesignPage({ slug, resume }) {
   const design = findDesign(slug)

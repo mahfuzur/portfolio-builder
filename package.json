@@ -7,6 +7,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "node scripts/check-resume.mjs && next build",
+    "dev:site": "SITE=1 next dev",
+    "build:site": "node scripts/check-resume.mjs && SITE=1 next build",
     "preview": "npx serve out",
     "check:resume": "node scripts/check-resume.mjs",
     "check:briefs": "node briefs/_tools/check.mjs"
