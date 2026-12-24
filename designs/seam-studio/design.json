@@ -1,0 +1,24 @@
+{
+  "slug": "seam-studio",
+  "name": "Seam Studio",
+  "brief": "briefs/009-seam-studio.md",
+  "summary": "A quiet white studio page.",
+  "license": "MIT",
+  "settings": {
+    "colors": {
+      "ink": "#14172a",
+      "blueprint": "#1f3bff",
+      "built": "#ffc629"
+    },
+    "seam": 56,
+    "sections": ["about", "experience", "projects", "skills", "extras", "contact"],
+    "objects": {},
+    "marbleCursor": true,
+    "direction": "auto",
+    "words": {
+      "hello": "Hello, I'm",
+      "how": "and this is how I",
+      "verbs": ["plan", "make", "check"]
+    }
+  }
+}
