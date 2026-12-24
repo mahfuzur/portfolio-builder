@@ -1,0 +1,148 @@
+/* The seat the book lies on, the size of the book, and the plain column it is printed as without scripts. */
+.root {
+  --page: #efe2b8;
+  --ink: #2b2118;
+  --red: #c4291c;
+  --yellow: #f2b61b;
+  --teal: #1f6f78;
+  --crease: #f7f1df;
+
+  /* the paints of the cover, mixed from the six */
+  --a-red: var(--red);
+  --a-yellow: var(--yellow);
+  --a-teal: var(--teal);
+  --a-ink: var(--ink);
+  --a-crease: var(--crease);
+  --a-tealDark: color-mix(in srgb, var(--teal) 42%, #17130f);
+  --a-tealLight: color-mix(in srgb, var(--teal) 72%, var(--crease));
+  --a-redDark: color-mix(in srgb, var(--red) 58%, var(--ink));
+  --a-redLight: color-mix(in srgb, var(--red) 60%, var(--yellow));
+  --a-yellowLight: color-mix(in srgb, var(--yellow) 45%, var(--crease));
+  --a-inkSoft: color-mix(in srgb, var(--ink) 82%, var(--teal));
+  --a-slate: color-mix(in srgb, var(--teal) 24%, #241d18);
+  --faded: color-mix(in srgb, var(--ink) 78%, var(--page));
+
+  --serif: var(--pp-text), var(--pp-noto), var(--pp-arabic), var(--pp-hebrew), var(--pp-devanagari), var(--pp-bengali), 'Songti SC', 'Hiragino Mincho ProN', 'Noto Serif CJK SC', serif;
+  --blurb: var(--pp-blurb), var(--pp-black), var(--pp-black-arabic), var(--pp-black-hebrew), 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+  --fat: var(--pp-title), var(--pp-black), sans-serif;
+  --fat-other: var(--pp-black), var(--pp-black-arabic), var(--pp-black-hebrew), var(--pp-devanagari), 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+
+  /* the book, by width: a pocket size on a desk, taller and slimmer in the hand */
+  --ph: max(400px, min(100svh - 104px, (100vw - 128px) / 1.28, 900px));
+  --pw: calc(var(--ph) * 0.64);
+  --zoom: 1;
+  --f: max(14px, calc(var(--ph) * 0.02));
+  --lh: calc(var(--f) * 1.48);
+  --out: calc(var(--pw) * 0.1);
+  --in: calc(var(--pw) * 0.115);
+  --top: calc(var(--ph) * 0.108);
+  --foot: calc(var(--ph) * 0.1);
+  --row: calc(var(--lh) * 1.36);
+  --u: calc(var(--pw) / 100);
+  --tw: calc(var(--pw) - var(--in) - var(--out));
+  --th: calc(var(--ph) - var(--top) - var(--foot));
+  --dog: 46px;
+
+  position: relative;
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--moquette) 0 0 / 128px 128px #1b1714;
+  color: var(--ink);
+  font-family: var(--serif);
+}
+.root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* daylight from a window on the upper left, and the dark of the seat back */
+  background:
+    linear-gradient(112deg, transparent 8%, rgb(255 226 168 / 0.13) 22%, rgb(255 226 168 / 0.13) 38%, transparent 43%, transparent 47%, rgb(255 226 168 / 0.08) 52%, transparent 66%),
+    radial-gradient(ellipse at 50% 44%, transparent 30%, rgb(8 6 5 / 0.72) 100%);
+  pointer-events: none;
+}
+.root[data-large] {
+  --f: 20px;
+  --lh: 28px;
+}
+
+/* a tablet held upright: two slimmer pages, and the closed book lies nearer */
+@media (max-width: 1000px) and (min-width: 700px) and (orientation: portrait) {
+  .root {
+    --pw: calc((100vw - 60px) / 2);
+    --ph: max(400px, min(100svh - 130px, var(--pw) / 0.52));
+    --zoom: 1.35;
+    --f: 15.5px;
+    --lh: 23px;
+    --out: calc(var(--pw) * 0.092);
+    --in: calc(var(--pw) * 0.1);
+    --top: calc(var(--ph) * 0.098);
+    --foot: calc(var(--ph) * 0.092);
+    --row: 44px;
+    --dog: 50px;
+  }
+}
+
+/* a phone: one page at a time */
+@media (max-width: 699px) {
+  .root {
+    --pw: calc(100vw - 34px);
+    --ph: max(400px, min(100svh - 100px, var(--pw) / 0.5));
+    --f: 16.5px;
+    --lh: 26px;
+    --out: calc(var(--pw) * 0.085);
+    --in: calc(var(--pw) * 0.1);
+    --top: calc(var(--ph) * 0.098);
+    --foot: calc(var(--ph) * 0.09);
+    --row: 44px;
+    --dog: 50px;
+  }
+  .root[data-large] {
+    --lh: 30px;
+  }
+}
+
+/* ---- the plain document */
+.doc {
+  position: relative;
+}
+.front,
+.end {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+}
+.front {
+  padding-bottom: 24px;
+}
+.closed {
+  position: relative;
+  width: var(--pw);
+  height: var(--ph);
+  transform: scale(var(--zoom));
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.6);
+}
+.section {
+  --tw: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 6vw, 72px) 56px;
+  background: var(--page);
+  outline: none;
+}
+.section:first-of-type {
+  padding-top: 40px;
+}
+
+/* The bound book covers it. The text stays for screen readers and for the Tab key. */
+.root[data-live] .doc {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.root[data-live] .doc svg {
+  display: none;
+}

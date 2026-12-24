@@ -1,0 +1,20 @@
+{
+  "slug": "pulp-paperback",
+  "name": "Pulp Paperback",
+  "brief": "briefs/019-pulp-paperback.md",
+  "summary": "A worn mass-market paperback.",
+  "license": "MIT",
+  "settings": {
+    "cover": "auto",
+    "largePrint": false,
+    "sections": ["about", "work", "projects", "skills", "education", "extras", "contact"],
+    "colors": {
+      "page": "#efe2b8",
+      "ink": "#2b2118",
+      "red": "#c4291c",
+      "yellow": "#f2b61b",
+      "teal": "#1f6f78",
+      "crease": "#f7f1df"
+    }
+  }
+}
