@@ -271,6 +271,12 @@
   text-align: left;
 }
 
+.fromRight > .under {
+  inset: 14% 12px 14% auto;
+  place-content: center end;
+  text-align: right;
+}
+
 /* the four faces */
 .block { font-family: var(--pz-block), var(--scripts); }
 .fat { font-family: var(--pz-fat), var(--scripts); }

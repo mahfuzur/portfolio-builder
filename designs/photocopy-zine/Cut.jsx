@@ -1,6 +1,6 @@
 // The things a page is pasted up from: scraps, pictures, headline strips, marker lines.
 import { createContext, Fragment, useContext } from 'react'
-import { MARGIN, arrowBox, arrowLine, between, cutLine, dice, isLatin } from './paper'
+import { MARGIN, arrowBox, arrowLine, between, cutLine, dice, isLatin, isRtl } from './paper'
 import outlines from './art/outlines.json'
 import bolt from './art/bolt.webp'
 import burst from './art/burst.webp'
@@ -73,7 +73,7 @@ export function Cut({ id, kind = 'snip', look = 'white', tilt = 1.2, z = 4, unde
   const rnd = dice(seed)
   const lean = between(rnd, 0.35, 1) * tilt * (rnd() < 0.5 ? -1 : 1)
   return (
-    <div className={cx(s.slot, bare && s.bareSlot, className)} style={{ '--z': z, '--w': Math.round(between(rnd, 88, 100)), '--s': between(rnd, 0, 1).toFixed(2), '--first': headline ? strips(headline)[0].length : undefined, ...style }}>
+    <div className={cx(s.slot, bare && s.bareSlot, headline && isRtl(headline) && s.fromRight, className)} style={{ '--z': z, '--w': Math.round(between(rnd, 88, 100)), '--s': between(rnd, 0, 1).toFixed(2), '--first': headline ? strips(headline)[0].length : undefined, ...style }}>
       <Under under={under} seed={seed} page={page} />
       <div
         className={s.cut}
