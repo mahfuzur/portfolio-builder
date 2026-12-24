@@ -1,0 +1,18 @@
+{
+  "slug": "sketchbook",
+  "name": "Sketchbook",
+  "brief": "briefs/007-sketchbook.md",
+  "summary": "A spiral-bound notebook on a cutting mat.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "route", "projects", "skills", "contact"],
+    "window": "auto",
+    "sketches": {},
+    "colors": {
+      "blue": "#2456a6",
+      "red": "#b0302a",
+      "yellow": "#ffe56b",
+      "mat": "#3a6b68"
+    }
+  }
+}

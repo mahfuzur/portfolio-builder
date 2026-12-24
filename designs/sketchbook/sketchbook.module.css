@@ -1,0 +1,1359 @@
+/* Three layouts share this file. The attribute data-sk on the root says which one is on:
+   none      no script: the book taken apart, sheets laid out flat
+   'book'    wide windows: an open book
+   'stack'   everything else: a pad bound along the top */
+
+/* ---------- mat, paper, pencils ---------- */
+.root {
+  --paper: #f8f7f1;
+  --ink: #2f3138;
+  --soft: #5a5d68;
+  --blue: #2456a6;
+  --red: #b0302a;
+  --yellow: #ffe56b;
+  --ochre: #f2c230;
+  --mat: #3a6b68;
+  --mat-line: rgba(255, 255, 255, 0.09);
+  --script: var(--noto), var(--noto-arabic), var(--noto-hebrew), 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR', 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', system-ui, sans-serif;
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: clip;
+  color: var(--ink);
+  font-family: var(--plain), var(--script);
+  font-size: 17px;
+  line-height: 1.55;
+  background-color: var(--mat);
+  background-image: linear-gradient(var(--mat-line) 1px, transparent 1px), linear-gradient(90deg, var(--mat-line) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-attachment: fixed;
+  overflow-wrap: anywhere;
+}
+.root ::selection {
+  background: var(--yellow);
+  color: #22242a;
+}
+.root a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.root a:hover {
+  background: linear-gradient(transparent 20%, var(--yellow) 20% 88%, transparent 88%);
+}
+.root :focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+/* writing neither hand can do: a Noto face, leaning a little */
+.root [data-script='latin'] {
+  font-family: var(--hand), var(--script);
+}
+.root [data-script='other'] {
+  font-family: var(--script);
+  zoom: 0.8;
+  line-height: 1.4;
+  font-style: oblique 7deg;
+}
+.defs {
+  position: absolute;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- drawings ---------- */
+.sketch {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.sketch path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stroke,
+.hatch {
+  fill: none;
+}
+.label {
+  font-family: var(--note), cursive;
+}
+/* wait for the page to land, then outline, hatching and the blue, in that order */
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-sk] .stroke {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.02;
+    visibility: hidden;
+  }
+  .root[data-sk] .hatch {
+    clip-path: inset(-6% 106% -6% -6%);
+  }
+  .root[data-sk] .label {
+    opacity: 0;
+  }
+  .root[data-sk] .page[data-live] .sketch[data-on] .stroke {
+    animation: draw var(--dur) var(--at) cubic-bezier(0.45, 0.1, 0.4, 1) forwards;
+  }
+  .root[data-sk] .page[data-live] .sketch[data-on] .hatch {
+    animation: shadeIn calc(var(--dur) + 0.2s) var(--at) ease-out forwards;
+  }
+  .root[data-sk] .page[data-live] .sketch[data-on] .label {
+    animation: write 0.3s var(--at) forwards;
+  }
+  .root[data-sk] .page[data-live] .sketch[data-on] .boilB .stroke {
+    animation: none;
+    visibility: visible;
+    stroke-dasharray: none;
+  }
+  .root[data-sk] .page[data-live] .sketch[data-on] .boilB .hatch {
+    animation: none;
+    clip-path: none;
+  }
+  .boilA {
+    animation: boil 0.44s steps(1) infinite;
+  }
+  .boilB {
+    animation: boil 0.44s -0.22s steps(1) infinite;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1.02;
+    visibility: visible;
+  }
+  to {
+    stroke-dashoffset: 0;
+    visibility: visible;
+  }
+}
+@keyframes shadeIn {
+  to {
+    clip-path: inset(-6%);
+  }
+}
+@keyframes write {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes boil {
+  0% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- loose sheets: no script ---------- */
+.track {
+  position: relative;
+}
+.root:not([data-sk]) .track {
+  padding: 24px 0 90px;
+}
+.spread {
+  max-width: 620px;
+  margin: 0 auto 28px;
+}
+.page {
+  position: relative;
+  padding: 56px 24px 60px;
+  background: var(--paper) url('./tooth.png');
+  box-shadow: 0 10px 24px rgba(10, 30, 30, 0.28);
+  overflow: clip;
+  margin-bottom: 28px;
+}
+.content {
+  position: relative;
+}
+.shade,
+.holes,
+.rings,
+.edges,
+.tabs,
+.wire,
+.corner,
+.cast,
+.flap,
+.way,
+.over {
+  display: none;
+}
+.root:not([data-sk]) .tray,
+.root:not([data-sk]) .noteHello {
+  display: none;
+}
+
+/* ---------- pages at their full size: the book, and loose sheets on a wide window ---------- */
+@media (min-width: 1000px) {
+  .root:not([data-sk='stack']) .spread {
+    max-width: 1240px;
+  }
+  .root:not([data-sk]) .binder .sheet {
+    display: grid;
+    grid-template-columns: 620px 620px;
+    margin-bottom: 40px;
+  }
+  .root:not([data-sk='stack']) .page {
+    --in: 70px;
+    width: 620px;
+    height: 800px;
+    margin: 0;
+    padding: 50px 78px 60px 70px;
+  }
+  .root:not([data-sk='stack']) .page[data-side='L'] {
+    --in: 78px;
+    padding: 50px 70px 60px 78px;
+  }
+  .root[data-rtl]:not([data-sk]) .page[data-side='L'] {
+    padding: 50px 78px 60px 70px;
+  }
+  .root[data-rtl]:not([data-sk]) .page[data-side='R'] {
+    padding: 50px 70px 60px 78px;
+  }
+  .root[data-rtl]:not([data-sk='stack']) .page[data-side='L'] {
+    --in: 70px;
+  }
+  .root[data-rtl]:not([data-sk='stack']) .page[data-side='R'] {
+    --in: 78px;
+  }
+  .root:not([data-sk='stack']) .content {
+    height: 690px;
+  }
+  .root:not([data-sk='stack']) .way {
+    display: block;
+    position: absolute;
+    top: -50px;
+    left: calc(var(--in) * -1);
+    width: 620px;
+    height: 800px;
+    pointer-events: none;
+  }
+  .root[data-rtl]:not([data-sk='stack']) .way {
+    transform: scaleX(-1);
+  }
+}
+
+/* ---------- wide: an open book ---------- */
+.root[data-sk='book'] .track {
+  height: calc(100vh + var(--turns) * 95vh);
+}
+.root[data-sk='book'] .stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: clip;
+}
+.root[data-sk='book'] .book {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 20px);
+  width: 1240px;
+  height: 800px;
+  margin: -400px 0 0 -620px;
+  transform: scale(var(--sk-s, 1));
+}
+/* bound on the right: the same book seen in a mirror, with the writing turned back */
+.root[data-sk='book'][data-rtl] .book {
+  transform: scale(calc(var(--sk-s, 1) * -1), var(--sk-s, 1));
+}
+.root[data-sk='book'][data-rtl] .content,
+.root[data-sk='book'][data-rtl] .doodles,
+.root[data-sk='book'][data-rtl] .tabs span {
+  transform: scaleX(-1);
+}
+.root[data-sk='book'] .book::before {
+  content: '';
+  position: absolute;
+  inset: 6px -4px -8px;
+  border-radius: 8px;
+  box-shadow: 0 26px 50px rgba(8, 26, 28, 0.5), 0 6px 12px rgba(8, 26, 28, 0.35);
+}
+.root[data-sk='book'] .spread,
+.root[data-sk='book'] .binder,
+.root[data-sk='book'] .sheet {
+  display: contents;
+}
+.root[data-sk='book'] .hold {
+  position: absolute;
+  left: 620px;
+  top: 0;
+  width: 620px;
+  height: 800px;
+  z-index: var(--z);
+  pointer-events: none;
+}
+.root[data-sk='book'] .page {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  pointer-events: auto;
+  box-shadow: none;
+  border-radius: 0 7px 7px 0;
+}
+.root[data-sk='book'] .page[data-side='L'] {
+  transform: translateX(-620px);
+  border-radius: 7px 0 0 7px;
+  clip-path: polygon(0 0);
+}
+.root[data-sk='book'] .hold[data-first] .page {
+  clip-path: none;
+}
+/* the page dips into the binding */
+.root[data-sk='book'] .page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(30, 34, 44, 0.26), rgba(30, 34, 44, 0.06) 5%, transparent 12%);
+}
+.root[data-sk='book'] .page[data-side='L']::after {
+  background: linear-gradient(270deg, rgba(30, 34, 44, 0.22), rgba(30, 34, 44, 0.05) 5%, transparent 12%);
+}
+.root[data-sk='book'] .holes {
+  display: block;
+  position: absolute;
+  top: 26px;
+  bottom: 26px;
+  left: 14px;
+  width: 12px;
+  background: radial-gradient(circle, #3b3f45 4.6px, rgba(0, 0, 0, 0.12) 5.4px, transparent 6px) 0 0 / 12px 34px repeat-y;
+}
+.root[data-sk='book'] .page[data-side='L'] .holes {
+  left: auto;
+  right: 14px;
+}
+.root[data-sk='book'] .wire {
+  display: block;
+  position: absolute;
+  z-index: 260;
+  left: 600px;
+  top: 26px;
+  bottom: 26px;
+  width: 40px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='34' fill='none'%3E%3Cpath d='M0 18C4 5 36 5 40 18' stroke='%2322262b' stroke-width='4.6' stroke-linecap='round'/%3E%3Cpath d='M0 17C4 4 36 4 40 17' stroke='%23c9ced4' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M12 8.4C16 7.2 24 7.2 27 8.2' stroke='%23fff' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 40px 34px repeat-y;
+}
+.root[data-sk='book'] .edges {
+  display: block;
+  position: absolute;
+  top: 4px;
+  bottom: -5px;
+  width: calc(4px + var(--n) * 1.3px);
+  max-width: 22px;
+  background: repeating-linear-gradient(90deg, #f4f2e9 0 1.2px, #96978f 1.2px 2px);
+  border-radius: 0 6px 6px 0;
+  left: 1238px;
+  transition: width 0.4s;
+}
+.root[data-sk='book'] .edges[data-side='L'] {
+  left: auto;
+  right: 1238px;
+  border-radius: 6px 0 0 6px;
+}
+.root[data-sk='book'] .shade {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: -1000px;
+  width: 1px;
+  height: 2000px;
+  transform-origin: 0 1000px;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(30, 34, 44, 0.3), rgba(30, 34, 44, 0.1) 12%, rgba(255, 255, 255, 0.55) 30%, rgba(30, 34, 44, 0.12) 62%, transparent);
+}
+.root[data-sk='book'] .cast {
+  display: block;
+  position: absolute;
+  left: 620px;
+  top: 0;
+  width: 620px;
+  height: 800px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.root[data-sk='book'] .cast i {
+  position: absolute;
+  left: 0;
+  top: -1000px;
+  width: 1px;
+  height: 2000px;
+  transform-origin: 0 1000px;
+  background: linear-gradient(90deg, rgba(20, 24, 32, 0.42), rgba(20, 24, 32, 0.14) 40%, transparent);
+}
+.root[data-sk='book'] .corner {
+  display: block;
+  position: absolute;
+  z-index: 300;
+  right: -6px;
+  bottom: -6px;
+  width: 104px;
+  height: 84px;
+  cursor: grab;
+  touch-action: none;
+}
+.root[data-sk='book'] .corner:active {
+  cursor: grabbing;
+}
+.root[data-sk='book'] .corner[data-side='L'] {
+  right: auto;
+  left: -6px;
+}
+.root[data-sk='book'] .over {
+  display: block;
+  position: absolute;
+  right: 0;
+  bottom: -40px;
+  color: var(--soft);
+  font: 400 26px/1 var(--note), cursive;
+}
+.over::after {
+  content: ' →';
+}
+.root[data-rtl] .over::after {
+  content: ' ←';
+}
+.root[data-rtl] .over {
+  right: auto !important;
+  left: 0;
+}
+
+/* index tabs move across as their pages are turned */
+.root[data-sk='book'] .tabs {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.tabs button {
+  flex: none;
+  background: var(--tab, #f3d667);
+  color: #23252b;
+  font: 23px/1 var(--note), cursive;
+  cursor: pointer;
+}
+.tabs button:nth-child(4n + 2) {
+  --tab: #a9cbe8;
+}
+.tabs button:nth-child(4n + 3) {
+  --tab: #f0b3a4;
+}
+.tabs button:nth-child(4n) {
+  --tab: #bcdcae;
+}
+.tabs button[aria-current]:not([data-short]) {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.root[data-sk='book'] .tabs button {
+  position: absolute;
+  top: var(--y);
+  left: 1236px;
+  width: 60px;
+  height: calc(var(--h) - 5px);
+  padding: 0 0 0 10px;
+  border-radius: 0 9px 9px 0;
+  box-shadow: 2px 3px 6px rgba(8, 26, 28, 0.35);
+  transition: transform 0.45s cubic-bezier(0.3, 0.9, 0.3, 1), border-radius 0.45s;
+}
+.root[data-sk='book'] .tabs span {
+  display: block;
+  max-height: calc(var(--h) - 10px);
+  margin: 0 auto;
+  overflow: hidden;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+}
+.root .tabs [data-short][aria-current] {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.root[data-sk='book'] .tabs [data-short] span {
+  writing-mode: horizontal-tb;
+  text-align: center;
+  font-size: 27px;
+}
+.root[data-sk='book'] .tabs button:hover {
+  transform: translateX(5px);
+}
+.root[data-sk='book'] .tabs button[data-turned] {
+  transform: translateX(-1292px);
+  border-radius: 9px 0 0 9px;
+  padding: 0 10px 0 0;
+}
+.root[data-sk='book'] .tabs button[data-turned]:hover {
+  transform: translateX(-1297px);
+}
+
+/* ---------- narrow: a pad bound at the top ---------- */
+.root[data-sk='stack'] .spread {
+  position: relative;
+  margin-bottom: 0;
+  max-width: 680px;
+  /* a folded sheet must not swallow taps meant for the one below */
+  pointer-events: none;
+}
+.root[data-sk='stack'] .binder {
+  position: sticky;
+}
+.root[data-sk='stack'] .sheet {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100lvh;
+  padding: 50px 0 84px;
+  pointer-events: auto;
+  background: var(--paper) url('./tooth.png');
+  overflow: clip;
+}
+.root[data-sk='stack'] .page {
+  margin: 0;
+  padding: 20px 24px;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.root[data-sk='stack'] .page[data-kind='route'][data-side='L'] {
+  padding-bottom: 0;
+}
+.root[data-sk='stack'] .page[data-kind='route'][data-side='R'] {
+  padding-top: 0;
+}
+.root[data-sk='stack'] .hold[data-blank] {
+  display: none;
+}
+.root[data-sk='stack'] .rings {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 44px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='44' fill='none'%3E%3Ccircle cx='15' cy='29' r='5' fill='%233b3f45'/%3E%3Cpath d='M12 29C6 18 8 6 14 -4' stroke='%2322262b' stroke-width='4.2'/%3E%3Cpath d='M12 29C6 18 8 6 14 -4' stroke='%23c9ced4' stroke-width='2.2'/%3E%3C/svg%3E") 50% 0 / 30px 44px repeat-x, linear-gradient(rgba(30, 34, 44, 0.2), transparent 70%);
+}
+.root[data-sk='stack'] .flap {
+  display: block;
+  position: fixed;
+  z-index: 40;
+  inset: 0 0 auto;
+  margin: 0 auto;
+  max-width: 680px;
+  height: 100lvh;
+  pointer-events: none;
+  visibility: hidden;
+  filter: drop-shadow(0 -4px 14px rgba(20, 24, 30, 0.4));
+}
+.root[data-sk='stack'] .flap > div {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+  transform-origin: 0 0;
+  background: #f1efe6 url('./tooth.png');
+}
+.root[data-sk='stack'] .flap .shade {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: -1200px;
+  width: 1px;
+  height: 2400px;
+  transform-origin: 0 1200px;
+  background: linear-gradient(90deg, rgba(30, 34, 44, 0.34), rgba(30, 34, 44, 0.12) 14%, rgba(255, 255, 255, 0.6) 34%, rgba(30, 34, 44, 0.1) 66%, transparent);
+}
+/* the tabs stick out of the bottom of the pad */
+.root[data-sk='stack'] .tabs {
+  display: flex;
+  gap: 4px;
+  position: fixed;
+  z-index: 50;
+  left: max(12px, calc(50vw - 328px));
+  right: calc(max(12px, 50vw - 328px) + 66px);
+  bottom: 0;
+  padding-top: 14px;
+  background: linear-gradient(transparent, var(--paper) 14px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.root[data-sk='stack'] .tabs button {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 13px;
+  border-radius: 9px 9px 0 0;
+  white-space: nowrap;
+  box-shadow: inset 0 -5px 6px -5px rgba(8, 26, 28, 0.35), 0 0 0 1px rgba(47, 49, 56, 0.12);
+}
+.root[data-sk='stack'] .tabs button:focus-visible {
+  outline-offset: -4px;
+}
+
+/* ---------- drawing on the page ---------- */
+.doodles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  mix-blend-mode: multiply;
+}
+.root[data-sk='stack'] .doodles {
+  overflow: visible;
+}
+.doodles path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.root[data-tool] .page {
+  touch-action: none;
+  user-select: none;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cpath d='M2 32l3-10L24 3l7 7-19 19z' fill='%23f3d667' stroke='%2322262b' stroke-width='1.6'/%3E%3Cpath d='M2 32l1.6-5.4 3.8 3.8z' fill='%2322262b'/%3E%3C/svg%3E") 2 32, crosshair;
+}
+.root[data-tool='rubber'] .page {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cg transform='rotate(-38 17 17)'%3E%3Crect x='5' y='10' width='24' height='14' rx='3' fill='%23f4f1e6' stroke='%2322262b' stroke-width='1.5'/%3E%3Crect x='5' y='10' width='10' height='14' rx='3' fill='%23e9a3a0' stroke='%2322262b' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") 8 26, crosshair;
+}
+.root[data-tool] .content {
+  pointer-events: none;
+}
+.tray {
+  position: fixed;
+  z-index: 60;
+  right: max(12px, calc(50vw - 328px));
+  bottom: 10px;
+}
+.trayToggle {
+  width: 54px;
+  height: 54px;
+  padding: 7px;
+  border-radius: 3px 3px 12px 3px;
+  background: var(--yellow);
+  box-shadow: 0 4px 12px rgba(10, 20, 24, 0.4);
+  cursor: pointer;
+}
+.trayToggle svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: #23252b;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tools {
+  display: none;
+}
+.tray[data-open] .tools {
+  position: absolute;
+  right: 62px;
+  bottom: 0;
+  display: flex;
+  padding: 0 6px;
+  height: 64px;
+  overflow: clip;
+  border-radius: 8px;
+  background: #2b5350;
+  box-shadow: 0 4px 12px rgba(10, 20, 24, 0.4);
+}
+.tool {
+  width: 44px;
+  height: 96px;
+  cursor: pointer;
+  transform: translateY(14px);
+  transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.tool svg {
+  width: 44px;
+  height: 96px;
+  filter: drop-shadow(2px 3px 3px rgba(8, 26, 28, 0.4));
+}
+.tool:hover {
+  transform: translateY(4px);
+}
+.tool[aria-pressed='true'] {
+  transform: translateY(-2px);
+}
+.root .tool:focus-visible {
+  outline-color: #fff;
+  outline-offset: -4px;
+}
+.trayNote,
+.traySay {
+  display: none;
+  font: 22px/1.05 var(--note), cursive;
+  color: #fff;
+}
+.tray[data-open] .traySay:not(:empty),
+.tray[data-open] .trayNote {
+  position: absolute;
+  right: 0;
+  bottom: 74px;
+  display: block;
+  width: max-content;
+}
+.tray[data-open] .traySay,
+.trayNote button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #2b5350;
+}
+.tray[data-open] .trayNote {
+  bottom: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.trayNote button {
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.root[data-sk='book'] .tray {
+  left: 50%;
+  right: auto;
+  bottom: 0;
+  transform: translateX(-50%);
+}
+.root[data-sk='book'] .trayToggle {
+  display: none;
+}
+.root[data-sk='book'] .tools {
+  position: relative;
+  right: auto;
+  display: flex;
+  gap: 4px;
+  height: 52px;
+  padding: 0;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+.root[data-sk='book'] .tool {
+  transform: translateY(8px);
+}
+.root[data-sk='book'] .tool:hover {
+  transform: translateY(-6px);
+}
+.root[data-sk='book'] .tool[aria-pressed='true'] {
+  transform: translateY(-22px);
+}
+.root[data-sk='book'] .traySay,
+.root[data-sk='book'] .trayNote {
+  position: absolute;
+  left: auto;
+  right: calc(100% + 20px);
+  bottom: 14px;
+  display: block;
+  width: max-content;
+  padding: 0;
+  background: none;
+}
+.root[data-sk='book'] .trayNote {
+  left: calc(100% + 20px);
+  right: auto;
+  bottom: 2px;
+  display: flex;
+  flex-direction: row;
+  gap: 18px;
+}
+.root[data-sk='book'] .trayNote button {
+  padding: 0;
+  background: none;
+}
+@media (min-width: 1000px) {
+  /* a tall narrow window: keep the pencils on the mat, beside the pad */
+  .root[data-sk='stack'] .tray {
+    right: 24px;
+  }
+}
+
+/* ---------- shared marks ---------- */
+.title {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 36px;
+}
+.title h2,
+.blank h2 {
+  font: 400 46px/1.02 var(--hand), var(--script);
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+.underline {
+  position: absolute;
+  left: -4px;
+  bottom: -19px;
+  width: 88%;
+  height: 17px;
+}
+.copy {
+  margin-bottom: 14px;
+}
+.line {
+  margin-bottom: 4px;
+}
+.words {
+  margin-bottom: 16px;
+  font: 400 28px/1.15 var(--note), var(--script);
+  text-wrap: pretty;
+}
+.head {
+  margin: 0 0 6px;
+  font: 400 32px/1.06 var(--hand), var(--script);
+}
+.head:not(:first-child) {
+  margin-top: 24px;
+}
+.when,
+.stopWhen {
+  color: var(--red);
+  font: 400 26px/1.04 var(--note), var(--script);
+}
+.when {
+  margin-bottom: 10px;
+}
+.title + .when {
+  margin-top: -6px;
+}
+.point {
+  position: relative;
+  margin-bottom: 10px;
+  padding-inline-start: 34px;
+  line-height: 1.5;
+}
+.point::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 4px;
+  top: 0.62em;
+  width: 18px;
+  height: 5px;
+  border-top: 2.4px solid var(--blue);
+  border-radius: 50% 40% 0 0;
+  transform: rotate(-5deg);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 14px 0 18px;
+  font: 400 25px/1.2 var(--note), var(--script);
+}
+.tags span {
+  padding: 0 6px;
+  margin: 0 -2px;
+  background: linear-gradient(178deg, transparent 16%, var(--yellow) 17% 86%, transparent 87%);
+  border-radius: 4px 9px 5px 8px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.link {
+  font: 400 28px/1.15 var(--note), var(--script);
+}
+.link a {
+  display: inline-block;
+  padding: 7px 0;
+}
+.tape {
+  position: absolute;
+  z-index: 3;
+  width: 128px;
+  height: 34px;
+  background: repeating-linear-gradient(-55deg, rgba(120, 170, 205, 0.78) 0 9px, rgba(174, 208, 230, 0.78) 9px 18px);
+  clip-path: polygon(0 0, 3% 14%, 0 28%, 3% 42%, 0 57%, 3% 71%, 0 85%, 2% 100%, 98% 100%, 100% 85%, 97% 71%, 100% 57%, 97% 42%, 100% 28%, 97% 14%, 100% 0);
+}
+
+/* sticky notes: pick up, swing, peel at the corner */
+.sticky {
+  --x: 0px;
+  --y: 0px;
+  --swing: 0deg;
+  --tone: #ffe880;
+  --under: #e3c64b;
+  position: absolute;
+  z-index: 6;
+  transform: translate(var(--x), var(--y)) rotate(calc(var(--tilt, -3deg) + var(--swing)));
+  transform-origin: 50% 8px;
+  transition: transform 0.22s ease-out;
+  cursor: grab;
+  user-select: none;
+  filter: drop-shadow(1px 5px 5px rgba(40, 40, 30, 0.28));
+}
+.sticky[data-tone='blue'] {
+  --tone: #cfe4f6;
+  --under: #9dc0dd;
+}
+.sticky[data-held] {
+  cursor: grabbing;
+  transition: none;
+  filter: drop-shadow(5px 16px 12px rgba(40, 40, 30, 0.34));
+}
+.stickyFace {
+  position: relative;
+  padding: 22px 20px 26px;
+  background: linear-gradient(rgba(0, 0, 0, 0.055), transparent 24px), var(--tone);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  transition: clip-path 0.3s cubic-bezier(0.3, 1.2, 0.5, 1);
+  font: 400 26px/1.08 var(--note), var(--script);
+}
+.stickyFace b {
+  font: 400 32px/1 var(--hand), cursive;
+}
+.stickyFace::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--under) 30%, #fff8d8 48%, transparent 50%);
+  box-shadow: -2px -2px 5px rgba(60, 50, 10, 0.18);
+  transform: scale(0.292);
+  transform-origin: 100% 100%;
+  transition: transform 0.3s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+.sticky:hover .stickyFace,
+.sticky[data-held] .stickyFace {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 48px), calc(100% - 48px) 100%, 0 100%);
+}
+.sticky:hover .stickyFace::after,
+.sticky[data-held] .stickyFace::after {
+  transform: scale(1);
+}
+
+.sticky span[dir] {
+  display: block;
+}
+
+/* ---------- the opening ---------- */
+.root:not([data-sk='stack']) .desk {
+  margin-top: 8px;
+}
+.belongs {
+  margin: 14px 0 12px;
+  color: var(--soft);
+  font: 400 31px/1 var(--note), cursive;
+}
+.name {
+  margin: 0 0 24px;
+}
+.plainName {
+  display: block;
+  font: 400 var(--size)/1.02 var(--hand), var(--script);
+  text-wrap: balance;
+}
+.root .plainName[data-script] {
+  font-size: calc(var(--size) * 0.72);
+  zoom: 1;
+  line-height: 1.2;
+}
+.label2 {
+  margin-bottom: 6px;
+  color: var(--red);
+  font: 400 30px/1.08 var(--note), var(--script);
+}
+.where {
+  margin-bottom: 20px;
+  color: var(--soft);
+  font: 400 26px/1.1 var(--note), var(--script);
+}
+.hello {
+  margin-bottom: 14px;
+  font: 400 30px/1.16 var(--note), var(--script);
+  text-wrap: pretty;
+}
+.underNote {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  width: 84px;
+}
+.noteHello {
+  left: -26px;
+  bottom: -14px;
+  width: 188px;
+  --tilt: -4deg;
+}
+
+/* ---------- how and why ---------- */
+.plan {
+  margin-bottom: 26px;
+}
+.noteNext {
+  position: relative;
+  width: 330px;
+  margin: 26px auto 22px;
+  --tilt: -2deg;
+}
+.card {
+  position: relative;
+  margin-top: 40px;
+  padding: 34px 34px 18px;
+  background: #fffef9;
+  box-shadow: 0 4px 14px rgba(40, 44, 56, 0.26);
+  transform: rotate(0.9deg);
+}
+.card:first-child {
+  margin-top: 26px;
+}
+.card h3 {
+  margin-bottom: 10px;
+  font: 400 34px/1.05 var(--hand), var(--script);
+}
+.cardWhat {
+  color: var(--red);
+  font: 400 25px/1.1 var(--note), cursive;
+}
+.tapeC {
+  left: 50%;
+  top: -18px;
+  margin-left: -64px;
+  transform: rotate(-3deg);
+}
+
+/* ---------- the route ---------- */
+.stops > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 0 20px;
+  padding-bottom: 30px;
+}
+.stopText {
+  min-width: 0;
+}
+.stopText p,
+.stopText li {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.root .stopText .stopWhen {
+  font: 400 26px/1.04 var(--note), var(--script);
+}
+.root .stopText .stopSub {
+  font-size: 17px;
+  font-weight: 600;
+}
+.stopText h3 {
+  margin: 1px 0 2px;
+  font: 400 31px/1.05 var(--hand), var(--script);
+}
+.stopText li {
+  position: relative;
+  margin-top: 4px;
+  padding-inline-start: 18px;
+}
+.stopText li::before {
+  content: '–';
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--blue);
+}
+.stopArt {
+  display: block;
+  width: 88px;
+  min-height: 44px;
+  align-self: start;
+  cursor: pointer;
+}
+.trail {
+  position: absolute;
+  inset-inline-start: 24px;
+  top: 84px;
+  width: 40px;
+  height: calc(100% - 92px);
+  overflow: hidden;
+}
+.stops > li[data-tight] {
+  padding-bottom: 52px;
+}
+.flyer,
+.guest {
+  width: 46px;
+  height: 38px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  filter: drop-shadow(2px 7px 3px rgba(40, 44, 56, 0.3));
+}
+.sky {
+  z-index: 4;
+}
+.flyer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  offset-rotate: auto;
+}
+.wing {
+  fill: var(--yellow);
+  stroke: none;
+}
+.guest {
+  display: none;
+}
+.root[data-sk='stack'] li[data-here] .guest {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  left: 58px;
+  top: -14px;
+  transform: rotate(-14deg);
+  animation: land 0.8s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@keyframes land {
+  from {
+    transform: translate(70vw, -160px) rotate(-60deg) scaleX(-1);
+  }
+}
+@media (min-width: 1000px) {
+  .root:not([data-sk='stack']) .stops > li {
+    position: absolute;
+    display: block;
+    left: calc(var(--x) - var(--in));
+    top: calc(var(--y) - 50px);
+    width: 0;
+    height: 0;
+    padding: 0;
+  }
+  .root:not([data-sk='stack']) .stopArt {
+    position: absolute;
+    left: -58px;
+    top: -48px;
+    width: 116px;
+    transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .root:not([data-sk='stack']) .stops > li:hover .stopArt {
+    transform: scale(1.08) rotate(-2deg);
+  }
+  .root:not([data-sk='stack']) .stopText {
+    position: absolute;
+    left: 74px;
+    width: 336px;
+    transform: translateY(-50%);
+    /* where the dotted line passes close by, the paper wins */
+    text-shadow: 0 0 5px var(--paper), 0 0 5px var(--paper), 0 0 8px var(--paper);
+  }
+  .root:not([data-sk='stack']) .stops > li[data-flip] .stopText {
+    left: auto;
+    right: 74px;
+  }
+  .root:not([data-sk='stack']) .stops > li[data-tight] .stopText h3 {
+    font-size: 27px;
+  }
+  .root:not([data-sk='stack']) .stops > li[data-tight] .stopWhen {
+    font-size: 24px;
+  }
+  .root:not([data-sk='stack']) .trail {
+    display: none;
+  }
+  .root:not([data-sk]) .flyer[data-side='L'] {
+    display: none;
+  }
+  .root:not([data-sk]) .flyer[data-side='R'] {
+    offset-distance: var(--rest, 100%);
+  }
+  .page[data-live] .flyer[data-side='L'] {
+    offset-distance: var(--fly-l, 100%);
+    transition: offset-distance var(--fly, 3s) var(--wait-l, 0.4s) cubic-bezier(0.45, 0.05, 0.3, 1);
+  }
+  .page[data-live] .flyer[data-side='R'] {
+    offset-distance: var(--fly-r, var(--rest, 100%));
+    transition: offset-distance var(--fly, 2.6s) var(--wait-r, 3s) cubic-bezier(0.3, 0.2, 0.2, 1);
+  }
+}
+
+/* ---------- the work ---------- */
+.root:not([data-sk='stack']) .content[data-roomy] {
+  padding-top: 34px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 0 18px;
+  align-items: start;
+  min-height: 96px;
+  margin-bottom: 20px;
+}
+.row h3 {
+  font: 400 28px/1.06 var(--hand), var(--script);
+}
+.rowText {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.rowLink a {
+  display: inline-block;
+  padding: 9px 0;
+  font: 400 24px/1.05 var(--note), var(--script);
+}
+
+/* ---------- the pencils ---------- */
+.pencils {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-evenly;
+  gap: 4px;
+  height: 690px;
+  border-bottom: 3px solid var(--ink);
+  border-radius: 0 0 40% 60% / 0 0 6px 4px;
+}
+.pencils > div {
+  position: relative;
+  flex: 0 1 64px;
+  min-width: 0;
+  transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.pencils > div[data-up] {
+  transform: translateY(-34px);
+}
+.pencils span {
+  position: absolute;
+  left: 50%;
+  bottom: 56px;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  color: var(--ink);
+  font-family: var(--note), var(--script);
+  line-height: 1;
+  transform: translateX(-50%) rotate(180deg);
+}
+.skill {
+  --lead: var(--blue);
+  margin-bottom: 24px;
+  padding-inline-start: 22px;
+  border-inline-start: 4px solid var(--lead);
+  border-radius: 6px 3px 8px 4px / 40px 12px 30px 20px;
+}
+.skill[data-colour='red'] {
+  --lead: var(--red);
+}
+.skill[data-colour='ink'] {
+  --lead: var(--ink);
+}
+.skill[data-colour='yellow'] {
+  --lead: var(--ochre);
+}
+.skill[data-colour='soft'] {
+  --lead: #9a9da8;
+}
+.skill h3 {
+  margin-bottom: 4px;
+  font: 400 32px/1.06 var(--hand), var(--script);
+}
+.skill p {
+  font: 400 28px/1.15 var(--note), var(--script);
+}
+
+/* ---------- the last spread ---------- */
+.links li {
+  position: relative;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+}
+.linkName {
+  display: block;
+  color: var(--red);
+  font: 400 24px/1 var(--note), var(--script);
+}
+.root .links a {
+  display: inline-block;
+  padding: 9px 0 5px;
+  font: 400 var(--size)/1.05 var(--note), var(--script);
+  text-decoration: none;
+}
+.linkRule {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 12px;
+}
+@media (min-width: 1000px) {
+  .root:not([data-sk='stack']) .links li {
+    position: absolute;
+    left: 6px;
+    top: calc(var(--y) - 50px);
+    width: 460px;
+    padding: 0;
+    margin: 0;
+    transform: translateY(-100%);
+  }
+  .root:not([data-sk='stack']) .linkRule,
+  .root:not([data-sk='stack']) .smallTangle {
+    display: none;
+  }
+}
+
+/* ---------- a page left for the visitor ---------- */
+.blank {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.blank p {
+  max-width: 400px;
+  margin: 14px 0 60px;
+  font: 400 28px/1.12 var(--note), cursive;
+}
+.blank > svg:first-child {
+  margin-top: 190px;
+}
+
+/* ---------- small sizes on the pad ---------- */
+.root[data-sk='stack'] .desk {
+  width: auto;
+  max-width: 100%;
+  max-height: 38lvh;
+  margin: 0 auto;
+}
+.root[data-sk='stack'] .underNote {
+  display: none;
+}
+.root[data-sk='stack'] .noteHello {
+  display: none;
+}
+.root[data-sk='stack'] .title h2 {
+  font-size: 42px;
+}
+.root[data-sk='stack'] .pencils {
+  height: auto;
+  max-width: 472px;
+  margin: 0 auto;
+}
+.root[data-sk='stack'] .plan,
+.root[data-sk='stack'] .smallTangle,
+.root[data-sk='stack'] .study {
+  max-width: 472px;
+  margin-inline: auto;
+}
+.root[data-sk='stack'] .belongs {
+  margin-top: 0;
+  font-size: 27px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
