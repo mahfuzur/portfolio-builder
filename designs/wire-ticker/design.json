@@ -1,0 +1,23 @@
+{
+  "slug": "wire-ticker",
+  "name": "Wire Ticker",
+  "brief": "briefs/025-wire-ticker.md",
+  "summary": "A teleprinter news wire.",
+  "license": "MIT",
+  "settings": {
+    "flash": "Saltmarsh Boardwalk",
+    "places": {},
+    "sections": ["profile", "next", "skills", "work", "projects", "education", "notes", "contact"],
+    "pace": 30,
+    "unfolded": 20,
+    "words": {},
+    "colors": {
+      "machine": "#1d1f1e",
+      "paper": "#eadfc4",
+      "ink": "#26221d",
+      "faded": "#7a7263",
+      "bulletin": "#b3261e",
+      "shadow": "#cfc2a3"
+    }
+  }
+}
