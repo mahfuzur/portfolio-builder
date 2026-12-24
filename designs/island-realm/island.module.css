@@ -383,6 +383,10 @@
   min-height: 1.55em;
   padding-inline-end: 150px;
 }
+/* dates always run left to right, so here the free side is their start */
+.island[data-mode='live'] .card[dir='rtl'] .pager + .pages .when {
+  padding-inline: 150px 0;
+}
 
 /* the clearing */
 .things {
@@ -712,6 +716,173 @@
   }
   .island h1 {
     font-size: min(clamp(2.1rem, 9.5vw, 4rem), calc(100cqi / var(--wide)));
+  }
+}
+
+/* ---------- an upright tablet: a wide low card, titles beside the text, the map in view ---------- */
+
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .island[data-mode='live'] .main .hold {
+    padding: 28px;
+  }
+  .island[data-mode='live'] .main .card {
+    width: 100%;
+    max-width: 860px;
+    padding: 26px 28px 18px;
+  }
+  .island[data-mode='still'] .top .hold {
+    padding: 45svh 28px 28px;
+  }
+  .island[data-mode='still'] .top .card {
+    width: 100%;
+    max-width: 860px;
+    padding: 26px 28px;
+  }
+  .island[data-mode='still'] .place {
+    justify-items: center;
+    padding: 44px 28px;
+    gap: 24px;
+  }
+  .island[data-mode='still'] .place :is(.still, .hold) {
+    width: 100%;
+    max-width: 860px;
+  }
+  .island[data-mode='still'] .place .card {
+    padding: 26px 28px;
+  }
+
+  /* the name across the card, the way on at its right */
+  .top .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 32px;
+  }
+  .top .card > * {
+    grid-column: 1;
+  }
+  .top .card > h1 {
+    grid-column: 1 / -1;
+  }
+  .top .card > .walk {
+    grid-area: 2 / 2 / span 3 / auto;
+    align-self: end;
+    margin: 20px 0 4px;
+  }
+  .card .label {
+    margin-top: 0.8em;
+  }
+
+  /* titles at one side, the text in a column a comfortable line long */
+  .place .card {
+    --side: 34%;
+    --gap: 5%;
+  }
+  .place .card,
+  .pages > article {
+    display: flow-root;
+  }
+  .place .card:has(> h2 ~ :not(.on)) > :is(.when, h2),
+  .pages > article:has(> h2 ~ :not(.at)) > :is(.when, h2, .at) {
+    float: inline-start;
+    clear: inline-start;
+    width: var(--side);
+  }
+  .place .card > h2 {
+    padding-bottom: 14px;
+  }
+  /* a paragraph can run the other way than its card, so the card decides the side */
+  .place .card > :not(.when, h2, .on, .pager, .pages),
+  .pages > article > h2 ~ :not(.at) {
+    margin-left: calc(var(--side) + var(--gap));
+  }
+  .place .card[dir='rtl'] > :not(.when, h2, .on, .pager, .pages),
+  .card[dir='rtl'] .pages > article > h2 ~ :not(.at) {
+    margin-left: 0;
+    margin-right: calc(var(--side) + var(--gap));
+  }
+  .place .card > h2 + :not(.beam),
+  .pages > article > :is(.at, h2) + :not(.at) {
+    margin-top: 0.15em;
+  }
+  .place .card > .on {
+    clear: both;
+  }
+  /* neighbours with nothing but a title stand side by side */
+  .island[data-mode='still'] .pages:not(:has(h2 ~ :not(.at))) {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  .beam {
+    display: flex;
+    width: fit-content;
+  }
+  .place .card .pager {
+    top: 17px;
+  }
+  .island[data-mode='live'] .pager + .pages .when {
+    padding-inline-end: 134px;
+  }
+  .island[data-mode='live'] .card[dir='rtl'] .pager + .pages .when {
+    padding-inline: 134px 0;
+  }
+
+  /* the map stays unfolded, and opens into one large enough to tap */
+  .map {
+    top: 20px;
+    inset-inline-end: 20px;
+    display: block;
+  }
+  .island .mapBody {
+    display: block;
+    width: 140px;
+  }
+  .island .map:not([data-open]):not(:has(a:focus-visible)) .mapBody {
+    width: 140px;
+  }
+  .island .map:not([data-open]):not(:has(a:focus-visible)) .mapBody ul {
+    height: 0;
+    padding: 0;
+    overflow: clip;
+    opacity: 0;
+  }
+  .island .map:is([data-open], :has(a:focus-visible)) .mapBody {
+    width: min(456px, calc(100vw - 40px));
+  }
+  .island .map:is([data-open], :has(a:focus-visible)) .mapBody ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-height: calc(100dvh - 460px);
+  }
+  .mapButton {
+    position: absolute;
+    z-index: 1;
+    top: 8px;
+    inset-inline-end: 8px;
+    box-shadow: none;
+  }
+  .map:not([data-open]):not(:has(a:focus-visible)) .mapButton {
+    inset: 0;
+    width: auto;
+    height: auto;
+    background: none;
+  }
+  .map:not([data-open]) .mapButton svg {
+    display: none;
+  }
+}
+
+/* the page buttons end the first column where it is wide enough, else the text starts below them */
+@media (min-width: 780px) and (max-aspect-ratio: 1/1) {
+  .place .card:has(article > h2 ~ :not(.at)) .pager {
+    inset-inline-end: calc(66% - 9px);
+  }
+}
+@media (min-width: 600px) and (max-width: 779.98px) and (max-aspect-ratio: 1/1) {
+  .pager + .pages > article > :is(.at, h2) + :not(.at) {
+    margin-top: 36px;
+  }
+  .island[data-mode='live'] .pager + .pages .when,
+  .island[data-mode='live'] .card[dir='rtl'] .pager + .pages .when {
+    padding-inline: 0;
   }
 }
 

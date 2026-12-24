@@ -65,7 +65,7 @@ function Work({ place, page, toPage, live }) {
       {n > 1 && live && (
         <div className={s.pager}>
           <button type="button" aria-label="Earlier job" disabled={page === 0} onClick={() => toPage(page - 1)}><Arrow d="M15 5l-7 7 7 7" /></button>
-          <span>{page + 1} of {n}</span>
+          <span dir="ltr">{page + 1} of {n}</span>
           <button type="button" aria-label="Later job" disabled={page === n - 1} onClick={() => toPage(page + 1)}><Arrow d="M9 5l7 7-7 7" /></button>
         </div>
       )}

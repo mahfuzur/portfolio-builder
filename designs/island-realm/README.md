@@ -9,6 +9,12 @@ A small island in a calm sea, seen from above, with the person's name on a cream
 - Tab through the map's list and the walker follows the focus.
 - Drag the island to look around. Point at a building to see its name.
 
+## On each screen
+
+- **Desktop:** the island fills the window and the card stands at the left or right, clear of the map in the corner.
+- **Tablet, held upright:** the island fills the space above a wide, low card. The camera measures each card and stands as close as the room above it allows. Titles sit beside their text. The map stays in view in the corner; tap it to open a larger one with dots and names big enough to tap.
+- **Phone:** the island takes the top half and the card the bottom. The map folds into a button.
+
 ## What it shows
 
 Places are visited in this order. A part with nothing in it has no place, and the path runs past.

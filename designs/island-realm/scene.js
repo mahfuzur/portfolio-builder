@@ -392,8 +392,8 @@ export function createScene(canvas, plan, { onHover, onPick, onWalk, onLost }) {
     const a = PLACES[i]
     const b = PLACES[i + 1]
     const aspect = size[0] / size[1]
-    const fa = framing(a, aspect)
-    const fb = framing(b, aspect)
+    const fa = framing(a, aspect, now.rooms?.[i])
+    const fb = framing(b, aspect, now.rooms?.[i + 1])
     const fly = Math.sin(f * Math.PI)
     let d = fb.az - fa.az
     if (d > 180) d -= 360
@@ -493,6 +493,7 @@ export function createScene(canvas, plan, { onHover, onPick, onWalk, onLost }) {
     }
     now.build = damp(now.build, want.build, 6, dt)
     now.drift = damp(now.drift, want.drift, 3, dt)
+    now.rooms = want.rooms && want.rooms.map((r, i) => (now.rooms ? damp(now.rooms[i], r, 4, dt) : r))
     if (world.yard) poseYard(world.yard, now.p > YARD + 0.5 ? 1 : 0.34 + now.build * 0.66)
     light(now.p)
     pose(now.p)
@@ -641,8 +642,13 @@ export function createScene(canvas, plan, { onHover, onPick, onWalk, onLost }) {
       want.build = Math.round(p) === YARD ? read : p > YARD ? 1 : 0
       want.drift = read
     },
+    // on an upright tablet: the share of the screen left free above each card, else null
+    rooms(list) {
+      want.rooms = list
+    },
     jump() {
       now.p = want.p
+      now.rooms = null
       now.build = want.build
       render(0.016)
     },

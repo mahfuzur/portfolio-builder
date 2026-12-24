@@ -6,7 +6,8 @@
 //   az, el      where the camera stands around the target (0 = south, 90 = east)
 //   r           radius that has to fit in the free part of the screen
 //   side        which part of a wide screen the card covers
-//   tall        overrides for portrait screens, where the card sits underneath
+//   tall        overrides for portrait screens, where the card sits underneath;
+//               across: a wider radius for the width on a tablet, to keep the walker in view
 //   time        light and weather, as a position in env.js
 //   lamp        where the place's own light sits after dark
 
@@ -45,8 +46,8 @@ export const SITES = {
   desk: { at: 3, target: [3.2, 3, 11], az: 6, el: 12, r: 3.7, side: 'right', time: 1.4, lamp: [3, 3, 12.6] },
   lighthouse: { at: 19, target: [-21, 7.2, -13], az: 12, el: 6, r: 8.4, side: 'right', time: 5.2, lamp: [-18.6, 4, -11], tall: { r: 8.4, az: 27 } },
   clearing: { at: 15, target: [2.7, 3.1, -7.8], az: -36, el: 17, r: 3.3, side: 'left', time: 4.2, lamp: [3, 3.6, -6], tall: { r: 3.3, az: -8, el: 26 } },
-  workshop: { at: 21, target: [-7.4, 3, -4.4], az: -26, el: 19, r: 4.8, side: 'left', time: 6.2, lamp: [-7.6, 3.9, -3.4], tall: { r: 4 } },
-  lookout: { at: 22, target: [0.6, 2.9, 1.6], az: -34, el: 25, r: 7.6, side: 'left', time: 6.6, lamp: [2.6, 4.4, 1.4], tall: { r: 6.6 } },
+  workshop: { at: 21, target: [-7.4, 3, -4.4], az: -26, el: 19, r: 4.8, side: 'left', time: 6.2, lamp: [-7.6, 3.9, -3.4], tall: { r: 4, across: 4.7 } },
+  lookout: { at: 22, target: [0.6, 2.9, 1.6], az: -34, el: 25, r: 7.6, side: 'left', time: 6.6, lamp: [2.6, 4.4, 1.4], tall: { r: 6.6, across: 8.1 } },
   gate: { at: 24, target: [-17.4, 3.3, 9], az: 84, el: 8, r: 5, side: 'right', time: 7, lamp: [-15.8, 3, 9], tall: { r: 3.1, az: 100 } },
 }
 
@@ -90,14 +91,17 @@ export const stallBox = ([x, z]) => [MARKET[0] + x - 0.95, MARKET[1], MARKET[2] 
 export const FOV = 32
 
 // Camera framing: how far to stand so `r` fits the part of the screen the card
-// leaves free, and how far to slide the picture into that part.
-export function framing(place, aspect) {
+// leaves free, and how far to slide the picture into that part. On an upright tablet
+// `room` is the share of the height left above this place's card, which varies.
+export function framing(place, aspect, room) {
   const wide = aspect > 1
   const v = Math.tan((FOV * Math.PI) / 360)
-  const free = wide ? [0.56, 0.92] : [0.98, 0.45]
+  const tablet = !wide && room > 0
+  const free = wide ? [0.56, 0.92] : tablet ? [0.94, room * 0.9] : [0.98, 0.45]
   const tall = (!wide && place.tall) || {}
   const r = tall.r || place.r
-  const dist = Math.max(r / (v * free[1]), r / (v * aspect * free[0]))
-  const shift = wide ? [place.side === 'left' ? 0.2 : -0.2, 0] : [0, tall.shift ?? -0.25]
+  const across = (tablet && tall.across) || r
+  const dist = Math.max(r / (v * free[1]), across / (v * aspect * free[0]))
+  const shift = wide ? [place.side === 'left' ? 0.2 : -0.2, 0] : [0, tablet ? (room - 1) / 2 : tall.shift ?? -0.25]
   return { dist, shift, az: tall.az ?? place.az, el: tall.el ?? place.el }
 }

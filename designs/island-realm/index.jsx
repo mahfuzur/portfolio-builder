@@ -16,6 +16,8 @@ const fonts = [display, text, serif, arabic, hebrew].map((f) => f.variable).join
 
 const clamp = (x) => Math.min(1, Math.max(0, x))
 const ease = (x) => x * x * x * (x * (x * 6 - 15) + 10)
+// an upright tablet: the same condition as in the style sheet
+const TABLET = '(min-width: 600px) and (max-aspect-ratio: 1/1)'
 const isCalm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // how long the page rests at a place, and how much road lies before it, in screen heights
@@ -128,6 +130,17 @@ export default function IslandRealm({ resume, settings }) {
     let current = ''
     let trip = null
 
+    // cards that scroll can be focused; on a tablet the camera uses all the room above each card
+    const fit = () => {
+      cards.current.forEach((c) => c && (c.tabIndex = c.scrollHeight > c.clientHeight + 2 ? 0 : -1))
+      const height = canvas.current?.clientHeight
+      if (!scene.current || !height) return
+      const room = (c) => {
+        const below = c ? c.offsetHeight + parseFloat(getComputedStyle(c.parentElement).paddingBottom) : 0
+        return Math.min(0.85, Math.max(0.4, (window.innerHeight - below) / height))
+      }
+      scene.current.rooms(window.matchMedia(TABLET).matches ? cards.current.slice(0, places.length).map(room) : null)
+    }
     const measure = () => {
       if (!scene.current) return
       vh = window.innerHeight
@@ -137,7 +150,7 @@ export default function IslandRealm({ resume, settings }) {
         const r = el.getBoundingClientRect()
         return { a: r.top + y, b: r.top + y + Math.max(0, r.height - vh) }
       })
-      cards.current.forEach((c) => c && (c.tabIndex = c.scrollHeight > c.clientHeight + 2 ? 0 : -1))
+      fit()
       scene.current.resize(canvas.current.clientWidth, canvas.current.clientHeight)
       apply()
     }
@@ -267,7 +280,7 @@ export default function IslandRealm({ resume, settings }) {
     scene.current.jump()
     scene.current.start()
     setReady(true)
-    const sizes = new ResizeObserver(() => cards.current.forEach((c) => c && (c.tabIndex = c.scrollHeight > c.clientHeight + 2 ? 0 : -1)))
+    const sizes = new ResizeObserver(fit)
     cards.current.forEach((c) => c && sizes.observe(c))
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onResize)
