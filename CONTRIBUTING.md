@@ -14,8 +14,9 @@ designs/<slug>/
 ├── *.module.css         all of its styles, as CSS modules
 ├── design.json          its name, its brief, and its default settings
 ├── README.md            what it shows, its settings, and anything not done yet
-├── preview.webp         1280x960 picture for the gallery card   (npm run shot <slug>)
-├── phone.webp           390x844 picture for the pull request     (npm run shot <slug>)
+├── preview.webp         desktop picture, 1280x960, also the gallery card   (npm run shot <slug>)
+├── tablet.webp          tablet picture, 820x1180                           (npm run shot <slug>)
+├── phone.webp           phone picture, 390x844                             (npm run shot <slug>)
 └── anything else it needs: components, helpers, drawings, images
 ```
 
@@ -62,19 +63,20 @@ Lists come newest first. Dates are `2024`, `2024-06` or `2024-06-30`; a job with
 
 ## Rules every design follows
 
-1. **It works for anyone.** Only `basics.name` is guaranteed. Every other part may be empty, and a part that is empty disappears cleanly: no blank heading, no empty box, no "undefined". One job or fifteen, no projects, no photo, a very long name, long words, non-Latin text: none of these may break the layout. Build and look at it with all three résumés:
+1. **It works at three widths: phone, tablet and desktop.** That is 390px, 820px (a tablet held upright) and 1280px. Each must be a considered layout, not a squeezed or stretched copy of another, and there is no sideways scrolling at 390px or 820px.
+2. **It works for anyone.** Only `basics.name` is guaranteed. Every other part may be empty, and a part that is empty disappears cleanly: no blank heading, no empty box, no "undefined". One job or fifteen, no projects, no photo, a very long name, long words, non-Latin text: none of these may break the layout. Build and look at it with all three résumés, at all three widths:
    - `content/resume.json` (the sample)
    - `RESUME=tests/fixtures/minimal.json` (a name and one job)
    - `RESUME=tests/fixtures/many.json` (15 jobs, 10 projects, long and non-Latin text)
-2. **It invents nothing about the person.** Every name, date, number and link on the page comes from the résumé. A drawing or scene must be generic, or generated from the résumé's own data. Do not draw something that only makes sense for one particular life.
-3. **It keeps to its folder.** Change nothing outside `designs/<slug>/`. No rules for `html` or `body`, nothing added to `src/styles/globals.css` (a plain reset that every design starts from), no new files in `public/`. Import images from your own folder. To colour the page behind the design, set `document.body.style.background` in an effect and restore it on unmount, as `designs/console/index.jsx` does.
-4. **It loads its own fonts** with `next/font/google` inside its folder, as a CSS variable on its root element. Open-licensed fonts only.
-5. **It uses only the installed libraries:** `react`, `next`, `three`, `gsap`, `ogl`, `lenis`, `motion`. Do not add a dependency. If one is truly needed, stop and report it instead.
-6. **It behaves inside a frame.** The gallery shows each design in an iframe. Do not take keyboard focus on load when framed (`window.self !== window.top`), and do not assume the window is the whole screen.
-7. **It is usable by everyone.** Real text in the page, semantic headings, every action reachable by keyboard with a visible focus mark, 44px touch targets, no sideways scrolling at 390px. With `prefers-reduced-motion`, nothing animates on its own. The content must be readable if scripts or graphics fail.
-8. **It is safe to run in the browser and during the build.** `window` and `document` only inside effects. Clean up listeners, timers, animation frames and WebGL contexts on unmount. Pause work that is off screen.
-9. **Its settings are real.** Put a setting in `design.json` only if the code honours it, and document each in the README. Colours and which sections show are the usual ones. Ignore values that are not valid.
-10. **Links are safe.** Use the résumé's links as given (they are already checked to be http or https) and `mailto:` for the email.
+3. **It invents nothing about the person.** Every name, date, number and link on the page comes from the résumé. A drawing or scene must be generic, or generated from the résumé's own data. Do not draw something that only makes sense for one particular life.
+4. **It keeps to its folder.** Change nothing outside `designs/<slug>/`. No rules for `html` or `body`, nothing added to `src/styles/globals.css` (a plain reset that every design starts from), no new files in `public/`. Import images from your own folder. To colour the page behind the design, set `document.body.style.background` in an effect and restore it on unmount, as `designs/console/index.jsx` does.
+5. **It loads its own fonts** with `next/font/google` inside its folder, as a CSS variable on its root element. Open-licensed fonts only.
+6. **It uses only the installed libraries:** `react`, `next`, `three`, `gsap`, `ogl`, `lenis`, `motion`. Do not add a dependency. If one is truly needed, stop and report it instead.
+7. **It behaves inside a frame.** The gallery shows each design in an iframe. Do not take keyboard focus on load when framed (`window.self !== window.top`), and do not assume the window is the whole screen.
+8. **It is usable by everyone.** Real text in the page, semantic headings, every action reachable by keyboard with a visible focus mark, 44px touch targets on phone and tablet. With `prefers-reduced-motion`, nothing animates on its own. The content must be readable if scripts or graphics fail.
+9. **It is safe to run in the browser and during the build.** `window` and `document` only inside effects. Clean up listeners, timers, animation frames and WebGL contexts on unmount. Pause work that is off screen.
+10. **Its settings are real.** Put a setting in `design.json` only if the code honours it, and document each in the README. Colours and which sections show are the usual ones. Ignore values that are not valid.
+11. **Links are safe.** Use the résumé's links as given (they are already checked to be http or https) and `mailto:` for the email.
 
 ## Working on it
 
@@ -82,20 +84,22 @@ Lists come newest first. Dates are `2024`, `2024-06` or `2024-06-30`; a job with
 npm install
 npm run dev                      # the gallery at localhost:3000; your design at /demo/<slug>
 npm run build                    # must pass
-npm run shot <slug> -- --look    # pictures of the built page into designs/<slug>/.look/ (not committed)
-npm run shot <slug>              # writes preview.webp and phone.webp
+npm run shot <slug> -- --look    # pictures of the built page at all three widths into designs/<slug>/.look/ (not committed)
+npm run shot <slug>              # writes preview.webp, tablet.webp and phone.webp
 ```
 
-`npm run shot` opens the built page in Chrome and also reports page errors and sideways scrolling. Look at the pictures: a design is finished when it looks right, not when it builds.
+`npm run shot` opens the built page in Chrome at desktop, tablet and phone width, and also reports page errors and sideways scrolling at each. Look at the pictures, for all three widths and all three résumés, before opening a pull request: a design is finished when it looks right, not when it builds.
 
 ## Pull requests
 
 One design per pull request, on a branch named `design/<slug>`, touching only `designs/<slug>/`.
 
-The description says what the design is and what a visitor does in it, shows `preview.webp` and `phone.webp`, lists its settings, says which résumés it was looked at with, and lists anything not done. Embed pictures with their address on the main branch, which starts working once the pull request is merged:
+The description says what the design is and what a visitor does in it, shows its three pictures in the order desktop, tablet, phone, lists its settings, says which résumés and widths it was looked at with, and lists anything not done. Embed pictures with their address on the main branch, which starts working once the pull request is merged:
 
 ```
-![Preview](https://github.com/OWNER/REPO/blob/main/designs/<slug>/preview.webp?raw=true)
+![Desktop](https://github.com/OWNER/REPO/blob/main/designs/<slug>/preview.webp?raw=true)
+![Tablet](https://github.com/OWNER/REPO/blob/main/designs/<slug>/tablet.webp?raw=true)
+![Phone](https://github.com/OWNER/REPO/blob/main/designs/<slug>/phone.webp?raw=true)
 ```
 
 Commits must not carry a personal email address. Use the no-reply address of your GitHub account.

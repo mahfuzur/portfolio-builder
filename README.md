@@ -54,7 +54,7 @@ Each design has a `design.json` in its folder with the settings it supports, and
 ```
 briefs/                the 200 design briefs, their registry and a checker
 content/resume.json    the one file you edit (ships with an invented person)
-designs/<slug>/        one folder per built design: index.jsx, styles, design.json, preview, README
+designs/<slug>/        one folder per built design: index.jsx, styles, design.json, README, and pictures at desktop, tablet and phone width
 designs/index.js       the list of built designs, written from the folders (not in git)
 scripts/               the résumé check, the design list, and the picture tool
 lib/                   reading and checking the résumé and the briefs, small text helpers

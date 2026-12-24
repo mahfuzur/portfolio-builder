@@ -1,8 +1,9 @@
-// A live demo inside the gallery: the real page in a frame, at desktop or phone size, scaled to fit.
+// A live demo inside the gallery: the real page in a frame, at desktop, tablet or phone size, scaled to fit.
 import { useEffect, useRef, useState } from 'react'
 import s from './gallery.module.css'
 
-const SIZES = { desktop: [1280, 800], phone: [390, 760] }
+const SIZES = { desktop: [1280, 800], tablet: [820, 1180], phone: [390, 760] }
+const TALLEST = 800 // a frame never stands taller than this on the page
 
 export default function Frame({ slug, name }) {
   const [size, setSize] = useState('desktop')
@@ -16,7 +17,7 @@ export default function Frame({ slug, name }) {
   }, [])
 
   const [w, h] = SIZES[size]
-  const scale = width ? Math.min(1, width / w) : 0
+  const scale = width ? Math.min(1, width / w, TALLEST / h) : 0
   return (
     <div className={s.frame}>
       <div className={s.frameBar}>

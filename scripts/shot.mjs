@@ -2,9 +2,10 @@
 // Takes pictures of a built design with the Chrome already on this computer.
 //
 //   npm run build                          first: the pictures are taken from out/
-//   node scripts/shot.mjs <slug>           writes designs/<slug>/preview.webp (1280x960) and phone.webp (390x844)
+//   node scripts/shot.mjs <slug>           writes into designs/<slug>/: preview.webp (desktop, 1280x960),
+//                                          tablet.webp (820x1180) and phone.webp (390x844)
 //   node scripts/shot.mjs <slug> --look    writes look-*.png into designs/<slug>/.look/ instead (not committed):
-//                                          the top of the page and four steps down it, wide and phone
+//                                          the top of the page and four steps down it, at desktop, tablet and phone width
 //   options: --wait 3000   milliseconds to let the opening settle (default 3000)
 //            --path /demo/<slug>   another page of the built site
 //            --reduced     ask for reduced motion
@@ -54,12 +55,18 @@ const base = `http://127.0.0.1:${server.address().port}`
 
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
 const problems = []
-const open = async (w, h, phone) => {
+// the three widths every design must work at
+const SIZES = {
+  desktop: { w: 1280, h: 960, touch: false, density: 1, file: 'preview.webp', quality: 82 },
+  tablet: { w: 820, h: 1180, touch: true, density: 1, file: 'tablet.webp', quality: 80 },
+  phone: { w: 390, h: 844, touch: true, density: 2, file: 'phone.webp', quality: 80 },
+}
+const open = async ({ w, h, touch, density }) => {
   const p = await browser.newPage()
   p.on('pageerror', (e) => problems.push(`page error: ${e.message}`))
   p.on('console', (m) => m.type() === 'error' && problems.push(`console error: ${m.text()}`))
   if (args.includes('--reduced')) await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }])
-  await p.setViewport({ width: w, height: h, isMobile: phone, hasTouch: phone, deviceScaleFactor: phone ? 2 : 1 })
+  await p.setViewport({ width: w, height: h, isMobile: touch, hasTouch: touch, deviceScaleFactor: density })
   await p.goto(base + page, { waitUntil: 'networkidle0', timeout: 60000 })
   await new Promise((r) => setTimeout(r, wait))
   const over = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
@@ -71,8 +78,9 @@ const dir = path.join(root, 'designs', slug)
 if (look) {
   const to = path.join(dir, '.look')
   fs.mkdirSync(to, { recursive: true })
-  for (const [name, w, h, phone] of [['wide', 1280, 800, false], ['phone', 390, 844, true]]) {
-    const p = await open(w, h, phone)
+  for (const [name, size] of Object.entries(SIZES)) {
+    const h = name === 'desktop' ? 800 : size.h
+    const p = await open({ ...size, h })
     const total = await p.evaluate(() => document.documentElement.scrollHeight)
     for (let i = 0; i < 5; i++) {
       const y = Math.round(((total - h) * i) / 4)
@@ -85,13 +93,12 @@ if (look) {
   }
   console.log(`looked: ${to}`)
 } else {
-  let p = await open(1280, 960, false)
-  await p.screenshot({ path: path.join(dir, 'preview.webp'), type: 'webp', quality: 82 })
-  await p.close()
-  p = await open(390, 844, true)
-  await p.screenshot({ path: path.join(dir, 'phone.webp'), type: 'webp', quality: 80 })
-  await p.close()
-  console.log(`wrote designs/${slug}/preview.webp and phone.webp`)
+  for (const size of Object.values(SIZES)) {
+    const p = await open(size)
+    await p.screenshot({ path: path.join(dir, size.file), type: 'webp', quality: size.quality })
+    await p.close()
+  }
+  console.log(`wrote designs/${slug}/preview.webp, tablet.webp and phone.webp`)
 }
 await browser.close()
 server.close()
