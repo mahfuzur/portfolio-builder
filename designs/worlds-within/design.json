@@ -1,0 +1,18 @@
+{
+  "slug": "worlds-within",
+  "name": "Worlds Within",
+  "brief": "briefs/005-worlds-within.md",
+  "summary": "Scenes held inside scenes.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "story", "contact"],
+    "colors": {
+      "dusk": "#1d2440",
+      "paper": "#f4ecd8",
+      "object": "#c8553d",
+      "land": "#5f7a4a",
+      "lamp": "#f2c14e",
+      "ink": "#14161f"
+    }
+  }
+}

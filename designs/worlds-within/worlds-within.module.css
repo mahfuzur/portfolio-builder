@@ -1,0 +1,866 @@
+/* One pinned picture with words on it. Positions inside a world are given in the drawing's own units (1600 x 1000):
+   --u is one of those units in pixels, worked out by CSS so the words sit right even before any script runs. */
+.root {
+  position: relative;
+  --display: var(--font-display), 'Trebuchet MS', sans-serif;
+  --body: var(--font-text), Georgia, serif;
+  --side: 1;
+  background: var(--dusk);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.root[dir='rtl'] {
+  --side: -1;
+}
+.root a,
+.root summary,
+.root button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.root :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--lamp);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- a level: a world and its panel ---- */
+.level {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: clip;
+}
+.world {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: clip;
+}
+.still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.labels {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  --u: max(100cqw / 1600, 100cqh / 1000);
+}
+.panel {
+  position: relative;
+  z-index: 1;
+  width: clamp(290px, 31vw, 460px);
+  margin: 24px;
+  margin-inline-start: clamp(14px, 2.2vw, 36px);
+  filter: drop-shadow(0 1px 1px rgb(20 22 31 / 0.25)) drop-shadow(0 10px 14px rgb(20 22 31 / 0.28));
+}
+.paper {
+  display: flex;
+  background: var(--paper);
+  clip-path: polygon(0 5px, 22% 1px, 49% 4px, 78% 0, 100% 4px, calc(100% - 3px) 34%, 100% 68%, calc(100% - 4px) calc(100% - 2px), 71% 100%, 38% calc(100% - 4px), 3px 100%, 1px 61%, 4px 30%);
+}
+.body {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 24px 26px 26px;
+  overflow-wrap: anywhere;
+}
+.body > * + * {
+  margin-top: 0.75em;
+}
+.body :focus-visible {
+  outline-offset: 1px;
+}
+.body p + p {
+  margin-top: 0.6em;
+}
+.body a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.body a:hover {
+  background: var(--lamp);
+}
+
+.panel h2 {
+  font-family: var(--display);
+  font-size: clamp(30px, 2.7vw, 42px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+.panel h2 span {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.panel .when {
+  margin-top: 4px;
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 500;
+}
+.panel h3,
+.panel h4 {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.part {
+  padding-top: 0.9em;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 22%, var(--paper));
+}
+.part > h3 {
+  margin-bottom: 0.45em;
+}
+.panel h4 {
+  font-size: 16px;
+}
+.role {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6em;
+}
+.role b {
+  font-weight: 600;
+}
+.quiet {
+  font-size: 14px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 74%, var(--paper));
+}
+.jobs > li + li {
+  margin-top: 1.1em;
+}
+.jobs > li {
+  position: relative;
+}
+.root .jobs > li:focus {
+  outline: none;
+  box-shadow: none;
+}
+.picked h3 {
+  width: fit-content;
+  background: linear-gradient(var(--lamp), var(--lamp)) no-repeat 0 90% / 100% 45%;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.9em;
+  margin-bottom: 0.35em;
+  font-size: 15px;
+  color: color-mix(in srgb, var(--ink) 80%, var(--paper));
+}
+.points {
+  margin-top: 0.45em;
+  display: grid;
+  gap: 0.35em;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 17px;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 1px;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  background: var(--land);
+  transform: rotate(12deg);
+}
+.panel details {
+  border-top: 1px dashed color-mix(in srgb, var(--ink) 30%, var(--paper));
+}
+.part > h3 + details {
+  border-top: 0;
+}
+.panel summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 5px 0;
+  list-style: none;
+  line-height: 1.25;
+  font-weight: 600;
+}
+.panel summary::-webkit-details-marker {
+  display: none;
+}
+.panel summary > * {
+  min-width: 0;
+}
+.panel summary small {
+  flex: none;
+  max-width: 45%;
+  font-size: 13.5px;
+  font-weight: 400;
+}
+.panel summary > span::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-inline-end: 10px;
+  background: var(--land);
+  transition: transform 0.25s, background 0.25s;
+}
+.panel summary:hover > span::before,
+.panel details[open] summary > span::before {
+  background: var(--lamp);
+  transform: scale(1.5);
+}
+.inside {
+  padding: 2px 0 16px;
+  font-size: 15px;
+}
+.inside > * + * {
+  margin-top: 0.5em;
+}
+.skills > div + div {
+  margin-top: 0.6em;
+}
+.skills dt {
+  font-weight: 600;
+}
+.skills dd {
+  font-size: 15px;
+}
+.root .contacts a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  min-height: 44px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.contacts a span {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.contacts small {
+  font-size: 14px;
+}
+
+/* ---- words inside the worlds ---- */
+.labels > * {
+  position: absolute;
+}
+.labels h1 {
+  top: 4.5cqh;
+  inset-inline: clamp(16px, 2.6cqw, 44px) clamp(16px, 5cqw, 90px);
+  font-family: var(--display);
+  font-size: min(18cqh, 90cqw / (var(--letters) * 0.56));
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: var(--paper);
+  text-wrap: balance;
+}
+.labels h1 span {
+  white-space: nowrap;
+}
+.labels h1[data-lines='2'] {
+  font-size: min(12.4cqh, 88cqw / (var(--letters) * 0.56));
+}
+.ridge {
+  bottom: calc(50% + 71 * var(--u));
+  inset-inline-start: clamp(16px, 3cqw, 48px);
+  max-width: min(27em, 62cqw);
+  font-size: clamp(16px, 2.1cqw, 29px);
+  line-height: 1.28;
+  color: var(--paper);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.ridge[data-long] {
+  max-width: min(44em, 72cqw);
+  font-size: clamp(14px, 1.6cqw, 22px);
+}
+/* anything pinned to a point of the drawing: --x and --y are its centre */
+.job,
+.thing,
+.way,
+.place,
+.school,
+.year,
+.signs {
+  inset-inline-start: calc(100cqw - (1600 - var(--x)) * var(--u));
+  top: calc(50cqh + (var(--y) - 500) * var(--u));
+  transform: translate(calc(-50% * var(--side)), -50%);
+}
+.job {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  width: calc(var(--w) * var(--u));
+  min-height: 44px;
+  text-align: center;
+}
+.job span,
+.thing span,
+.way span {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 1px rgb(20 22 31 / 0.3), 0 4px 7px rgb(20 22 31 / 0.24);
+  transition: background 0.2s;
+}
+.job span {
+  max-width: 100%;
+  padding: 6px 11px 7px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  rotate: -0.8deg;
+}
+.job[data-below] {
+  align-items: start;
+}
+.job:nth-child(even) span {
+  rotate: 0.9deg;
+}
+.job b,
+.thing span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.job b {
+  font-family: var(--display);
+  font-size: clamp(13px, 1.25cqw, 18px);
+  font-weight: 700;
+}
+.job small {
+  display: block;
+  margin-top: 1px;
+  font-size: clamp(12px, 1cqw, 14px);
+}
+.job small:empty {
+  display: none;
+}
+.job:hover span,
+.thing:hover span,
+.signs a:hover {
+  background: var(--lamp);
+}
+.thing {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  min-width: 44px;
+  min-height: 44px;
+}
+.thing[data-tag='top'] {
+  align-items: flex-start;
+}
+.thing span {
+  max-width: 100%;
+  /* a border, not padding: a third line must not peep out under the second */
+  border: solid transparent;
+  border-width: 4px 8px 5px;
+  font-size: clamp(12px, 1cqw, 14px);
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.way {
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  min-width: 44px;
+  min-height: 44px;
+}
+.way span {
+  position: absolute;
+  top: calc(50% + (var(--ty) - var(--y)) * var(--u));
+  inset-inline-start: calc(50% + (var(--tx) - var(--x)) * var(--u));
+  transform: translate(calc(-50% * var(--side)), -50%);
+  width: max-content;
+  max-width: 42cqw;
+  padding: 0 18px;
+  line-height: 44px;
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--lamp);
+}
+.way:hover span {
+  background: var(--paper);
+}
+.root .place,
+.root .school,
+.root .job[data-below] {
+  margin-top: calc(-20 * var(--u));
+  transform: translate(calc(-50% * var(--side)), 0);
+}
+.place,
+.school {
+  max-width: calc(var(--w) * var(--u));
+  text-align: center;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.place {
+  font-style: italic;
+  font-size: clamp(12px, 1.3cqw, 19px);
+}
+.place[data-size='2'] {
+  font-size: clamp(13px, 1.75cqw, 27px);
+}
+.place[data-size='3'] {
+  font-size: clamp(15px, 2.3cqw, 36px);
+  font-weight: 600;
+}
+.school {
+  padding: 4px 8px;
+  border: 2px solid var(--ink);
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+}
+.school b {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(12px, 1.25cqw, 18px);
+  font-weight: 700;
+}
+.school small {
+  font-size: clamp(12px, 1cqw, 14px);
+}
+.year {
+  padding: 0 7px;
+  background: color-mix(in srgb, var(--paper) 55%, #fff);
+  font-family: var(--display);
+  font-size: clamp(12px, 1.2cqw, 17px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.root .signs {
+  transform: translate(calc(-50% * var(--side)), 0);
+  display: grid;
+  gap: 5px;
+}
+.signs a {
+  display: block;
+  min-width: 118px;
+  max-width: 190px;
+  padding: 0 24px 0 16px;
+  line-height: 44px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--display);
+  font-size: 15.5px;
+  font-weight: 600;
+  background: var(--paper);
+  clip-path: polygon(0 3px, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 2px calc(100% - 2px));
+}
+.signs li:nth-child(even) a {
+  padding: 0 16px 0 24px;
+  clip-path: polygon(15px 2px, 100% 0, calc(100% - 2px) calc(100% - 3px), 15px 100%, 0 50%);
+}
+.signs li:nth-child(even) {
+  translate: -12px 0;
+}
+.signs a:focus-visible {
+  background: var(--lamp);
+  text-decoration: underline 2px;
+}
+.narrowOnly {
+  display: none;
+}
+
+/* ---- the rail ---- */
+.rail {
+  position: fixed;
+  z-index: 5;
+  top: 50%;
+  inset-inline-end: 8px;
+  translate: 0 -50%;
+  width: 44px;
+  background: var(--dusk);
+  color: var(--paper);
+  filter: drop-shadow(0 3px 5px rgb(20 22 31 / 0.35));
+  border-radius: 3px;
+}
+.rail ol a > span {
+  position: absolute;
+  inset-inline-end: 48px;
+  top: 8px;
+  padding: 3px 10px;
+  background: var(--dusk);
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.rail ol a:hover > span,
+.rail ol a:focus-visible > span {
+  opacity: 1;
+}
+.rail ol a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.rail ol a::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--paper);
+  transition: scale 0.3s, background 0.3s;
+}
+/* deeper is smaller */
+.rail li:nth-child(1) a::before { width: 16px; height: 16px; }
+.rail li:nth-child(2) a::before { width: 14px; height: 14px; }
+.rail li:nth-child(3) a::before { width: 12px; height: 12px; }
+.rail li:nth-child(5) a::before { width: 8px; height: 8px; }
+.rail ol a:hover::before {
+  scale: 1.25;
+}
+.rail ol a[aria-current]::before {
+  background: var(--lamp);
+  scale: 1.35;
+}
+.railSigns {
+  position: relative;
+  border-top: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
+}
+.railSigns summary {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 48px;
+  list-style: none;
+}
+.railSigns summary::-webkit-details-marker {
+  display: none;
+}
+.railSigns svg {
+  width: 22px;
+  fill: currentColor;
+}
+.railSigns summary:hover svg,
+.railSigns[open] svg {
+  fill: var(--lamp);
+}
+.railSigns > ul {
+  position: absolute;
+  bottom: 0;
+  inset-inline-end: 52px;
+  width: max-content;
+  max-width: min(300px, 70vw);
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 8px 20px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* ---- the zoom, once it runs ---- */
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+.stage canvas {
+  width: 100%;
+  height: 100%;
+}
+/* a little paper grain */
+.stage::after,
+.world::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.13;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 2.4 0 0 0 -.9'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.world .labels {
+  z-index: 1;
+}
+.scale {
+  position: absolute;
+  z-index: 1;
+  bottom: 18px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  background: var(--paper);
+  font-family: var(--font-scale), ui-monospace, monospace;
+  font-size: 12.5px;
+  line-height: 18px;
+  direction: ltr;
+}
+.scale > span:first-child {
+  height: 7px;
+  border: solid var(--ink);
+  border-width: 0 1px 1px;
+}
+.scale > span:last-child {
+  min-width: 6ch;
+}
+
+.root[dir='rtl'] .scale {
+  right: auto;
+  left: 14px;
+}
+
+.root[data-zoom] {
+  height: calc(var(--count) * 120vh + 100vh);
+  height: calc(var(--count) * 120svh + 100svh);
+}
+.root[data-zoom] .level {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  min-height: 0;
+  pointer-events: none;
+}
+.root[data-zoom] .level:not([data-on]) .panel,
+.root[data-zoom] .level:not([data-on]) .labels {
+  opacity: 0;
+}
+.root[data-zoom] .still,
+.root[data-zoom] .world::after {
+  display: none;
+}
+.root[data-zoom] .world {
+  touch-action: pan-y;
+}
+.root[data-zoom] [data-on] .panel,
+.root[data-zoom] [data-on] .labels a {
+  pointer-events: auto;
+}
+.root[data-zoom] .panel {
+  transform-origin: 50% 60%;
+}
+.root[data-zoom] .body,
+.level[data-kind='valley'] .body {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink) 45%, var(--paper)) transparent;
+  /* a shade at the foot of the paper while there is more to read */
+  background: linear-gradient(var(--paper) 40%, transparent) 0 0 / 100% 50px local, linear-gradient(transparent, var(--paper) 60%) 0 100% / 100% 50px local,
+    linear-gradient(rgb(20 22 31 / 0.2), transparent) 0 0 / 100% 14px scroll, linear-gradient(transparent, rgb(20 22 31 / 0.2)) 0 100% / 100% 16px scroll;
+  background-repeat: no-repeat;
+}
+.root[data-zoom] .body {
+  max-height: calc(100vh - 48px);
+}
+/* in the valley the panel stays below the ridge, so the sentence is never covered */
+.root .level[data-kind='valley'] .body {
+  max-height: calc(57vh - 54px);
+}
+
+/* ---- upright screens: the world above, the words below ---- */
+@media (max-aspect-ratio: 1/1) {
+  .level {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 60px;
+    background: var(--paper);
+  }
+  .world {
+    position: relative;
+    inset: auto;
+    order: -1;
+    flex: none;
+    height: 50vh;
+    height: 50svh;
+  }
+  .panel {
+    flex: 1;
+    display: flex;
+    width: auto;
+    margin: -6px 0 0;
+    filter: none;
+  }
+  .paper {
+    flex: 1;
+    min-width: 0;
+    clip-path: polygon(0 5px, 22% 1px, 49% 5px, 78% 0, 100% 4px, 100% 100%, 0 100%);
+  }
+  .body {
+    padding: 22px 20px 24px;
+  }
+  .panel h2 {
+    font-size: 30px;
+  }
+  .labels h1 {
+    top: 6cqh;
+    font-size: min(17cqh, 88cqw / (var(--letters) * 0.55));
+  }
+  .labels h1[data-lines='2'] {
+    font-size: min(14cqh, 86cqw / (var(--letters) * 0.55));
+  }
+  .ridge {
+    max-width: 67cqw;
+    font-size: clamp(14.5px, 2.6cqw, 24px);
+  }
+  .ridge[data-long] {
+    max-width: 67cqw;
+    font-size: clamp(13px, 2.2cqw, 20px);
+  }
+  .signs {
+    display: none !important;
+  }
+  .narrowOnly {
+    display: block;
+  }
+  .rail {
+    top: auto;
+    bottom: 0;
+    inset-inline: 0;
+    translate: none;
+    width: auto;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border-radius: 0;
+    filter: none;
+  }
+  .rail ol {
+    display: flex;
+  }
+  .rail ol a > span {
+    display: block;
+    inset-inline-end: 50%;
+    top: -34px;
+    transform: translateX(calc(50% * var(--side)));
+  }
+  .rail ol li:first-child a > span {
+    transform: none;
+    inset-inline: 0 auto;
+  }
+  .railSigns {
+    border-top: 0;
+    border-inline-start: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
+  }
+  .railSigns > ul {
+    bottom: 56px;
+    inset-inline-end: 0;
+    box-shadow: 0 0 14px rgb(20 22 31 / 0.4);
+  }
+  .stage {
+    inset: 0 0 auto;
+    height: 50vh;
+    height: 50svh;
+  }
+  .scale,
+  .root[dir='rtl'] .scale {
+    bottom: 14px;
+    right: auto;
+    left: 10px;
+    padding: 3px 8px;
+    font-size: 11.5px;
+  }
+  .root[data-zoom] .level {
+    padding-bottom: 56px;
+    background: none;
+  }
+  .root[data-zoom] .panel {
+    min-height: 0;
+  }
+  /* the sheet under the words stays while they change, so nothing goes dark between two worlds */
+  .root[data-zoom]::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: var(--paper);
+  }
+  .root[data-zoom] .body,
+  .root .level[data-kind='valley'] .body {
+    max-height: none;
+  }
+}
+/* small worlds: names of things are read out and shown in the panel, not on the picture */
+@media (max-aspect-ratio: 1/1) and (max-width: 700px), (max-height: 560px) {
+  .thing span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .job span {
+    padding: 4px 6px 5px;
+  }
+  .job b {
+    font-size: 12.5px;
+  }
+  .way span {
+    max-width: none;
+    margin-top: 9px;
+    padding: 0 12px;
+    font-size: 13.5px;
+    line-height: 32px;
+  }
+  .place:nth-of-type(n + 10) {
+    display: none;
+  }
+}
+@media (max-height: 620px) and (min-aspect-ratio: 1/1) {
+  .signs {
+    display: none !important;
+  }
+  .narrowOnly {
+    display: block;
+  }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .scale {
+    top: 8px;
+    bottom: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    transition: none !important;
+  }
+}
