@@ -1,0 +1,20 @@
+{
+  "slug": "case-file",
+  "name": "Case File",
+  "brief": "briefs/028-case-file.md",
+  "summary": "A manila dossier with index tabs.",
+  "license": "MIT",
+  "settings": {
+    "opening": true,
+    "sections": ["subject", "history", "exhibits", "capabilities", "records", "contact"],
+    "kept": {},
+    "colors": {
+      "folder": "#d9b77a",
+      "paper": "#f5f1e6",
+      "ink": "#25221e",
+      "stamp": "#a8332b",
+      "pencil": "#2f5d9b",
+      "desk": "#66757a"
+    }
+  }
+}
