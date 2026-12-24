@@ -1,0 +1,773 @@
+/* Flat colour, square corners, no gaps. Nothing here eases: there is not one transition in this file. */
+.daily {
+  --key: 4px;
+  --tabs: 64px;
+  --stripe: 10px;
+  --t0: clamp(100px, 10vw, 230px);
+  --t1: clamp(66px, 6.6vw, 150px);
+  --t2: clamp(42px, 4.1vw, 92px);
+  --t3: clamp(26px, 2.35vw, 52px);
+  --t4: clamp(20px, 1.55vw, 32px);
+  --body: clamp(15px, 1.15vw, 25px);
+  --pad: clamp(20px, 1.5vw, 34px);
+  --touch: clamp(40px, 2.7vw, 56px);
+  --black: var(--bd-black), var(--bd-noto), var(--bd-arabic), var(--bd-hebrew), 'Arial Black', Arial, sans-serif;
+  --label: var(--bd-label), var(--bd-noto), var(--bd-arabic), var(--bd-hebrew), Arial, sans-serif;
+  --story: var(--bd-story), var(--bd-noto), var(--bd-arabic), var(--bd-hebrew), Georgia, serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--label);
+  font-synthesis: none;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- section tabs ---- */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--ink);
+}
+.tabs {
+  display: flex;
+  height: var(--tabs);
+}
+.tab {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px var(--pad) var(--key);
+  /* drawn as shadows: borders would meet in slanted corners */
+  box-shadow: inset 0 var(--stripe) var(--own), inset 0 calc(var(--key) * -1) var(--ink);
+  background: var(--paper);
+  font-family: var(--black);
+  font-weight: 900;
+  font-size: clamp(20px, 1.5vw, 30px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.tab + .tab {
+  border-inline-start: var(--key) solid var(--ink);
+}
+.number {
+  font-family: var(--label);
+  font-weight: 700;
+  font-size: calc(var(--body) * 0.87);
+  margin-inline-start: auto;
+  order: 2;
+}
+.tab:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.tab[data-on] {
+  background: var(--own);
+  color: var(--text);
+}
+.daily[data-live] .tab[data-on] {
+  border-color: var(--own);
+  box-shadow: none;
+}
+.daily[data-live] .tab[data-on] + .tab {
+  border-inline-start-color: var(--on);
+}
+/* until scripts take over the tabs are plain links, and none of them is chosen */
+.daily:not([data-live]) .tab[data-on] {
+  background: var(--paper);
+  color: var(--ink);
+}
+.tab:focus-visible {
+  outline: 4px solid currentColor;
+  outline-offset: -9px;
+}
+
+/* ---- the page ---- */
+.page {
+  background: var(--ground);
+  scroll-margin-top: var(--tabs);
+  overflow: clip;
+}
+.title {
+  padding: 28px var(--pad) 20px;
+  color: var(--ground-text);
+  font-family: var(--black);
+  font-weight: 900;
+  font-size: var(--t2);
+  line-height: 1;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.block {
+  position: relative;
+  min-width: 0;
+  background: var(--bg);
+  color: var(--fg);
+  container-type: inline-size;
+  /* a coloured block covers the outer half of a white neighbour's keyline */
+  z-index: 2;
+  box-shadow: 0 0 0 calc(var(--key) / 2) var(--bg);
+}
+.white {
+  z-index: auto;
+  box-shadow: none;
+}
+.white::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--key) / -2);
+  border: var(--key) solid var(--ink);
+  pointer-events: none;
+  z-index: 1;
+}
+.in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 18px var(--pad);
+}
+.kicker,
+.family {
+  font-weight: 700;
+  font-size: var(--body);
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+.family {
+  font-size: calc(var(--body) * 1.13);
+}
+
+/* the five sizes */
+.head {
+  font-family: var(--black);
+  font-weight: 900;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.head[data-step='0'] {
+  font-size: var(--t0);
+  line-height: 0.88;
+}
+.head[data-step='1'] {
+  font-size: var(--t1);
+  line-height: 0.9;
+}
+.head[data-step='2'] {
+  font-size: var(--t2);
+  line-height: 0.95;
+}
+.head[data-step='3'] {
+  font-size: var(--t3);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+.head[data-step='4'] {
+  font-size: var(--t4);
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+}
+.head[data-script='other'],
+.list [data-script='other'] {
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.name {
+  text-transform: uppercase;
+  text-wrap: wrap;
+}
+.word {
+  display: block;
+}
+
+.flow {
+  margin-top: 12px;
+  font-family: var(--story);
+  font-size: var(--body);
+  line-height: 1.5;
+}
+.flow > * + *,
+.points > * + * {
+  margin-top: 0.6em;
+}
+.deck {
+  font-family: var(--label);
+  font-weight: 700;
+  font-size: calc(var(--body) * 1.07);
+  line-height: 1.3;
+}
+.points li {
+  padding-inline-start: 20px;
+  background: linear-gradient(currentColor, currentColor) 0 0.45em / 9px 9px no-repeat;
+}
+.daily[dir='rtl'] .points li {
+  background-position: 100% 0.45em;
+}
+.tags {
+  font-family: var(--label);
+  font-weight: 700;
+  font-size: calc(var(--body) * 0.94);
+  line-height: 1.4;
+}
+.url {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  font-family: var(--label);
+  font-weight: 700;
+  font-size: calc(var(--body) * 1.07);
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+.url:hover,
+.links a:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+.block :focus-visible {
+  outline: 4px solid currentColor;
+  outline-offset: 3px;
+}
+.block .links a:focus-visible {
+  outline-offset: -4px;
+}
+
+/* each text runs in the direction of its own script, and stands at the page's edge */
+.head,
+.list li,
+.facts li,
+.flow p,
+.flow li {
+  unicode-bidi: plaintext;
+  text-align: left;
+}
+.daily[dir='rtl'] :is(.head, .list li, .facts li, .flow p, .flow li) {
+  text-align: right;
+}
+
+/* the lead speaks louder */
+.lead .in {
+  padding: 24px 26px 28px;
+}
+.lead .kicker {
+  font-size: calc(var(--body) * 1.2);
+  margin-bottom: 14px;
+}
+.lead .flow {
+  font-size: clamp(17px, 1.5vw, 28px);
+  line-height: 1.5;
+}
+.lead .deck {
+  font-size: clamp(20px, 1.9vw, 36px);
+  line-height: 1.15;
+}
+
+/* a quarter circle or a diagonal cut, in the lead's far corner */
+.device {
+  position: absolute;
+  inset-block-end: calc(var(--key) / -2);
+  inset-inline-end: calc(var(--key) / -2);
+  width: var(--dev);
+  aspect-ratio: 1;
+  background: var(--shape);
+  --dev: min(36cqi, 27vw);
+  display: none;
+}
+.quarter {
+  border-start-start-radius: 100%;
+}
+.cut {
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.daily[dir='rtl'] .cut {
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+.besideDevice .flow {
+  margin-top: auto;
+  padding-top: 18px;
+  max-width: 60cqi;
+}
+
+/* a family of skills: nothing but words, as large as they go */
+.list li {
+  padding-inline-start: 0.42em;
+  text-indent: -0.42em;
+}
+.list li + li {
+  margin-top: 0.1em;
+}
+.list[data-step='4'] li + li {
+  margin-top: 0.35em;
+}
+
+.facts {
+  font-family: var(--label);
+  font-weight: 700;
+}
+.facts li {
+  border-top: var(--key) solid var(--fg);
+  padding: 7px 0 12px;
+}
+
+.index .in {
+  padding-block: 14px 10px;
+}
+.index .kicker {
+  margin-bottom: 6px;
+}
+.links a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 34px;
+  padding: 3px 0;
+}
+.links li {
+  border-top: 2px solid var(--fg);
+}
+.links b {
+  font-weight: inherit;
+}
+.links span {
+  font-family: var(--label);
+  font-weight: 500;
+  font-size: calc(var(--body) * 0.94);
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.links[data-step='2'] span {
+  margin-top: 5px;
+}
+.links[data-step='3'] span {
+  margin-top: 3px;
+}
+.links[data-tight] span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.rest li {
+  border-top: 2px solid var(--fg);
+  padding: 6px 0;
+  margin: 0;
+}
+.rest h4 {
+  font-family: var(--label);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.rest h4 span {
+  font-weight: 500;
+}
+
+/* "Read on": a small block set flush into the corner of its block */
+.more {
+  display: none;
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  z-index: 2;
+  height: var(--touch);
+  padding: 0 var(--pad);
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 700;
+  font-size: var(--body);
+  cursor: pointer;
+}
+.more:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+.block .more:focus-visible {
+  outline-offset: -8px;
+}
+.block[data-cutoff] .in {
+  padding-bottom: calc(var(--touch) + 8px);
+}
+.block[data-cutoff] .more,
+.block[data-open] .more {
+  display: block;
+}
+
+/* ornaments fill what the stories leave over */
+.ornament {
+  display: none;
+  overflow: hidden;
+  container-type: size;
+}
+.initial {
+  position: absolute;
+  inset-inline-start: 4cqi;
+  top: 0;
+  font-family: var(--black);
+  font-weight: 900;
+  font-size: 165cqmin;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.quarters {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 0 100%, var(--shape) calc(100cqb - 0.5px), transparent 100cqb) 0 0 / 100cqb 100cqb;
+}
+
+/* unmeasured, a headline keeps to a size that any word fits */
+.daily:not([data-live]) .head:is([data-step='1'], [data-step='2']) {
+  font-size: calc(var(--t2) * 0.9);
+  line-height: 0.98;
+}
+
+/* ---- laid out by scripts: one section at a time, blocks where the plan puts them ---- */
+.daily[data-live] .page {
+  display: none;
+  min-height: calc(100svh - var(--tabs));
+}
+.daily[data-live] .page[data-on] {
+  display: flow-root;
+}
+.daily[data-live] .title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.daily[data-live] .grid {
+  --sheet: calc(max(100svh - var(--tabs), 700px) + var(--key));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: var(--rows-d);
+  /* keylines are drawn between blocks, not round the page */
+  margin: calc(var(--key) / -2);
+}
+.daily[data-live] .block {
+  grid-area: var(--area-d);
+  display: var(--show-d);
+  --turn: var(--turn-d);
+}
+.daily[data-live] .device {
+  display: block;
+}
+.daily[data-live] .block:not([data-open]) .in {
+  /* out of the flow, so that the plan alone sets the size of a block */
+  position: absolute;
+  inset: 0;
+  height: auto;
+  overflow: hidden;
+}
+.daily[data-live] .rest:not([data-open]) .report {
+  display: none;
+}
+.daily[data-live] .head:not([data-step='4']) {
+  overflow-wrap: normal;
+}
+.daily .long {
+  overflow-wrap: anywhere;
+}
+.daily[data-live] [data-cut] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines);
+  overflow: hidden;
+}
+
+/* opened across the full row */
+.block[data-open] .in {
+  padding-bottom: calc(var(--touch) + 32px);
+}
+.daily[data-live] .block[data-open] .device {
+  display: none;
+}
+.block[data-open] .flow {
+  margin-top: 18px;
+  padding-top: 0;
+  max-width: 66ch;
+  font-size: 18px;
+  line-height: 1.6;
+}
+@container (min-width: 760px) {
+  .block[data-open] .in {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 48px;
+    padding-top: 26px;
+  }
+  .block[data-open] .in > * {
+    grid-column: 1;
+    align-self: start;
+  }
+  .block[data-open] .flow {
+    grid-area: 1 / 2 / 3 / 3;
+    margin-top: 0;
+  }
+  .block[data-open] .list,
+  .block[data-open] .links,
+  .block[data-open] .facts {
+    grid-column: 1 / 3;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    column-gap: 32px;
+    align-content: start;
+  }
+  .rest[data-open] .in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rest[data-open] .flow {
+    grid-area: auto;
+    margin-top: 16px;
+    max-width: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 0 32px;
+  }
+}
+.rest[data-open] h4 {
+  font-family: var(--black);
+  font-weight: 900;
+  font-size: 20px;
+  line-height: 1.1;
+}
+.rest[data-open] h4 span {
+  display: block;
+  font-family: var(--label);
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.rest[data-open] li {
+  padding: 12px 0 20px;
+}
+.rest .report {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+.rest .report > * + * {
+  margin-top: 6px;
+}
+
+/* wide strips set their items side by side */
+@container (min-width: 480px) {
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+}
+@container (min-width: 800px) {
+  .facts {
+    grid-template-columns: repeat(auto-fit, minmax(max(200px, 16vw), 1fr));
+  }
+}
+@container (min-width: 340px) and (max-width: 420px) {
+  .links[data-step='4'] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+}
+
+.links li:only-child,
+.facts li:only-child {
+  grid-column: 1 / -1;
+}
+
+/* ---- motion: one frame of bare keylines, and the opening ---- */
+.block::before {
+  content: '';
+  display: none;
+  position: absolute;
+  inset: calc(var(--key) / -2);
+  z-index: 3;
+  background: var(--paper);
+  border: var(--key) solid var(--ink);
+}
+.daily[data-flash] .block::before {
+  display: block;
+}
+.daily[data-flash] .block {
+  box-shadow: none;
+}
+.daily[data-flash] .page {
+  background: var(--paper);
+}
+.daily[data-live]:not([data-ready]) .block {
+  opacity: 0;
+}
+.daily[data-live]:not([data-ready]) .page,
+.daily[data-opening] .page {
+  background: var(--paper);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .daily[data-opening] .block {
+    animation: arrive 1ms step-end calc(var(--turn) * 60ms) both;
+  }
+  .daily[data-opening] .block::before {
+    display: block;
+    animation: flood 1ms step-end calc(var(--turn) * 60ms + 42ms) both;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes flood {
+  from {
+    visibility: visible;
+  }
+  to {
+    visibility: hidden;
+  }
+}
+
+/* ---- tablet, held upright: the sheet turned, three blocks across and four down ---- */
+@media (max-width: 1023px) {
+  .daily {
+    --tabs: 60px;
+    --t0: 12.6vw;
+    --t1: 8.8vw;
+    --t2: 5.9vw;
+    --t3: clamp(26px, 3.6vw, 34px);
+    --touch: 44px;
+  }
+  .tab {
+    font-size: clamp(15px, 2.35vw, 20px);
+    padding-inline: 14px;
+  }
+  .links a {
+    min-height: 44px;
+  }
+  .url,
+  .rest .url {
+    min-height: 44px;
+    padding: 10px 0;
+  }
+  .lead .flow {
+    font-size: 18px;
+  }
+  .lead .deck {
+    font-size: 22px;
+  }
+  .daily[data-live] .grid {
+    --sheet: calc(max(100svh - var(--tabs), 1000px) + var(--key));
+    grid-template-rows: var(--rows-t);
+  }
+  .daily[data-live] .block {
+    grid-area: var(--area-t);
+    display: var(--show-t);
+    --turn: var(--turn-t);
+  }
+}
+
+/* ---- phone: two columns, the lead across both ---- */
+@media (max-width: 599px) {
+  .daily {
+    --tabs: 56px;
+    --stripe: 8px;
+    --t0: 20vw;
+    --t1: 14vw;
+    --t2: 9.4vw;
+    --t3: 26px;
+    --pad: 14px;
+    --unit: max(52vw, 200px);
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tab {
+    justify-content: center;
+    padding: 2px 3px var(--key);
+    font-size: clamp(10.5px, 3.3vw, 15px);
+    letter-spacing: -0.02em;
+  }
+  .tab + .tab {
+    border-inline-start-width: 2px;
+  }
+  .number {
+    display: none;
+  }
+  .in {
+    padding: 14px var(--pad);
+  }
+  .kicker {
+    font-size: 14px;
+    margin-bottom: 7px;
+  }
+  .flow {
+    margin-top: 8px;
+  }
+  .lead .in {
+    padding: 18px 16px 18px;
+  }
+  .lead .kicker {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+  .lead .flow {
+    font-size: 16px;
+  }
+  .lead .deck {
+    font-size: 19px;
+  }
+  .device {
+    --dev: 30cqi;
+  }
+  .links span {
+    font-size: 13px;
+  }
+  /* two across, colours can meet: keylines keep the blocks apart */
+  .equal {
+    z-index: auto;
+    box-shadow: none;
+  }
+  .equal::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--key) / -2);
+    border: var(--key) solid var(--ink);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .besideDevice .flow {
+    max-width: 64cqi;
+  }
+  .block[data-open] .flow {
+    font-size: 17px;
+  }
+  .daily[data-live] .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: var(--rows-p);
+    min-height: calc(100svh - var(--tabs) + var(--key));
+  }
+  .daily[data-live] .block {
+    grid-area: var(--area-p);
+    display: var(--show-p);
+    --turn: var(--turn-p);
+  }
+}

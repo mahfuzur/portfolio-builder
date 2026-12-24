@@ -1,0 +1,18 @@
+{
+  "slug": "block-daily",
+  "name": "Block Daily",
+  "brief": "briefs/014-block-daily.md",
+  "summary": "A modern compact daily built from bold colour blocks.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["profile", "work", "projects", "skills", "background"],
+    "colors": {
+      "ink": "#121212",
+      "paper": "#fafafa",
+      "sections": ["#0b4ea2", "#d6332a", "#ffc400", "#177a40", "#177a40"],
+      "strip": "#ffc400"
+    },
+    "direction": "auto",
+    "words": {}
+  }
+}
