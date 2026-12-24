@@ -1,0 +1,20 @@
+{
+  "slug": "encyclopedia-entry",
+  "name": "Encyclopedia Entry",
+  "brief": "briefs/022-encyclopedia-entry.md",
+  "summary": "A reference work entry with an infobox, cross-references and a see-also list.",
+  "license": "MIT",
+  "settings": {
+    "sortName": "",
+    "alphabet": "en",
+    "sections": ["work", "projects", "skills", "education", "why", "how", "next", "outside", "sideProject", "contact"],
+    "colors": {
+      "paper": "#f6f1e3",
+      "ink": "#20201d",
+      "oxblood": "#7a1f1f",
+      "tan": "#b9ae94",
+      "tint": "#ebe3cf",
+      "marker": "#f0d77a"
+    }
+  }
+}
