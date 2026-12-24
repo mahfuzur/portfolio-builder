@@ -1,0 +1,862 @@
+/* The small-ads page. Nothing in this file moves: no transitions, no animations. */
+
+.root {
+  --ads: var(--ca-ads), var(--ca-noto), var(--ca-arabic), var(--ca-hebrew), var(--ca-devanagari), var(--ca-bengali), system-ui, sans-serif;
+  --heavy: var(--ca-heavy), var(--ca-noto), var(--ca-arabic), var(--ca-hebrew), var(--ca-devanagari), var(--ca-bengali), system-ui, sans-serif;
+  --edge: 1.75rem;
+  --gutter: 0.55rem; /* either side of a column rule */
+  --margin: 1.05rem; /* the strip beside an ad that takes the red pen */
+  --tap: 1.9rem;
+  --set: 0.86rem;
+  position: relative;
+  max-width: 106rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 1rem var(--edge) 1.75rem;
+  overflow-x: clip;
+  background: var(--sheet);
+  color: var(--ink);
+  font-family: var(--ads);
+  font-size: var(--set);
+  line-height: 1.28;
+  text-rendering: geometricPrecision;
+}
+
+/* newsprint: a few flecks in the paper, laid over nothing that has to be read */
+.root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .08 0 0 0 -3 1.75'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)' opacity='.09'/%3E%3C/svg%3E");
+}
+.root > * {
+  position: relative;
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- page heading ---- */
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0 0.5rem;
+  border-block: 0.4rem solid var(--ink);
+  border-bottom-width: 1px;
+}
+.title {
+  font: 900 2.5rem/0.9 var(--heavy);
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.hint {
+  flex: 1;
+  text-wrap: balance;
+  font-size: 1rem;
+  line-height: 1.1;
+}
+.folio {
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1;
+  text-align: end;
+}
+
+/* ---- filters ---- */
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.5rem 0;
+}
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+}
+.kinds button {
+  min-height: var(--tap);
+  margin-inline-start: -1px;
+  padding: 0.1rem 0.7rem;
+  border: 1px solid var(--ink);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.kinds button:first-child {
+  margin-inline-start: 0;
+}
+.kinds button span {
+  margin-inline-start: 0.15rem;
+  font-weight: 400;
+}
+.kinds button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.kinds button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--sheet);
+}
+.kinds button:focus-visible {
+  z-index: 1;
+  position: relative;
+}
+.find {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.find input {
+  width: 11rem;
+  min-height: var(--tap);
+  padding: 0.1rem 0.25rem;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  outline-offset: 0;
+  font-size: 0.95rem;
+  appearance: none;
+}
+.find input::placeholder {
+  color: color-mix(in srgb, var(--ink) 68%, var(--sheet));
+}
+.find input::-webkit-search-cancel-button {
+  filter: grayscale(1) brightness(0);
+}
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: var(--tap);
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.switch i {
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--ink);
+}
+.switch svg {
+  width: 100%;
+}
+.tally {
+  min-width: 5.2rem;
+  font-size: 0.95rem;
+  text-align: end;
+  white-space: nowrap;
+}
+
+/* ---- the display ad ---- */
+
+.display {
+  padding: 0.25rem;
+  border: 0.5rem solid var(--ink);
+}
+.head + .display {
+  margin-top: 0.6rem;
+}
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  height: 100%;
+  padding: 0.9rem 1.25rem 1.1rem;
+  border: 1px solid var(--ink);
+  text-align: center;
+}
+.label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  max-width: 100%;
+  font: 900 1.25rem/1.15 var(--heavy);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.label svg {
+  flex: none;
+  width: 1.05rem;
+}
+.fit {
+  container-type: inline-size;
+  width: 100%;
+}
+.name {
+  font-family: var(--ads);
+  font-weight: 900;
+  font-size: min(calc(98cqi / var(--wide)), 10.5rem);
+  line-height: 0.82;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-block: 0.03em 0.05em;
+}
+.name[data-tall] {
+  line-height: 1.12;
+}
+.name br {
+  display: none;
+}
+.name br[data-at='wide'] {
+  display: inline;
+}
+.line {
+  max-width: 46rem;
+  font-family: var(--heavy);
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.line[data-size='m'] {
+  max-width: 60rem;
+  font-size: 1.35rem;
+}
+.line[data-size='s'] {
+  max-width: 64rem;
+  font-size: 1.1rem;
+}
+
+/* ---- the shortlist ---- */
+
+.strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem 1rem;
+  margin-top: 0.6rem;
+  padding: 0.25rem 0.7rem;
+  background: var(--highlighter);
+}
+.strip:focus {
+  outline: none;
+}
+.strip:focus-visible {
+  outline: 2px solid var(--ink);
+}
+.strip h2 {
+  font: 900 0.95rem/var(--tap) var(--heavy);
+}
+.strip > p:not(.sr) {
+  flex: 1;
+  padding-block: 0.35rem;
+  font-size: 0.95rem;
+}
+.strip ul {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.strip li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  margin-inline-end: 0.7rem;
+}
+.go {
+  min-height: var(--tap);
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.go b {
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.go:hover b {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.go span {
+  white-space: nowrap;
+}
+.rub {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  cursor: pointer;
+}
+.rub svg {
+  width: 0.65rem;
+}
+.does {
+  display: flex;
+  gap: 0 1.1rem;
+}
+.does button {
+  min-height: var(--tap);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.does button:disabled {
+  visibility: hidden;
+}
+
+/* ---- the sheet ---- */
+
+.sheet {
+  margin-top: 0.6rem;
+}
+/* until scripts have set it, and for good without them: every ad long, in as many columns as fit */
+.sheet[data-mode='plain'] .column {
+  columns: 15rem;
+  column-gap: calc(var(--gutter) * 2);
+  column-rule: 1px solid var(--rule);
+}
+.sheet[data-mode='plain'] :is(.ad, .replies) {
+  break-inside: avoid;
+}
+.sheet[data-mode='plain'] .bar {
+  break-after: avoid;
+}
+.root[data-live]:not([data-ready]) .sheet {
+  visibility: hidden;
+}
+.root:not([data-live]) :is(.tools, .strip, .help, .hint) {
+  display: none;
+}
+.root:not([data-live]) .display {
+  margin-top: 0.6rem;
+}
+
+.sheet:is([data-mode='live'], [data-mode='measure']) {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  align-items: stretch;
+  margin-inline: calc(var(--gutter) * -1);
+}
+.column {
+  min-width: 0;
+}
+.sheet:not([data-mode='plain']) .column {
+  padding-inline: var(--gutter);
+}
+.sheet[data-mode='live'] .column + .column {
+  border-inline-start: 1px solid var(--rule);
+  margin-inline-start: -1px;
+}
+.none {
+  grid-column: 1 / -1;
+  padding: 1rem var(--gutter) 4rem;
+  font-size: 1.1rem;
+}
+
+.bar {
+  margin-bottom: 0.2rem;
+  padding: 0.2rem 0.45rem 0.22rem;
+  background: var(--ink);
+  color: var(--sheet);
+  font: 900 0.95rem/1.15 var(--heavy);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.cont {
+  background: none;
+  color: var(--ink);
+  border-block: 0.16rem solid var(--ink);
+  border-bottom-width: 1px;
+  font-size: 0.8rem;
+}
+.cont span {
+  font-weight: 400;
+}
+.faded .bar {
+  background: var(--dimmed);
+}
+.faded .cont {
+  background: none;
+  border-color: var(--dimmed);
+  color: var(--dimmed);
+}
+
+.ad {
+  position: relative;
+  padding-block: calc(0.4rem + var(--pad, 0px));
+  padding-inline-start: var(--margin);
+  border-bottom: 0.5px solid var(--rule);
+}
+section > ul > .ad:last-child {
+  border-bottom: 0;
+}
+.copy {
+  overflow-wrap: anywhere;
+  hyphens: manual;
+}
+.opens .copy {
+  cursor: pointer;
+}
+.opener {
+  display: inline;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  /* a little ink spread */
+  text-shadow: 0 0 0.6px color-mix(in srgb, currentColor 60%, transparent);
+}
+.opens .copy:hover .opener {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+.star {
+  display: inline-block;
+  width: 0.78em;
+  margin-inline-end: 0.28em;
+  vertical-align: -0.03em;
+}
+.items > li {
+  position: relative;
+  padding-inline-start: 0.85em;
+}
+.bullet {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.42em;
+  width: 0.45em;
+}
+.box {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.link {
+  position: relative;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+.hand {
+  display: inline-block;
+  width: 1.45em;
+  margin-inline-end: 0.3em;
+  vertical-align: -0.06em;
+}
+.root[dir='rtl'] :is(.hand, .replies svg) {
+  transform: scaleX(-1);
+}
+.rest {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  cursor: pointer;
+}
+.ad mark {
+  background: none;
+  color: inherit;
+  box-shadow: inset 0 -0.16em 0 currentColor;
+}
+
+/* filtered out: in its place, but nearly gone */
+.dim {
+  color: var(--dimmed);
+}
+.dim .ring {
+  opacity: 0.35;
+}
+.dim .hand path:last-child {
+  stroke: var(--sheet);
+}
+
+.sheet[data-mode='live'] .dim .slot::before {
+  border-color: var(--dimmed);
+}
+
+/* the margin, and the pen */
+.margin {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--margin);
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M2 26l2.5-8L20 2.5l5.5 5.5L10 23.5z' fill='%23c2261d' stroke='%23161616'/%3E%3Cpath d='M2 26l2.5-8 5.5 5.5z' fill='%23161616'/%3E%3C/svg%3E")
+      2 26,
+    pointer;
+}
+/* a small ring in the margin says where the pen goes */
+.sheet[data-mode='live'] .slot {
+  position: relative;
+}
+.sheet[data-mode='live'] .slot::before {
+  content: '';
+  position: absolute;
+  top: 0.3em;
+  inset-inline-start: calc(var(--margin) * -1 + 0.12rem);
+  width: 0.68em;
+  height: 0.62em;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  transform: rotate(-12deg);
+}
+.sheet[data-mode='live'] .ad:has(.margin:hover) .slot::before {
+  border: 2px solid var(--pen);
+}
+.sheet[data-mode='live'] .ringed .slot::before {
+  visibility: hidden;
+}
+.margin:focus-visible {
+  outline-offset: -2px;
+}
+.ringed {
+  z-index: 2;
+}
+.ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.ring path {
+  fill: var(--pen);
+}
+
+.blank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  border-top: 0.5px solid var(--rule);
+}
+.blank svg {
+  width: 0.7rem;
+}
+.blank svg:nth-child(2) {
+  width: 1.05rem;
+}
+
+/* ---- replies ---- */
+
+.replies {
+  margin-top: 0.35rem;
+  padding: 0.35rem 0.5rem 0.4rem;
+  border: 2px solid var(--ink);
+  font-style: normal;
+}
+.replies p {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font: 900 0.95rem/1.3 var(--heavy);
+}
+.replies svg {
+  width: 1.7rem;
+}
+.replies a {
+  display: block;
+  padding-block: 0.06rem;
+  overflow-wrap: anywhere;
+}
+.replies a b {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+.replies a:hover b {
+  text-decoration-thickness: 2px;
+}
+
+/* shown while an ad is reached with the keyboard */
+.help {
+  position: fixed;
+  z-index: 5;
+  inset-block-end: 0;
+  inset-inline: 0;
+  padding: 0.5rem var(--edge);
+  background: var(--ink);
+  color: var(--sheet);
+  font-size: 0.95rem;
+  clip-path: inset(100%);
+}
+.root:has(.ad :focus-visible) .help {
+  clip-path: none;
+}
+
+/* ---- little to print: the display ad stands beside the ads ---- */
+
+@media (min-width: 43.75rem) {
+  .root[data-beside] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: 1.1rem;
+    align-content: start;
+  }
+  .root[data-beside] > :is(.head, .tools, .strip) {
+    grid-column: 1 / -1;
+  }
+  .root[data-beside] > .strip {
+    grid-row: 3;
+    margin-block: 0.6rem 0;
+  }
+  .root[data-beside] > .display {
+    grid-row: 4;
+    grid-column: 2;
+    min-height: min(46rem, 62vh);
+    margin-top: 0.6rem;
+  }
+  .root[data-beside] > .sheet {
+    grid-template-columns: minmax(0, 1fr);
+    grid-row: 4;
+    grid-column: 1;
+    margin-inline: 0;
+  }
+  .root[data-beside] > .sheet .column {
+    display: flex;
+    flex-direction: column;
+    padding-inline: 0;
+  }
+  .root[data-beside] .blank {
+    flex: 1;
+    min-height: 2rem;
+  }
+  .root[data-beside] .inner {
+    gap: 1.4rem;
+  }
+  .root[data-beside] .name {
+    font-size: min(calc(98cqi / var(--tall)), 12rem);
+  }
+  .root[data-beside] .name br[data-at='wide'] {
+    display: none;
+  }
+  .root[data-beside] .name br[data-at='tall'] {
+    display: inline;
+  }
+}
+
+/* ---- tablet, held upright ---- */
+
+@media (max-width: 64rem) {
+  .root {
+    --edge: 1.5rem;
+    --set: 0.925rem;
+    --tap: 2.75rem;
+  }
+  .title {
+    font-size: 2.75rem;
+  }
+  .kinds {
+    display: grid;
+    flex: 1 0 100%;
+    grid-template-columns: repeat(var(--n), auto);
+  }
+  .find {
+    flex: 1;
+    gap: 1.5rem;
+    margin-top: -0.25rem;
+  }
+  .find input {
+    flex: 1;
+    font-size: 1rem;
+  }
+  .strip {
+    padding-block: 0;
+  }
+  .strip > p:not(.sr) {
+    padding-block: 0.75rem;
+  }
+  /* two rings or more get lines of their own under the heading */
+  .strip:has(li:nth-child(2)) {
+    flex-wrap: wrap;
+  }
+  .strip:has(li:nth-child(2)) ul {
+    order: 2;
+    flex: 1 0 100%;
+  }
+  .does {
+    margin-inline-start: auto;
+  }
+}
+
+/* fingers need more room than a mouse, whatever the width */
+@media (pointer: coarse) {
+  .root {
+    --tap: 2.75rem;
+    --margin: 2rem;
+  }
+  .ad {
+    display: grid;
+    align-content: center;
+    min-height: 2.75rem;
+  }
+  /* 44px wide: it reaches out over the column rule, where there is nothing else to press */
+  .margin {
+    inset-inline-start: calc(var(--gutter) * -1);
+    width: calc(var(--margin) + var(--gutter) + 0.2rem);
+  }
+  .sheet[data-mode='live'] .slot::before {
+    top: 0.2em;
+    inset-inline-start: calc(var(--margin) * -1 + 0.35rem);
+    width: 0.95em;
+    height: 0.85em;
+  }
+  .link::after {
+    content: '';
+    position: absolute;
+    inset: -0.8rem -0.4rem;
+  }
+  .replies a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    gap: 0 0.35em;
+    min-height: 2.75rem;
+  }
+  .replies li + li {
+    border-top: 0.5px solid var(--rule);
+  }
+}
+
+/* ---- phone ---- */
+
+@media (max-width: 43.7rem) {
+  .root {
+    --edge: 0.9rem;
+    --set: 0.9375rem;
+    padding-top: 0.6rem;
+  }
+  .title {
+    font-size: 2.1rem;
+  }
+  .head {
+    flex-wrap: wrap;
+  }
+  .hint {
+    order: 3;
+    flex: 1 0 100%;
+  }
+  .folio {
+    flex: 1;
+    font-size: 0.95rem;
+  }
+  .kinds {
+    grid-template-columns: repeat(var(--phone), 1fr);
+    padding: 0 0 1px;
+    padding-inline-start: 1px;
+  }
+  .kinds button {
+    margin-bottom: -1px;
+    padding-inline: 0.2rem;
+  }
+  .kinds button:first-child {
+    margin-inline-start: -1px;
+  }
+  .kinds button:nth-child(5):last-child {
+    grid-column: span 2;
+  }
+  .find {
+    flex: 1 0 100%;
+    gap: 0.9rem;
+  }
+  .find input {
+    min-width: 0;
+  }
+  .tally {
+    min-width: 3rem;
+  }
+  .display {
+    border-width: 0.4rem;
+  }
+  .inner {
+    padding: 0.8rem 0.7rem 0.9rem;
+  }
+  .label {
+    font-size: 1.05rem;
+  }
+  .name {
+    font-size: min(calc(98cqi / var(--narrow)), 8rem);
+  }
+  .name br[data-at='wide'] {
+    display: none;
+  }
+  .name br[data-at='narrow'] {
+    display: inline;
+  }
+  .line {
+    font-size: 1.25rem;
+  }
+  .line[data-size='m'] {
+    font-size: 1.15rem;
+  }
+  .line[data-size='s'] {
+    font-size: 1rem;
+  }
+  .strip {
+    flex-wrap: wrap;
+  }
+  .strip > p:not(.sr) {
+    flex: 1 0 100%;
+    padding-block: 0 0.6rem;
+  }
+  .strip ul {
+    flex: 1 0 100%;
+    flex-direction: column;
+  }
+  .strip li {
+    justify-content: space-between;
+    margin: 0;
+    border-top: 0.5px solid color-mix(in srgb, var(--ink) 45%, transparent);
+  }
+  .strip:not(:has(ul)) .does {
+    display: none;
+  }
+  .does {
+    order: 1;
+  }
+  .strip ul {
+    order: 2;
+  }
+  .bar {
+    position: sticky;
+    z-index: 3;
+    top: 0;
+    font-size: 1.05rem;
+    padding-block: 0.3rem;
+  }
+  .ad :is([data-ctl]) {
+    scroll-margin-block: 3rem;
+  }
+  .ringed {
+    z-index: 1;
+  }
+  .sheet .column section {
+    margin-bottom: 0.5rem;
+  }
+  .help {
+    display: none;
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "classified-ads",
+  "name": "Classified Ads",
+  "brief": "briefs/024-classified-ads.md",
+  "summary": "The small-ads page: dense tiny boxed notices under category headings.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["work", "projects", "skills", "education", "personal"],
+    "ringed": "first",
+    "abbreviate": "auto",
+    "direction": "auto",
+    "ads": {},
+    "words": {},
+    "colors": {
+      "sheet": "#eeeae0",
+      "ink": "#161616",
+      "rule": "#9a968c",
+      "dimmed": "#b9b5aa",
+      "pen": "#c2261d",
+      "highlighter": "#f5e663"
+    }
+  }
+}
