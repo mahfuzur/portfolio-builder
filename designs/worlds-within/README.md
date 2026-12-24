@@ -13,7 +13,7 @@ Five cut-paper worlds, each held by one object in the world before it: a valley,
 
 | World | Holds | Exists when |
 | :--- | :--- | :--- |
-| The valley | name, first sentence of `basics.summary` on the ridge (else `label`, else the current job), the rest of the summary, `label`, place, `extras.outside` (else `interests`), contact links on a signpost | always |
+| The valley | name, first sentence of `basics.summary` on the ridge (else `label`, else the current job), the rest of the summary, `label`, place, `extras.outside` (else `interests`), the first four contact links on a signpost (the rail has them all) | always |
 | The room | the newest period of `work`, its `projects`, `extras.sideProject` | there is a job, project or side project |
 | The box | the period before that | there are two jobs or more |
 | The map | `skills` as place names, `education`, `extras.how`, and the oldest period when there are nine jobs or more | there are skills or education, or nine jobs |
@@ -23,6 +23,8 @@ Five cut-paper worlds, each held by one object in the world before it: a valley,
 - A project goes to the job that mentions it, else to the job it shares most time with. Projects without dates are spread over the worlds in the résumé's order.
 - A skill's place name is larger the more worlds mention it.
 - For right-to-left scripts the whole page mirrors: panel on the right, rail on the left.
+
+On a wide screen the panel stands over the left third of the picture. On a tablet held upright the world takes the upper part and the panel sets its title beside the text. On a phone the world takes the top half and the panel the bottom half.
 
 With reduced motion, without scripts, or without canvas, the page is ordinary sections, one per level, each with a still picture of its world.
 
@@ -50,6 +52,6 @@ Fonts: Bricolage Grotesque, Literata and Azeret Mono (all SIL Open Font License)
 
 ## Not done yet
 
-- On upright phones and in very low windows the names of project objects are read out and shown in the panel, but not written on the picture, and the signpost is blank: the links are in the panel and on the rail.
+- On phones and in very low windows the names of project objects are read out and shown in the panel, but not written on the picture, and the signpost is blank: the links are in the panel and on the rail.
 - The words of the design itself ("The valley", "Go in through the window") are English only.
 - The brief asks for at most five levels and also for education on the last level before the seed. Skills are on that level too, because both belong to the map.

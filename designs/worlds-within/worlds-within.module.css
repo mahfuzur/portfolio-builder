@@ -817,6 +817,108 @@
     max-height: none;
   }
 }
+/* ---- a tablet held upright: a taller world with everything written on it, and the title beside the text ---- */
+@media (max-aspect-ratio: 1/1) and (min-width: 700px) and (min-height: 1001px) {
+  .world,
+  .stage {
+    height: 56vh;
+    height: 56svh;
+  }
+  .body {
+    padding: 34px 44px 32px;
+    padding-inline-start: 292px;
+    font-size: 17px;
+  }
+  .body h2 {
+    position: absolute;
+    top: 32px;
+    inset-inline-start: 40px;
+    width: 236px;
+    font-size: 45px;
+  }
+  .body .when {
+    position: absolute;
+    top: 110px;
+    inset-inline-start: 41px;
+    margin: 0;
+    font-size: 21px;
+  }
+  .body > h2 + *:not(.when),
+  .body > .when + * {
+    margin-top: 0;
+  }
+  .body > h2 + .part {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .panel h3 {
+    font-size: 20px;
+  }
+  .points,
+  .skills dd,
+  .inside {
+    font-size: 16px;
+  }
+  .labels h1 {
+    inset-inline-start: 38px;
+  }
+  .ridge {
+    inset-inline-start: 41px;
+    font-size: 23px;
+  }
+  .ridge[data-long] {
+    font-size: 18px;
+  }
+  .root .signs {
+    display: grid !important;
+  }
+  .narrowOnly {
+    display: none;
+  }
+  .place {
+    font-size: 16px;
+  }
+  .place[data-size='2'] {
+    font-size: 20px;
+  }
+  .place[data-size='3'] {
+    font-size: 25px;
+  }
+  .job b,
+  .school b {
+    font-size: 15.5px;
+  }
+  .job small,
+  .school small,
+  .thing span {
+    font-size: 13.5px;
+  }
+  .year {
+    font-size: 14px;
+  }
+  .way span {
+    margin-top: 7px;
+  }
+  .rail {
+    height: 60px;
+    gap: 10px;
+  }
+  .rail ol {
+    gap: 10px;
+  }
+  .railSigns > ul {
+    bottom: 58px;
+  }
+  .scale {
+    bottom: 18px;
+    left: 40px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+  }
+  .root[data-zoom] .level {
+    padding-bottom: 60px;
+  }
+}
 /* small worlds: names of things are read out and shown in the panel, not on the picture */
 @media (max-aspect-ratio: 1/1) and (max-width: 700px), (max-height: 560px) {
   .thing span {
@@ -844,7 +946,7 @@
     display: none;
   }
 }
-@media (max-height: 620px) and (min-aspect-ratio: 1/1) {
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) {
   .signs {
     display: none !important;
   }

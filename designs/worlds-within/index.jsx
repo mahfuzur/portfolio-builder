@@ -302,7 +302,7 @@ export default function WorldsWithin({ resume, settings }) {
           {m.ridge && <p className={s.ridge} data-long={m.ridge.length > 80 || undefined}>{m.ridge}</p>}
           {m.contact.length > 0 && (
             <ul className={s.signs} style={at(1436, 602)}>
-              {m.contact.slice(0, 5).map((c, i) => (
+              {m.contact.slice(0, 4).map((c, i) => (
                 <li key={i}>
                   <a href={c.href} title={c.text}>
                     {c.label}

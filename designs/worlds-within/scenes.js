@@ -395,7 +395,7 @@ export function restView(width, height) {
   const s = Math.max(width / W, height / H)
   const w = width / s
   const h = height / s
-  return { s, x: W - w, y: (H - h) / 2, w, h, small: width <= height || height <= 620 }
+  return { s, x: W - w, y: (H - h) / 2, w, h, small: width <= height || height <= 560 }
 }
 
 // The opening in a world, shaped like the screen so that its frame leaves on all four sides at once,
