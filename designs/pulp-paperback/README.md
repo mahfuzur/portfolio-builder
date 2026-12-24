@@ -50,7 +50,6 @@ Bowlby One, Libre Baskerville and Oswald, with Noto Serif, Noto Naskh Arabic, No
 - Pages are made by measuring the set text in the browser, so they differ between a phone and a desk. Folds are kept by place in the text, not by page number, and move with it.
 - The text is in the document once as continuous articles. The pages on screen are a second, hidden printing of it. Tabbing to a link turns the book to the page that link is on and rings it there.
 - A tablet held upright shows two facing pages, slimmer than on a desk, and the closed book lies nearer.
-- A title that would be too small on three lines takes more.
 - A chapter's opening page has no running head on the right, as in a printed book.
 - When the last page would face an empty one, a short note on the type fills it. It speaks only about the book.
 
@@ -58,5 +57,6 @@ Bowlby One, Libre Baskerville and Oswald, with Noto Serif, Noto Naskh Arabic, No
 
 - Chinese, Japanese and Korean use the serif and black sans faces on the visitor's own device, because their web fonts would add hundreds of files to every build.
 - The book's own words ("Contents", "Also by", "How It Is Done") are in English only, also in a book bound on the right.
+- The brief sets a long title on three lines at most before the size drops. A title that would be under a twelfth of the cover's width at three lines takes more lines instead, up to seven, so that it still reads as a title.
 - On a phone and a tablet the contents hold fewer than fourteen lines a page, so that each line is 44 pixels tall. In large print a line can be taller still.
 - With more than about fifteen folded corners on one side, the notches on the fore-edge stand closer together than 44 pixels.

@@ -223,7 +223,7 @@
 }
 .running {
   bottom: calc(100% - var(--top) + var(--lh) * 0.55);
-  font-size: calc(var(--f) * 0.88);
+  font-size: max(var(--least), var(--f) * 0.88);
   font-style: italic;
   padding-inline: 8%;
 }
@@ -235,7 +235,7 @@
 }
 .folio {
   top: calc(100% - var(--foot) + var(--lh) * 0.7);
-  font-size: calc(var(--f) * 0.94);
+  font-size: max(var(--least), var(--f) * 0.94);
 }
 .text {
   position: absolute;
@@ -474,7 +474,8 @@
 .notch {
   position: absolute;
   top: calc(var(--y) * 100%);
-  inset-inline-end: calc(-1 * var(--thick-fore) - 21px);
+  /* never past the edge of the window */
+  inset-inline-end: max(-1 * var(--thick-fore) - 21px, var(--spare));
   width: 34px;
   height: 28px;
   margin-top: -14px;
@@ -482,7 +483,7 @@
   pointer-events: auto;
 }
 .notch[data-side='back'] {
-  inset-inline: calc(-1 * var(--thick-back) - 21px) auto;
+  inset-inline: max(-1 * var(--thick-back) - 21px, var(--spare)) auto;
 }
 .notch span {
   position: absolute;
@@ -494,7 +495,7 @@
   background: linear-gradient(90deg, color-mix(in srgb, var(--page) 60%, #5d3b14), var(--page) 45%, color-mix(in srgb, var(--page) 80%, #fff));
   clip-path: polygon(0 50%, 34% 0, 100% 0, 100% 100%, 34% 100%);
   font-family: var(--blurb);
-  font-size: 12px;
+  font-size: max(var(--least), 12px);
   font-weight: 500;
   color: var(--ink);
 }
@@ -532,10 +533,10 @@
   }
 }
 .stage[data-single] .notch {
-  inset-inline-end: calc(-1 * var(--thick-fore) - 10px);
+  inset-inline-end: max(-1 * var(--thick-fore) - 10px, var(--spare));
 }
 .stage[data-single] .notch[data-side='back'] {
-  inset-inline: calc(-1 * var(--thick-back) - 10px) auto;
+  inset-inline: max(-1 * var(--thick-back) - 10px, var(--spare)) auto;
 }
 
 /* ---- two paper slips kept in the book, for finding the front and for the larger type */
@@ -565,7 +566,7 @@
   background: linear-gradient(rgb(0 0 0 / 0.5) 14px, transparent 26px), var(--red);
   box-shadow: 0 5px 10px rgb(0 0 0 / 0.45);
   font-family: var(--blurb);
-  font-size: 13.5px;
+  font-size: max(var(--least), 13.5px);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: 0.08em;

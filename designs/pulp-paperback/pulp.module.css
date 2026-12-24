@@ -42,6 +42,9 @@
   --tw: calc(var(--pw) - var(--in) - var(--out));
   --th: calc(var(--ph) - var(--top) - var(--foot));
   --dog: 46px;
+  /* nothing is set smaller than this; it only bites on a phone */
+  --least: 0px;
+  --spare: -60px;
 
   position: relative;
   min-height: 100svh;
@@ -71,6 +74,7 @@
     --pw: calc((100vw - 60px) / 2);
     --ph: max(400px, min(100svh - 130px, var(--pw) / 0.52));
     --zoom: 1.35;
+    --spare: -28px;
     --f: 15.5px;
     --lh: 23px;
     --out: calc(var(--pw) * 0.092);
@@ -85,6 +89,8 @@
 /* a phone: one page at a time */
 @media (max-width: 699px) {
   .root {
+    --least: 16px;
+    --spare: -16px;
     --pw: calc(100vw - 34px);
     --ph: max(400px, min(100svh - 100px, var(--pw) / 0.5));
     --f: 16.5px;

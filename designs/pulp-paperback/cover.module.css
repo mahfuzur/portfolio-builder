@@ -125,7 +125,7 @@
   overflow-wrap: anywhere;
 }
 .strapline[data-long] {
-  font-size: calc(var(--u) * 4.3);
+  font-size: max(var(--least), var(--u) * 4.3);
 }
 
 /* ---- wear */
@@ -261,7 +261,7 @@
   min-height: 0;
   overflow: hidden;
   margin-top: calc(var(--u) * 3.4);
-  font-size: max(calc(var(--u) * 3.4), 13.5px);
+  font-size: max(var(--least), var(--u) * 3.4, 13.5px);
   font-weight: 350;
   line-height: 1.42;
   overflow-wrap: anywhere;
@@ -285,14 +285,14 @@
   line-height: 1.25;
 }
 .links b {
-  font-size: max(calc(var(--u) * 2.5), 12px);
+  font-size: max(var(--least), var(--u) * 2.5, 12px);
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--yellow);
 }
 .links span {
-  font-size: max(calc(var(--u) * 3.2), 14px);
+  font-size: max(var(--least), var(--u) * 3.2, 14px);
   overflow-wrap: anywhere;
 }
 .links a:hover span {
@@ -310,7 +310,7 @@
   column-gap: calc(var(--u) * 4);
 }
 .links[data-many='crowd'] span {
-  font-size: 12px;
+  font-size: max(var(--least), 12px);
 }
 .colophon {
   display: flex;
@@ -319,7 +319,7 @@
   margin-top: calc(var(--u) * 4);
   padding-top: calc(var(--u) * 2);
   border-top: 2px solid var(--yellow);
-  font-size: max(calc(var(--u) * 2.5), 11.5px);
+  font-size: max(var(--least), var(--u) * 2.5, 11.5px);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -382,7 +382,7 @@
   overflow-wrap: anywhere;
   margin-top: 0.35em;
   font-family: var(--blurb);
-  font-size: calc(var(--u) * min(4.6, 58 / var(--n)));
+  font-size: max(var(--least), var(--u) * min(4.6, 58 / var(--n)));
   font-weight: 500;
 }
 
@@ -393,5 +393,14 @@
 @media (prefers-reduced-motion: reduce) {
   .sticker a {
     transition: none;
+  }
+}
+/* a phone has no room for the two side by side at a readable size */
+@media (max-width: 699px) {
+  .colophon {
+    flex-direction: column;
+    gap: 0;
+    line-height: 1.35;
+    letter-spacing: 0.05em;
   }
 }
