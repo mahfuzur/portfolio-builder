@@ -28,7 +28,7 @@ function Para({ p, dateline, w }) {
 
 const nth = (w, i) => (i < 4 ? w[`add${i}`] : fill(w.addN, { n: i }))
 
-export default function Dispatch({ d, w, latest, foldable, open, onToggle, onPrint }) {
+export default function Dispatch({ d, w, latest, printing, foldable, open, onToggle, onPrint }) {
   const heading = `${d.id}-slug`
   const folded = foldable && !open
   const slug = <span data-slug="">{d.slug}</span>
@@ -57,7 +57,19 @@ export default function Dispatch({ d, w, latest, foldable, open, onToggle, onPri
   )
 
   return (
-    <article id={d.id} className={`${s.dispatch} ${s[d.rank]} ${d.age === 1 ? s.old : ''} ${folded ? s.folded : ''}`} style={{ '--age': `${Math.round(d.age * 100)}%` }} aria-labelledby={heading} onClick={latest ? onPrint : undefined}>
+    <article id={d.id} className={`${s.dispatch} ${s[d.rank]} ${d.age === 1 ? s.old : ''} ${folded ? s.folded : ''}`} style={{ '--age': `${Math.round(d.age * 100)}%` }} aria-labelledby={heading} tabIndex={latest ? -1 : undefined} onClick={latest ? onPrint : undefined}>
+      {printing && (
+        <button
+          type="button"
+          className={s.rest}
+          onClick={(e) => {
+            e.currentTarget.closest('article').focus({ preventScroll: true })
+            onPrint()
+          }}
+        >
+          {w.printRest}
+        </button>
+      )}
       <div className={s.take} data-latest={latest ? '' : undefined}>
         {d.rank === 'flash' && (
           <>

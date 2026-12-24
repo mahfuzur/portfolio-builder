@@ -35,7 +35,7 @@ One dispatch can be a **FLASH**: the moment you count as your biggest. You pick 
 The lamp blinks twice, the machine idles for a second, then the head prints the latest dispatch at thirty letters a second. It pauses at each line end while the paper below steps down one line. Slugs further down are printed as they are reached.
 
 - **Hold** stops the head where it is. Pressing it again lets it go on.
-- A click or tap on the latest dispatch, or reaching one of its links by keyboard, prints the rest at once.
+- A click or tap on the latest dispatch prints the rest at once. By keyboard, a "Print the rest now" button appears there on Tab.
 - While that dispatch is off screen the head waits, so the paper never moves under someone reading further down.
 - With reduced motion everything is already printed, and Hold is gone. Without scripts the whole roll is there, unfolded.
 

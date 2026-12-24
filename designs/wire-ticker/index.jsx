@@ -129,9 +129,11 @@ export default function WireTicker({ resume, settings }) {
           <a href="#head" className={s.toHead} data-away={away ? '' : undefined} onClick={toHead}>
             {w.toHead}
           </a>
-          <button type="button" className={s.hold} aria-pressed={held} onClick={hold}>
-            {w.hold}
-          </button>
+          {wire.total > 0 && (
+            <button type="button" className={s.hold} aria-pressed={held} onClick={hold}>
+              {w.hold}
+            </button>
+          )}
         </div>
       </header>
 
@@ -183,7 +185,7 @@ export default function WireTicker({ resume, settings }) {
                         </button>
                       </p>
                     )}
-                    <Dispatch d={d} w={w} latest={i === 0} foldable={folding && i >= limit} open={open.has(d.id)} onToggle={toggle} onPrint={print} />
+                    <Dispatch d={d} w={w} latest={i === 0} printing={i === 0 && folding && state !== 'clear'} foldable={folding && i >= limit} open={open.has(d.id)} onToggle={toggle} onPrint={print} />
                   </div>
                 )
               })}

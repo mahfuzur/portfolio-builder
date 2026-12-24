@@ -50,6 +50,7 @@ export const WORDS = {
   held: 'Held',
   clear: 'Line clear',
   hold: 'Hold',
+  printRest: 'Print the rest now',
   toHead: 'To head',
   openAll: 'Open all {n} older dispatches',
 }
