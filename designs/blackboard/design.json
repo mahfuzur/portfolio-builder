@@ -1,0 +1,19 @@
+{
+  "slug": "blackboard",
+  "name": "Blackboard",
+  "brief": "briefs/002-blackboard.md",
+  "summary": "One slate in a wooden frame.",
+  "license": "MIT",
+  "settings": {
+    "greeting": "Hello!",
+    "sections": ["why", "path", "life", "side", "how", "work", "turn"],
+    "colors": {
+      "slate": "#1b2924",
+      "white": "#f3f0e4",
+      "yellow": "#f4d46a",
+      "blue": "#98cae0",
+      "pink": "#f3a49c"
+    },
+    "figures": {}
+  }
+}
