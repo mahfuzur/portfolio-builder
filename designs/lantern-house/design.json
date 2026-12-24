@@ -1,0 +1,17 @@
+{
+  "slug": "lantern-house",
+  "name": "Lantern House",
+  "brief": "briefs/006-lantern-house.md",
+  "summary": "One night in a dark house.",
+  "license": "MIT",
+  "settings": {
+    "start": "dark",
+    "sections": ["about", "education", "experience", "projects", "skills", "outside", "contact"],
+    "rooms": {},
+    "remarks": true,
+    "colors": {
+      "ember": "#e8954a",
+      "lamp": "#ffe3b8"
+    }
+  }
+}

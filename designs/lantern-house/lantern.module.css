@@ -1,0 +1,1336 @@
+.night {
+  --ink: #06080d;
+  --moon: #b3c0d6;
+  --moon-high: #dfe7f3;
+  --dim: #97a5bc;
+  --ember: #e8954a;
+  --lamp: #ffe3b8;
+  /* a room behind or ahead of the visitor */
+  --asleep: #77859d;
+  --line: #8296b5;
+  --warm-line: color-mix(in srgb, var(--lamp) 78%, var(--ember));
+  --gut: clamp(20px, 6.4vw, 112px);
+  --serif: var(--lh-fell), var(--lh-noto), var(--lh-arabic), var(--lh-hebrew), var(--lh-devanagari), var(--lh-bengali), 'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Hiragino Mincho ProN', serif;
+  --reading: var(--lh-sans), var(--lh-noto), var(--lh-arabic), var(--lh-hebrew), var(--lh-devanagari), var(--lh-bengali), 'Gill Sans', sans-serif;
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--ink);
+  color: var(--moon);
+  font-family: var(--reading);
+  font-size: clamp(18px, 0.35vw + 15.5px, 21px);
+  line-height: 1.55;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+.night :focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+.night h1,
+.night h2,
+.night h3,
+.night h4 {
+  font-family: var(--serif);
+  font-weight: 400;
+  text-wrap: balance;
+}
+.night p {
+  text-wrap: pretty;
+}
+.night li,
+.night h3,
+.night p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.night h2 {
+  font-size: clamp(42px, 5.6vw, 88px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+.night h3 {
+  font-size: clamp(26px, 2.4vw, 38px);
+  line-height: 1.14;
+  color: var(--moon-high);
+}
+.kind {
+  display: inline-block;
+  margin-inline-start: 0.35em;
+  font-family: var(--reading);
+  font-size: max(18px, 0.27em);
+  letter-spacing: 0;
+  color: var(--dim);
+}
+
+/* ---- the light and the fog ---- */
+.fog {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 60% at 75% 20%, #131b29 0%, transparent 70%),
+    radial-gradient(80% 60% at 10% 90%, #0f1622 0%, transparent 70%),
+    var(--ink);
+}
+.fog canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.plainGlow {
+  position: absolute;
+  left: -420px;
+  top: -420px;
+  width: 840px;
+  height: 840px;
+  background: radial-gradient(circle, var(--ember) 0%, transparent 62%);
+  opacity: 0.3;
+}
+.flame,
+.moth {
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+}
+.flame {
+  left: -10px;
+  top: -26px;
+  transform: translate(-80px, 200px);
+  transform-origin: 10px 26px;
+}
+.moth {
+  left: -11px;
+  top: -11px;
+  transform: translate(-80px, 200px);
+}
+.night[data-awake='false'] :is(.flame, .moth) {
+  display: none;
+}
+
+/* type that catches the light */
+.lamplit {
+  color: var(--moon-high);
+}
+.night[data-lit='false'] .lamplit {
+  color: transparent;
+  background-image: radial-gradient(
+    circle 400px at var(--lx, -999px) var(--ly, -999px),
+    #fff3dc 0%,
+    color-mix(in srgb, var(--lamp) 82%, var(--ember)) 30%,
+    #b9b4b4 64%,
+    #92a1bb 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  /* room for descenders inside the clipped box */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+/* running text: its own colour, warmed by how near the light is */
+.night :is(p, [data-read]) {
+  color: color-mix(in srgb, #fff6e4 calc(var(--near, 0) * 100%), var(--c, var(--moon)));
+  transition: color 0.5s;
+}
+/* a room is lit properly once it is entered, and dims behind the visitor */
+.scene :is(h3, h4, .kind) {
+  transition: color 0.8s;
+}
+.night[data-lit='false'] .scene:not([data-here='now']) :is(h3, h4, .kind) {
+  color: var(--asleep);
+}
+.night[data-lit='false'] .scene:not([data-here='now']) :is(p, [data-read]) {
+  --c: var(--asleep);
+}
+/* things that exist only where the light falls */
+.night[data-lit='false'] .hidden {
+  --r: 230px;
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--lx, -999px) var(--ly, -999px), #000 20%, transparent 100%);
+  mask-image: radial-gradient(circle var(--r) at var(--lx, -999px) var(--ly, -999px), #000 20%, transparent 100%);
+}
+@media (forced-colors: active) {
+  .night[data-lit='false'] .lamplit {
+    color: CanvasText;
+    background: none;
+  }
+}
+
+.night .note {
+  position: absolute;
+  max-width: 15ch;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.2;
+  text-align: left;
+  --c: color-mix(in srgb, var(--lamp) 70%, var(--ember));
+  opacity: 0;
+  transform: rotate(-4deg);
+  transition: opacity 0.9s;
+  pointer-events: none;
+}
+.night .note[data-up='true'] {
+  opacity: 1;
+}
+
+.night i[data-stop] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+}
+
+/* ---- drawings ---- */
+.defs {
+  position: absolute;
+}
+.interior,
+.object {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--warm-line);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.8s, opacity 0.8s;
+}
+.fill {
+  fill: color-mix(in srgb, var(--ember) 15%, transparent);
+  transition: fill 0.8s;
+}
+.night[data-lit='false'] .scene:not([data-here='now']) :is(.interior, .object) {
+  stroke: var(--line);
+  opacity: 0.42;
+}
+.night[data-lit='false'] .scene:not([data-here='now']) .fill {
+  fill: transparent;
+}
+.moon {
+  fill: var(--moon-high);
+  stroke: none;
+}
+.candleFlame,
+.fire {
+  fill: var(--ember);
+  stroke: none;
+  transition: opacity 0.9s 0.2s;
+}
+.fireHeart {
+  fill: var(--lamp);
+  stroke: none;
+  transition: opacity 0.9s 0.2s;
+}
+.candleGlow {
+  transition: opacity 1.2s 0.2s;
+}
+.night[data-lit='false'] .scene:not([data-here='now']) :is(.candleFlame, .fire, .fireHeart, .candleGlow) {
+  opacity: 0;
+}
+.picture {
+  position: relative;
+}
+.part {
+  transform: var(--shut, none);
+  transition: transform 1.1s cubic-bezier(0.3, 0.05, 0.2, 1);
+}
+[data-near='true'] .part,
+.night[data-lit='true'] .part {
+  transform: var(--open, none);
+}
+.spark circle,
+.sparkFlame {
+  fill: var(--lamp);
+  stroke: none;
+}
+.sparkFlame {
+  fill: var(--ember);
+}
+.sparkLine {
+  stroke: var(--ember);
+}
+.spark,
+.sparkFlame,
+.sparkLine {
+  opacity: 0;
+  transition: opacity 1s;
+}
+[data-near='true'] :is(.spark, .sparkFlame, .sparkLine),
+.night[data-lit='true'] :is(.spark, .sparkFlame, .sparkLine) {
+  opacity: 1;
+}
+.pocket {
+  fill: #0d121c;
+  stroke: none;
+}
+
+/* ---- the switch and the windows ---- */
+.switch {
+  position: fixed;
+  z-index: 10;
+  top: 18px;
+  right: var(--gut);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px 0 13px;
+  border: 1px solid #3b475c;
+  border-radius: 3px;
+  background: #0b0f17;
+  color: var(--moon-high);
+  font-size: 17px;
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s;
+}
+/* it can do nothing until the script is here */
+.night[data-awake='false'] .switch {
+  visibility: hidden;
+}
+.switch:hover {
+  border-color: var(--ember);
+  color: var(--lamp);
+}
+.wick {
+  fill: transparent;
+  transition: fill 0.4s;
+}
+.switch[aria-pressed='true'] {
+  border-color: var(--ember);
+}
+.switch[aria-pressed='true'] .wick {
+  fill: var(--ember);
+}
+.windows {
+  position: fixed;
+  z-index: 9;
+  right: calc((var(--gut) - 44px) / 2);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.windows a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 46px;
+}
+.windows svg {
+  overflow: visible;
+  fill: #0a0e16;
+  stroke: #65748e;
+  stroke-width: 1.2;
+  transition: fill 0.8s, stroke 0.8s, filter 0.8s;
+}
+.windows span {
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 2px 10px 4px 14px;
+  border-radius: 3px;
+  background: rgb(6 8 13 / 0.94);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--moon-high);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s, color 0.3s;
+}
+.windows small {
+  margin-left: 0.6em;
+  font-family: var(--reading);
+  font-style: normal;
+  font-size: 16px;
+  color: var(--dim);
+}
+.windows[data-near='true'] span,
+.windows a:hover span,
+.windows a:focus-visible span {
+  opacity: 1;
+}
+.windows a:hover span,
+.windows a:focus-visible span {
+  color: var(--lamp);
+}
+.windows a:hover svg {
+  stroke: var(--lamp);
+}
+.night[data-room='about'] [data-for='about'] svg,
+.night[data-room='education'] [data-for='education'] svg,
+.night[data-room='experience'] [data-for='experience'] svg,
+.night[data-room='projects'] [data-for='projects'] svg,
+.night[data-room='skills'] [data-for='skills'] svg,
+.night[data-room='outside'] [data-for='outside'] svg,
+.night[data-room='contact'] [data-for='contact'] svg {
+  fill: color-mix(in srgb, var(--ember) 78%, #0a0e16);
+  stroke: var(--lamp);
+  filter: drop-shadow(0 0 7px var(--ember));
+}
+
+/* ---- the name, by first light ---- */
+.door {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100svh;
+  padding: 84px var(--gut) clamp(28px, 6vh, 64px);
+}
+.night .name {
+  font-size: min(calc((100vw - 2 * var(--gut)) / var(--wide) / 1.02), 19.5vw, calc(64svh / var(--lines) / 0.86));
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  padding-bottom: 0.14em;
+  margin: auto 0 0 -0.03em;
+}
+.night[data-lit] .name {
+  /* room for descenders inside the clipped and masked box */
+  padding-bottom: 0.3em;
+  margin-bottom: -0.14em;
+}
+.night .name[data-face='noto'] {
+  line-height: 1.12;
+  letter-spacing: 0;
+  font-family: var(--lh-noto), var(--lh-arabic), var(--lh-hebrew), var(--lh-devanagari), var(--lh-bengali), 'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Hiragino Mincho ProN', serif;
+  font-size: min(calc((100vw - 2 * var(--gut)) / var(--wide) / 1.24), 17vw, calc(60svh / var(--lines) / 1.12));
+}
+.name span {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+}
+.name span + span {
+  margin-inline-start: var(--step);
+}
+.doorFoot {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+}
+.doorFoot > div {
+  min-width: 0;
+}
+.night .doorFoot > i {
+  inset-inline-start: min(37em, 88%);
+  bottom: 40%;
+}
+.night .role {
+  max-width: 56ch;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(22px, 1.8vw, 28px);
+  line-height: 1.3;
+  --c: color-mix(in srgb, var(--lamp) 62%, var(--ember));
+}
+.night .creed {
+  max-width: 44ch;
+  margin-top: 0.5em;
+  font-size: clamp(20px, 1.6vw, 26px);
+  line-height: 1.42;
+  --c: var(--moon-high);
+}
+.night .hint {
+  flex: none;
+  max-width: 22ch;
+  text-align: right;
+  --c: var(--dim);
+  animation: rise 1.6s 2.4s both;
+}
+.night .noteDoor {
+  inset-inline-end: calc(var(--gut) + 1vw);
+  top: 26%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .name {
+    -webkit-mask: linear-gradient(100deg, #000 36%, transparent 62%) 0 0 / 300% 100% no-repeat;
+    mask: linear-gradient(100deg, #000 36%, transparent 62%) 0 0 / 300% 100% no-repeat;
+    animation: emerge var(--sweep) 0.35s cubic-bezier(0.45, 0.05, 0.55, 0.95) both;
+  }
+  .name[dir='rtl'] {
+    -webkit-mask-image: linear-gradient(-100deg, #000 36%, transparent 62%);
+    mask-image: linear-gradient(-100deg, #000 36%, transparent 62%);
+    animation-name: emergeBack;
+  }
+  .role,
+  .creed {
+    animation: rise 1.6s 1.4s both;
+  }
+}
+@keyframes emerge {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+@keyframes emergeBack {
+  from {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+  to {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- rooms ---- */
+.scene {
+  position: relative;
+  min-height: 100svh;
+  padding: 14vh var(--gut) 12vh;
+}
+.night .when {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.2em;
+  line-height: 1.3;
+  --c: color-mix(in srgb, var(--lamp) 62%, var(--ember));
+}
+.night .at {
+  font-size: 1.1em;
+  --c: var(--moon-high);
+}
+.link {
+  color: color-mix(in srgb, var(--lamp) 62%, var(--ember));
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ember) 60%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  /* a taller target than the line it stands in */
+  padding-block: 0.55em;
+  transition: text-decoration-color 0.3s, color 0.3s;
+}
+.link:hover {
+  color: var(--lamp);
+  text-decoration-color: var(--lamp);
+}
+.points li {
+  position: relative;
+  max-width: 54ch;
+  margin-top: 0.55em;
+  padding-inline-start: 1.3em;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0.2em;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ember);
+}
+
+/* the hall, the first room, the fireside: a picture and words */
+.hall,
+.first,
+.fireside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 110px);
+  align-items: center;
+}
+.first {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+.fireside {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+.picture svg {
+  max-height: 74svh;
+}
+.night .why p {
+  max-width: 24ch;
+  margin-top: 0.75em;
+  font-family: var(--serif);
+  font-size: clamp(27px, 2.8vw, 44px);
+  line-height: 1.24;
+  --c: var(--moon-high);
+}
+.night .why[data-long='true'] p {
+  max-width: 40ch;
+  font-size: clamp(21px, 1.75vw, 27px);
+  line-height: 1.42;
+}
+.more p {
+  max-width: 46ch;
+  margin-top: 1.4em;
+}
+.more p + p {
+  margin-top: 0.8em;
+}
+.schools li {
+  margin-top: clamp(28px, 6vh, 60px);
+}
+.schools li + li {
+  margin-top: clamp(22px, 4vh, 40px);
+}
+.interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.6em;
+  margin-top: 1.8em;
+}
+.interests li {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.25em;
+  --c: color-mix(in srgb, var(--lamp) 62%, var(--ember));
+}
+.interests small {
+  display: block;
+  font-family: var(--reading);
+  font-style: normal;
+  font-size: 0.8em;
+  color: var(--dim);
+}
+.night .noteHall {
+  left: 47%;
+  top: 18%;
+  max-width: none;
+}
+.night .noteFirst {
+  left: 36%;
+  top: 5%;
+  max-width: none;
+}
+.night .noteFire {
+  left: 46%;
+  top: 12%;
+}
+
+/* ---- the house ---- */
+.house {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  column-gap: clamp(32px, 5vw, 90px);
+}
+.houseText ol {
+  margin-top: 5vh;
+}
+.houseText ol > li {
+  min-height: 46vh;
+  padding-bottom: 7vh;
+}
+.house[data-many='true'] .houseText ol > li {
+  min-height: 36vh;
+}
+.houseText ol > li:last-child {
+  min-height: 56vh;
+  padding-bottom: 0;
+}
+.houseText li p:not(.when, .at) {
+  max-width: 48ch;
+  margin-top: 0.7em;
+}
+.houseText li h3 {
+  margin-top: 0.1em;
+}
+.night[data-lit='false'] .houseText li[data-now='false'] :is(h3, .link, b) {
+  color: var(--asleep);
+}
+.night[data-lit='false'] .houseText li[data-now='false'] :is(p, [data-read]) {
+  --c: var(--asleep);
+}
+.stored {
+  columns: 2 220px;
+  column-gap: 28px;
+  margin-top: 0.9em;
+}
+.stored li {
+  break-inside: avoid;
+  padding: 0.25em 0;
+}
+.stored b {
+  font-weight: 500;
+  color: var(--moon-high);
+  transition: color 0.8s;
+}
+.stored bdi {
+  white-space: nowrap;
+}
+.cross {
+  position: sticky;
+  top: 9vh;
+  width: min(100%, calc(82vh * var(--ar)));
+  aspect-ratio: var(--ar);
+  margin-inline-start: auto;
+}
+.tower {
+  position: sticky;
+  top: 12svh;
+  width: min(100%, calc(76svh * var(--ar)));
+  aspect-ratio: var(--ar);
+}
+.towerColumn {
+  display: none;
+}
+.cross svg,
+.tower svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.walls {
+  stroke: #7d8fab;
+  stroke-width: 1.7;
+}
+.stone {
+  fill: rgb(141 164 198 / 0.045);
+  stroke: none;
+}
+.earth,
+.ladder {
+  stroke-width: 1;
+  opacity: 0.6;
+}
+.annex {
+  stroke: var(--warm-line);
+  opacity: 0.55;
+}
+.warmth {
+  stroke: none;
+  transition: opacity 0.85s;
+}
+.room {
+  stroke: var(--warm-line);
+  transition: opacity 0.85s, stroke 0.85s;
+}
+.room[data-state='past'] {
+  opacity: 0.5;
+  stroke: #a9a59f;
+}
+.room[data-state='ahead'] {
+  opacity: 0.2;
+  stroke: var(--line);
+}
+.room:not([data-state='now']) .warmth {
+  opacity: 0;
+}
+.room[data-state='past'] .warmth {
+  opacity: 0.3;
+}
+.room:not([data-state='now']) .fill {
+  fill: transparent;
+}
+.found {
+  stroke: var(--warm-line);
+}
+.trail {
+  stroke: var(--ember);
+  stroke-width: 2.4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 5px var(--ember));
+}
+.night .noteHouse {
+  left: 0;
+  top: 5%;
+}
+
+/* one job is a cottage, set in the middle of the screen */
+.house[data-one='true'] {
+  align-items: center;
+}
+.house[data-one='true'] .houseText ol > li {
+  min-height: 0;
+}
+
+/* ---- the study ---- */
+.studyHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px clamp(32px, 6vw, 110px);
+  align-items: end;
+}
+.how p {
+  max-width: 48ch;
+}
+.how p + p {
+  margin-top: 0.7em;
+}
+.shelves {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(28px, 6vh, 64px);
+}
+.shelves[data-count='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.shelves[data-count='1'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.item {
+  position: relative;
+}
+.stand {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: clamp(150px, 23vh, 210px);
+  border-bottom: 1.6px solid var(--line);
+  box-shadow: 0 9px 0 -1px var(--ink), 0 10px 0 -1px #46546d;
+  transition: border-color 0.8s;
+}
+.night[data-lit='true'] .stand,
+.scene[data-here='now'] .stand {
+  border-color: color-mix(in srgb, var(--warm-line) 70%, var(--line));
+}
+.object {
+  position: relative;
+  flex: none;
+  width: clamp(124px, 19vh, 172px);
+  margin-bottom: -1px;
+}
+.object::before {
+  content: none;
+}
+.stand::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(46% 90% at 36% 100%, color-mix(in srgb, var(--ember) 26%, transparent), transparent);
+  opacity: 0;
+  transition: opacity 0.9s;
+}
+.item[data-near='true'] .stand::before {
+  opacity: 1;
+}
+.night .stand i {
+  left: 66%;
+  bottom: 34%;
+}
+.account {
+  padding-block: 30px 44px;
+  padding-inline: 0 clamp(20px, 2.6vw, 44px);
+}
+.account p:not(.facts) {
+  max-width: 50ch;
+  margin-top: 0.5em;
+}
+.night .facts {
+  margin-top: 0.8em;
+  font-size: 0.92em;
+  --c: var(--dim);
+}
+.drawer {
+  margin-top: 12px;
+  padding: 34px clamp(20px, 3vw, 44px) 36px;
+  border: 1.6px solid #56657f;
+  position: relative;
+}
+.drawerFront {
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: 92px;
+  height: 14px;
+  margin-left: -46px;
+  border: 1.6px solid var(--line);
+  border-radius: 0 0 40px 40px;
+  background: var(--ink);
+}
+.drawer ul {
+  columns: 2 300px;
+  column-gap: 48px;
+  margin-top: 0.8em;
+}
+.drawer ul ul {
+  columns: auto;
+}
+.drawer > ul > li {
+  break-inside: avoid;
+  padding: 0.5em 0;
+}
+.drawer h4 {
+  font-size: 1.3em;
+  line-height: 1.25;
+  color: var(--moon-high);
+}
+.side {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(110px, 13vw, 180px) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 64px);
+  align-items: center;
+  max-width: 860px;
+  margin-top: clamp(24px, 6vh, 64px);
+  margin-inline-start: auto;
+}
+.side .object {
+  width: 100%;
+}
+.side p:not(.when) {
+  max-width: 48ch;
+  margin-top: 0.5em;
+}
+.night .side > i {
+  left: 86%;
+  top: 22%;
+}
+.night .noteStudy {
+  left: var(--gut);
+  bottom: 9vh;
+  max-width: 17ch;
+}
+
+/* ---- the attic window ---- */
+.attic {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.window {
+  position: relative;
+  margin-top: clamp(16px, 3vh, 32px);
+}
+.gable {
+  display: block;
+  width: 100%;
+  height: clamp(44px, 10vh, 100px);
+  fill: none;
+  stroke: var(--line);
+}
+.gable path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.6;
+}
+.sky {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* the bars of the window are the gaps between its panes */
+  gap: 7px;
+  margin: 0 4%;
+  padding: 7px;
+  border: 1.6px solid var(--line);
+  border-top-width: 1px;
+  box-shadow: 0 12px 0 -1.6px var(--ink), 0 13.6px 0 -1.6px var(--line);
+}
+.sky[data-count='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.sky[data-count='1'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pane {
+  position: relative;
+  flex-grow: 1;
+  padding: clamp(20px, 3.4vh, 36px) clamp(16px, 2vw, 30px) clamp(22px, 4vh, 44px);
+  outline: 1px solid rgb(130 150 181 / 0.55);
+}
+.pane h3 {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+.pane ul {
+  position: relative;
+  margin-top: clamp(14px, 3vh, 30px);
+}
+.pane li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 0.42em 0;
+  /* no further in than this, or the lines would run across the words */
+  padding-inline-start: min(var(--step) * 1%, var(--step) * 2.6px);
+}
+.star {
+  position: relative;
+  flex: none;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #eef4ff;
+  transform: translateY(-0.18em);
+}
+.pane h3 .star {
+  margin-inline-end: 0.5em;
+}
+.night .pane > i[data-stop] {
+  left: 82%;
+  top: 42%;
+}
+.night .noteAttic {
+  inset-inline-end: calc(var(--gut) + 7%);
+  top: 13vh;
+}
+
+/* ---- the porch, at first light ---- */
+.night .dawn {
+  min-height: 108svh;
+  padding-top: 16vh;
+  padding-bottom: 20vh;
+  overflow: hidden;
+}
+.hills {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: clamp(260px, 46vh, 460px);
+}
+.porch {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  height: min(88svh, 860px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 80%, rgb(0 0 0 / 0.25) 97%);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 80%, rgb(0 0 0 / 0.25) 97%);
+}
+/* a page read from the right is laid out from the right */
+[dir='rtl'] .porch {
+  right: auto;
+  left: 0;
+  transform: scaleX(-1);
+}
+.wood {
+  fill: rgb(12 17 26 / 0.72);
+}
+.dawnText {
+  position: relative;
+  max-width: min(58%, 900px);
+}
+.next {
+  margin-top: clamp(20px, 4vh, 40px);
+}
+.next p {
+  max-width: 40ch;
+  margin-top: 0.3em;
+  font-size: 1.15em;
+  --c: var(--moon-high);
+}
+.doors {
+  display: grid;
+  gap: 2px;
+  margin-top: clamp(20px, 4vh, 40px);
+}
+.doors a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.9em;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 5px 0;
+}
+.doors b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(30px, 3.2vw, 50px);
+  line-height: 1.2;
+  color: color-mix(in srgb, var(--lamp) 70%, var(--ember));
+  background: linear-gradient(var(--ember), var(--ember)) 0 92% / 100% 1px no-repeat;
+  transition: color 0.4s, text-shadow 0.6s;
+}
+.doors span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--moon-high);
+}
+.doors a:hover b,
+.doors a:focus-visible b {
+  color: #fff6e4;
+  text-shadow: 0 0 26px var(--ember);
+}
+.night .dawn > i {
+  inset-inline-start: min(62%, 1000px);
+  top: 44%;
+}
+
+/* ---- a small window, and a tablet held upright ---- */
+@media (max-width: 1080px) {
+  .shelves[data-count='3'],
+  .sky[data-count='3'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* an odd one out has the whole shelf, or the whole width of the window */
+  .shelves[data-count='3'] > li:last-child:nth-child(odd),
+  .sky[data-count='3'] > .odd {
+    grid-column: 1 / -1;
+  }
+  .night .noteStudy {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .night h2 {
+    font-size: clamp(42px, 8.4vw, 72px);
+  }
+  .night .name,
+  .night .name[data-face='noto'] {
+    font-size: min(calc((100vw - 2 * var(--gut)) / var(--narrow) / 1.03), 31vw, 24svh);
+    line-height: 0.95;
+  }
+  .night .name[data-face='noto'] {
+    line-height: 1.16;
+  }
+  .night[data-lit] .name {
+    margin-bottom: auto;
+  }
+  .name span {
+    display: inline;
+    margin: 0;
+  }
+  .name span + span {
+    margin: 0;
+  }
+  .night .role {
+    font-size: clamp(22px, 3.5vw, 30px);
+  }
+  .night .creed {
+    font-size: clamp(20px, 3.1vw, 27px);
+  }
+  .night .noteDoor {
+    top: 13%;
+    inset-inline-end: 24px;
+  }
+  .scene {
+    padding-top: 11vh;
+    padding-bottom: 9vh;
+  }
+  /* words first, then the picture as wide as the page */
+  .hall,
+  .first,
+  .fireside {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: clamp(36px, 7vh, 84px);
+  }
+  .hall .picture,
+  .fireside .picture {
+    order: 2;
+  }
+  .picture svg {
+    max-height: 54svh;
+  }
+  .night .why p {
+    font-size: clamp(27px, 5.2vw, 44px);
+  }
+  .night .noteHall {
+    left: 2%;
+    top: 2%;
+  }
+  .night .noteFirst {
+    left: 8%;
+    top: -7%;
+  }
+  .night .noteFire {
+    left: 34%;
+    top: 4%;
+    max-width: none;
+  }
+  /* the whole house still fits beside the words, a little below the title */
+  .house {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+    column-gap: 28px;
+  }
+  .cross {
+    top: 24svh;
+  }
+  .houseText .title {
+    white-space: nowrap;
+  }
+  .houseText ol > li {
+    min-height: 38svh;
+  }
+  .stored {
+    columns: auto;
+  }
+  .studyHead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .night .noteAttic {
+    top: 5vh;
+    inset-inline-end: 24px;
+  }
+  .dawnText {
+    max-width: none;
+  }
+  .night .dawn {
+    padding-bottom: 600px;
+  }
+  .hills {
+    height: 420px;
+  }
+  .porch {
+    height: 600px;
+  }
+  .night .dawn > i {
+    inset-inline-start: 72%;
+    top: 34%;
+  }
+}
+
+/* ---- a phone ---- */
+@media (max-width: 640px) {
+  .windows {
+    display: none;
+  }
+  /* the switch keeps its name for screen readers and gives the words their room */
+  .switch {
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+  }
+  .switch span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .doorFoot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+  .night .doorFoot > i {
+    inset-inline-start: 78%;
+    bottom: 62%;
+  }
+  .night .hint {
+    max-width: none;
+    text-align: left;
+  }
+  .night[data-lit='false'] .hidden {
+    --r: 46vw;
+  }
+  .night .noteFirst {
+    top: -4%;
+  }
+  /* the house becomes a tower one room wide, beside the words */
+  .house {
+    grid-template-columns: 84px minmax(0, 1fr);
+    column-gap: 20px;
+  }
+  .towerColumn {
+    display: block;
+  }
+  .houseColumn {
+    display: none;
+  }
+  .tower svg {
+    stroke-width: 2.4;
+  }
+  .tower .walls {
+    stroke-width: 3;
+  }
+  .tower .trail {
+    stroke-width: 5;
+  }
+  .houseText .kind {
+    display: block;
+    margin: 6px 0 0 2px;
+  }
+  .houseText ol > li {
+    min-height: 40svh;
+  }
+  /* a cottage has no need to be so narrow */
+  .house[data-one='true'] {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    row-gap: 48px;
+  }
+  .house[data-one='true'] .towerColumn {
+    order: 2;
+    justify-self: center;
+    width: min(82%, 300px);
+  }
+  .house[data-one='true'] .tower svg {
+    stroke-width: 1.5;
+  }
+  .house[data-one='true'] .tower .walls {
+    stroke-width: 1.7;
+  }
+  .house[data-one='true'] .tower .trail {
+    stroke-width: 2.4;
+  }
+  .shelves[data-count],
+  .sky[data-count] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stand {
+    height: 146px;
+  }
+  .object {
+    width: 126px;
+  }
+  .account {
+    padding-block: 26px 34px;
+    padding-inline: 0;
+  }
+  .side {
+    grid-template-columns: 84px minmax(0, 1fr);
+    align-items: start;
+  }
+  .sky[data-count] {
+    margin: 0;
+  }
+  .gable {
+    width: calc(100% + 16px);
+    margin: 0 -8px;
+  }
+  .night .dawn {
+    padding-bottom: 440px;
+  }
+  .hills {
+    height: 330px;
+  }
+  .porch {
+    height: 410px;
+    right: -40px;
+  }
+  [dir='rtl'] .porch {
+    left: -40px;
+  }
+  .night .dawn > i {
+    inset-inline-start: 80%;
+    top: 40%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .night *,
+  .night *::before,
+  .night *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
