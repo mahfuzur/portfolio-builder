@@ -1,0 +1,17 @@
+{
+  "slug": "type-specimen",
+  "name": "Type Specimen",
+  "brief": "briefs/018-type-specimen.md",
+  "summary": "A foundry specimen sheet.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "outside", "sideProject", "how", "next", "projects", "skills", "education", "contact"],
+    "colors": {
+      "paper": "#f3efe4",
+      "ink": "#161412",
+      "red": "#c8321e",
+      "grey": "#8f9aa0",
+      "bite": "#d9d1c0"
+    }
+  }
+}
