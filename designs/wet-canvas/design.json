@@ -1,0 +1,18 @@
+{
+  "slug": "wet-canvas",
+  "name": "Wet Canvas",
+  "brief": "briefs/003-wet-canvas.md",
+  "summary": "A painter's canvas still wet.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["story", "study", "work", "side", "outside", "skills"],
+    "brush": "naples",
+    "colors": {
+      "prussian": "#12304f",
+      "vermilion": "#d23a1c",
+      "naples": "#f1c65f",
+      "celadon": "#c3d6ce"
+    },
+    "motifs": {}
+  }
+}
