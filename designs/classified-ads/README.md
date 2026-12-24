@@ -38,7 +38,7 @@ Edit `design.json` in this folder. A value that is not valid is ignored.
 | :--- | :--- | :--- |
 | `sections` | any of `work`, `projects`, `skills`, `education`, `personal` | Which categories are printed, and their order |
 | `ringed` | `"first"`, `"none"`, or a list of names | Which ads are already ringed when somebody opens the page without rings in the address. A name is that of a job's employer, a project, a skill group or a school. |
-| `ads` | an object of names and lines | Your own short copy, for example `{ "Fernbank Studio": "Six people, eleven parks, no umbrellas" }`. Personal notices are named `about`, `why`, `how`, `outside`, `likes` and `next`. |
+| `ads` | an object of names and lines | Your own short copy, for example `{ "Fernbank Studio": "Six people, eleven parks, no umbrellas" }`. It is trimmed to three lines like any other copy, and stands in full at the start of the long version. Personal notices are named `about`, `why`, `how`, `outside`, `likes` and `next`. |
 | `abbreviate` | `"auto"`, `true` or `false` | Whether English copy is clipped. `auto` looks at the text. |
 | `direction` | `"auto"`, `"ltr"` or `"rtl"` | `auto` fills the columns from the right when the résumé is mostly in a right-to-left script |
 | `words` | an object | The page's own words, for changing or translating them. The names and defaults are at the top of `model.js`. |

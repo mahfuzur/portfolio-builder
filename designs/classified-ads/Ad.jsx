@@ -122,7 +122,7 @@ export default function Ad({ ad, mode, cut, open, ringed, dim, current, q, words
           data-ctl="ring"
           tabIndex={tab(!more)}
           aria-pressed={ringed}
-          aria-label={`Ring in red pen: ${ad.title}${ad.of && `, ${ad.of}`}, ${number}`}
+          aria-label={fill(words.ring, { ad: `${ad.title}${ad.of && `, ${ad.of}`}, ${number}` })}
           aria-describedby={more ? undefined : describedBy}
           onClick={() => onRing(ad)}
         />

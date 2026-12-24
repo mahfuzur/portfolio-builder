@@ -315,6 +315,7 @@ export default function ClassifiedAds({ resume, settings }) {
   const where = place(basics.location)
   const tally = filtering ? fill(words.matches, { n: matches.size, all: total }) : fill(words.ads, { n: total })
   const vars = Object.fromEntries(Object.entries(page.colors).map(([k, v]) => [`--${k}`, v]))
+  vars['--nib'] = page.nib
   const cols = laid ? (beside ? 3 : geom.cols) : geom?.cols
 
   return (
@@ -330,8 +331,8 @@ export default function ClassifiedAds({ resume, settings }) {
       <header className={s.head}>
         <p className={s.title}>{words.page}</p>
         {total > 0 && (
-          <p className={s.hint} dir="auto">
-            {ads.some((a) => a.more) ? words.hint : words.hintRing}
+          <p className={s.hint}>
+            <span dir="auto">{ads.some((a) => a.more) ? words.hint : words.hintRing}</span>
           </p>
         )}
         {where && (
@@ -347,7 +348,7 @@ export default function ClassifiedAds({ resume, settings }) {
             <div
               className={s.kinds}
               role="group"
-              aria-label="Categories"
+              aria-label={words.categories}
               style={{ '--n': categories.length + 1, '--phone': categories.length === 3 ? 2 : Math.min(3, categories.length + 1) }}
             >
               {[{ key: '', title: words.all, ads }, ...categories].map((c) => (
@@ -428,7 +429,7 @@ export default function ClassifiedAds({ resume, settings }) {
                     <button
                       type="button"
                       className={s.rub}
-                      aria-label={`Rub out the ring round ${ad.title}${ad.of && `, ${ad.of}`}, ${words.box} ${id}`}
+                      aria-label={fill(words.rub, { ad: `${ad.title}${ad.of && `, ${ad.of}`}, ${words.box} ${id}` })}
                       onClick={() => rub([id])}
                     >
                       <Cross />
@@ -455,7 +456,7 @@ export default function ClassifiedAds({ resume, settings }) {
       )}
 
       <p id={helpId} className={s.help}>
-        <b>Keys</b> ↑ ↓ next ad. Enter opens it. R rings it. ← → its margin and box number.
+        {words.keys}
       </p>
 
       <div className={s.sheet} ref={sheet} data-mode={mode}>

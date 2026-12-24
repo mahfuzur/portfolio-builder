@@ -39,6 +39,11 @@ const WORDS = {
   outside: 'Off duty',
   likes: 'Likes',
   next: 'Wanted',
+  // read out, or shown only to somebody using the keyboard
+  categories: 'Categories',
+  ring: 'Ring in red pen: {ad}',
+  rub: 'Rub out the ring round {ad}',
+  keys: '↑ ↓ next ad. Enter opens it. R rings it. ← → its margin and box number.',
 }
 
 const COLORS = { sheet: '#eeeae0', ink: '#161616', rule: '#9a968c', dimmed: '#b9b5aa', pen: '#c2261d', highlighter: '#f5e663' }
@@ -79,6 +84,12 @@ function boxNumber(text, taken) {
   return String(1000 + n)
 }
 
+// the red pen as a mouse pointer; a style sheet cannot colour it, so it is drawn here
+const nib = (pen, ink) => {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28'><path d='M2 26l2.5-8L20 2.5l5.5 5.5L10 23.5z' fill='${pen}' stroke='${ink}'/><path d='M2 26l2.5-8 5.5 5.5z' fill='${ink}'/></svg>`
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
+}
+
 export function makeUp(resume, settings = {}) {
   const { basics, work, projects, skills, education, interests, extras } = resume
   const words = { ...WORDS }
@@ -109,13 +120,15 @@ export function makeUp(resume, settings = {}) {
     const [first] = firstSentence(gist)
     const short = mine ? { text: mine, rest: '' } : take(cut(first, run), 12)
     const told = stop(longFacts.filter(Boolean).join(', '))
-    const body = oneLine(full)
-    const long = take(body, Math.max(20, LONG - count(open) - count(told)), false)
+    const body = [stop(mine), oneLine(full)].filter(Boolean).join(' ') // your own line is in the long version too, in case it was trimmed
+    const budget = Math.max(30, LONG - count(open) - count(told))
+    let long = take(body, budget, false)
+    if (long.rest && count(long.rest) < 10) long = take(body, budget - 10, false) // never "2 more words"
     const opener = run ? open : stop(open)
     const plain = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')
     // an ad that ends in three dots has more to say
     const unsaid = plain(cut(body, run)) !== plain(short.text)
-    const line = short.text && unsaid ? `${short.text.replace(/[.\s]+$/, '')}…` : stop(short.text)
+    const line = short.text && unsaid && !mine ? `${short.text.replace(/[.\s]+$/, '')}…` : stop(short.text)
     const more = unsaid || plain(line) !== plain(body) || longFacts.join() !== facts.join()
     return {
       id: box,
@@ -233,7 +246,7 @@ export function makeUp(resume, settings = {}) {
   const everything = [basics.name, basics.label, prose, ...ads.map((a) => a.open)].join('')
   const dir = ['ltr', 'rtl'].includes(settings.direction) ? settings.direction : isRtl(everything) ? 'rtl' : 'ltr'
 
-  return { basics, words, colors, categories, ads, ringed, links, line, dir, jobs: work.length }
+  return { basics, words, colors, nib: nib(colors.pen, colors.ink), categories, ads, ringed, links, line, dir, jobs: work.length }
 }
 
 // The short version of an ad with only its first `n` words left.
