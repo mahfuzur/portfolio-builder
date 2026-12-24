@@ -8,6 +8,8 @@ An open-source catalogue of portfolio website designs. Pick one, fill it with yo
 
 Status: early. One design is built so far, [Console](designs/console/README.md).
 
+![The gallery: 200 designs with search and filters](docs/screenshots/gallery-light.webp)
+
 ## Try it on your computer
 
 You need Node.js 20.9 or newer.
