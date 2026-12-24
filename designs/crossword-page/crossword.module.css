@@ -1,0 +1,937 @@
+/* A puzzle page: newsprint, one ink, a pencil. Everything is flat and ruled with hairlines. */
+.page {
+  --paper: #f2eee3;
+  --ink: #1b1b19;
+  --square: #ffe27a;
+  --word: #dbe7f0;
+  --solved: #2f6b4a;
+  --rule: #8c877b;
+  --quiet: #625d52; /* small grey type: the rule grey, darkened until it reads */
+  --pencil: #55534d;
+  --pad: 28px;
+  --most: 52px;
+  --sq: clamp(28px, round(down, min((50vw - 62px) / var(--n), (100vh - 236px) / var(--n)), 1px), var(--most)); /* whole pixels keep the rules even */
+  --story: var(--xw-story), var(--xw-arabic), var(--xw-hebrew), Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  --clue: var(--xw-clue), var(--xw-arabic), var(--xw-hebrew), 'Helvetica Neue', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+  position: relative;
+  isolation: isolate;
+  max-width: 1480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 var(--pad) 40px;
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--clue);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.page[data-small] {
+  --most: 60px;
+}
+.page :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.page button {
+  background: none;
+  cursor: pointer;
+  text-align: start;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* the sheet: grain over everything, and the type of the other side at 4% */
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .39 0 0 0 0 .32 0 0 0 1.5 -.62'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.behind {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  opacity: 0.04;
+  transform: scaleX(-1);
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--story);
+  padding: 96px 40px 0;
+}
+.behind b,
+.behind p {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.behind b::before {
+  content: attr(data-t);
+  font-size: 36px;
+  line-height: 1.08;
+  font-weight: 600;
+}
+.behind p::before {
+  content: attr(data-t);
+  display: block;
+  columns: 4;
+  column-gap: 24px;
+  margin: 18px 0 40px;
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: justify;
+}
+
+/* the thin header */
+.header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 32px;
+  min-height: 72px;
+  padding: 8px 0 7px;
+  border-top: 5px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.byline {
+  min-width: 0;
+  max-width: 460px;
+}
+.byline span {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 3px;
+}
+.byline h1 {
+  font-family: var(--story);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.022em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.byline[data-long] h1 {
+  font-size: 23px;
+}
+.note {
+  min-width: 0;
+  padding-inline-start: 32px;
+  border-inline-start: 1px solid var(--rule);
+  font-family: var(--story);
+  font-size: 17px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.note b {
+  display: block;
+  font-family: var(--clue);
+  font-size: 12px;
+  font-weight: 600;
+}
+.score {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.score b {
+  font-family: var(--xw-pencil), var(--clue);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1;
+  margin-inline-end: 3px;
+  color: var(--solved);
+}
+
+/* two halves */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.left {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  width: calc(var(--sq) * var(--n) + 4px);
+  margin: 22px auto 24px 0;
+}
+[dir='rtl'] .left {
+  margin: 22px 0 24px auto;
+}
+.right {
+  min-width: 0;
+  padding-top: 18px;
+}
+
+/* the grid */
+.gridBox {
+  scroll-margin-top: 12px;
+}
+.grid {
+  width: max-content;
+  margin: 0 auto;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+}
+.gridRow {
+  display: grid;
+  grid-template-columns: repeat(var(--n), var(--sq));
+}
+.black,
+.square {
+  width: var(--sq);
+  height: var(--sq);
+}
+.square {
+  position: relative;
+  background: var(--paper);
+  box-shadow: 0 0 0 0.5px var(--ink);
+}
+.square[data-state='word'] {
+  background: var(--word);
+}
+.square[data-state='active'] {
+  background: var(--square);
+}
+.num {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 3px;
+  font-size: max(8px, calc(var(--sq) * 0.25));
+  font-weight: 500;
+  line-height: 1;
+  pointer-events: none;
+}
+.page .square input {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: calc(var(--sq) * 0.16) 0 0;
+  font-family: var(--xw-pencil), var(--clue);
+  font-size: calc(var(--sq) * 0.74);
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--pencil);
+  caret-color: transparent;
+  cursor: pointer;
+  transform: rotate(var(--tilt));
+  outline: none;
+}
+.square input::selection {
+  background: transparent;
+}
+.square[data-solved] input {
+  color: var(--solved);
+}
+.square:focus-within {
+  z-index: 1;
+  outline: 3px solid var(--ink);
+  outline-offset: -2px;
+}
+.square[data-wrong]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top right, transparent calc(50% - 1px), var(--ink) calc(50% - 1px), var(--ink) calc(50% + 1px), transparent calc(50% + 1px));
+}
+
+/* the clue in hand, under the grid */
+.hand {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto 44px;
+  grid-template-areas: 'back clue acts on';
+  align-items: center;
+  margin-top: 14px;
+  min-height: 60px;
+  background: var(--word);
+  border-block: 1px solid var(--ink);
+}
+.turnBack,
+.turnOn {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-height: 44px;
+}
+.turnBack {
+  grid-area: back;
+}
+.turnOn {
+  grid-area: on;
+}
+.turnBack svg,
+.turnOn svg {
+  width: 10px;
+  height: 17px;
+}
+.turnBack svg,
+[dir='rtl'] .turnOn svg {
+  transform: scaleX(-1);
+}
+[dir='rtl'] .turnBack svg {
+  transform: none;
+}
+.handClue {
+  grid-area: clue;
+  padding: 7px 4px;
+  font-size: 15px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.handClue b {
+  margin-inline-end: 8px;
+}
+.handActions {
+  grid-area: acts;
+  display: flex;
+  gap: 4px;
+}
+.handActions button {
+  min-height: 44px;
+  padding: 0 9px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.help {
+  min-height: 40px;
+  padding-top: 9px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--quiet);
+}
+.forTouch {
+  display: none;
+}
+
+/* the clue lists */
+.lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+.list {
+  min-width: 0;
+  padding-inline: 14px;
+  border-inline-start: 1px solid var(--rule);
+}
+.list:last-child {
+  padding-inline-end: 0;
+}
+.page h2 {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.list h2 {
+  padding-bottom: 4px;
+}
+.item {
+  scroll-margin: 24px;
+}
+.clueRow {
+  display: flex;
+  align-items: flex-start;
+  margin-inline: -6px;
+}
+.item[data-active] > .clueRow {
+  background: var(--word);
+}
+.clue {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0 4px 6px;
+}
+[dir='rtl'] .clue {
+  padding: 4px 6px 4px 0;
+}
+.clue b {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.clueText {
+  overflow-wrap: anywhere;
+}
+/* keeps the blank, or the last word, and the number of letters on one line */
+.tail,
+.lengths {
+  white-space: nowrap;
+}
+.blank {
+  display: inline-block;
+  width: 3.4em;
+  height: 0.9em;
+  margin-inline-end: 1px;
+  border-bottom: 1px solid currentColor;
+}
+.cap {
+  display: inline-block;
+  width: 15px;
+  height: 11px;
+  margin-inline-end: 5px;
+  vertical-align: baseline;
+}
+.item[data-solved] .clueText,
+.handClue[data-solved] > span {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  color: var(--quiet);
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+}
+.actions button {
+  padding: 5px 6px 3px 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--quiet);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+}
+.actions button:hover {
+  color: var(--ink);
+}
+.actions .check {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.item[data-active] .check,
+.item[data-started] .check,
+.check:focus-visible {
+  position: static;
+  opacity: 1;
+  pointer-events: auto;
+  padding-block: 0 5px;
+}
+
+/* stories */
+.locked,
+.answer {
+  display: none;
+}
+.answer {
+  padding: 2px 0 0 22px;
+  font-weight: 800;
+  color: var(--solved);
+}
+.unprinted {
+  opacity: 0;
+}
+.story {
+  padding: 5px 0 14px;
+  margin-inline-start: 22px;
+  font-family: var(--story);
+  font-size: 15.5px;
+  line-height: 1.38;
+  overflow-wrap: anywhere;
+}
+.story h3 {
+  color: var(--solved);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.story h3:focus {
+  outline: none;
+}
+.story p + p {
+  margin-top: 5px;
+}
+.story .meta {
+  margin: 2px 0 5px;
+  font-style: italic;
+  line-height: 1.25;
+}
+.after {
+  font-family: var(--clue);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--quiet);
+}
+.after > * {
+  display: block;
+}
+.after a,
+.after button {
+  color: var(--solved);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.more summary {
+  cursor: pointer;
+  font-family: var(--clue);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 0;
+}
+
+.hurry {
+  margin-inline-start: 14px;
+  padding: 11px 0 12px;
+  border-top: 1px solid var(--rule);
+  margin-top: 10px;
+  color: var(--quiet);
+}
+.hurry button {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* what did not fit */
+.also {
+  margin-inline-start: 14px;
+  padding: 11px 0 14px;
+  border-top: 1px solid var(--rule);
+}
+.aside {
+  color: var(--quiet);
+  font-size: 13px;
+}
+.also ul {
+  margin-top: 6px;
+  columns: 2;
+  column-gap: 28px;
+}
+.also li {
+  break-inside: avoid;
+}
+.also summary,
+.plain {
+  position: relative;
+  padding: 4px 0 4px 22px;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+[dir='rtl'] .also summary,
+[dir='rtl'] .plain {
+  padding: 4px 22px 4px 0;
+}
+.also summary {
+  cursor: pointer;
+}
+.also summary::-webkit-details-marker {
+  display: none;
+}
+.also summary::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 8px;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--ink);
+}
+.also details[open] > summary::before {
+  background: var(--ink);
+}
+.also summary b,
+.plain b {
+  font-weight: 600;
+}
+.also summary span,
+.plain span {
+  display: block;
+  color: var(--quiet);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* the box about the setter */
+.about {
+  margin: 8px 0 28px 14px;
+  padding: 14px 18px 16px;
+  border: 1px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+  font-family: var(--story);
+  font-size: 16.5px;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+[dir='rtl'] .about {
+  margin: 8px 14px 28px 0;
+}
+.about h2 {
+  margin-bottom: 4px;
+  font-family: var(--clue);
+}
+.about p + p {
+  margin-top: 7px;
+}
+.alone {
+  max-width: 640px;
+  margin-top: 28px;
+}
+.alone .about,
+.alone .also {
+  margin-inline-start: 0;
+}
+
+/* the coupon at the foot */
+.send {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 42px;
+  padding: 20px 24px 22px;
+  border: 1.5px dashed var(--ink);
+}
+main:empty + .send {
+  margin-top: 28px;
+}
+.send p {
+  font-family: var(--story);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.send li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: baseline;
+  border-bottom: 1px solid var(--rule);
+}
+.send li span {
+  color: var(--quiet);
+  overflow-wrap: anywhere;
+}
+.send a {
+  display: block;
+  padding: 7px 0 5px;
+  font-family: var(--story);
+  font-size: 18px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.send a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* touch: everything that can be pressed is a thumb high */
+@media (pointer: coarse), (max-width: 1023px) {
+  .forKeys {
+    display: none;
+  }
+  .forTouch {
+    display: inline;
+  }
+  .clue {
+    padding-block: 11px;
+    min-height: 44px;
+  }
+  .actions button,
+  .item[data-active] .check,
+  .item[data-started] .check {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+  .actions {
+    flex-direction: row-reverse;
+  }
+  .item:not([data-active]) .check:not(:focus-visible) {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .plain {
+    padding-block: 7px;
+  }
+  .also summary {
+    min-height: 44px;
+    padding-block: 11px;
+  }
+  .also summary::before {
+    top: 15px;
+  }
+  .hurry button,
+  .more summary {
+    min-height: 44px;
+  }
+  .after a,
+  .after button {
+    display: inline-block;
+    padding-block: 13px;
+    margin-block: -4px;
+  }
+  .send a {
+    padding: 12px 0 9px;
+  }
+}
+
+/* tablet, held upright: the grid and, beside it, the clue in hand; the two lists below */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .page {
+    --pad: 24px;
+    --sq: min(var(--most), 58px, round(down, (100vw - 248px) / var(--n), 1px));
+  }
+  .header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 24px;
+    padding: 12px 0 11px;
+  }
+  .byline {
+    max-width: none;
+  }
+  .byline h1 {
+    font-size: 44px;
+  }
+  .byline[data-long] h1 {
+    font-size: 32px;
+  }
+  .note {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 0;
+    border: 0;
+    font-size: 19px;
+  }
+  .score {
+    align-self: end;
+  }
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .left,
+  [dir='rtl'] .left {
+    position: static;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 20px;
+    width: auto;
+    margin: 20px 0 20px;
+  }
+  .gridBox {
+    grid-row: 1 / 3;
+  }
+  .hand {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: 'clue clue' 'acts acts' 'back on';
+    margin: 0;
+    min-height: 330px;
+    grid-template-rows: 1fr auto auto;
+  }
+  .handClue {
+    align-self: start;
+    padding: 14px 12px;
+    font-size: 18px;
+    line-height: 1.32;
+  }
+  .handClue b {
+    display: block;
+    margin: 0 0 4px;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .handActions {
+    padding: 0 4px;
+  }
+  .turnBack,
+  .turnOn {
+    height: 56px;
+    border-top: 1px solid var(--ink);
+  }
+  .turnBack {
+    border-inline-end: 1px solid var(--ink);
+  }
+  .help {
+    padding: 12px 0 0;
+    font-size: 14px;
+  }
+  .right {
+    padding-top: 14px;
+    border-top: 1px solid var(--ink);
+  }
+  .lists {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+  .list {
+    padding-inline: 18px 0;
+  }
+  .list:first-child {
+    padding-inline: 0 18px;
+    border: 0;
+  }
+  .page .clueText,
+  .page .clue b {
+    font-size: 15px;
+  }
+  .hurry,
+  .also,
+  .about,
+  [dir='rtl'] .about {
+    margin-inline: 0;
+  }
+}
+
+/* right-to-left: every line starts from the right, the page's own English included */
+[dir='rtl'] :is(.clueText, .handClue span, .note, .help, .hurry, .aside, .about p, .after),
+[dir='rtl'] .story :is(h3, p, span) {
+  text-align: right;
+}
+[dir='rtl'] .handClue b {
+  margin: 0 0 0 8px;
+}
+@media (min-width: 1024px) {
+  [dir='rtl'] .hurry {
+    margin: 10px 14px 0 0;
+  }
+}
+[dir='rtl'] .byline h1,
+[dir='rtl'] .story h3 {
+  line-height: 1.25;
+}
+
+/* phone: the grid across the top, the clue in hand pinned under it, then the lists */
+@media (max-width: 599px) {
+  .page {
+    --pad: 11px;
+    --sq: min(var(--most), round(down, (100vw - 26px) / var(--n), 1px));
+    font-size: 15px;
+  }
+  .header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 14px;
+    padding: 9px 0 9px;
+  }
+  .byline h1 {
+    font-size: 31px;
+  }
+  .byline[data-long] h1 {
+    font-size: 24px;
+  }
+  .note {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 0;
+    border: 0;
+    font-size: 16.5px;
+  }
+  .score {
+    align-self: end;
+  }
+  .split {
+    display: block;
+  }
+  .left {
+    display: contents;
+  }
+  .gridBox {
+    margin-top: 10px;
+  }
+  .hand {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    grid-template-areas: 'back clue on' 'back acts on';
+    margin: 10px calc(var(--pad) * -1) 0;
+    min-height: 92px;
+  }
+  .hand[data-past] {
+    position: static;
+  }
+  .handClue {
+    align-self: end;
+    padding: 8px 2px 0;
+    font-size: 15.5px;
+  }
+  .handActions {
+    margin-inline-start: -7px;
+  }
+  .help {
+    min-height: 0;
+    padding: 8px 0 0;
+  }
+  .right {
+    padding-top: 12px;
+  }
+  .lists {
+    display: block;
+  }
+  .list,
+  .list:last-child {
+    padding: 0;
+    border: 0;
+  }
+  .list + .list {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
+  .item {
+    scroll-margin-top: 110px;
+  }
+  .story {
+    font-size: 17px;
+  }
+  .after {
+    font-size: 14px;
+  }
+  .hurry,
+  .also,
+  .about,
+  [dir='rtl'] .about {
+    margin-inline: 0;
+  }
+  .also ul {
+    columns: 1;
+  }
+  .about {
+    margin-inline: 3px;
+    padding: 13px 14px 15px;
+    font-size: 17px;
+  }
+  .send {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 15px 14px;
+  }
+  .behind {
+    padding: 80px 13px 0;
+  }
+  .behind b::before {
+    font-size: 26px;
+  }
+  .behind p::before {
+    columns: 2;
+  }
+}
+
+@media print {
+  .left,
+  .hurry,
+  .grain {
+    display: none;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "crossword-page",
+  "name": "Crossword Page",
+  "brief": "briefs/026-crossword-page.md",
+  "summary": "The puzzle page.",
+  "license": "MIT",
+  "settings": {
+    "note": "",
+    "answers": 16,
+    "sections": ["work", "place", "projects", "skills", "education", "about", "contact"],
+    "colors": {
+      "paper": "#f2eee3",
+      "ink": "#1b1b19",
+      "square": "#ffe27a",
+      "word": "#dbe7f0",
+      "solved": "#2f6b4a",
+      "rule": "#8c877b"
+    }
+  }
+}
