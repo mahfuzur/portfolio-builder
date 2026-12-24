@@ -1,0 +1,722 @@
+.island {
+  --soft: #4b585c;
+  --edge: #dccba4;
+  --night: #161c3c;
+  --teal: #1c666b;
+  --other: var(--island-arabic), var(--island-hebrew), 'Noto Sans CJK SC', 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', 'Noto Sans';
+  --display: var(--island-display), var(--island-serif), var(--other), Georgia, serif;
+  position: relative;
+  min-height: 100dvh;
+  background: #dfe8da;
+  color: var(--ink);
+  font-family: var(--island-text), var(--other), system-ui, sans-serif;
+  font-size: clamp(1rem, 0.95rem + 0.22vw, 1.125rem);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+.island :is(h1, h2, h3) {
+  font-family: var(--display);
+  font-weight: 400;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+.island :is(h1, h2):focus {
+  outline: none;
+}
+.island h2 {
+  font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.3rem);
+  line-height: 1.12;
+}
+.island h3 {
+  font-size: 1.2em;
+  line-height: 1.25;
+}
+.island p {
+  text-wrap: pretty;
+}
+.island :is(a, button, summary, .card):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.island ::selection {
+  background: var(--lamp);
+  color: var(--ink);
+}
+
+/* ---------- the live scene ---------- */
+
+.canvas {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
+  z-index: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+.canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.canvas canvas:active {
+  cursor: grabbing;
+}
+.canvas[data-ready] {
+  opacity: 1;
+  visibility: visible;
+}
+.main {
+  position: relative;
+  z-index: 1;
+}
+
+/* the name of whatever is under the pointer */
+.tag {
+  position: fixed;
+  z-index: 6;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.tag[data-on] {
+  opacity: 1;
+}
+.tag span {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff8ea;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+/* ---------- map ---------- */
+
+.map {
+  position: absolute;
+  z-index: 5;
+  top: 16px;
+  inset-inline-end: clamp(12px, 2.4vw, 32px);
+}
+.island[data-mode='live'] .map {
+  position: fixed;
+}
+.mapButton {
+  display: none;
+}
+.mapBody {
+  width: 150px;
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 3px 0 rgb(60 46 22 / 0.26);
+  transition: width 0.25s;
+}
+.mapBody svg {
+  width: 100%;
+  height: auto;
+}
+.mapBody ul {
+  height: 0;
+  overflow: clip;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.map:is(:hover, :focus-within, [data-open]) .mapBody {
+  width: 236px;
+}
+/* folded away, the links can still be reached with the keyboard */
+.map:is(:hover, :focus-within, [data-open]) .mapBody ul {
+  height: auto;
+  max-height: calc(100dvh - 260px);
+  overflow: hidden auto;
+  opacity: 1;
+  padding-top: 6px;
+}
+.mapBody a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+.mapBody a:focus-visible {
+  outline-offset: -3px;
+}
+.mapBody a bdi {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.mapBody a:hover {
+  background: #f0e2c2;
+}
+.mapBody a[aria-current] {
+  color: var(--accent);
+  font-weight: 650;
+}
+.shallows { fill: #bfe0d2; }
+.coast { fill: #b9bd62; }
+.peak { fill: #8f8a80; }
+.route { fill: none; stroke: #fbf4e4; stroke-width: 1.1; stroke-dasharray: 1.6 1.3; stroke-linecap: round; }
+.spot { fill: #1d2a30; cursor: pointer; }
+.spot:hover,
+.spot[data-on] { fill: var(--accent); }
+.me { fill: var(--accent); pointer-events: none; }
+
+/* ---------- cards ---------- */
+
+.card {
+  position: relative;
+  width: 100%;
+  padding: clamp(22px, 2.3vw, 36px);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 5px 0 rgb(60 46 22 / 0.24);
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+}
+.card :is(h2, p, ul, ol) + p,
+.card p + ul {
+  margin-top: 0.8em;
+}
+.card a:not([class]) {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+.card a:not([class]):hover {
+  color: var(--accent);
+}
+.soft {
+  color: var(--soft);
+}
+.when {
+  color: var(--accent);
+  font-weight: 650;
+}
+.when:empty {
+  display: none;
+}
+.said {
+  font-family: var(--display);
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+  line-height: 1.38;
+}
+.said + p:not(.said) {
+  margin-top: 1.1em;
+}
+.second {
+  margin-top: 1.1em;
+}
+.card .second + p {
+  margin-top: 0.3em;
+}
+.points {
+  display: grid;
+  gap: 0.5em;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 1.35em;
+}
+/* stepping stones for bullets */
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.55em;
+  width: 0.75em;
+  height: 0.55em;
+  border-radius: 48% 52% 45% 55% / 60% 55% 45% 40%;
+  background: #cdb98c;
+}
+
+/* English labels sit on the same side as the rest of a right-to-left card */
+.card[dir='rtl'] :is(h1, h2, h3, p, li) {
+  text-align: right;
+}
+
+/* the first card */
+.top .card {
+  container-type: inline-size;
+}
+.island h1 {
+  font-size: min(clamp(2.5rem, 1.2rem + 4vw, 5.2rem), calc(100cqi / var(--wide)));
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+.card .label {
+  margin-top: 1em;
+  color: var(--accent);
+  font-weight: 650;
+}
+.card .town {
+  margin-top: 0;
+  color: var(--soft);
+}
+.card .lead {
+  margin-top: 0.6em;
+  font-size: 1.16em;
+  line-height: 1.42;
+}
+.walk {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  margin-top: 24px;
+  padding: 0 18px 0 22px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff8ea;
+  font-weight: 650;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--accent), #000 34%);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.walk:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--accent), #000 34%);
+}
+.walk:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--accent), #000 34%);
+}
+.card .hint {
+  margin-top: 18px;
+  color: var(--soft);
+  font-size: 0.93rem;
+}
+
+/* the way on, at the foot of each card */
+.on {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 2px dotted var(--edge);
+  font-weight: 650;
+  line-height: 1.25;
+}
+.on:hover {
+  color: var(--accent);
+}
+.on svg {
+  flex: none;
+  color: var(--accent);
+}
+
+/* desk */
+.schools {
+  display: grid;
+  gap: 1.1em;
+  margin-top: 1em;
+}
+.schools h3 + p {
+  margin-top: 0.15em;
+}
+
+/* a job: a signboard on a post */
+.place[data-kind='work'] .card {
+  border-top: 9px solid #8a5a3a;
+  border-radius: 10px;
+}
+.card .at {
+  margin-top: 0.25em;
+  font-size: 1.1em;
+  font-weight: 650;
+}
+.pager {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 10px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  font-size: 0.94rem;
+}
+.pager button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--accent);
+  cursor: pointer;
+}
+.pager button:disabled {
+  color: #b9ab8c;
+  cursor: default;
+}
+[dir='rtl'] .pager svg {
+  transform: scaleX(-1);
+}
+.pages {
+  display: grid;
+  gap: 1.8em;
+}
+.island[data-mode='live'] .pages > article {
+  grid-area: 1 / 1;
+  transition: opacity 0.3s, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.island[data-mode='live'] .pages > article[data-off] {
+  opacity: 0;
+  transform: translateX(22px);
+  pointer-events: none;
+}
+.island[data-mode='live'] .pager + .pages .when {
+  min-height: 1.55em;
+  padding-inline-end: 150px;
+}
+
+/* the clearing */
+.things {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 1.1em;
+}
+.things li {
+  padding: 5px 12px;
+  border: 1.5px solid var(--edge);
+  border-radius: 8px;
+}
+.things span {
+  display: block;
+  color: var(--soft);
+  font-size: 0.9em;
+}
+
+/* the lighthouse */
+.beam {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.4ch;
+  min-height: 50px;
+  margin-top: 20px;
+  padding: 8px 20px;
+  border-radius: 12px;
+  background: var(--lamp);
+  color: #2b1a06;
+  font-weight: 650;
+  box-shadow: 0 4px 0 #c98f3c;
+}
+.beam:hover {
+  background: color-mix(in srgb, var(--lamp), #fff 35%);
+}
+
+/* the workshop: a dab of the paint used on that kind of tool */
+.kinds {
+  display: grid;
+  gap: 0.9em;
+  margin-top: 1em;
+}
+.kinds li {
+  padding-inline-start: 18px;
+  border-inline-start: 6px solid var(--tool);
+}
+.kinds h3 + p {
+  margin-top: 0.1em;
+}
+
+/* the market */
+.stalls {
+  margin-top: 12px;
+}
+.stalls > li {
+  border-top: 1.5px solid var(--edge);
+}
+.stalls summary,
+.plain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 0;
+  font-weight: 650;
+  line-height: 1.25;
+  list-style: none;
+}
+.stalls summary {
+  cursor: pointer;
+}
+.stalls summary::-webkit-details-marker {
+  display: none;
+}
+.stalls summary::after {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: -4px 0 0;
+  margin-inline: auto 6px;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+.stalls details[open] summary::after {
+  margin-top: 6px;
+  transform: rotate(225deg);
+}
+.stalls summary:hover {
+  color: var(--accent);
+}
+.stalls details > div {
+  padding-bottom: 16px;
+}
+.stalls details > div > * + * {
+  margin-top: 0.6em;
+}
+.cloth {
+  flex: none;
+  width: 28px;
+  height: 18px;
+  border-radius: 3px 3px 7px 7px;
+  background: repeating-linear-gradient(90deg, var(--cloth) 0 5.6px, #f3ead8 5.6px 11.2px);
+  box-shadow: 0 0 0 1.5px var(--cloth);
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* the gate */
+.links {
+  margin-top: 14px;
+}
+.links a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  min-height: 44px;
+  padding: 8px 0;
+  font-family: var(--display);
+  font-size: clamp(1.25rem, 1.05rem + 0.75vw, 1.6rem);
+  line-height: 1.3;
+}
+.links span {
+  color: var(--soft);
+  font-family: var(--island-text), var(--other), sans-serif;
+  font-size: 1rem;
+}
+
+/* ---------- live layout ---------- */
+
+.island[data-mode='live'] {
+  overflow-x: clip;
+}
+.island[data-mode='live'] .main {
+  pointer-events: none;
+}
+.island[data-mode='live'] .still {
+  display: none;
+}
+.island[data-mode='live'] .main > section {
+  height: calc(100vh + var(--dwell));
+  margin-top: var(--road);
+}
+.hold {
+  direction: ltr;
+}
+.island[data-mode='live'] .hold {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  height: 100svh;
+  padding: 24px clamp(20px, 4vw, 64px);
+}
+.island[data-mode='live'] [data-side='right'] .hold {
+  justify-content: flex-end;
+}
+.island[data-mode='live'] .card {
+  width: min(520px, 38vw);
+  max-height: 100%;
+  overflow: hidden auto;
+  /* a shadow at the lower edge while there is more to scroll to */
+  background:
+    linear-gradient(var(--card), var(--card)) 0 100% / 100% 26px no-repeat local,
+    linear-gradient(transparent, rgb(60 46 22 / 0.3)) 0 100% / 100% 16px no-repeat scroll,
+    var(--card);
+  pointer-events: auto;
+  transition: opacity 0.18s;
+}
+/* the map keeps its corner: cards on that side stand clear of it */
+@media (min-width: 861px) and (min-aspect-ratio: 10001/10000) {
+  .island[data-mode='live'] [data-by-map][data-side='right'] .hold {
+    padding-right: calc(150px + clamp(12px, 2.4vw, 32px) + 24px);
+  }
+  .island[data-mode='live'] [data-by-map][data-side='left'] .hold {
+    padding-left: calc(150px + clamp(12px, 2.4vw, 32px) + 24px);
+  }
+  .island[data-mode='live'] [data-by-map] .card {
+    width: min(460px, 34vw);
+  }
+}
+
+/* the picture dissolves into the scene it was made from */
+.poster {
+  position: absolute;
+  inset: 0;
+}
+.poster img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.island[data-mode='live'] .poster {
+  height: 100vh;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.9s 0.15s, visibility 0s 1.1s;
+}
+
+/* ---------- still layout ---------- */
+
+.island[data-mode='still'] .top {
+  position: relative;
+}
+.island[data-mode='still'] .top .hold {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 24px clamp(20px, 4vw, 64px);
+}
+.island[data-mode='still'] .top[data-side='right'] .hold {
+  justify-content: flex-end;
+}
+.island[data-mode='still'] .top[data-side='right'] .poster {
+  transform: scaleX(-1);
+}
+.island[data-mode='still'] .top .card {
+  width: min(520px, 38vw);
+}
+.island[data-mode='still'] .place {
+  display: grid;
+  align-items: center;
+  gap: clamp(20px, 3.4vw, 56px);
+  padding: clamp(36px, 4.4vw, 68px) clamp(16px, 5vw, 80px);
+}
+.still {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+/* the day moves down the page */
+.island[data-mode='still'] [data-kind='cottage'] { background: #e4ead3; }
+.island[data-mode='still'] [data-kind='desk'] { background: #d9e6d2; }
+.island[data-mode='still'] [data-kind='work'] { background: #cfe2dc; }
+.island[data-mode='still'] [data-kind='outside'] { background: #f0dab0; }
+.island[data-mode='still'] [data-kind='side'] { background: #c08f86; }
+.island[data-mode='still'] [data-kind='skills'] { background: #44527d; }
+.island[data-mode='still'] [data-kind='projects'] { background: #2a3562; }
+.island[data-mode='still'] [data-kind='gate'] { background: var(--night); }
+
+@media (min-width: 861px) {
+  .island[data-mode='still'] .place {
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .island[data-mode='still'] .place[data-side='left'] {
+    grid-template-columns: 1fr 1.25fr;
+  }
+  .island[data-mode='still'] .place[data-side='left'] .still {
+    order: 2;
+  }
+  .island[data-mode='still'] .main {
+    direction: ltr;
+  }
+}
+
+/* ---------- small screens: the scene on top, the card underneath ---------- */
+
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .map {
+    top: 12px;
+    inset-inline-end: 12px;
+    display: grid;
+    justify-items: end;
+    gap: 8px;
+  }
+  .mapButton {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--teal);
+    box-shadow: 0 2px 0 rgb(60 46 22 / 0.26);
+    cursor: pointer;
+  }
+  .mapBody {
+    display: none;
+  }
+  .map[data-open] .mapBody {
+    display: block;
+    width: min(280px, calc(100vw - 24px));
+  }
+  .island[data-mode='live'] .main .hold {
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+  }
+  .island[data-mode='live'] .main .card {
+    width: min(100%, 620px);
+    max-height: 52%;
+    padding: 20px 20px 18px;
+  }
+  .island[data-mode='still'] .top .hold {
+    align-items: flex-end;
+    justify-content: center;
+    padding: 45svh 12px 12px;
+  }
+  .island[data-mode='still'] .top .card {
+    width: min(100%, 620px);
+    padding: 20px;
+  }
+  .poster img {
+    object-position: 50% 0;
+  }
+  .hint {
+    display: none;
+  }
+  .walk {
+    margin-top: 16px;
+  }
+  .island h1 {
+    font-size: min(clamp(2.1rem, 9.5vw, 4rem), calc(100cqi / var(--wide)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .island * {
+    transition: none !important;
+  }
+}

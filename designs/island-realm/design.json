@@ -1,0 +1,18 @@
+{
+  "slug": "island-realm",
+  "name": "Island Realm",
+  "brief": "briefs/004-island-realm.md",
+  "summary": "A small low-poly island in real-time 3D.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "education", "work", "outside", "side", "skills", "projects", "contact"],
+    "buildings": {},
+    "hobby": "",
+    "colors": {
+      "accent": "#b2351f",
+      "card": "#fbf4e4",
+      "ink": "#1d2a30",
+      "lamp": "#ffc873"
+    }
+  }
+}
