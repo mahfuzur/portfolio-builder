@@ -21,6 +21,8 @@ A painter's canvas that is still wet. The name is bare canvas that the paint flo
 | `skills`: the pigment chart | `skills`, one pigment for each group | there are no skills |
 | The last wall | `basics.email`, `url`, `profiles`, and the visitor's painting | never |
 
+On a tablet held upright each painting has its label beside it, on alternating sides; on a phone the label comes under it, and the hero picture stops above the text.
+
 Beyond eight jobs the earliest share one "Early years" scene, which lists them all. When the labels are too long to stand under the mural, and on smaller screens, each chapter gets its own canvas instead. Pictures come from the résumé's own words: a title always gives the same painting. `basics.image` is not used.
 
 ## Settings

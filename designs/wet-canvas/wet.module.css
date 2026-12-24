@@ -83,6 +83,11 @@
 .sub {
   font-style: italic;
 }
+.sub a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .label .body {
   margin-top: 0.5em;
 }
@@ -894,6 +899,72 @@
   }
 }
 
+/* a tablet held upright: every painting has its label beside it, on alternating sides */
+@media (min-width: 700px) and (max-width: 999px) {
+  .chapters > li {
+    grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+    gap: 34px;
+  }
+  .chapters > li:nth-child(even) {
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  }
+  .chapters > li:nth-child(even) > .upright {
+    order: 2;
+  }
+  .chapters > li:nth-child(even) > .label {
+    justify-self: end;
+  }
+  .root .hang {
+    max-width: none;
+    gap: 70px;
+  }
+  .root .hang > li,
+  .root .hang[data-count='1'] > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+  }
+  .hang .piece {
+    --h: 42vw;
+    margin: 0;
+  }
+  .root .hang .label {
+    margin: 0;
+  }
+  .hang > li:nth-child(even) > .piece {
+    order: 2;
+  }
+  .hang > li:nth-child(even) > .label {
+    justify-self: end;
+  }
+  .easel {
+    grid-column: 1 / 7;
+  }
+  .steps {
+    grid-column: 7 / 13;
+    padding-inline-start: 10px;
+  }
+  .board {
+    height: min(82svh, 56vw);
+  }
+  .kites {
+    min-height: 520px;
+  }
+  .sideText > p {
+    max-width: 30em;
+  }
+  .lastText {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 34px;
+    align-items: start;
+  }
+  .root .lastText .label {
+    margin-top: 0;
+  }
+}
+
 @media (max-width: 760px) {
   .root .hero {
     max-height: 860px;
@@ -969,5 +1040,25 @@
     animation-delay: 0s !important;
     transition-duration: 0s !important;
     transition-delay: 0s !important;
+  }
+}
+
+/* without scripts nothing can be painted: the words stay and the empty canvases go */
+@media (scripting: none) {
+  .upright,
+  .piece,
+  .kites,
+  .unfinished,
+  .yours,
+  .swatch,
+  .kit {
+    display: none;
+  }
+  .root .chapters > li,
+  .root .hang > li {
+    display: block;
+  }
+  .root .kites + .interests {
+    padding-top: 60px;
   }
 }

@@ -67,7 +67,8 @@ export default function Hero({ P, name, quiet, start, mirror, canvasApi, childre
       const spans = [...h1.querySelectorAll('span')]
       const cs = getComputedStyle(h1)
       const lead = parseFloat(cs.lineHeight) / parseFloat(cs.fontSize) || 1
-      const room = f.clientWidth - 2 * h1.offsetLeft
+      const inset = mirror ? f.clientWidth - h1.offsetLeft - h1.offsetWidth : h1.offsetLeft
+      const room = f.clientWidth - 2 * inset
       const base = 100
       h1.style.fontSize = `${base}px`
       const widest = Math.max(...spans.map((n) => n.getBoundingClientRect().width), 1)
