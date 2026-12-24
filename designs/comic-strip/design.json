@@ -1,0 +1,23 @@
+{
+  "slug": "comic-strip",
+  "name": "Comic Strip",
+  "brief": "briefs/020-comic-strip.md",
+  "summary": "A newspaper comic page.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "skills", "education", "contact"],
+    "order": "story",
+    "sounds": true,
+    "settings": {},
+    "thoughts": {},
+    "colors": {
+      "paper": "#f2ecdc",
+      "ink": "#111111",
+      "red": "#e0483a",
+      "blue": "#2f6fb5",
+      "yellow": "#f6c945",
+      "balloon": "#fffdf6",
+      "scarf": "#e0483a"
+    }
+  }
+}
