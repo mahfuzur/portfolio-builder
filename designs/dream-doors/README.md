@@ -24,9 +24,13 @@ One object from a kit of sixteen: `clock`, `bird`, `fish`, `key`, `umbrella`, `t
 
 Each breaks exactly one rule: it floats, it is far too large, it has weather inside it, it throws the shadow of something else, or it is made of sky. The bird (an envelope that refolds itself) and the fish always float.
 
+### Phone, tablet and desktop
+
+Every scene has three compositions. On a phone the text is at the top and the opening low and to the right. On a tablet held upright the name runs across the page with the first sentence beside the figure, the ladder crosses the whole scene, and doors and windows stand two by two, each taller than the last; a job that is alone has its text beside its door. On a desktop everything spreads sideways. The tablet's compositions are used from 600px wide, between the proportions 5:8 and 4:5; narrower upright screens get the phone's and wider ones the desktop's.
+
 ### Long and short résumés
 
-Text is set as large as its place allows. What still does not fit is on a slip of paper behind a link such as "4 more", which works without scripts. Up to six doors or three windows stand side by side, fewer when their texts are long; past that the row pans as the page scrolls, as it always does on a phone. A name in a right-to-left script mirrors every scene.
+Text is set as large as its place allows. What still does not fit is on a slip of paper behind a link such as "4 more", which works without scripts. Up to six doors or three windows stand side by side, fewer when their texts are long; past that the row pans as the page scrolls. A phone shows one at a time and a tablet two. A name in a right-to-left script mirrors every scene.
 
 With reduced motion, without scripts, or on a screen less than 600px high, the same scenes are stacked as ordinary sections.
 
@@ -46,7 +50,7 @@ The clouds and the paper grain in `art/` were drawn by a small program written f
 
 ## Files
 
-`engine.js` is the one animation loop and the passage through an opening. `shapes.js` holds the outlines of the openings. `model.js` turns the résumé into scenes. `fit.js` and `entry.jsx` estimate how much text fits. `things/kit.js` is the object kit, and `scenes/` has one file per scene.
+`engine.js` is the one animation loop and the passage through an opening. `shapes.js` holds the outlines of the openings. `model.js` turns the résumé into scenes. `fit.js` and `entry.jsx` estimate how much text fits. In the scenes, `m` holds a thing's place on a phone and `t` its place on a tablet. `things/kit.js` is the object kit, and `scenes/` has one file per scene.
 
 ## Not done yet
 

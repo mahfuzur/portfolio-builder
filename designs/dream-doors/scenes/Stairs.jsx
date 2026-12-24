@@ -8,11 +8,11 @@ import { Walker } from '../things/Walker'
 
 // Three stairs, each with a window of skills in it.
 const STEPS = [
-  { x: -46, y: 11, m: { x: -21.4, y: 17.4 }, tone: own.teal },
-  { x: -19.5, y: -0.4, m: { x: -16.8, y: 4.6 }, tone: own.rose },
-  { x: 7, y: -11.8, m: { x: -12.2, y: -8.2 }, tone: own.plum },
+  { x: -46, y: 11, m: { x: -21.4, y: 17.4 }, t: { x: -28, y: 18.4 }, tone: own.teal },
+  { x: -19.5, y: -0.4, m: { x: -16.8, y: 4.6 }, t: { x: -15.5, y: 5.4 }, tone: own.rose },
+  { x: 7, y: -11.8, m: { x: -12.2, y: -8.2 }, t: { x: -3, y: -7.6 }, tone: own.plum },
 ]
-const W = 24.5, H = 13, MW = 33, MH = 10.8
+const W = 24.5, H = 13, MW = 33, MH = 10.8, TW = 29, TH = 11.6
 
 // Groups are dealt over the three windows in order, as evenly as they go.
 function deal(groups) {
@@ -44,12 +44,14 @@ function Pane({ groups, i: at }) {
     else if (shown.length > 1) shown.pop()
     else break
   }
+  let size = 1.65
+  while (size > 1.3 && need(shown, TW, size) > TH - 3) size = Math.round((size - 0.05) * 100) / 100
   return (
     <>
       <h3 dir="auto" className={`${own.bar} ${over ? own.short : ''}`}>
         <span>{groups.map((g) => g.name).join(' · ')}</span>
       </h3>
-      <div className={own.words}>
+      <div className={own.words} style={{ '--sb': size }}>
         {shown.map((g, i) => (
           <p key={i} dir="auto">
             {!one && <b>{g.name}</b>} {g.keywords.join(', ')}
@@ -78,43 +80,43 @@ function View({ m, last }) {
     <>
       <div className={css.art} aria-hidden="true">
         <Sky className={own.sky} />
-        <Cloud kind="cumulus-day" x={22} y={-25.500} w={33} d={0.5} slow={80} dim={0.75} m={{ x: 0, y: -23, w: 25 }} />
-        <Cloud kind="bank-day" x={-58} y={-1} w={66} d={0.7} slow={95} dim={0.8} m={{ x: -40, y: 6, w: 50 }} />
-        <Cloud kind="bank-day" x={12} y={3} w={62} d={0.9} slow={75} flip dim={0.8} m={{ x: -6, y: 11, w: 52 }} />
+        <Cloud kind="cumulus-day" x={22} y={-25.500} w={33} d={0.5} slow={80} dim={0.75} m={{ x: 0, y: -23, w: 25 }} t={{ x: 1, y: -27, w: 34 }} />
+        <Cloud kind="bank-day" x={-58} y={-1} w={66} d={0.7} slow={95} dim={0.8} m={{ x: -40, y: 6, w: 50 }} t={{ x: -48, y: 6, w: 58 }} />
+        <Cloud kind="bank-day" x={12} y={3} w={62} d={0.9} slow={75} flip dim={0.8} m={{ x: -6, y: 11, w: 52 }} t={{ x: -2, y: 10, w: 60 }} />
         <Plain y={16.5} m={{ y: 23 }} className={own.plain} />
-        <At x={-46} y={20} w={92} h={11} m={{ x: -21, y: 27.8, w: 44, h: 9 }}>
+        <At x={-46} y={20} w={92} h={11} m={{ x: -21, y: 27.8, w: 44, h: 9 }} t={{ x: -28, y: 29.6, w: 60, h: 9 }}>
           <svg viewBox="0 0 920 110" preserveAspectRatio="none" className={css.fill}>
             <polygon points="0,45 250,45 430,110 120,110" fill="url(#dd-smear)" />
             <polygon points="300,12 540,12 700,48 440,48" fill="url(#dd-smear)" opacity="0.55" />
           </svg>
         </At>
         {/* the one thing that will not behave here */}
-        <At x={16.5} y={3.6} w={11.6} h={11.6} m={{ x: -21.4, y: -9.4, w: 7.6, h: 7.6 }} data-clock="">
+        <At x={16.5} y={3.6} w={11.6} h={11.6} m={{ x: -21.4, y: -9.4, w: 7.6, h: 7.6 }} t={{ x: -26.4, y: -11.6, w: 14, h: 14 }} data-clock="">
           <Clock />
         </At>
       </div>
-      {!last && <Hole x={35} y={-21.4} w={12} h={8.4} m={{ x: 11, y: -18.2, w: 9, h: 6.3 }} />}
+      {!last && <Hole x={35} y={-21.4} w={12} h={8.4} m={{ x: 11, y: -18.2, w: 9, h: 6.3 }} t={{ x: 11, y: -20, w: 12.4, h: 8.68 }} />}
 
       <div data-words="" className={css.words}>
-        <At x={-46} y={-23.5} w={50} m={{ x: -20.4, y: -38.6, w: 41 }} className={`${css.block} ${css.wide} ${own.text}`}>
+        <At x={-46} y={-23.5} w={50} m={{ x: -20.4, y: -38.6, w: 41 }} t={{ x: -27, y: -38.6, w: 54 }} className={`${css.block} ${css.wide} ${own.text}`}>
           <h2 id="skills-title" tabIndex={-1}>
             {how.length ? 'How I work' : groups.length ? 'What I work with' : 'What comes next'}
           </h2>
-          <Prose className={own.how} text={how} box={{ w: 41, h: 9.5, max: 1.6, min: 1.3 }} phone={{ w: 41.4, h: 12.4, max: 2.05, min: 1.75 }} />
+          <Prose className={own.how} text={how} box={{ w: 41, h: 9.5, max: 1.6, min: 1.3 }} phone={{ w: 41.4, h: 12.4, max: 2.05, min: 1.75 }} tablet={{ w: 52, h: 8.6, max: 1.9, min: 1.35 }} />
         </At>
         {next.length > 0 && (
-          <At x={9} y={17.8} w={36} m={{ x: -20.4, y: 32, w: 41 }} className={`${css.block} ${css.wide} ${own.next}`}>
+          <At x={9} y={17.8} w={36} m={{ x: -20.4, y: 32, w: 41 }} t={{ x: -27, y: 33.4, w: 46 }} className={`${css.block} ${css.wide} ${own.next}`}>
             {how.length || groups.length ? <h3>What I want next</h3> : null}
-            <Prose up text={next} box={{ w: 36, h: 7, max: 1.5, min: 1.3 }} phone={{ w: 41, h: 10, max: 2, min: 1.75 }} />
+            <Prose up text={next} box={{ w: 36, h: 7, max: 1.5, min: 1.3 }} phone={{ w: 41, h: 10, max: 2, min: 1.75 }} tablet={{ w: 46, h: 8, max: 1.8, min: 1.35 }} />
           </At>
         )}
       </div>
 
       <div className={own.stairs}>
         {steps.map((g, i) => {
-          const { x, y, m: at, tone } = STEPS[i]
+          const { x, y, m: at, t, tone } = STEPS[i]
           return (
-            <At key={i} x={x} y={y} w={W} h={H} m={{ ...at, w: MW, h: MH }} data-win="" className={`${own.win} ${tone}`}>
+            <At key={i} x={x} y={y} w={W} h={H} m={{ ...at, w: MW, h: MH }} t={{ ...t, w: TW, h: TH }} data-win="" className={`${own.win} ${tone}`}>
               <Pane groups={g} i={i} />
             </At>
           )
@@ -189,4 +191,4 @@ function Frame({ peek }) {
   )
 }
 
-export const stairs = () => ({ id: 'skills', peek: 'mauve', View, Frame, setup, focus: 6, tallFocus: -2, tallDrop: 6, dwell: 0.9, land: 0.23, tone: 'cream', shape: 'rect' })
+export const stairs = () => ({ id: 'skills', peek: 'mauve', View, Frame, setup, focus: 6, tallFocus: -2, tallDrop: 6, midFocus: 0, midDrop: 5, dwell: 0.9, land: 0.23, tone: 'cream', shape: 'rect' })

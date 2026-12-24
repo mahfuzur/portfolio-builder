@@ -224,3 +224,15 @@
     max-width: calc(var(--u) * 15.6);
   }
 }
+
+@media (max-aspect-ratio: 4/5) and (min-aspect-ratio: 5/8) and (min-width: 600px) {
+  .name {
+    max-width: calc(var(--u) * 17);
+  }
+  .name b {
+    font-size: calc(var(--u) * 2.7);
+  }
+  .name span {
+    font-size: max(15px, calc(var(--u) * 1.45));
+  }
+}

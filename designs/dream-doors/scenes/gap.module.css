@@ -83,3 +83,14 @@
     display: none;
   }
 }
+
+@media (max-aspect-ratio: 4/5) and (min-aspect-ratio: 5/8) and (min-width: 600px) {
+  .name {
+    font-size: calc(var(--sns) * var(--u)) !important;
+  }
+  /* beside the figure, not over it */
+  .line {
+    width: calc(var(--u) * 27);
+    margin-top: calc(var(--u) * 3);
+  }
+}

@@ -85,7 +85,8 @@ export function cut(paras, boxes) {
 
 // Breaks a name at its spaces into the lines that let it be largest.
 // Each box is { w, h, max }: one for wide screens, one for phones.
-export function layName(name, boxes) {
+// A `tablet` box takes the same lines and adds the size they have there.
+export function layName(name, boxes, tablet) {
   const words = name.split(/\s+/).filter(Boolean)
   const size = (rows, b) => Math.min(b.max, b.w / Math.max(...rows.map((r, i) => textW(r) * 1.03 + (i ? 0.42 : 0))), b.h / (rows.length * 0.86 + 0.1))
   let best = null
@@ -102,5 +103,7 @@ export function layName(name, boxes) {
   if (words.length <= 9) walk([], 0)
   if (!best) best = { rows: [name], sizes: boxes.map((b) => size([name], b)) }
   // one endless word: never smaller than this, it breaks inside instead
-  return { rows: best.rows, sizes: best.sizes.map((s, k) => Math.round(Math.max(s, boxes[k].max * 0.3) * 100) / 100) }
+  const all = tablet ? [...boxes, tablet] : boxes
+  const sizes = tablet ? [...best.sizes, size(best.rows, tablet)] : best.sizes
+  return { rows: best.rows, sizes: sizes.map((s, k) => Math.round(Math.max(s, all[k].max * 0.3) * 100) / 100) }
 }

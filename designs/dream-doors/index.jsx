@@ -78,7 +78,7 @@ export default function DreamDoors({ resume, settings }) {
         <main data-track="" className={css.track}>
           <div data-stage="" className={css.stage}>
             {scenes.map((def, i) => {
-              const { id, View, Frame, stops, rows, rowH, wrap, step } = def
+              const { id, View, Frame, stops, rows, rowH, wrap, step, pairStep } = def
               return (
                 <section
                   key={id}
@@ -86,7 +86,7 @@ export default function DreamDoors({ resume, settings }) {
                   data-scene=""
                   data-stops={stops}
                   data-rows={rows > 1 ? rows : undefined}
-                  style={{ zIndex: i * 2 + 1, '--stops': stops, '--rows': rows, '--row-h': rowH, '--wrap': wrap, '--step': step }}
+                  style={{ zIndex: i * 2 + 1, '--stops': stops, '--rows': rows, '--row-h': rowH, '--wrap': wrap, '--step': step, '--pairs': pairStep && Math.ceil(stops / 2), '--pair-step': pairStep }}
                   aria-labelledby={`${id}-title`}
                   className={css.scene}
                 >

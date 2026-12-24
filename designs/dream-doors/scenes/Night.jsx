@@ -8,14 +8,14 @@ import { Walker } from '../things/Walker'
 const r = seeded(8)
 const STARS = Array.from({ length: 150 }, () => [r2(r() * 1600), r2(Math.pow(r(), 1.3) * 760), r2(0.6 + Math.pow(r(), 3) * 2.2), r2(0.3 + r() * 0.7)])
 const SPOTS = [
-  { x: -31, m: -19 },
-  { x: 36, m: 10.6 },
+  { x: -31, m: -19, t: -25 },
+  { x: 36, m: 10.6, t: 14.8 },
 ]
 const ROOM = 4 // links listed beside the two doors before the rest go on a slip
 
 function Door({ link, spot, tint }) {
   return (
-    <At x={spot.x} y={4.6} w={8.6} h={16.4} m={{ x: spot.m, y: 14.6, w: 8.6, h: 15.6 }}>
+    <At x={spot.x} y={4.6} w={8.6} h={16.4} m={{ x: spot.m, y: 14.6, w: 8.6, h: 15.6 }} t={{ x: spot.t, y: 17.4, w: 10.2, h: 18.6 }}>
       <a href={link.href} className={`${own.door} ${tint}`}>
         <span className={own.name}>
           <b dir="auto">{link.name}</b>
@@ -62,31 +62,31 @@ function View({ m }) {
             ))}
           </svg>
         </Sky>
-        <Cloud kind="bank-night" x={-60} y={-2} w={64} d={0.5} slow={110} dim={0.6} m={{ x: -44, y: -6, w: 46 }} />
-        <Cloud kind="bank-night" x={8} y={0} w={66} d={0.6} slow={95} flip dim={0.55} m={{ x: 0, y: -3, w: 46 }} />
-        <Plain y={12} m={{ y: 21 }} className={own.plain} />
-        <At x={-45} y={-6} w={100} h={36} m={{ x: -33, y: -8, w: 66, h: 53 }} className={own.beam}>
+        <Cloud kind="bank-night" x={-60} y={-2} w={64} d={0.5} slow={110} dim={0.6} m={{ x: -44, y: -6, w: 46 }} t={{ x: -50, y: -4, w: 56 }} />
+        <Cloud kind="bank-night" x={8} y={0} w={66} d={0.6} slow={95} flip dim={0.55} m={{ x: 0, y: -3, w: 46 }} t={{ x: 2, y: -1, w: 56 }} />
+        <Plain y={12} m={{ y: 21 }} t={{ y: 24 }} className={own.plain} />
+        <At x={-45} y={-6} w={100} h={36} m={{ x: -33, y: -8, w: 66, h: 53 }} t={{ x: -40, y: -8, w: 80, h: 60 }} className={own.beam}>
           <svg viewBox="0 0 700 360" preserveAspectRatio="none" className={css.fill}>
             <ellipse cx="350" cy="276" rx="330" ry="66" fill="url(#dd-pool)" />
             <polygon points="306,0 394,0 660,276 40,276" fill="url(#dd-beam)" />
           </svg>
         </At>
-        <At x={-12} y={-24.5} w={50} h={50} m={{ x: -16, y: -18, w: 34, h: 44 }} className={dir < 0 ? own.flip : ''}>
+        <At x={-12} y={-24.5} w={50} h={50} m={{ x: -16, y: -18, w: 34, h: 44 }} t={{ x: -17.8, y: -19.6, w: 39.1, h: 50.6 }} className={dir < 0 ? own.flip : ''}>
           <Arm />
         </At>
-        <At x={-3.6} y={-15.6} w={17} h={17} m={{ x: -11.6, y: -11, w: 15, h: 15 }} data-moon="">
+        <At x={-3.6} y={-15.6} w={17} h={17} m={{ x: -11.6, y: -11, w: 15, h: 15 }} t={{ x: -12.7, y: -11.5, w: 17.2, h: 17.2 }} data-moon="">
           <Moon />
         </At>
-        <At x={-6.6} y={-23} w={23} h={12} m={{ x: -14.2, y: -17.4, w: 20.2, h: 10.5 }}>
+        <At x={-6.6} y={-23} w={23} h={12} m={{ x: -14.2, y: -17.4, w: 20.2, h: 10.5 }} t={{ x: -15.7, y: -18.9, w: 23.2, h: 12.1 }}>
           <Shade />
         </At>
-        <At x={-12} y={13} w={3.6} h={7.2} m={{ x: -6.4, y: 24.4, w: 3.6, h: 7.2 }}>
+        <At x={-12} y={13} w={3.6} h={7.2} m={{ x: -6.4, y: 24.4, w: 3.6, h: 7.2 }} t={{ x: -7, y: 29, w: 4.4, h: 8.8 }}>
           <Walker />
         </At>
       </div>
 
       <div data-words="" className={css.words}>
-        <At x={-46} y={-21} w={34} m={{ x: -20.4, y: -38.6, w: 41 }} className={`${css.block} ${css.wide} ${own.text}`}>
+        <At x={-46} y={-21} w={34} m={{ x: -20.4, y: -38.6, w: 41 }} t={{ x: -27, y: -38.6, w: 54 }} className={`${css.block} ${css.wide} ${own.text}`}>
           <h2 id="contact-title" tabIndex={-1}>
             {lone ? 'One door. I’m behind it.' : 'Two doors. I’m behind both.'}
           </h2>
@@ -104,9 +104,9 @@ function View({ m }) {
           )}
         </At>
         {doors.map((l, i) => (
-          <Door key={i} link={l} spot={lone ? { x: -25, m: 5.4 } : SPOTS[i]} tint={i ? own.teal : own.red} />
+          <Door key={i} link={l} spot={lone ? { x: -25, m: 5.4, t: 6 } : SPOTS[i]} tint={i ? own.teal : own.red} />
         ))}
-        <At x={15.6} y={-14} w={4} h={15} m={{ x: 5.4, y: -10, w: 6, h: 13 }}>
+        <At x={15.6} y={-14} w={4} h={15} m={{ x: 5.4, y: -10, w: 6, h: 13 }} t={{ x: 6.8, y: -10.4, w: 6.9, h: 15 }}>
           <button type="button" className={own.cord} aria-pressed={!lit} aria-label="Pull the cord: put the moon to sleep" onClick={() => setLit((v) => !v)}>
             <i />
           </button>

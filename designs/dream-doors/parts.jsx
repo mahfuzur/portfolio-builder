@@ -16,30 +16,38 @@ export const Dir = createContext(1)
 export const r2 = (v) => Math.round(v * 100) / 100
 
 // Everything is placed in one coordinate system: the middle of the scene is 0,0
-// and one unit (--u) is about 1% of a wide screen. `m` holds the phone values.
-function pos({ x, y, w = 0, h = 0, m = {}, style }, dir) {
+// and one unit (--u) is about 1% of a wide screen. `m` holds the phone values and
+// `t` those of a tablet held upright; without `t` a tablet takes the phone's.
+function pos({ x, y, w = 0, h = 0, m = {}, t, style }, dir) {
   const mw = m.w ?? w
   const v = { '--x': r2(dir < 0 ? -x - w : x), '--y': y, '--w': w, '--h': h, ...style }
   if (m.x !== undefined || dir < 0) v['--mx'] = r2(dir < 0 ? -(m.x ?? x) - mw : m.x)
   if (m.y !== undefined) v['--my'] = m.y
   if (m.w !== undefined) v['--mw'] = m.w
   if (m.h !== undefined) v['--mh'] = m.h
+  if (t) {
+    const tx = t.x ?? m.x ?? x
+    v['--sx'] = r2(dir < 0 ? -tx - (t.w ?? mw) : tx)
+    if (t.y !== undefined) v['--sy'] = t.y
+    if (t.w !== undefined) v['--sw'] = t.w
+    if (t.h !== undefined) v['--sh'] = t.h
+  }
   return v
 }
 
-export function At({ x, y, w, h, m, d, className = '', style, children, ...rest }) {
+export function At({ x, y, w, h, m, t, d, className = '', style, children, ...rest }) {
   const dir = useContext(Dir)
   return (
-    <div className={`${css.at} ${className}`} style={pos({ x, y, w, h, m, style }, dir)} data-d={d} {...rest}>
+    <div className={`${css.at} ${className}`} style={pos({ x, y, w, h, m, t, style }, dir)} data-d={d} {...rest}>
       {children}
     </div>
   )
 }
 
-export function Cloud({ kind, x, y, w, m, d = 1, slow = 60, flip, dim }) {
+export function Cloud({ kind, x, y, w, m, t, d = 1, slow = 60, flip, dim }) {
   const tall = kind.startsWith('bank') ? 200 / 760 : kind.startsWith('puff') ? 0.6 : 250 / 480
   return (
-    <At x={x} y={y} w={w} h={r2(w * tall)} m={m && { ...m, h: m.w && r2(m.w * tall) }} d={d}>
+    <At x={x} y={y} w={w} h={r2(w * tall)} m={m && { ...m, h: m.w && r2(m.w * tall) }} t={t && { ...t, h: t.w && r2(t.w * tall) }} d={d}>
       <img className={css.cloud} style={{ '--slow': `${slow}s`, '--flip': flip ? -1 : 1, opacity: dim }} src={cloudSrc(kind)} alt="" draggable="false" decoding="async" />
     </At>
   )
@@ -48,9 +56,9 @@ export function Cloud({ kind, x, y, w, m, d = 1, slow = 60, flip, dim }) {
 export const Sky = ({ children, className = '' }) => <div className={`${css.sky} ${className}`}>{children}</div>
 
 // The empty plain. y is the horizon.
-export function Plain({ y, m, className = '' }) {
+export function Plain({ y, m, t, className = '' }) {
   return (
-    <div className={`${css.plain} ${className}`} style={{ '--y': y, '--my': m?.y ?? y }}>
+    <div className={`${css.plain} ${className}`} style={{ '--y': y, '--my': m?.y ?? y, '--sy': t?.y }}>
       <svg viewBox="0 0 1600 500" preserveAspectRatio="none" className={css.fill}>
         <path className={css.ridge} d="M0 0V9C160 2 300 16 470 8S820 -4 1010 7s360 6 590 -3V0Z" transform="translate(0 -6)" />
         <path className={css.duneA} d="M0 60C260 26 520 78 860 48s520 -34 740 6V500H0Z" />
@@ -68,15 +76,15 @@ export function Plain({ y, m, className = '' }) {
   )
 }
 
-// A row of stops. Wide screens show several side by side; on a phone the row is
-// n screens long. Either way the page pans along it; stacked when nothing may move.
+// A row of stops. Wide screens show several side by side and a tablet two; on a
+// phone the row is n screens long. Either way the page pans along it; stacked when nothing may move.
 export const Strip = ({ children }) => (
   <div data-strip="" className={css.strip}>
     {children}
   </div>
 )
 export const Stop = ({ i, row = 0, children }) => (
-  <div data-stop="" className={css.stop} style={{ '--i': i, '--row': row }}>
+  <div data-stop="" className={css.stop} style={{ '--i': i, '--row': row, '--pair': Math.floor(i / 2) }}>
     {children}
   </div>
 )
@@ -105,11 +113,11 @@ export const More = ({ label = 'Read the rest', down, children }) => (
 
 // Paragraphs set as large as their box allows, in units. What does not fit even
 // at the smallest size goes on the slip.
-export function Prose({ text, box, phone, up, className = '' }) {
+export function Prose({ text, box, phone, tablet, up, className = '' }) {
   if (!text.length) return null
   const { shown, more } = cut(text, [box, phone])
   return (
-    <div dir="auto" className={`${css.prose} ${className}`} style={{ '--fs': sizeFor(shown, box), '--mfs': sizeFor(shown, phone) }}>
+    <div dir="auto" className={`${css.prose} ${className}`} style={{ '--fs': sizeFor(shown, box), '--mfs': sizeFor(shown, phone), '--sfs': sizeFor(shown, tablet) }}>
       {shown.map((p, i) => (
         <p key={i}>{p}</p>
       ))}

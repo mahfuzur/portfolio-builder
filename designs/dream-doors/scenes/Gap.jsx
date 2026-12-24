@@ -7,7 +7,7 @@ import { figure } from '../shapes'
 
 const outline = figure(0, 0, 1)
 // where the figure stands: it moves aside when a long name needs the room
-const stand = (wide) => ({ x: wide ? 21 : 15.5, y: -23, w: 23.4, h: 46.8, m: { x: -1.6, y: -11.6, w: 22.6, h: 45.2 } })
+const stand = (wide) => ({ x: wide ? 21 : 15.5, y: -23, w: 23.4, h: 46.8, m: { x: -1.6, y: -11.6, w: 22.6, h: 45.2 }, t: { x: 2, y: -10, w: 25.6, h: 51.2 } })
 
 // A teal noon, an empty plain, and somebody cut out of the air.
 function View({ m, last }) {
@@ -15,16 +15,16 @@ function View({ m, last }) {
   const { rows, sizes } = layName(m.name, [
     { w: 61, h: 26, max: 12.6 },
     { w: 41.5, h: 19, max: 9.6 },
-  ])
+  ], { w: 54, h: m.rtl ? 17 : 23, max: 13.4 })
   const long = rows.length > 2 || sizes[0] < 10
   const at = stand(long)
   return (
     <>
       <div className={css.art} aria-hidden="true">
         <Sky className={own.sky} />
-        <Cloud kind="bank-day" x={-6} y={-5} w={74} d={0.5} slow={90} m={{ x: -34, y: -10, w: 70 }} />
-        <Cloud kind="cumulus-day" x={24} y={-33} w={38} d={0.9} slow={70} flip m={{ x: -4, y: -47, w: 36 }} />
-        <Cloud kind="puff-day" x={-60} y={-9} w={28} d={0.8} slow={80} m={{ x: -40, y: -15, w: 30 }} />
+        <Cloud kind="bank-day" x={-6} y={-5} w={74} d={0.5} slow={90} m={{ x: -34, y: -10, w: 70 }} t={{ x: -38, y: -11, w: 80 }} />
+        <Cloud kind="cumulus-day" x={24} y={-33} w={38} d={0.9} slow={70} flip m={{ x: -4, y: -47, w: 36 }} t={{ x: 9, y: -36, w: 34 }} />
+        <Cloud kind="puff-day" x={-60} y={-9} w={28} d={0.8} slow={80} m={{ x: -40, y: -15, w: 30 }} t={{ x: -44, y: -12, w: 30 }} />
         <Plain y={12.4} m={{ y: 5 }} className={own.plain} />
         <At {...at} className={own.cast}>
           <svg viewBox="0 0 100 200" className={css.fill}>
@@ -38,7 +38,7 @@ function View({ m, last }) {
           </At>
         )}
         {/* one red ball, for scale */}
-        <At x={-6} y={16.4} w={2.6} h={2.6} m={{ x: -16, y: 21, w: 2.8, h: 2.8 }}>
+        <At x={-6} y={16.4} w={2.6} h={2.6} m={{ x: -16, y: 21, w: 2.8, h: 2.8 }} t={{ x: -13, y: 19, w: 3.2, h: 3.2 }}>
           <svg viewBox="-50 -50 100 100" className={css.fill}>
             <path d="M-20 44C40 30 190 58 330 92C250 104 60 92 -20 44Z" fill="#4a2c4f" opacity="0.4" transform={dir < 0 ? 'scale(-1 1)' : undefined} />
             <circle r="50" fill="url(#dd-ball)" />
@@ -49,15 +49,15 @@ function View({ m, last }) {
       {!last && <Hole {...at} />}
 
       <div data-words="" className={css.words}>
-        <At x={-46} y={-22.5} w={62} m={{ x: -20.4, y: -38.6, w: 42.4 }} className={`${css.block} ${css.wide}`}>
-          <h1 id="hello-title" tabIndex={-1} dir="auto" className={own.name} style={{ '--ns': sizes[0], '--mns': sizes[1] }}>
+        <At x={-46} y={-22.5} w={62} m={{ x: -20.4, y: -38.6, w: 42.4 }} t={{ x: -27, y: -38.6, w: 54 }} className={`${css.block} ${css.wide}`}>
+          <h1 id="hello-title" tabIndex={-1} dir="auto" className={own.name} style={{ '--ns': sizes[0], '--mns': sizes[1], '--sns': sizes[2] }}>
             {rows.map((r, i) => (
               <span key={i}>{i < rows.length - 1 ? `${r} ` : r}</span>
             ))}
           </h1>
-          {m.line && <Prose className={own.line} text={[m.line]} box={{ w: 41, h: 9, max: 1.62, min: 1.3 }} phone={{ w: 41.4, h: 12, max: 2.15, min: 1.8 }} />}
+          {m.line && <Prose className={own.line} text={[m.line]} box={{ w: 41, h: 9, max: 1.62, min: 1.3 }} phone={{ w: 41.4, h: 12, max: 2.15, min: 1.8 }} tablet={{ w: 27, h: 18, max: 2.15, min: 1.35 }} />}
         </At>
-        <At x={-46} y={17.6} w={38} m={{ x: -20.4, y: 38.9, w: 42 }} className={`${css.block} ${css.wide} ${own.low}`}>
+        <At x={-46} y={17.6} w={38} m={{ x: -20.4, y: 38.9, w: 42 }} t={{ x: -27, y: 30, w: 27 }} className={`${css.block} ${css.wide} ${own.low}`}>
           {m.role && (
             <p dir="auto" className={own.role}>
               {m.role}

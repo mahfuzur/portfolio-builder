@@ -171,3 +171,15 @@
     height: calc(var(--u) * 5.1);
   }
 }
+
+@media (max-aspect-ratio: 4/5) and (min-aspect-ratio: 5/8) and (min-width: 600px) {
+  .words p {
+    font-size: max(15px, calc(var(--u) * var(--sb)));
+  }
+  .walker {
+    left: calc(var(--u) * -1.6);
+    top: calc(var(--u) * -6.2);
+    width: calc(var(--u) * 3.2);
+    height: calc(var(--u) * 6.4);
+  }
+}

@@ -31,6 +31,19 @@ export function used(title, metas, points, box) {
   return Math.round(box.h - left + need(shown) + (rest ? box.body * 2.8 : 0))
 }
 
+// On a tablet two of them stand side by side. What is shown is already decided,
+// so here the type gives way: the largest size at which every one of them fits.
+const typed = (b, body) => ({ ...b, body, head: body * 1.5, meta: body * 1.15 })
+const depth = ({ title, metas, shown, rest }, box) => {
+  const { left, need } = measure(title, metas, box)
+  return box.h - left + need(shown) + (rest ? box.body * 2.8 : 0)
+}
+export function snug(items, box, max, min) {
+  let body = max
+  while (body > min && items.some((d) => depth(d, typed(box, body)) > box.h)) body = Math.round((body - 0.05) * 100) / 100
+  return { body, depth: Math.round(Math.max(...items.map((d) => depth(d, typed(box, body))))) }
+}
+
 export function Points({ shown, rest, all }) {
   return (
     <>

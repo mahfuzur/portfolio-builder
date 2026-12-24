@@ -254,7 +254,7 @@
   will-change: transform;
 }
 .fade {
-  opacity: var(--in, 1);
+  opacity: calc(var(--in, 1) * var(--near, 1));
 }
 @media (max-aspect-ratio: 4/5) {
   .stop {
@@ -542,5 +542,49 @@
 @media (max-aspect-ratio: 4/5) {
   .root .words h2 {
     font-size: clamp(29px, calc(var(--u) * 4.3), 64px);
+  }
+}
+
+/* a tablet held upright: compositions of its own, 54 units wide, with two doors
+   or windows side by side. The engine asks the same question (TABLET) */
+@media (max-aspect-ratio: 4/5) and (min-aspect-ratio: 5/8) and (min-width: 600px) {
+  .root {
+    --body: clamp(16px, calc(var(--u) * 1.65), 25px);
+  }
+  .bar {
+    padding-inline: max(calc(50% - var(--u) * 27), 18px);
+  }
+  .at,
+  .wide {
+    left: calc(50% + var(--sx, var(--mx, var(--x))) * var(--u));
+    top: calc(var(--cy) + var(--sy, var(--my, var(--y))) * var(--u));
+    width: calc(var(--sw, var(--mw, var(--w))) * var(--u));
+    height: calc(var(--sh, var(--mh, var(--h))) * var(--u));
+  }
+  .block {
+    height: auto;
+  }
+  .plain {
+    top: calc(var(--cy) + var(--sy, var(--my, var(--y))) * var(--u));
+  }
+  .prose {
+    font-size: max(15px, calc(var(--sfs) * var(--u)));
+  }
+  .sheet {
+    width: 100%;
+  }
+  .stop {
+    left: 0;
+  }
+  .root:not([data-mode='dream']) .scene[data-stops] {
+    height: calc(var(--u) * (14 + var(--pairs) * var(--pair-step)));
+  }
+  .root:not([data-mode='dream']) .stop {
+    top: calc(var(--u) * var(--pair-step) * var(--pair));
+    height: calc(var(--u) * var(--pair-step));
+    transform: translateX(calc(var(--pair) * var(--dir) * var(--u) * -54));
+  }
+  .root:not([data-mode='dream']) .scene[data-stops] .plain {
+    top: calc(var(--cy) + (var(--sy, var(--my)) - 2) * var(--u));
   }
 }

@@ -20,7 +20,15 @@ export function linger(v, n) {
   return i + smooth(clamp((f - i - 0.3) / 0.4))
 }
 // where in the dwell of a scene stop i of n is
-const lingerAt = (i, n) => (n < 2 ? 0.1 : clamp((i / (n - 1) + 0.03) / 1.06, 0.01, 0.99))
+export const lingerAt = (i, n) => (n < 2 ? 0.1 : clamp((i / (n - 1) + 0.03) / 1.06, 0.01, 0.99))
+
+// A tablet shows two stops of a row at a time, from `first` on: the words of the
+// ones beside them are faded out, so no half column shows at the edge.
+export const pairing = (i, first) => clamp(1 - 2.2 * Math.max(first - i, i - first - 1)).toFixed(3)
+
+// A tablet held upright has a composition of its own. The stylesheets ask the
+// same question; its scene is about 92 units high and at least 57 wide.
+export const TABLET = '(max-aspect-ratio: 4/5) and (min-aspect-ratio: 5/8) and (min-width: 600px)'
 
 const PASS = 1.15 // viewport heights of scroll spent walking through an opening
 
@@ -78,9 +86,10 @@ export function startDream(root, scenes, { rtl = false } = {}) {
     s.u = unit.offsetWidth / 100
     s.cy = dream ? unit.offsetHeight : s.H / 2 // the scene's own middle
     s.tall = window.matchMedia('(max-aspect-ratio: 4/5)').matches
+    s.mid = window.matchMedia(TABLET).matches // tall as well, but wide enough for two
     let at = 0
     for (const it of items) {
-      const dwell = items.length === 1 ? 0 : (s.tall && it.def.tallDwell) || it.def.dwell
+      const dwell = items.length === 1 ? 0 : (s.mid && it.def.midDwell) || (s.tall && it.def.tallDwell) || it.def.dwell
       it.start = at * vh
       it.dwell = dwell * vh
       it.pass = it.i < items.length - 1 ? PASS * vh : 0
@@ -196,10 +205,12 @@ export function startDream(root, scenes, { rtl = false } = {}) {
       const ext = 0.32 * (1 - smooth(p)) // art bleeds past the top and bottom edge
       const s0 = Math.min(1, Math.max(a.w / W, a.h / H / (1 + 2 * ext)) * 1.12)
       const k = clamp(Math.max(Math.pow(s0, 1 - e), (R - L) / W, (B - T) / (H * (1 + 2 * ext))), 0, 1)
-      const focus = s.tall ? next.def.tallFocus : next.def.focus
+      const { def } = next
+      const focus = s.mid ? def.midFocus ?? def.tallFocus : s.tall ? def.tallFocus : def.focus
+      const drop = s.mid ? def.midDrop ?? def.tallDrop : s.tall ? def.tallDrop : 0
       const lean = (focus || 0) * s.dir * s.u * k * (1 - p) // what to look at through the opening
       let nx = r.x + r.w / 2 - (W * k) / 2 - lean
-      let ny = r.y + r.h / 2 - (H * k) / 2 - (s.tall ? next.def.tallDrop || 0 : 0) * s.u * k * (1 - p)
+      let ny = r.y + r.h / 2 - (H * k) / 2 - (drop || 0) * s.u * k * (1 - p)
       nx = clamp(nx, R - W * k, L)
       ny = clamp(ny, B - H * k * (1 + ext), T + H * k * ext)
       next.el.style.clipPath = p >= 1 ? 'none' : R <= L || B <= T ? 'inset(50%)' : shape.clip(r, W, H)
@@ -307,7 +318,7 @@ export function startDream(root, scenes, { rtl = false } = {}) {
     const it = items[els.indexOf(el)]
     const stop = it.stops.findIndex((n) => n.contains(e.target))
     const away = it.state !== 'live' || y > it.start + it.dwell + 2
-    if (stop >= 0 && it.act.pans?.()) goTo(it.i, false, lingerAt(stop, it.stops.length))
+    if (stop >= 0 && it.act.pans?.()) goTo(it.i, false, it.act.spot?.(stop) ?? lingerAt(stop, it.stops.length))
     else if (away) goTo(it.i)
   })
   // an open sheet closes with Escape or a click elsewhere

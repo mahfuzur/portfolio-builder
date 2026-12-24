@@ -6,10 +6,11 @@ import { Walker } from '../things/Walker'
 
 // smaller ones that have not opened yet
 const FIELD = [
-  { x: 37.5, y: 1, k: 0.62, m: { x: 14, y: 22 } },
-  { x: 43.5, y: 6, k: 0.42, m: { x: 19, y: 26 } },
-  { x: 6.4, y: 7, k: 0.34, m: { x: -7, y: 27 } },
+  { x: 37.5, y: 1, k: 0.62, m: { x: 14, y: 22 }, t: { x: 23, y: 23 } },
+  { x: 43.5, y: 6, k: 0.42, m: { x: 19, y: 26 }, t: { x: -25, y: 27 } },
+  { x: 6.4, y: 7, k: 0.34, m: { x: -7, y: 27 }, t: { x: -4.5, y: 25 } },
 ]
+const BLOOM = { x: 7, y: 9, w: 8.6, h: 8.6 } // the heart of the flower on a tablet
 const Bud = () => (
   <svg viewBox="-60 -50 120 300" className={css.fill}>
     <path d="M0 40C-10 120 12 180 0 252" stroke="url(#dd-stem)" strokeWidth="7" fill="none" />
@@ -27,17 +28,17 @@ function View({ m, last }) {
     <>
       <div className={css.art} aria-hidden="true">
         <Sky className={own.sky} />
-        <Cloud kind="bank-night" x={-56} y={3} w={52} d={0.4} slow={100} dim={0.32} m={{ x: -42, y: 14, w: 46 }} />
-        <Cloud kind="bank-night" x={4} y={-2} w={66} d={0.5} slow={90} flip dim={0.55} m={{ x: -6, y: 15, w: 46 }} />
-        <Plain y={14.6} m={{ y: 31 }} className={own.plain} />
+        <Cloud kind="bank-night" x={-56} y={3} w={52} d={0.4} slow={100} dim={0.32} m={{ x: -42, y: 14, w: 46 }} t={{ x: -48, y: 11, w: 56 }} />
+        <Cloud kind="bank-night" x={4} y={-2} w={66} d={0.5} slow={90} flip dim={0.55} m={{ x: -6, y: 15, w: 46 }} t={{ x: -2, y: 12, w: 56 }} />
+        <Plain y={14.6} m={{ y: 31 }} t={{ y: 27 }} className={own.plain} />
         {FIELD.map((f, i) => (
-          <At key={i} x={f.x} y={f.y} w={r2(9.6 * f.k)} h={r2(24 * f.k + 4)} d={r2(0.2 + f.k * 0.5)} m={{ ...f.m, w: r2(9.6 * f.k), h: r2(24 * f.k + 4) }}>
+          <At key={i} x={f.x} y={f.y} w={r2(9.6 * f.k)} h={r2(24 * f.k + 4)} d={r2(0.2 + f.k * 0.5)} m={{ ...f.m, w: r2(9.6 * f.k), h: r2(24 * f.k + 4) }} t={{ ...f.t, w: r2(12 * f.k), h: r2(30 * f.k + 4) }}>
             <div className={own.sway} style={{ animationDelay: `${-i * 1.7}s` }}>
               <Bud />
             </div>
           </At>
         ))}
-        <At x={13} y={-2.2} w={18} h={28} m={{ x: -0.6, y: 24.8, w: 12, h: 18.6 }}>
+        <At x={13} y={-2.2} w={18} h={28} m={{ x: -0.6, y: 24.8, w: 12, h: 18.6 }} t={{ x: 3.4, y: 18.6, w: 16, h: 25 }}>
           <svg viewBox="-90 0 180 280" className={css.fill}>
             <ellipse cx="60" cy="268" rx="130" ry="11" fill="#140d30" opacity="0.5" />
             <path d="M0 -40C-14 90 22 190 2 268" stroke="url(#dd-stem)" strokeWidth="12" strokeLinecap="round" fill="none" />
@@ -47,23 +48,23 @@ function View({ m, last }) {
           </svg>
         </At>
         {/* somebody has come to look at it */}
-        <At x={5} y={16.4} w={3.4} h={6.8} m={{ x: -13.4, y: 32.6, w: 3.6, h: 7.2 }} className={own.guest}>
+        <At x={5} y={16.4} w={3.4} h={6.8} m={{ x: -13.4, y: 32.6, w: 3.6, h: 7.2 }} t={{ x: -15, y: 33, w: 4.4, h: 8.8 }} className={own.guest}>
           <Walker />
         </At>
       </div>
-      {!last && <Hole x={17.4} y={-13} w={9.2} h={9.2} m={{ x: 2.2, y: 17.8, w: 6.3, h: 6.3 }} />}
+      {!last && <Hole x={17.4} y={-13} w={9.2} h={9.2} m={{ x: 2.2, y: 17.8, w: 6.3, h: 6.3 }} t={BLOOM} />}
       {last && (
-        <At x={17.4} y={-13} w={9.2} h={9.2} m={{ x: 2.2, y: 17.8, w: 6.3, h: 6.3 }} data-bloom="" aria-hidden="true" className={own.bloom}>
+        <At x={17.4} y={-13} w={9.2} h={9.2} m={{ x: 2.2, y: 17.8, w: 6.3, h: 6.3 }} t={BLOOM} data-bloom="" aria-hidden="true" className={own.bloom}>
           <Head peek="night" shut />
         </At>
       )}
 
       <div data-words="" className={css.words}>
-        <At x={-46} y={-22} w={42} m={{ x: -20.4, y: -38.6, w: 41 }} className={`${css.block} ${css.wide} ${own.text}`}>
+        <At x={-46} y={-22} w={42} m={{ x: -20.4, y: -38.6, w: 41 }} t={{ x: -27, y: -38.6, w: 54 }} className={`${css.block} ${css.wide} ${own.text}`}>
           <h2 id="outside-title" tabIndex={-1}>
             Away from work
           </h2>
-          <Prose className={own.said} text={said ? text : interests.length ? [interests.join(', ') + '.'] : []} box={{ w: 40, h: side ? 11 : 22, max: said ? 1.7 : 2.2, min: 1.35 }} phone={{ w: 41.4, h: side ? 15 : 28, max: 2.2, min: 1.8 }} />
+          <Prose className={own.said} text={said ? text : interests.length ? [interests.join(', ') + '.'] : []} box={{ w: 40, h: side ? 11 : 22, max: said ? 1.7 : 2.2, min: 1.35 }} phone={{ w: 41.4, h: side ? 15 : 28, max: 2.2, min: 1.8 }} tablet={{ w: 54, h: side ? 12 : 22, max: 2, min: 1.35 }} />
           {said && interests.length > 0 && (
             <ul className={own.list} aria-label="Interests">
               {interests.slice(0, 6).map((t, i) => (
@@ -76,7 +77,7 @@ function View({ m, last }) {
           {side && (
             <>
               <h3 dir="auto">{side.name}</h3>
-              <Prose text={side.description ? [side.description] : []} box={{ w: 40, h: 7, max: 1.45, min: 1.3 }} phone={{ w: 41.4, h: 11, max: 2, min: 1.8 }} />
+              <Prose text={side.description ? [side.description] : []} box={{ w: 40, h: 7, max: 1.45, min: 1.3 }} phone={{ w: 41.4, h: 11, max: 2, min: 1.8 }} tablet={{ w: 54, h: 8, max: 1.7, min: 1.35 }} />
               {side.url && (
                 <a className={own.link} href={side.url}>
                   Go and see it
@@ -146,4 +147,4 @@ function setup(el, { frame }) {
   return { tick, resize }
 }
 
-export const flower = () => ({ id: 'outside', peek: 'dusk', View, Frame: ({ peek }) => <Head peek={peek} />, setup, focus: 22, tallFocus: 4, tallDrop: 24, dwell: 0.8, land: 0.5, tone: 'cream', shape: 'circle' })
+export const flower = () => ({ id: 'outside', peek: 'dusk', View, Frame: ({ peek }) => <Head peek={peek} />, setup, focus: 22, tallFocus: 4, tallDrop: 24, midFocus: 9, midDrop: 17, dwell: 0.8, land: 0.5, tone: 'cream', shape: 'circle' })

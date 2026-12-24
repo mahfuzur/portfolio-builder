@@ -145,3 +145,22 @@
     font-size: calc(var(--u) * 2.2);
   }
 }
+
+@media (max-aspect-ratio: 4/5) and (min-aspect-ratio: 5/8) and (min-width: 600px) {
+  .text h3 {
+    font-size: calc(var(--u) * var(--sb) * 1.5);
+  }
+  .text p {
+    font-size: max(15px, calc(var(--u) * var(--sb)));
+  }
+  .text .when,
+  .text .at {
+    font-size: calc(var(--u) * var(--sb) * 1.15);
+  }
+  .walker {
+    left: calc(var(--u) * -2);
+    top: calc(var(--u) * -8);
+    width: calc(var(--u) * 4);
+    height: calc(var(--u) * 8);
+  }
+}
