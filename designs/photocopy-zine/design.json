@@ -1,0 +1,19 @@
+{
+  "slug": "photocopy-zine",
+  "name": "Photocopy Zine",
+  "brief": "briefs/016-photocopy-zine.md",
+  "summary": "A cut-and-paste fanzine run through a photocopier: torn edges, tape, halftone dots, ransom lettering.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "skills", "education", "extras", "contact"],
+    "shuffle": 1,
+    "underneath": {},
+    "colors": {
+      "paper": "#ecebe6",
+      "toner": "#151515",
+      "halo": "#8a8a86",
+      "flyer": "#ff3d8b",
+      "tape": "#e6d7a8"
+    }
+  }
+}
