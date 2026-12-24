@@ -15,7 +15,7 @@ export function heroStrokes(P, { W, H, lines, field, card, mirror }) {
   const lh = names.length > 1 ? last.y - first.y : last.h * 0.86
   const L = f.x - f.w * 0.08
   const R = f.x + f.w * 1.05
-  const wide = f.w > 760 && f.w > f.h
+  const wide = f.w > 760 && f.w > f.h && !(card?.w > f.w * 0.9)
   // on a tall screen the text sits across the bottom, so the picture stops above it
   const bottom = wide || !card ? f.y + f.h : card.y
   const nameEnd = Math.max(last.y + last.h * 0.8 + lh * 0.24, f.y + (bottom - f.y) * 0.46)

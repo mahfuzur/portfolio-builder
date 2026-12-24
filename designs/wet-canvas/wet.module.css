@@ -965,6 +965,34 @@
   }
 }
 
+/* the tape runs right across, with the words on one side and the brushes on the other */
+@media (min-width: 761px) and (max-width: 999px) and (orientation: portrait) {
+  .corner,
+  .root[dir='rtl'] .corner {
+    width: 100%;
+    padding: 34px calc(var(--edge) + 4px) 22px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 40px;
+    align-items: start;
+  }
+  .corner > :not(.kit) {
+    grid-column: 1;
+  }
+  .corner::before {
+    inset-inline: -14px;
+    clip-path: none;
+  }
+  .corner::after {
+    display: none;
+  }
+  .kit {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+  }
+}
+
 @media (max-width: 760px) {
   .root .hero {
     max-height: 860px;
