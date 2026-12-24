@@ -1,0 +1,18 @@
+{
+  "slug": "morning-broadsheet",
+  "name": "Morning Broadsheet",
+  "brief": "briefs/010-morning-broadsheet.md",
+  "summary": "A 1950s daily on warm ivory newsprint: masthead with the person's name, issue line, column rules, a lead story and clippings that open into full articles.",
+  "license": "MIT",
+  "settings": {
+    "stamp": "Morning Edition",
+    "sections": ["about", "work", "projects", "skills", "education", "outlook", "leisure", "sideProject"],
+    "colors": {
+      "paper": "#f3ead6",
+      "ink": "#1c1a17",
+      "faded": "#5b554b",
+      "showThrough": "#e4d8bf",
+      "stamp": "#a3231c"
+    }
+  }
+}
