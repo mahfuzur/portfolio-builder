@@ -9,7 +9,7 @@ const STORY = 90 // words
 const JOBS = 8
 
 const lower = (t) => (/^\p{Lu}[^\p{Lu}]*$/u.test(t) ? t[0].toLowerCase() + t.slice(1) : t)
-const stop = (t) => (/[.!?…。！？؟]["”’)]?$/.test(t) ? t : `${t}.`)
+const stop = (t) => (/[.!?…。！？؟।]["”’)]?$/.test(t) ? t : `${t}.`)
 export const listOf = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`)
 const sentences = (t) => (String(t).match(/[^.!?。！？।]+(?:[.!?。！？।]+(?!\s|$)[^.!?。！？।]+)*[.!?。！？।]*["”’)]*/gu) || []).map((x) => x.trim()).filter(Boolean)
 const count = (t) => t.split(/\s+/).filter(Boolean).length

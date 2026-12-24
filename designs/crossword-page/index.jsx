@@ -1,7 +1,7 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { fontVars } from './fonts'
 import Grid from './Grid'
-import { BLANK, COMPOSED, graphemes, isRtl, same, squares, STACKED } from './letters'
+import { BLANK, COMPOSED, graphemes, isRtl, isTall, same, squares, STACKED } from './letters'
 import { makePuzzle } from './puzzle'
 import Story, { calm } from './Story'
 import s from './crossword.module.css'
@@ -513,7 +513,7 @@ export default function CrosswordPage({ resume, settings }) {
       {puzzle.behind.length > 0 && <Behind text={puzzle.behind} />}
 
       <header className={s.header}>
-        <div className={s.byline} data-long={nameSize > 26 || undefined}>
+        <div className={s.byline} data-long={nameSize > 26 || undefined} data-tall={isTall(basics.name) || undefined}>
           <span>Crossword, set by</span>
           <h1 dir="auto">{basics.name}</h1>
         </div>

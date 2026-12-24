@@ -28,6 +28,9 @@ export const COMPOSED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p
 // Letters built from several keys (a consonant and its vowel sign): the square stays open until the next letter starts.
 export const STACKED = /\p{M}|[\p{Script=Devanagari}\p{Script=Bengali}\p{Script=Tamil}\p{Script=Thai}\p{Script=Telugu}\p{Script=Gujarati}]/u
 
+// Scripts with marks above the letters need more room between lines.
+export const isTall = (text) => /[\p{Script=Arabic}\p{Script=Devanagari}\p{Script=Bengali}\p{Script=Tamil}\p{Script=Telugu}\p{Script=Gujarati}\p{Script=Thai}]/u.test(text)
+
 const RTL = /[\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Syriac}\p{Script=Thaana}]/gu
 export const isRtl = (text) => {
   const letters = text.match(/\p{L}/gu) || []
