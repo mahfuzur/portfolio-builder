@@ -6,10 +6,24 @@
   "license": "MIT",
   "settings": {
     "theme": "dark",
-    "sections": ["about", "story", "work", "stack", "resume", "contact"],
+    "sections": [
+      "about",
+      "story",
+      "work",
+      "stack",
+      "how",
+      "resume",
+      "contact"
+    ],
     "colors": {
-      "dark": { "accent": "#8fd694", "highlight": "#e8c37a" },
-      "paper": { "accent": "#14532d", "highlight": "#8a4b00" }
+      "dark": {
+        "accent": "#8fd694",
+        "highlight": "#e8c37a"
+      },
+      "paper": {
+        "accent": "#14532d",
+        "highlight": "#8a4b00"
+      }
     }
   }
 }

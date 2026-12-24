@@ -37,6 +37,9 @@ The file follows [JSON Resume](https://jsonresume.org/schema), so a résumé exp
 | `skills[]` | `name`, `keywords[]` |
 | `education[]` | `institution`, `studyType`, `area`, `startDate`, `endDate` |
 | `interests[]` | `name` |
+| `extras` | `why`, `how`, `outside`, `next`, `sideProject` (`name`, `description`, `url`) |
+
+`extras` is this project's own addition, for what a résumé has no place for: why you do this work, how you work, life outside it, what you want next, and one side project. All of it is optional, and a design shows a scene for one only when you fill it in.
 
 Dates are written `2024`, `2024-06` or `2024-06-30`. Leave out `endDate` for a job you still have. Links must start with `http://` or `https://`.
 
@@ -52,7 +55,8 @@ Each design has a `design.json` in its folder with the settings it supports, and
 briefs/                the 200 design briefs, their registry and a checker
 content/resume.json    the one file you edit (ships with an invented person)
 designs/<slug>/        one folder per built design: index.jsx, styles, design.json, preview, README
-designs/index.js       the list of built designs
+designs/index.js       the list of built designs, written from the folders (not in git)
+scripts/               the résumé check, the design list, and the picture tool
 lib/                   reading and checking the résumé and the briefs, small text helpers
 src/gallery/           the gallery's own components and styles
 src/pages/             page files; each ends in .gallery.js, .site.js or .page.js (see below)
@@ -68,20 +72,9 @@ One source tree makes two different sites:
 
 ## Build a design
 
-1. Pick a brief in `briefs/` that has no folder in `designs/` yet.
-2. Create `designs/<slug>/` with:
-   - `index.jsx`, which exports one React component taking `resume` and `settings`;
-   - `design.json`, holding the design's name, its brief and its default `settings`;
-   - its own styles as a CSS module, and a short README.
-3. Add one line to `designs/index.js`.
+A design is one folder, `designs/<slug>/`, built from one brief in `briefs/`. There is nothing to register: the list of designs is made from the folders.
 
-Rules every design follows:
-
-- **It works for anyone.** Build it with `RESUME=tests/fixtures/minimal.json` as well. A part of the résumé that is empty must disappear cleanly, never show a blank heading.
-- **It keeps to its folder.** No rules for `html` or `body`, and nothing added to `src/styles/globals.css`, which is only a reset.
-- **It invents nothing about the person.** Every name, date and link on the page comes from the résumé.
-- **Sample data is invented.** No real person's details anywhere in this repository.
-- **Fonts and assets are openly licensed**, and drawn or loaded by the design itself.
+[CONTRIBUTING.md](CONTRIBUTING.md) is the full contract: what the folder holds, what the résumé looks like, the rules every design follows, and how to take its pictures.
 
 ## Checks
 
@@ -90,6 +83,7 @@ npm run check:resume    # is content/resume.json valid?
 npm run check:briefs    # do all 200 briefs still follow the template?
 npm run build           # does the gallery build to static files?
 npm run build:site      # does a person's own site build?
+npm run shot <slug>     # take a built design's pictures
 ```
 
 ## Licence

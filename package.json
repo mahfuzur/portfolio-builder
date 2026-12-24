@@ -5,10 +5,12 @@
   "description": "Open-source catalogue of portfolio website designs. Pick one, fill it with your résumé, host it for free.",
   "license": "MIT",
   "scripts": {
-    "dev": "next dev",
-    "build": "node scripts/check-resume.mjs && next build",
-    "dev:site": "SITE=1 next dev",
-    "build:site": "node scripts/check-resume.mjs && SITE=1 next build",
+    "dev": "node scripts/list-designs.mjs && next dev",
+    "build": "node scripts/list-designs.mjs && node scripts/check-resume.mjs && next build",
+    "dev:site": "node scripts/list-designs.mjs && SITE=1 next dev",
+    "build:site": "node scripts/list-designs.mjs && node scripts/check-resume.mjs && SITE=1 next build",
+    "designs": "node scripts/list-designs.mjs",
+    "shot": "node scripts/shot.mjs",
     "preview": "npx serve out",
     "check:resume": "node scripts/check-resume.mjs",
     "check:briefs": "node briefs/_tools/check.mjs"
@@ -17,8 +19,16 @@
     "node": ">=20.9.0"
   },
   "dependencies": {
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "motion": "^15.0.3",
     "next": "^16.5.3",
+    "ogl": "^1.0.11",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0"
   }
 }

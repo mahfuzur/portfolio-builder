@@ -6,10 +6,11 @@ A terminal window. The visitor types a command, or taps one, and each command pr
 
 | Command | Comes from | Hidden when |
 | :--- | :--- | :--- |
-| `about` | `basics.summary`, `interests` | both are empty |
+| `about` | `basics.summary`, `extras.why`, `extras.outside` (or `interests`), `extras.sideProject` | all are empty |
 | `story` | `work` and `education`, oldest first | both are empty |
 | `work`, `open <name>` | `projects` | there are no projects |
 | `stack` | `skills` | there are no skills |
+| `how` | `extras.how`, `extras.next` | both are empty |
 | `resume` | `work` and `education`, newest first | both are empty |
 | `contact` | `basics.email`, `basics.url`, `basics.profiles` | all are empty |
 
@@ -22,7 +23,7 @@ Edit `design.json` in this folder.
 | Setting | Values | What it does |
 | :--- | :--- | :--- |
 | `theme` | `"dark"` or `"paper"` | The theme the page opens in. The visitor can still switch with `theme`. |
-| `sections` | any of `about`, `story`, `work`, `stack`, `resume`, `contact` | Which commands exist, and their order in `help` and in the row of buttons. Remove one to hide it. |
+| `sections` | any of `about`, `story`, `work`, `stack`, `how`, `resume`, `contact` | Which commands exist, and their order in `help` and in the row of buttons. Remove one to hide it. |
 | `colors.dark.accent`, `colors.paper.accent` | a hex colour | Prompt mark, links and focus ring in that theme. |
 | `colors.dark.highlight`, `colors.paper.highlight` | a hex colour | The line under the name and the command names in lists. |
 
