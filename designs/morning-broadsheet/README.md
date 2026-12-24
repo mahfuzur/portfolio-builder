@@ -44,6 +44,9 @@ UnifrakturCook, Playfair Display, Old Standard TT and Sofia Sans Extra Condensed
 - The blackletter face has no letters beyond Western European ones. A short Latin name that needs others is set in condensed capitals.
 - On a phone the banner may take four lines. At three it would be no larger than the headlines under it.
 - Between 600 and 760 pixels the sheet has two columns. The brief gives four for a tablet and one for a phone.
+- On a tablet held upright (760 to 959 pixels) a column is only some 175 pixels wide. Text in a single column is set ragged there, and a story two columns wide runs across both as one justified block, open or closed.
+- On touch screens every link and headline is at least 44 pixels tall, and the page is made up with those heights, so the columns still come out even.
+- On a four-column sheet the lead takes three columns beside the index. With nothing else to print it takes all four.
 
 ## Not done yet
 

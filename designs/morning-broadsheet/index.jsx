@@ -13,20 +13,27 @@ const useBrowserLayout = typeof window === 'undefined' ? useEffect : useLayoutEf
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // Six columns on a desk, four on a tablet, two in between, one on a phone.
-function useColumns() {
+// Touch screens get taller links, so the page has to be made up with those in mind.
+function useSheet() {
   const [cols, setCols] = useState(6)
+  const [touch, setTouch] = useState(false)
   useBrowserLayout(() => {
     const at = [
       [6, window.matchMedia('(min-width: 1100px)')],
       [4, window.matchMedia('(min-width: 760px)')],
       [2, window.matchMedia('(min-width: 600px)')],
     ]
-    const read = () => setCols(at.find(([, q]) => q.matches)?.[0] || 1)
+    const coarse = window.matchMedia('(pointer: coarse)')
+    const read = () => {
+      setCols(at.find(([, q]) => q.matches)?.[0] || 1)
+      setTouch(coarse.matches)
+    }
     read()
-    at.forEach(([, q]) => q.addEventListener('change', read))
-    return () => at.forEach(([, q]) => q.removeEventListener('change', read))
+    const all = [coarse, ...at.map(([, q]) => q)]
+    all.forEach((q) => q.addEventListener('change', read))
+    return () => all.forEach((q) => q.removeEventListener('change', read))
   }, [])
-  return cols
+  return [cols, touch]
 }
 
 function Headline({ item, open, onToggle, className, style, can = true }) {
@@ -87,7 +94,7 @@ function Article({ a, cols, span, page, open, onToggle, register }) {
   // a line or two is not worth dividing between columns
   const short = !(open && more) && shown.reduce((n, b) => n + b.text.length, 0) < 90
   return (
-    <article id={a.id} ref={(el) => register(a.id, el)} className={`${s.item} ${boxed ? s.feature : ''} ${open && more ? s.open : ''}`} style={{ '--span': span }}>
+    <article id={a.id} ref={(el) => register(a.id, el)} className={`${s.item} ${boxed ? s.feature : ''} ${open && more ? s.open : ''}`} style={{ '--span': span }} data-span={span}>
       <div className={boxed ? s.box : undefined}>
         {boxed && <Band name={a.headline} index={a.age} />}
         <Headline item={a} open={open} onToggle={onToggle} className={s.headline} style={{ '--f': size }} can={more} />
@@ -233,7 +240,7 @@ function Inside({ item, at, cols, onJump }) {
 function Standing({ item, cols, span }) {
   if (item.kind === 'side')
     return (
-      <section className={`${s.item} ${s.standing}`} aria-labelledby={item.id}>
+      <section className={`${s.item} ${s.standing}`} data-span={span} aria-labelledby={item.id}>
         <h2 id={item.id} className={s.kicker}>
           {item.title}
         </h2>
@@ -251,7 +258,7 @@ function Standing({ item, cols, span }) {
       </section>
     )
   return (
-    <section className={`${s.item} ${s.standing}`} aria-labelledby={item.id}>
+    <section className={`${s.item} ${s.standing}`} data-span={span} aria-labelledby={item.id}>
       <h2 id={item.id} className={s.kicker}>
         {item.title}
       </h2>
@@ -289,8 +296,8 @@ function Ear({ c }) {
 
 export default function MorningBroadsheet({ resume, settings }) {
   const ed = useMemo(() => makeEdition(resume, settings), [resume, settings])
-  const cols = useColumns()
-  const sheet = useMemo(() => makeUp(ed, cols), [ed, cols])
+  const [cols, touch] = useSheet()
+  const sheet = useMemo(() => makeUp(ed, cols, touch), [ed, cols, touch])
   const [open, setOpen] = useState(() => new Set())
   const [today, setToday] = useState(null)
   const root = useRef(null)

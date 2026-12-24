@@ -70,6 +70,10 @@ export function headlineSize(a, cols, span, page) {
 
 export const roomFor = (span) => [0, 170, 300, 380][Math.min(span, 3)]
 
+// On a touch screen links and "Continued" lines are at least 44 pixels tall, which a long index turns into
+// half a column. makeUp sets this for the sheet in hand before anything is measured.
+let touch = false
+
 const textLines = (chars, width, size = 15) => Math.ceil((chars * size * (width < 260 ? 0.47 : 0.435)) / width)
 function measure(item, cols, span, page) {
   if (item.kind === 'pair') return Math.max(...item.pair.map((it) => height(it, cols, 1, page)))
@@ -81,21 +85,22 @@ function measure(item, cols, span, page) {
     const h = headlineSize(item, cols, span, page)
     const { shown } = breakOff(item.blocks, roomFor(span))
     const text = shown.reduce((n, b, i) => n + textLines(b.text.length + (i ? 6 : item.dateline.length * 1.2), w - box), 0)
-    return h.size * h.lines * 1.06 + caps(item.deck, w - box) + Math.max(text, item.dateline ? 1 : 0) * 20 + (box ? 128 : 74)
+    const more = touch && (shown.length < item.blocks.length || item.record.length > 0) ? 18 : 0
+    return more + h.size * h.lines * 1.06 + caps(item.deck, w - box) + Math.max(text, item.dateline ? 1 : 0) * 20 + (box ? 128 : 74)
   }
   if (item.kind === 'inside') {
-    const list = item.articles.length > 1 ? item.articles.reduce((n, a) => n + 5 + textLines(a.label.length + 3, col - 24) * 18, 34) : 0
+    const list = item.articles.length > 1 ? item.articles.reduce((n, a) => n + Math.max(touch ? 44 : 0, 5 + textLines(a.label.length + 3, col - 24) * 18), 34) : 0
     return 62 + list + item.skills.reduce((n, k) => n + 34 + textLines(k.keywords.join(', ').length, col - 22, 15) * 19, 0)
   }
   if (item.kind === 'notices') return 60 + item.entries.reduce((n, e) => n + 12 + textLines(e.name.length * 1.1 + e.text.length, w) * 20, 0)
-  if (item.kind === 'side') return 80 + fit(item.headline, headWidth(cols, span), steps(22, 16)).lines * 23 + textLines(item.text.length, w) * 20 + (item.url ? 30 : 0)
+  if (item.kind === 'side') return 80 + fit(item.headline, headWidth(cols, span), steps(22, 16)).lines * 23 + textLines(item.text.length, w) * 20 + (item.url ? (touch ? 50 : 30) : 0)
   return (item.kind === 'outlook' ? 124 : 60) + item.paras.reduce((n, p) => n + textLines(p.length, w) * 20, 0)
 }
 
 const known = new WeakMap()
 function height(item, cols, span, page) {
   if (!known.has(item)) known.set(item, {})
-  const k = `${cols}/${span}/${page}`
+  const k = `${cols}/${span}/${page}/${touch}`
   return (known.get(item)[k] ??= measure(item, cols, span, page))
 }
 
@@ -179,7 +184,8 @@ const FULL = {
   2: [[1, 1]],
 }
 
-export function makeUp(ed, cols) {
+export function makeUp(ed, cols, onTouch = false) {
+  touch = onTouch
   const { lead, inside } = ed
   // a page two with only a couple of stories gets the standing items to keep it company
   const moved = cols > 2 && ed.two.length > 0 && ed.two.length < 4
@@ -190,12 +196,14 @@ export function makeUp(ed, cols) {
   if (cols === 1) front = [{ span: 1, top: [lead], subs: [{ span: 1, items: [inside, ...items].filter(Boolean) }] }]
   else {
     const boxed = inside ? { top: [inside], topHeight: height(inside, cols, 1, 1) } : {}
-    // with one job or none the lead widens to four columns
-    const span = cols === 6 ? (ed.counts.posts <= 1 ? 4 : 3) : cols === 4 ? 3 : 2
+    // with one job or none the lead widens to four columns; on a four-column sheet only when it stands alone
+    const alone = !inside && !items.length
+    const span = cols === 6 ? (ed.counts.posts <= 1 ? 4 : 3) : cols === 4 ? (alone ? 4 : 3) : 2
     const led = { span, top: [lead], topHeight: leadHeight(ed, cols, span) }
     const under = { 4: [[2, 2], [2, 1, 1], [1, 1, 2], [1, 2, 1], [1, 1, 1, 1], [4], []], 3: [[2, 1], [1, 2], [1, 1, 1], [3], []], 2: [[1, 1], []] }[span]
     let plans
     if (cols === 2) plans = [[{ ...led, sub: [1, 1] }]]
+    else if (cols === 4 && alone) plans = [[{ ...led, sub: [] }]]
     else if (cols === 4) plans = under.map((sub) => [{ ...led, sub }, { span: 1, ...boxed, sub: [1] }])
     else if (span === 4) plans = under.flatMap((sub) => [[{ ...led, sub }, { span: 1, sub: [1] }, { span: 1, ...boxed, sub: [1] }]])
     else {

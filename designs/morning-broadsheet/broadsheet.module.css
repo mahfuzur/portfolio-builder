@@ -924,6 +924,31 @@
     grid-column: 1 / -1;
   }
 }
+/* a tablet held upright: four columns of some 175 pixels, about 25 letters to the line */
+@media (min-width: 760px) and (max-width: 959.98px) {
+  /* too narrow to justify without rivers, so a single column is set ragged... */
+  .root[data-latin] :is(.body, .leadRest, .leadText) p:not(.opening, .byline, .deck, .notice) {
+    text-align: start;
+  }
+  /* ...and a story two columns wide runs across both, where justified lines close up again */
+  .item[data-span='2'] .body {
+    column-count: 1;
+  }
+  .root[data-latin] .item[data-span='2'] .body p:not(.opening, .byline, .deck, .notice) {
+    text-align: justify;
+  }
+  .ear {
+    padding-inline: 4px;
+  }
+  /* long names fill the line to its end: drop the stamp clear of the letters */
+  .plate:has(h1[data-face='condensed']) {
+    padding-bottom: 16px;
+  }
+  /* a lead that has the page to itself */
+  .leadThin .picture > div {
+    min-height: clamp(400px, 100vh - 610px, 620px);
+  }
+}
 @media (max-width: 759.98px) {
   .sheet > * {
     --k: 1px;
@@ -1112,13 +1137,27 @@
 @media (pointer: coarse) and (min-width: 600px) {
   .more,
   .index a,
-  .imprint a {
+  .imprint a,
+  .record a,
+  .see a,
+  .headline button,
+  .banner button {
     min-height: 44px;
     align-items: center;
   }
-  .imprint a {
+  .imprint a,
+  .record a,
+  .see a {
     display: inline-flex;
     gap: 4px;
+    min-width: 44px;
+  }
+  .record > div:has(a) {
+    align-items: center;
+  }
+  /* inside running text the target grows without moving the lines */
+  .notice a {
+    padding-block: 14px;
   }
 }
 
