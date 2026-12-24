@@ -5,3 +5,5 @@ out/
 npm-debug.log*
 .env*
 briefs/_tools/report.json
+designs/index.js
+designs/*/.look/

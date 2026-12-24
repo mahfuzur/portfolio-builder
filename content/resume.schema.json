@@ -1,46 +1,92 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Portfolio Builder résumé",
-  "description": "A subset of JSON Resume (jsonresume.org). Only basics.name is required. Other JSON Resume fields are allowed and ignored.",
+  "description": "A subset of JSON Resume (jsonresume.org) plus an optional `extras` part. Only basics.name is required. Other JSON Resume fields are allowed and ignored.",
   "type": "object",
-  "required": ["basics"],
+  "required": [
+    "basics"
+  ],
   "definitions": {
     "date": {
       "type": "string",
       "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$",
       "description": "YYYY, YYYY-MM or YYYY-MM-DD"
     },
-    "url": { "type": "string", "pattern": "^https?://", "description": "A full link starting with http:// or https://" },
-    "strings": { "type": "array", "items": { "type": "string" } }
+    "url": {
+      "type": "string",
+      "pattern": "^https?://",
+      "description": "A full link starting with http:// or https://"
+    },
+    "strings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
   },
   "properties": {
     "basics": {
       "type": "object",
-      "required": ["name"],
+      "required": [
+        "name"
+      ],
       "properties": {
-        "name": { "type": "string", "minLength": 1, "description": "Your name as you want it shown" },
-        "label": { "type": "string", "description": "What you do, in a few words" },
-        "summary": { "type": "string", "description": "A short introduction. Leave a blank line between paragraphs." },
-        "email": { "type": "string" },
-        "url": { "$ref": "#/definitions/url" },
-        "image": { "type": "string", "description": "Optional photo. No design requires one." },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Your name as you want it shown"
+        },
+        "label": {
+          "type": "string",
+          "description": "What you do, in a few words"
+        },
+        "summary": {
+          "type": "string",
+          "description": "A short introduction. Leave a blank line between paragraphs."
+        },
+        "email": {
+          "type": "string"
+        },
+        "url": {
+          "$ref": "#/definitions/url"
+        },
+        "image": {
+          "type": "string",
+          "description": "Optional photo. No design requires one."
+        },
         "location": {
           "type": "object",
           "properties": {
-            "city": { "type": "string" },
-            "region": { "type": "string" },
-            "countryCode": { "type": "string" }
+            "city": {
+              "type": "string"
+            },
+            "region": {
+              "type": "string"
+            },
+            "countryCode": {
+              "type": "string"
+            }
           }
         },
         "profiles": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["network", "url"],
+            "required": [
+              "network",
+              "url"
+            ],
             "properties": {
-              "network": { "type": "string", "description": "For example LinkedIn or GitHub" },
-              "username": { "type": "string" },
-              "url": { "$ref": "#/definitions/url" }
+              "network": {
+                "type": "string",
+                "description": "For example LinkedIn or GitHub"
+              },
+              "username": {
+                "type": "string"
+              },
+              "url": {
+                "$ref": "#/definitions/url"
+              }
             }
           }
         }
@@ -51,15 +97,33 @@
       "description": "Jobs, newest first",
       "items": {
         "type": "object",
-        "required": ["name"],
+        "required": [
+          "name"
+        ],
         "properties": {
-          "name": { "type": "string", "description": "The employer" },
-          "position": { "type": "string" },
-          "url": { "$ref": "#/definitions/url" },
-          "startDate": { "$ref": "#/definitions/date" },
-          "endDate": { "$ref": "#/definitions/date", "description": "Leave out if you still work there" },
-          "summary": { "type": "string" },
-          "highlights": { "$ref": "#/definitions/strings" }
+          "name": {
+            "type": "string",
+            "description": "The employer"
+          },
+          "position": {
+            "type": "string"
+          },
+          "url": {
+            "$ref": "#/definitions/url"
+          },
+          "startDate": {
+            "$ref": "#/definitions/date"
+          },
+          "endDate": {
+            "$ref": "#/definitions/date",
+            "description": "Leave out if you still work there"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "highlights": {
+            "$ref": "#/definitions/strings"
+          }
         }
       }
     },
@@ -67,15 +131,31 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["name"],
+        "required": [
+          "name"
+        ],
         "properties": {
-          "name": { "type": "string" },
-          "description": { "type": "string" },
-          "highlights": { "$ref": "#/definitions/strings" },
-          "keywords": { "$ref": "#/definitions/strings" },
-          "url": { "$ref": "#/definitions/url" },
-          "startDate": { "$ref": "#/definitions/date" },
-          "endDate": { "$ref": "#/definitions/date" }
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "highlights": {
+            "$ref": "#/definitions/strings"
+          },
+          "keywords": {
+            "$ref": "#/definitions/strings"
+          },
+          "url": {
+            "$ref": "#/definitions/url"
+          },
+          "startDate": {
+            "$ref": "#/definitions/date"
+          },
+          "endDate": {
+            "$ref": "#/definitions/date"
+          }
         }
       }
     },
@@ -83,10 +163,17 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["name"],
+        "required": [
+          "name"
+        ],
         "properties": {
-          "name": { "type": "string", "description": "A group, for example Design" },
-          "keywords": { "$ref": "#/definitions/strings" }
+          "name": {
+            "type": "string",
+            "description": "A group, for example Design"
+          },
+          "keywords": {
+            "$ref": "#/definitions/strings"
+          }
         }
       }
     },
@@ -94,14 +181,30 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["institution"],
+        "required": [
+          "institution"
+        ],
         "properties": {
-          "institution": { "type": "string" },
-          "studyType": { "type": "string", "description": "For example BSc" },
-          "area": { "type": "string", "description": "What you studied" },
-          "url": { "$ref": "#/definitions/url" },
-          "startDate": { "$ref": "#/definitions/date" },
-          "endDate": { "$ref": "#/definitions/date" }
+          "institution": {
+            "type": "string"
+          },
+          "studyType": {
+            "type": "string",
+            "description": "For example BSc"
+          },
+          "area": {
+            "type": "string",
+            "description": "What you studied"
+          },
+          "url": {
+            "$ref": "#/definitions/url"
+          },
+          "startDate": {
+            "$ref": "#/definitions/date"
+          },
+          "endDate": {
+            "$ref": "#/definitions/date"
+          }
         }
       }
     },
@@ -109,10 +212,55 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["name"],
+        "required": [
+          "name"
+        ],
         "properties": {
-          "name": { "type": "string" },
-          "keywords": { "$ref": "#/definitions/strings" }
+          "name": {
+            "type": "string"
+          },
+          "keywords": {
+            "$ref": "#/definitions/strings"
+          }
+        }
+      }
+    },
+    "extras": {
+      "type": "object",
+      "description": "Optional things a résumé has no place for. A design shows a scene for one only when it is filled in.",
+      "properties": {
+        "why": {
+          "type": "string",
+          "description": "Why you do this work, in a sentence or two"
+        },
+        "how": {
+          "type": "string",
+          "description": "How you work"
+        },
+        "outside": {
+          "type": "string",
+          "description": "Life outside work"
+        },
+        "next": {
+          "type": "string",
+          "description": "What you want next"
+        },
+        "sideProject": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "url": {
+              "$ref": "#/definitions/url"
+            }
+          }
         }
       }
     }

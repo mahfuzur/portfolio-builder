@@ -1,0 +1,45 @@
+#!/usr/bin/env node
+// Writes designs/index.js, the list of built designs, from the folders in designs/.
+// It runs before every dev and build command, so adding a design is adding a folder: nothing to register.
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const dir = path.join(root, 'designs')
+const order = fs.readFileSync(path.join(root, 'briefs/_registry.tsv'), 'utf8').trim().split('\n').slice(1).map((l) => l.split('\t')[0])
+
+const slugs = fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)
+const problems = []
+for (const slug of slugs) {
+  const at = path.join(dir, slug)
+  if (!order.includes(slug)) problems.push(`designs/${slug}: no brief with that slug in briefs/_registry.tsv`)
+  if (!fs.existsSync(path.join(at, 'index.jsx'))) problems.push(`designs/${slug}: index.jsx is missing`)
+  if (!fs.existsSync(path.join(at, 'design.json'))) problems.push(`designs/${slug}: design.json is missing`)
+  else {
+    const info = JSON.parse(fs.readFileSync(path.join(at, 'design.json'), 'utf8'))
+    if (info.slug !== slug) problems.push(`designs/${slug}/design.json: "slug" must be "${slug}"`)
+    if (!info.name || !info.settings) problems.push(`designs/${slug}/design.json: needs "name" and "settings"`)
+  }
+}
+if (problems.length) {
+  console.error(problems.join('\n'))
+  process.exit(1)
+}
+
+slugs.sort((a, b) => order.indexOf(a) - order.indexOf(b))
+const lines = ['// Written by scripts/list-designs.mjs from the folders in designs/. Do not edit: it is rewritten on every dev and build.', "import dynamic from 'next/dynamic'"]
+slugs.forEach((slug, i) => {
+  lines.push(`import info${i} from './${slug}/design.json'`)
+  if (fs.existsSync(path.join(dir, slug, 'preview.webp'))) lines.push(`import preview${i} from './${slug}/preview.webp'`)
+})
+lines.push('', 'export const DESIGNS = [')
+slugs.forEach((slug, i) => {
+  const preview = fs.existsSync(path.join(dir, slug, 'preview.webp')) ? `preview: preview${i}, ` : ''
+  lines.push(`  { ...info${i}, ${preview}Component: dynamic(() => import('./${slug}')) },`)
+})
+lines.push(']', '', 'export const findDesign = (slug) => DESIGNS.find((d) => d.slug === slug)', '')
+const out = path.join(dir, 'index.js')
+const text = lines.join('\n')
+if (!fs.existsSync(out) || fs.readFileSync(out, 'utf8') !== text) fs.writeFileSync(out, text)
+console.log(`designs: ${slugs.length} built (${slugs.join(', ')})`)

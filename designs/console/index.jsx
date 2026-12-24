@@ -11,6 +11,7 @@ const INFO = {
   story: 'How I got here',
   work: 'Things I worked on',
   stack: 'What I work with',
+  how: 'How I work',
   resume: 'The short history',
   contact: 'Where to find me',
 }
@@ -40,12 +41,13 @@ const HEX = /^#[0-9a-f]{3,8}$/i
 
 // Turns a résumé into what this design can say. A part with nothing in it gets no command.
 function model(resume, settings) {
-  const { basics, work, projects, skills, education, interests } = resume
+  const { basics, work, projects, skills, education, interests, extras } = resume
   const has = {
-    about: Boolean(basics.summary || interests.length),
+    about: Boolean(basics.summary || extras.why || extras.outside || interests.length),
     story: work.length + education.length > 0,
     work: projects.length > 0,
     stack: skills.length > 0,
+    how: Boolean(extras.how || extras.next),
     resume: work.length + education.length > 0,
     contact: Boolean(basics.email || basics.url || basics.profiles.length),
   }
@@ -101,8 +103,10 @@ function model(resume, settings) {
     history,
     contact,
     skills,
-    about: paragraphs(basics.summary),
-    interests: interests.map((i) => i.name),
+    about: [...paragraphs(basics.summary), ...paragraphs(extras.why)],
+    outside: extras.outside || interests.map((i) => i.name).join(', '),
+    side: extras.sideProject,
+    how: [...paragraphs(extras.how), ...paragraphs(extras.next)],
     where: place(basics.location),
   }
 }
@@ -265,10 +269,17 @@ export default function Console({ resume, settings }) {
           {m.about.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
-          {m.interests.length > 0 && (
+          {m.outside && (
             <p>
               <span className={s.dim}>away from work&nbsp;&nbsp;</span>
-              {m.interests.join(', ')}
+              {m.outside}
+            </p>
+          )}
+          {m.side.name && (
+            <p>
+              <span className={s.dim}>side project&nbsp;&nbsp;</span>
+              {m.side.url ? <a href={m.side.url}>{m.side.name}</a> : m.side.name}
+              {m.side.description && `: ${m.side.description}`}
             </p>
           )}
           <p className={s.dim}>
@@ -354,6 +365,7 @@ export default function Console({ resume, settings }) {
           ))}
         </dl>
       )
+    if (out === 'how') return m.how.map((p, i) => <p key={i}>{p}</p>)
     if (out === 'resume')
       return (
         <dl className={s.kv}>

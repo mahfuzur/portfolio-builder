@@ -143,5 +143,16 @@
       "name": "沙丘花园",
       "description": "Invented project number 10."
     }
-  ]
+  ],
+  "extras": {
+    "why": "A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. A very long reason. ",
+    "how": "Slowly.",
+    "outside": "Walking, mostly, across places with unpronounceablyandunreasonablylongcompoundnamesthatneverend.",
+    "next": "More walking.",
+    "sideProject": {
+      "name": "A side project with a name that goes on for much longer than anyone planned for",
+      "description": "Invented.",
+      "url": "https://example.com/side"
+    }
+  }
 }
