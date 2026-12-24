@@ -1,0 +1,128 @@
+.sky {
+  --top: #14234a;
+  background: linear-gradient(#14234a, #1c3a5c 45%, #22405f 72%, #3d4a75);
+}
+.text {
+  color: #fff3df;
+}
+.head {
+  color: #fff3df;
+}
+.head h2 {
+  font-size: calc(var(--u) * 3.5) !important;
+}
+.text h3 {
+  font: 500 calc(var(--u) * 2) / 1.1 var(--display-stack);
+  margin: 0;
+  text-wrap: balance;
+}
+.text p {
+  margin: 0.5em 0 0 !important;
+  font-size: max(14px, calc(var(--u) * 1.2));
+  line-height: 1.42;
+}
+.text .meta {
+  margin-top: 0.3em !important;
+  color: #ffd9a8;
+}
+.text h3 a {
+  display: inline-block;
+  padding-block: 0.36em;
+  margin-block: -0.36em;
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.16em;
+}
+.text h3 a:hover {
+  text-decoration-color: currentColor;
+}
+.others {
+  margin-top: 0.8em;
+  font-size: max(14.5px, calc(var(--u) * 1.3));
+}
+.others li + li {
+  margin-top: 0.35em;
+}
+.others a {
+  display: inline-block;
+  padding-block: 0.8em;
+  margin-block: -0.5em;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.wall {
+  position: absolute;
+  inset: calc(var(--cy) - var(--u) * var(--wall, 16.6)) -6% -40%;
+  background:
+    linear-gradient(100deg, #5a5a9a55, #5a5a9a00 46%),
+    linear-gradient(#333a74, #272c60 45%, #1c1f4c);
+}
+.wall::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--u) * -1.1) 0 auto;
+  height: calc(var(--u) * 1.1);
+  background: linear-gradient(90deg, #f3d3b4, #b98a92 60%, #7a5a80);
+  box-shadow: 0 calc(var(--u) * 0.7) 0 #14163c66;
+}
+.pane {
+  perspective: calc(var(--u) * 60);
+}
+.glass {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-size: var(--u);
+  background: #0d0e36;
+  box-shadow: 0 0 0 calc(var(--u) * 0.6) #f6dcc0, calc(var(--u) * 0.5) calc(var(--u) * 0.5) 0 calc(var(--u) * 0.6) #6d4a6b;
+}
+.reveal {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset calc(var(--u) * 0.5) calc(var(--u) * 0.5) calc(var(--u) * 1) #17163a88;
+}
+.leaf {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background:
+    repeating-linear-gradient(#00000000 0 calc(var(--u) * 0.62), #10263f66 calc(var(--u) * 0.62) calc(var(--u) * 0.86)),
+    linear-gradient(90deg, #4f9a98, #2d6b74);
+  box-shadow: inset 0 0 0 calc(var(--u) * 0.45) #3d8486;
+}
+.leafL {
+  left: 0;
+  transform-origin: calc(var(--u) * -0.6) 50%;
+  transform: rotateY(calc(var(--open, 1) * -128deg));
+}
+.leafR {
+  right: 0;
+  transform-origin: calc(100% + var(--u) * 0.6) 50%;
+  transform: rotateY(calc(var(--open, 1) * 128deg));
+}
+.sill {
+  position: absolute;
+  left: calc(var(--u) * -1.4);
+  right: calc(var(--u) * -1.4);
+  top: calc(100% + var(--u) * 0.5);
+  height: calc(var(--u) * 0.8);
+  background: linear-gradient(90deg, #fff6e6, #d9a992);
+  box-shadow: 0 calc(var(--u) * 0.4) 0 #6d4a6b;
+}
+@media (max-aspect-ratio: 4/5) {
+  .wall {
+    --wall: 29.6;
+  }
+  .text h3 {
+    font-size: calc(var(--u) * 3);
+  }
+  .text p {
+    font-size: max(14px, calc(var(--u) * 2));
+  }
+  .others {
+    font-size: max(15px, calc(var(--u) * 2));
+  }
+}

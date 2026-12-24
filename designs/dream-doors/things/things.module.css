@@ -1,0 +1,30 @@
+.bob {
+  animation: bob 7s ease-in-out infinite alternate;
+}
+.under {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: under 7s ease-in-out infinite alternate;
+}
+.rain {
+  animation: rain 1.5s linear infinite;
+}
+.squall {
+  animation: squall 11s ease-in-out infinite alternate;
+}
+@keyframes bob {
+  from { transform: translateY(-3px) rotate(-3deg); }
+  to { transform: translateY(5px) rotate(3deg); }
+}
+@keyframes under {
+  from { transform: scaleX(0.8); }
+  to { transform: scaleX(1.05); }
+}
+@keyframes rain {
+  from { transform: translate(8px, -24px); }
+  to { transform: translate(0, 24px); }
+}
+@keyframes squall {
+  from { transform: translateX(-9px); }
+  to { transform: translateX(9px); }
+}

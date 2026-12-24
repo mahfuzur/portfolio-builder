@@ -1,0 +1,546 @@
+.root {
+  --u: min(1vw, 1.75svh);
+  --cy: 50%;
+  --ink: #17163a;
+  --cream: #fff3df;
+  --red: #e2391b;
+  --body: clamp(16px, calc(var(--u) * 1.36), 27px);
+  /* the first face that has the letter is used: Latin, then Greek and Cyrillic, Hebrew, Arabic, Chinese */
+  --noto: var(--noto-serif), var(--noto-hebrew), var(--noto-arabic), var(--noto-cjk), 'Songti SC', 'Hiragino Mincho ProN', 'Noto Serif CJK SC';
+  --display-stack: var(--display), 'Bodoni 72', Didot, var(--noto), 'Times New Roman', serif;
+  position: relative;
+  min-height: 100dvh;
+  background: #1a1b46;
+  color: var(--ink);
+  font-family: var(--text), 'Gill Sans', 'Trebuchet MS', var(--noto), sans-serif;
+  font-size: var(--body);
+  line-height: 1.45;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  /* no false italics in scripts that have none */
+  font-synthesis-style: none;
+}
+@media (max-aspect-ratio: 4/5) {
+  .root {
+    --u: min(2.2vw, 1.08svh);
+    --body: clamp(15px, calc(var(--u) * 1.98), 24px);
+  }
+}
+@media (max-aspect-ratio: 4/5) and (max-height: 760px) {
+  .root {
+    --body: 15px;
+    line-height: 1.38;
+  }
+}
+@media (max-height: 599px) and (min-aspect-ratio: 4/5) {
+  .root {
+    --u: 1vw;
+    --body: clamp(14px, 1.5vw, 18px);
+  }
+  .root .scene {
+    height: 75vw;
+  }
+}
+.unit {
+  position: absolute;
+  visibility: hidden;
+  width: calc(var(--u) * 100);
+  height: 50svh;
+  max-width: none;
+}
+
+.root[data-mode='dream'] {
+  /* centre on the part a phone toolbar never covers */
+  --cy: 50svh;
+}
+
+/* header */
+.bar {
+  position: fixed;
+  z-index: 60;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 26px;
+  padding: 10px max(calc(50% - var(--u) * 46), 18px) 0;
+  pointer-events: none;
+  color: var(--ink);
+  transition: color 0.6s;
+}
+.root[data-tone='cream'] .bar {
+  color: var(--cream);
+}
+.bar a {
+  pointer-events: auto;
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.bar .home {
+  min-width: 0;
+  font-family: var(--display-stack);
+  font-size: 19px;
+  font-weight: 500;
+}
+.home span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nav {
+  flex: none;
+  display: flex;
+  gap: 26px;
+  font-size: 17px;
+}
+.nav a {
+  justify-content: center;
+  background: linear-gradient(currentColor, currentColor) 50% calc(50% + 0.72em) / 0 1px no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.nav a:hover,
+.nav a[aria-current] {
+  background-size: 100% 1px;
+}
+@media (max-width: 760px) {
+  .bar .home {
+    display: none;
+  }
+  .nav {
+    flex: 1;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 15.5px;
+  }
+}
+.root a:focus-visible,
+.root button:focus-visible,
+.root summary:focus-visible,
+.root .sheet:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--cream);
+  border-radius: 2px;
+}
+.root h1:focus,
+.root h2:focus {
+  outline: none;
+}
+
+.root:not([data-mode='dream']) .bar {
+  position: absolute;
+}
+
+/* stage: ordinary stacked sections until the engine says "dream" */
+.track {
+  position: relative;
+}
+.stage {
+  position: relative;
+}
+.scene {
+  position: relative;
+  height: 100vh;
+  min-height: 620px;
+  overflow: clip;
+}
+.cam {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+.root[data-mode='dream'] .stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: clip;
+  transition: opacity 0.22s;
+}
+.root[data-mode='dream'] .stage[data-hop] {
+  opacity: 0;
+}
+.root[data-mode='dream'] .scene {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  min-height: 0;
+}
+/* the world beyond comes up softly behind an opening that has just arrived */
+.root[data-mode='dream'] .scene[data-next] {
+  animation: dawn 0.7s ease-out;
+}
+@keyframes dawn {
+  from {
+    opacity: 0;
+  }
+}
+.root[data-mode='dream'] .scene:not([data-rest]) .cam {
+  will-change: transform;
+}
+.root[data-mode='dream'] .scene[data-rest] {
+  opacity: 0;
+  pointer-events: none;
+}
+.root[data-mode='dream'] .scene[data-rest] .art {
+  display: none;
+}
+.frame {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+.root[data-mode='dream'] .peek {
+  display: none;
+}
+.grain {
+  position: absolute;
+  z-index: 40;
+  inset: 0;
+  pointer-events: none;
+  background: url('./art/grain.png');
+  opacity: 0.45;
+}
+
+/* placing things */
+.art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.at {
+  position: absolute;
+  left: calc(50% + var(--x) * var(--u));
+  top: calc(var(--cy) + var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+@media (max-aspect-ratio: 4/5) {
+  .at {
+    left: calc(50% + var(--mx, var(--x)) * var(--u));
+    top: calc(var(--cy) + var(--my, var(--y)) * var(--u));
+    width: calc(var(--mw, var(--w)) * var(--u));
+    height: calc(var(--mh, var(--h)) * var(--u));
+  }
+}
+.wide {
+  --tw: calc(var(--w) * var(--u));
+}
+@media (max-aspect-ratio: 4/5) {
+  .wide {
+    --tw: max(calc(41.4 * var(--u)), min(100vw - 40px, 460px));
+    left: calc(50% - var(--tw) / 2);
+    width: var(--tw);
+  }
+}
+.strip,
+.stop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.strip .block {
+  pointer-events: auto;
+}
+.stop:has(details[open]) {
+  z-index: 2;
+}
+.root[data-mode='dream'] .strip {
+  will-change: transform;
+}
+.fade {
+  opacity: var(--in, 1);
+}
+@media (max-aspect-ratio: 4/5) {
+  .stop {
+    left: calc(var(--i) * var(--dir) * 100%);
+    right: auto;
+    width: 100%;
+  }
+  .root:not([data-mode='dream']) .scene[data-stops] {
+    --cy: calc(var(--u) * 44);
+    height: calc(var(--u) * (14 + var(--stops) * var(--step)));
+  }
+  .root:not([data-mode='dream']) .strip {
+    top: calc(var(--u) * 14);
+  }
+  .root:not([data-mode='dream']) .stop {
+    --cy: calc(var(--u) * 28);
+    left: 0;
+    top: calc(var(--u) * var(--step) * var(--i));
+    height: calc(var(--u) * var(--step));
+    bottom: auto;
+  }
+  .root:not([data-mode='dream']) .scene[data-stops] .plain {
+    top: calc(var(--u) * 39.6);
+  }
+}
+.hole {
+  visibility: hidden;
+}
+.echo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.root[data-mode='dream'] .scene[data-next] .echo {
+  visibility: visible;
+  opacity: 1;
+}
+/* without scripts the copy is all there is */
+.root:not([data-mode]) .echo {
+  visibility: visible;
+  opacity: 1;
+}
+.root[data-mode='dream'] .echo .peek {
+  display: inline;
+}
+.root[data-mode='dream'] div.peek {
+  display: none;
+}
+.root[data-mode='dream'] .echo div.peek {
+  display: block;
+}
+/* a long row, stacked: it wraps into as many rows as it needs */
+@media (min-aspect-ratio: 4/5) {
+  .root:not([data-mode='dream']) .scene[data-rows] {
+    --cy: calc(var(--u) * 30);
+    height: calc(var(--u) * (59 + (var(--rows) - 1) * var(--row-h)));
+  }
+  .root:not([data-mode='dream']) .scene[data-rows] .stop {
+    transform: translate(calc(var(--row) * var(--wrap) * var(--dir) * var(--u) * -1), calc(var(--row) * var(--row-h) * var(--u)));
+  }
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.art svg {
+  overflow: visible;
+  display: block;
+  max-width: none;
+}
+.art .plain svg {
+  overflow: hidden;
+}
+.sky {
+  position: absolute;
+  inset: -4%;
+}
+.sky::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 99%;
+  height: 40%;
+  background: var(--top);
+}
+.plain::after {
+  content: '';
+  position: absolute;
+  inset: 99% 0 auto;
+  height: calc(var(--u) * 26);
+  /* the same stack of dune tints the drawing above ends on */
+  background: color-mix(in srgb, var(--d3) 45%, color-mix(in srgb, var(--d2) 45%, color-mix(in srgb, var(--d1), var(--deep))));
+}
+.cloud {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  animation: float var(--slow) ease-in-out infinite alternate;
+  scale: var(--flip) 1;
+}
+@keyframes float {
+  from {
+    transform: translate3d(-4%, 0, 0);
+  }
+  to {
+    transform: translate3d(5%, -1.5%, 0);
+  }
+}
+.plain {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -6%;
+  top: calc(var(--cy) + var(--y) * var(--u));
+  background: linear-gradient(var(--haze), var(--sand) 38%, var(--deep));
+}
+@media (max-aspect-ratio: 4/5) {
+  .plain {
+    top: calc(var(--cy) + var(--my, var(--y)) * var(--u));
+  }
+}
+.ridge {
+  fill: var(--ridge, #d9a987);
+  opacity: 0.55;
+}
+.duneA {
+  fill: var(--d1, #f2cd98);
+  opacity: 0.5;
+}
+.duneB {
+  fill: var(--d2, #e8b87d);
+  opacity: 0.45;
+}
+.duneC {
+  fill: var(--d3, #d69f68);
+  opacity: 0.45;
+}
+.ripple {
+  fill: none;
+  stroke: var(--rip, #b87a4c);
+  stroke-width: 1.4;
+  opacity: 0.35;
+}
+
+/* words */
+.words {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.words > * {
+  pointer-events: var(--hit, auto);
+}
+.root .words h1,
+.root .words h2 {
+  font-family: var(--display-stack);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  margin: 0;
+  text-wrap: balance;
+}
+.root .words h2 {
+  font-size: clamp(31px, calc(var(--u) * 4.3), 92px);
+}
+.root .words p {
+  margin: 0.85em 0 0;
+  text-wrap: pretty;
+}
+.block {
+  height: auto;
+}
+.block > *,
+.prose {
+  overflow-wrap: anywhere;
+}
+.prose {
+  font-size: max(14.5px, calc(var(--fs) * var(--u)));
+}
+.root .prose p:first-child {
+  margin-top: 0;
+}
+.root .prose p {
+  margin-top: 0.6em;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-aspect-ratio: 4/5) {
+  .prose {
+    font-size: max(14.5px, calc(var(--mfs) * var(--u)));
+  }
+}
+
+/* right to left: the compositions are mirrored by their coordinates, the words by this */
+.root[data-rtl] .block {
+  text-align: right;
+}
+.root[data-rtl] .bar {
+  flex-direction: row-reverse;
+}
+.root[data-rtl] .words h1,
+.root[data-rtl] .words h2 {
+  letter-spacing: 0;
+}
+
+/* while a slip is open its scene comes in front of its own opening */
+.root[data-mode='dream'] .scene:has(details[open]) {
+  z-index: 39 !important;
+}
+.root[data-mode='dream'] .scene:has(details[open]) .echo {
+  visibility: visible;
+  opacity: 1;
+}
+.strip:has(details[open]) {
+  z-index: 3;
+}
+
+/* the slip of paper */
+.more {
+  position: relative;
+  font-size: var(--body);
+  line-height: 1.45;
+}
+.more summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-style: italic;
+  list-style: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.more summary::-webkit-details-marker {
+  display: none;
+}
+.sheet {
+  position: absolute;
+  z-index: 3;
+  bottom: 100%;
+  inset-inline-start: 0;
+  width: max(100%, min(320px, 86vw));
+  max-height: min(44vh, 460px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1.1em 1.3em 1.2em;
+  color: var(--ink);
+  background: linear-gradient(160deg, #fffaf0, #fdebd0);
+  box-shadow: 8px 8px 0 #2a1c4055;
+  text-align: start;
+}
+.down .sheet {
+  top: 100%;
+  bottom: auto;
+  max-height: 36vh;
+}
+.root .sheet p,
+.root .sheet li {
+  margin: 0.6em 0 0 !important;
+  font-size: 1em;
+  color: inherit;
+}
+.root .sheet > :first-child {
+  margin-top: 0 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .root .words h2 {
+    font-size: clamp(29px, calc(var(--u) * 4.3), 64px);
+  }
+}

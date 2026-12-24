@@ -1,0 +1,12 @@
+{
+  "slug": "dream-doors",
+  "name": "Dream Doors",
+  "brief": "briefs/008-dream-doors.md",
+  "summary": "Painted skies in the surrealist tradition.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "skills", "outside", "projects", "contact"],
+    "colors": { "accent": "#e2391b" },
+    "objects": {}
+  }
+}
