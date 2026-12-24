@@ -1,0 +1,19 @@
+{
+  "slug": "salmon-financial",
+  "name": "Salmon Financial",
+  "brief": "briefs/012-salmon-financial.md",
+  "summary": "A financial daily on salmon-pink stock.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["analysis", "work", "projects", "skills", "education", "sideProject", "outside"],
+    "sectors": {},
+    "colors": {
+      "stock": "#f6cfb8",
+      "ink": "#221a16",
+      "claret": "#7b1f33",
+      "tint": "#eebfa3",
+      "rule": "#b98f79",
+      "bar": "#2f4a63"
+    }
+  }
+}

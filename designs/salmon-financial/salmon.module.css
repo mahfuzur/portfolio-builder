@@ -1,0 +1,1353 @@
+/* The markets pages of a financial daily. Three sizes of sheet: a phone up to 699px, a tablet up to 1079px, then the full page. */
+
+.paper {
+  --stock: #f6cfb8;
+  --ink: #221a16;
+  --claret: #7b1f33;
+  --tint: #eebfa3;
+  --rule: #b98f79;
+  --bar: #2f4a63;
+  --serif: var(--sf-source), var(--sf-noto-serif), var(--sf-serif-arabic), var(--sf-serif-hebrew), var(--sf-serif-devanagari), var(--sf-serif-bengali), 'Noto Serif CJK SC', 'Songti SC', 'Hiragino Mincho ProN', serif;
+  --narrow: var(--sf-barlow), var(--sf-noto-sans), var(--sf-sans-arabic), var(--sf-sans-hebrew), var(--sf-sans-bengali), 'Noto Sans CJK SC', 'PingFang SC', 'Hiragino Sans', sans-serif;
+  --mono: var(--sf-spline), ui-monospace, monospace;
+  --edge: 28px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--ink);
+  background-color: var(--stock);
+  /* uncoated stock: a few loose fibres, barely there */
+  background-image: url('./fibre.svg');
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.42;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+}
+.sheet {
+  max-width: 1440px;
+  min-height: inherit;
+  margin-inline: auto;
+  padding: 22px var(--edge) 34px;
+  display: flex;
+  flex-direction: column;
+}
+.sheet > main {
+  flex: 1;
+}
+
+.fig {
+  font-family: var(--mono);
+  font-size: 0.87em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.paper :is(a, button, input):focus-visible {
+  outline: 2px solid var(--claret);
+  outline-offset: 2px;
+}
+.link {
+  color: var(--claret);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* a right-to-left page: English lines in it keep to the same edge, and joined scripts get the height they need */
+[dir='rtl'] :is([dir='ltr'], [dir='auto']) {
+  text-align: right;
+}
+[dir='rtl'] :is(h1, h2, .standfirst) {
+  letter-spacing: 0;
+}
+[dir='rtl'] .plate h1 {
+  line-height: 1.45;
+}
+[dir='rtl'] .asOf {
+  text-align: left;
+}
+[dir='rtl'] .standfirst {
+  line-height: 1.4;
+}
+[dir='rtl'] .table {
+  line-height: 1.5;
+}
+
+/* ---- nameplate */
+
+.plate {
+  container-type: inline-size;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding-bottom: 14px;
+}
+.plate h1 {
+  font-size: clamp(40px, calc(74cqi / (var(--one) * 0.5)), 128px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.028em;
+  margin-inline-start: -0.035em;
+  text-wrap: balance;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+/* a long name goes down one size and may take two lines */
+.plate .longName {
+  font-size: clamp(38px, calc(70cqi / (var(--two) * 0.52)), 84px);
+}
+.ear {
+  font-family: var(--narrow);
+  font-stretch: 75%;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.3;
+  text-align: end;
+  flex: 0 1 auto;
+  min-width: 170px;
+  max-width: 260px;
+  padding-bottom: 0.3em;
+}
+.ear p:first-child {
+  font-weight: 600;
+}
+.asOf {
+  color: var(--claret);
+}
+
+.enquiries {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 26px;
+  border: 1px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+  margin: 2px;
+  padding: 5px 16px;
+  font-family: var(--narrow);
+  font-stretch: 75%;
+  font-size: 18px;
+  font-weight: 500;
+}
+.enquiriesTitle {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--claret);
+}
+.enquiries ul {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 30px;
+}
+.enquiries a {
+  display: inline-block;
+  padding-block: 3px;
+}
+.enquiries a b {
+  font-weight: 600;
+  color: var(--claret);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.enquiries a:hover b {
+  text-decoration-thickness: 2px;
+}
+
+/* ---- standfirst and analysis */
+
+.front {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  padding-block: 20px 22px;
+}
+.standfirst {
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.016em;
+  text-wrap: pretty;
+  padding-inline-end: 30px;
+}
+.longLead .standfirst {
+  font-size: 29px;
+  line-height: 1.2;
+}
+.analysis {
+  border-inline-start: 1px solid var(--rule);
+  padding-inline-start: 28px;
+}
+.analysis:only-child {
+  grid-column: 1 / -1;
+  border: 0;
+  padding: 0;
+}
+.frontWide {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 20px;
+}
+.frontWide .standfirst {
+  max-width: 24em;
+}
+.frontWide .analysis {
+  border-inline-start: 0;
+  border-top: 1px solid var(--rule);
+  padding: 14px 0 0;
+}
+.kicker {
+  font-family: var(--narrow);
+  font-stretch: 75%;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.2;
+  color: var(--claret);
+}
+.analysis h2 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin-bottom: 9px;
+}
+.columns {
+  columns: 2;
+  column-gap: 28px;
+  column-rule: 1px solid var(--rule);
+  font-size: 15.5px;
+  line-height: 1.38;
+  hyphens: auto;
+}
+.columns[data-columns='1'] {
+  columns: 1;
+  max-width: 36em;
+}
+.columns[data-columns='3'] {
+  columns: 3;
+}
+.columns p + p {
+  text-indent: 1.1em;
+}
+.columns b {
+  font-weight: 700;
+}
+
+/* ---- one post and little else: the same page, set larger, so the sheet is not bare */
+
+.sparse .plate .longName {
+  font-size: clamp(38px, calc(96cqi / (var(--one) * 0.5)), 128px);
+}
+.sparse .standfirst {
+  font-size: 58px;
+}
+.sparse .analysis h2 {
+  font-size: 34px;
+}
+.sparse .columns {
+  font-size: 20px;
+}
+.sparse .front {
+  padding-block: 38px 44px;
+}
+.sparse .top h2 {
+  font-size: 32px;
+}
+.sparse .table {
+  font-size: 25px;
+}
+.sparse .pad {
+  padding-block: 14px;
+}
+.sparse :is(.c_range .pad) {
+  padding-block: 0;
+  height: 58px;
+}
+
+/* ---- filters */
+
+.listings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding-block: 7px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--narrow);
+  font-stretch: 75%;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.chipsLabel {
+  font-weight: 600;
+  color: var(--claret);
+  margin-inline-end: 4px;
+}
+.chip,
+.more,
+.clear {
+  min-height: 30px;
+  padding: 3px 10px;
+  border: 1px solid var(--rule);
+  cursor: pointer;
+  text-align: start;
+}
+.chip .tagCount {
+  margin-inline-start: 7px;
+  opacity: 0.8;
+}
+.more,
+.clear {
+  border-color: transparent;
+  color: var(--claret);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.chip:hover {
+  border-color: var(--ink);
+  background: var(--tint);
+}
+.chip[aria-pressed='true'] {
+  background: var(--claret);
+  border-color: var(--claret);
+  color: var(--stock);
+}
+.find {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--narrow);
+  font-stretch: 75%;
+  font-size: 17px;
+  font-weight: 500;
+}
+.find > span {
+  font-weight: 600;
+  color: var(--claret);
+}
+.find input {
+  width: 230px;
+  min-height: 32px;
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--ink);
+  background: color-mix(in srgb, var(--stock) 55%, white);
+  appearance: none;
+}
+.find input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.find input::placeholder {
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+
+/* ---- a table */
+
+.listing {
+  scroll-margin-top: 12px;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 28px;
+  padding-block: 12px 6px;
+}
+.top h2,
+.notice h2 {
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.014em;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+}
+.table {
+  width: 100%;
+  table-layout: fixed;
+  font-family: var(--narrow);
+  font-stretch: 75%;
+  font-size: 18.5px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.table caption {
+  text-align: start;
+  font-size: 16px;
+  padding-bottom: 7px;
+}
+.table :is(th, td) {
+  text-align: start;
+  vertical-align: top;
+  font-weight: inherit;
+}
+.table thead th {
+  background: var(--tint);
+  border-block: 1px solid var(--ink);
+  font-weight: 600;
+  font-size: 16.5px;
+  vertical-align: bottom;
+}
+.sort,
+.noSort {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 34px;
+  padding: 4px 8px;
+  text-align: start;
+  overflow-wrap: break-word;
+}
+.sort {
+  cursor: pointer;
+}
+.sort:hover {
+  color: var(--claret);
+}
+/* a small pair of arrowheads; the one in force is solid */
+.arrow {
+  flex: none;
+  width: 7px;
+  height: 11px;
+  background:
+    linear-gradient(to bottom right, transparent 50%, currentColor 51%) 0 0 / 3.5px 4px no-repeat,
+    linear-gradient(to bottom left, transparent 50%, currentColor 51%) 3.5px 0 / 3.5px 4px no-repeat,
+    linear-gradient(to top right, transparent 50%, currentColor 51%) 0 100% / 3.5px 4px no-repeat,
+    linear-gradient(to top left, transparent 50%, currentColor 51%) 3.5px 100% / 3.5px 4px no-repeat;
+  opacity: 0.45;
+}
+.arrow[data-dir='1'],
+.arrow[data-dir='-1'] {
+  opacity: 1;
+  color: var(--claret);
+}
+.arrow[data-dir='1'] {
+  clip-path: inset(0 0 55% 0);
+}
+.arrow[data-dir='-1'] {
+  clip-path: inset(55% 0 0 0);
+}
+
+/* A line. Each cell is a one-row grid, so a line can close up without being measured. */
+.row > * {
+  border-bottom: 1px solid var(--rule);
+  transition: opacity 0.1s linear;
+}
+.cell {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.18s ease-out;
+}
+.clip {
+  min-height: 0;
+  overflow: hidden;
+}
+.pad {
+  padding: 8px;
+  min-height: 39px;
+}
+.tinted > * {
+  background: color-mix(in srgb, var(--tint) 62%, transparent);
+}
+.opens {
+  cursor: pointer;
+}
+.opens:hover > * {
+  background: var(--tint);
+}
+.row:has(.opener:focus-visible) {
+  outline: 2px solid var(--claret);
+  outline-offset: -2px;
+}
+.out > * {
+  opacity: 0.3;
+  visibility: hidden;
+  border-bottom-width: 0;
+  transition:
+    opacity 0.1s linear,
+    border-bottom-width 0s 0.31s,
+    visibility 0s 0.32s;
+}
+.out .cell {
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.18s ease-out 0.13s;
+}
+.isOpen > * {
+  background: var(--tint);
+}
+.opener {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  width: 100%;
+  text-align: start;
+  cursor: pointer;
+  outline: none !important;
+}
+.mark {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background:
+    linear-gradient(var(--claret), var(--claret)) center / 9px 1.5px no-repeat,
+    linear-gradient(var(--claret), var(--claret)) center / 1.5px 9px no-repeat;
+}
+.isOpen .mark {
+  background: linear-gradient(var(--claret), var(--claret)) center / 9px 1.5px no-repeat;
+}
+.two {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.c_role .pad,
+.c_issue .pad,
+.family {
+  font-weight: 600;
+}
+.dash {
+  opacity: 0.75;
+}
+.now {
+  font-style: normal;
+  color: var(--claret);
+  font-weight: 600;
+}
+.held {
+  font-weight: 600;
+  font-size: 1em;
+}
+.ghost {
+  visibility: hidden;
+}
+
+.table .c_sector {
+  width: 17.5%;
+}
+.table :is(.c_from, .c_to) {
+  width: 92px;
+}
+.table .c_years {
+  width: 104px;
+}
+.table .c_range {
+  width: 25%;
+}
+.c_years .pad {
+  text-align: end;
+  padding-inline-end: 22px;
+}
+.c_years .sort {
+  justify-content: flex-end;
+  padding-inline-end: 12px;
+}
+.plainTable .table .c_role {
+  width: 45%;
+}
+
+/* ---- range bars */
+
+.c_range .noSort {
+  display: none;
+}
+.c_range .pad {
+  padding: 0;
+  height: 39px;
+}
+.ticks {
+  position: relative;
+  display: block;
+  height: 34px;
+  margin-inline: 8px;
+}
+.ticks span {
+  position: absolute;
+  bottom: 6px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 500 13.5px/1 var(--mono);
+  letter-spacing: -0.04em;
+}
+.ticks .tickFirst {
+  transform: none;
+}
+.ticks .tickLast {
+  transform: translateX(-100%);
+}
+[dir='rtl'] .ticks span:not(.tickFirst, .tickLast) {
+  transform: translateX(50%);
+}
+[dir='rtl'] .ticks .tickLast {
+  transform: translateX(100%);
+}
+.range {
+  position: relative;
+  display: block;
+  height: 100%;
+  margin-inline: 8px;
+}
+.range::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% - 0.5px);
+  border-top: 1px solid var(--rule);
+}
+.range i {
+  position: absolute;
+  inset-block: 0;
+  border-inline-start: 1px solid var(--rule);
+  opacity: 0.55;
+}
+.range b {
+  position: absolute;
+  top: calc(50% - 4px);
+  height: 8px;
+  min-width: 3px;
+  background: var(--bar);
+}
+/* still running: the bar ends in an open claret cap */
+.range .stillOpen::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: -2px;
+  inset-block: -5px;
+  width: 3px;
+  background: var(--claret);
+}
+.slim {
+  height: 12px;
+  margin: 5px 0 0;
+}
+.slim b {
+  top: 3.5px;
+  height: 5px;
+}
+.slim i {
+  display: none;
+}
+
+/* ---- the opened line */
+
+.detail {
+  display: none;
+}
+.shown {
+  display: table-row;
+}
+.detail > td {
+  border-bottom: 1px solid var(--ink);
+  background: color-mix(in srgb, var(--stock) 60%, white);
+}
+.account {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 18px 40px;
+  padding: 16px 26px 20px;
+}
+.prose {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.42;
+}
+.prose .full {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.prose h3 {
+  font-family: var(--narrow);
+  font-stretch: 75%;
+  font-weight: 600;
+  color: var(--claret);
+  margin-top: 12px;
+}
+.remarks li {
+  position: relative;
+  padding-inline-start: 20px;
+}
+.remarks li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.68em;
+  width: 11px;
+  border-top: 1.5px solid var(--claret);
+}
+.remarks li + li {
+  margin-top: 4px;
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 14px;
+  border-bottom: 1px solid var(--rule);
+  padding-block: 6px;
+}
+.facts > div:first-child {
+  border-top: 1px solid var(--rule);
+}
+.facts dd {
+  font-weight: 600;
+}
+
+.decade th {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 17px;
+  padding: 12px 8px 4px;
+  border-bottom: 1px solid var(--ink);
+}
+
+/* ---- the last line, and its counter. It stays in sight while its table is on the screen. */
+
+:is([data-table='work'], [data-table='projects']) .table tfoot {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+.table tfoot td {
+  padding: 0;
+}
+/* the rules are on a box of their own: a collapsed table border would stay behind when the line sticks */
+.last {
+  background: var(--tint);
+  border-top: 3px double var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 6px 8px;
+}
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 20px;
+  font-size: 19px;
+  font-weight: 600;
+  min-height: 32px;
+}
+.count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 4px;
+}
+.count > span {
+  white-space: pre;
+}
+.none {
+  font-family: var(--serif);
+  font-size: 17px;
+  padding-block: 6px 8px;
+}
+.force {
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+.roll {
+  --h: 27px;
+  display: inline-flex;
+  gap: 1.5px;
+  direction: ltr;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: var(--h);
+}
+.drum {
+  width: 16px;
+  height: var(--h);
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--stock);
+}
+.strip {
+  display: block;
+  transform: translateY(calc(var(--at) * var(--h) * -1));
+  /* the units take longest, so they settle last */
+  transition: transform calc(0.46s - var(--place) * 0.07s) cubic-bezier(0.3, 0.1, 0.2, 1);
+  animation: open calc(0.48s - var(--place) * 0.07s) cubic-bezier(0.3, 0.1, 0.2, 1) 0.7s backwards;
+}
+.strip > span {
+  display: block;
+  height: var(--h);
+  text-align: center;
+}
+.point {
+  display: flex;
+  justify-content: center;
+  width: 7px;
+}
+@keyframes open {
+  from {
+    transform: translateY(calc(var(--h) * -1));
+  }
+}
+
+/* ---- below the main table */
+
+.lower {
+  margin-top: 26px;
+  border-top: 3px solid var(--ink);
+}
+.both {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+}
+.both > :first-child {
+  padding-inline-end: 28px;
+}
+.both > .side {
+  border-inline-start: 1px solid var(--rule);
+  padding-inline-start: 28px;
+}
+.lower > .side:only-child {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 0 40px;
+}
+.table .c_issue {
+  width: 24%;
+}
+.table .c_kind {
+  width: 21%;
+}
+.table .c_when {
+  width: 128px;
+}
+.table :is(.c_posts, .c_issues) {
+  width: 78px;
+}
+.c_posts .pad,
+.c_issues .pad {
+  padding: 4px 6px;
+}
+.terms {
+  display: block;
+  font-size: 17px;
+  line-height: 1.22;
+}
+.tally {
+  min-width: 34px;
+  min-height: 30px;
+  font: 600 17px/1 var(--mono);
+  color: var(--claret);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  text-align: center;
+}
+.tally:hover {
+  background: var(--claret);
+  color: var(--stock);
+}
+.c_posts .dash,
+.c_issues .dash {
+  display: inline-block;
+  min-width: 34px;
+  text-align: center;
+  line-height: 30px;
+}
+.notice {
+  border: 1px solid var(--ink);
+  margin-top: 20px;
+  padding: 12px 16px 14px;
+}
+.notice h2 {
+  font-size: 19px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 8px;
+}
+.notice li + li {
+  margin-top: 8px;
+}
+.notice b {
+  font-weight: 600;
+}
+.notice :is(li, p) > span {
+  display: block;
+}
+.notice p {
+  font-size: 16.5px;
+}
+
+.notices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 0 24px;
+}
+
+.foot {
+  margin-top: 30px;
+}
+.enquiriesFoot {
+  align-items: center;
+  padding: 12px 18px;
+  font-size: 20px;
+}
+.enquiriesFoot .enquiriesTitle {
+  font-size: 27px;
+  letter-spacing: -0.014em;
+}
+.notes {
+  margin-top: 16px;
+  font-size: 14.5px;
+  line-height: 1.4;
+  max-width: 78em;
+}
+
+/* ---- fingers need more room, on any width */
+
+@media (pointer: coarse), (max-width: 1079px) {
+  .chip,
+  .more,
+  .clear,
+  .find input,
+  .sort,
+  .noSort {
+    min-height: 44px;
+  }
+  .chip {
+    min-width: 44px;
+    padding-inline: 12px;
+  }
+  .enquiries a {
+    padding-block: 11px;
+    min-width: 44px;
+  }
+  .tally {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .c_posts .dash,
+  .c_issues .dash {
+    min-width: 44px;
+    line-height: 44px;
+  }
+  .pad {
+    min-height: 45px;
+    padding-block: 11px;
+  }
+  .c_range .pad {
+    height: 45px;
+  }
+  .opener {
+    min-height: 26px;
+  }
+  .link {
+    display: inline-block;
+    padding-block: 11px;
+  }
+  .facts .link,
+  .notice .link {
+    margin-block: -11px;
+  }
+}
+
+/* ---- tablet: the standfirst runs across, the analysis under it, the lower tables take the whole width,
+   and the sector column moves into the opened line */
+
+@media (max-width: 1079px) {
+  .header .enquiries {
+    gap: 4px 18px;
+    padding-inline: 12px;
+    font-size: 17px;
+  }
+  .header .enquiries ul {
+    gap: 0 18px;
+  }
+  .front {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 18px;
+    padding-block: 24px;
+  }
+  .standfirst {
+    font-size: 42px;
+    padding: 0;
+  }
+  .longLead .standfirst {
+    font-size: 30px;
+  }
+  .sparse .standfirst {
+    font-size: 40px;
+  }
+  .analysis {
+    border-inline-start: 0;
+    border-top: 1px solid var(--rule);
+    padding: 14px 0 0;
+  }
+  .columns {
+    font-size: 16.5px;
+  }
+  .table .c_sector {
+    display: none;
+  }
+  .enquiriesFoot {
+    display: block;
+    padding-bottom: 4px;
+    font-size: 19px;
+  }
+  .enquiriesFoot ul {
+    gap: 0 26px;
+  }
+  .c_years .pad {
+    padding-inline-end: 16px;
+  }
+  .both {
+    display: block;
+  }
+  .both > :first-child {
+    padding: 0;
+  }
+  .both > .side {
+    border: 0;
+    padding: 0;
+    margin-top: 14px;
+  }
+}
+@media (min-width: 700px) and (max-width: 1079px) {
+  /* full-width cells still span the hidden column, so the other widths add up to the whole */
+  .withSector .c_role {
+    width: 26%;
+  }
+  .withSector .c_organisation {
+    width: 19%;
+  }
+  .withSector .c_organisation:first-child {
+    width: 45%;
+  }
+  .withSector :is(.c_from, .c_to) {
+    width: 11%;
+  }
+  .withSector .c_years {
+    width: 13%;
+  }
+  .withSector .c_range {
+    width: 20%;
+  }
+  .withSector tr:not(:has(> .c_range)) > .c_organisation {
+    width: 74%;
+  }
+  .lower > .side,
+  .lower > .side:only-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-flow: dense;
+    align-items: start;
+    gap: 0 32px;
+  }
+  .side > :only-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---- phone: a line becomes two, role and years over organisation and range bar; the rest is in the opened line */
+
+@media (max-width: 699px) {
+  .paper {
+    --edge: 16px;
+    font-size: 16.5px;
+  }
+  .sheet {
+    padding-top: 16px;
+  }
+  .plate {
+    display: block;
+    padding-bottom: 12px;
+  }
+  .plate h1,
+  .plate .longName {
+    font-size: clamp(34px, calc(96cqi / (var(--two) * 0.53)), 84px);
+    max-width: none;
+    line-height: 0.95;
+  }
+  .ear {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    text-align: start;
+    max-width: none;
+    padding: 12px 0 0;
+  }
+  .enquiries {
+    display: block;
+    padding: 9px 14px 5px;
+  }
+  .header .enquiries {
+    padding: 8px 12px 0;
+  }
+  .header .enquiries ul {
+    gap: 0 14px;
+  }
+  .enquiriesFoot ul {
+    display: block;
+  }
+  .enquiriesFoot li + li {
+    border-top: 1px solid var(--rule);
+  }
+  .enquiriesFoot a {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .enquiriesFoot a span {
+    flex: none;
+    max-width: 50%;
+  }
+  .enquiriesFoot a b {
+    text-align: end;
+  }
+  .standfirst {
+    font-size: 31px;
+  }
+  .sparse .plate .longName {
+    font-size: clamp(34px, calc(96cqi / (var(--two) * 0.53)), 84px);
+  }
+  .sparse .standfirst {
+    font-size: 34px;
+  }
+  .sparse .analysis h2 {
+    font-size: 27px;
+  }
+  .sparse .columns {
+    font-size: 18.5px;
+  }
+  .sparse .front {
+    padding-block: 28px;
+  }
+  .longLead .standfirst {
+    font-size: 24px;
+  }
+  .columns,
+  .columns[data-columns='3'] {
+    columns: 1;
+    font-size: 17px;
+  }
+  .listings,
+  .top,
+  .filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .listings {
+    padding-block: 12px;
+  }
+  .find input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    font-size: 17px;
+  }
+
+  .table,
+  .table :is(caption, thead, tbody, tfoot) {
+    display: block;
+  }
+  .table thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--tint);
+    border-block: 1px solid var(--ink);
+  }
+  .table .single {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table .single ~ tbody {
+    border-top: 1px solid var(--ink);
+  }
+  .table thead tr th {
+    width: auto;
+    background: none;
+    border: 0;
+  }
+  .table thead :is(.c_range, .c_result, .c_to) {
+    display: none;
+  }
+  .sort,
+  .noSort,
+  .c_years .sort {
+    padding-inline: 8px;
+    justify-content: flex-start;
+  }
+  .table .row {
+    display: grid;
+    border-bottom: 1px solid var(--rule);
+  }
+  .table .out {
+    border-bottom-width: 0;
+    transition: border-bottom-width 0s 0.31s;
+  }
+  .table .row > :is(th, td) {
+    width: auto;
+    border: 0;
+  }
+  .pad {
+    min-height: 0;
+    padding: 9px 4px 3px;
+  }
+  .table .detail {
+    display: none;
+  }
+  .table .shown {
+    display: block;
+  }
+  .detail > td,
+  .decade,
+  .decade th,
+  .table tfoot :is(tr, td) {
+    display: block;
+  }
+
+  [data-table='work'] .row {
+    grid-template-columns: minmax(0, 1fr) 82px 62px;
+    grid-template-areas:
+      'role role years'
+      'organisation range range';
+  }
+  [data-table='work'] .row .c_role {
+    grid-area: role;
+  }
+  [data-table='work'] .row .c_years {
+    grid-area: years;
+  }
+  [data-table='work'] .row .c_organisation {
+    grid-area: organisation;
+  }
+  [data-table='work'] .row .c_range {
+    grid-area: range;
+  }
+  [data-table='work'] .row :is(.c_sector, .c_from, .c_to) {
+    display: none;
+  }
+  .c_role .pad {
+    font-size: 20px;
+  }
+  .c_organisation .pad {
+    padding: 0 4px 11px 22px;
+  }
+  .c_organisation:first-child .pad {
+    padding-inline-start: 4px;
+  }
+  .c_years .pad {
+    padding-inline-end: 6px;
+  }
+  .c_range .pad {
+    height: 30px;
+    padding-bottom: 6px;
+  }
+  .sparse .c_role .pad {
+    font-size: 25px;
+    padding-block: 13px 0;
+  }
+  .sparse .c_organisation .pad {
+    font-size: 21px;
+    padding-block: 2px 14px;
+  }
+  .plainTable .row .c_organisation .pad {
+    padding-inline-start: 4px;
+  }
+
+  [data-table='projects'] .row {
+    grid-template-columns: minmax(0, 1fr) 118px;
+    grid-template-areas:
+      'issue when'
+      'result result';
+  }
+  [data-table='projects'] .row .c_issue {
+    grid-area: issue;
+  }
+  [data-table='projects'] .row .c_issue:nth-last-child(2) {
+    grid-column: 1 / -1;
+  }
+  [data-table='projects'] .row .c_when {
+    grid-area: when;
+  }
+  [data-table='projects'] .row .c_result {
+    grid-area: result;
+  }
+  [data-table='projects'] .row .c_kind {
+    display: none;
+  }
+  .c_issue .pad {
+    font-size: 20px;
+  }
+  .c_when .pad {
+    text-align: end;
+  }
+  .c_result .pad {
+    padding: 2px 4px 11px;
+  }
+  [data-table='skills'] .row {
+    grid-template-columns: minmax(0, 1fr) 72px 72px;
+  }
+  [data-table='skills'] .row .c_family .pad {
+    padding-block: 9px 11px;
+  }
+  [data-table='skills'] .table thead tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 72px 72px;
+  }
+
+  .account {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px 12px 18px;
+  }
+  .lower {
+    margin-top: 32px;
+  }
+  .foot {
+    margin-top: 34px;
+  }
+  .enquiriesFoot {
+    padding-block: 14px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip,
+  .row > *,
+  .cell,
+  .out .cell {
+    transition: none;
+    animation: none;
+  }
+}
