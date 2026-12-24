@@ -1,0 +1,19 @@
+{
+  "slug": "experimental-gazette",
+  "name": "Experimental Gazette",
+  "brief": "briefs/011-experimental-gazette.md",
+  "summary": "An independent paper that breaks its own grid.",
+  "license": "MIT",
+  "settings": {
+    "start": "sheet",
+    "sections": ["about", "work", "projects", "notes", "education", "skills", "contact"],
+    "colors": {
+      "paper": "#f4f1ea",
+      "ink": "#111111",
+      "signal": "#ff4a1c",
+      "cobalt": "#2437d8",
+      "highlighter": "#e6f03a",
+      "fine": "#8b877f"
+    }
+  }
+}

@@ -1,0 +1,1535 @@
+/* One set of markup, two settings: .read is a plain column (and what shows without scripts),
+   .sheet is the oversized paper. --u is one printed point at the sheet's scale. */
+
+.root {
+  --u: 1px;
+  --head: var(--eg-anton), var(--eg-noto), var(--eg-arabic), var(--eg-hebrew), var(--eg-devanagari), var(--eg-bengali), 'Noto Sans CJK SC', 'PingFang SC', 'Hiragino Sans', sans-serif;
+  --text: var(--eg-news), var(--eg-noto), var(--eg-arabic), var(--eg-hebrew), var(--eg-devanagari), var(--eg-bengali), 'Noto Serif CJK SC', 'Songti SC', serif;
+  --type: var(--eg-mono), var(--eg-noto), var(--eg-arabic), var(--eg-hebrew), var(--eg-devanagari), var(--eg-bengali), monospace;
+  position: relative;
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 18px/1.45 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+.root :focus-visible {
+  outline: 4px solid var(--cobalt);
+  outline-offset: 5px;
+}
+
+/* ---------- shared copy styles ---------- */
+.root h1,
+.root h2,
+.root h3 {
+  font-family: var(--head);
+  font-weight: 400;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+/* Anton comes in one weight; the faces behind it should be the heaviest they have */
+.root h1,
+.root .head,
+.root .name,
+.edge {
+  font-weight: 900;
+  font-synthesis: none;
+}
+.root mark {
+  color: var(--on-highlighter);
+  background: var(--highlighter);
+  padding: 0.12em 0.42em 0.16em;
+  margin-inline-start: -0.42em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.root p,
+.root li,
+.root dd,
+.root dt {
+  overflow-wrap: anywhere;
+}
+.meta,
+.see,
+.next,
+.out,
+.tags,
+.kicker,
+.findings h4,
+.result h4,
+.why h3,
+.panelNo,
+.tools,
+.sentence,
+.more1,
+.dry,
+.backWhen {
+  font-family: var(--type);
+}
+.meta b {
+  white-space: nowrap;
+}
+.meta span::after {
+  content: ' / ';
+}
+.meta span:last-child::after {
+  content: none;
+}
+.out i {
+  margin-inline-start: 0.4em;
+  font-style: normal;
+}
+.out,
+.see a,
+.next,
+.corrections a,
+.addresses a b {
+  text-decoration: underline;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.2em;
+}
+.root a:hover {
+  text-decoration-thickness: 0.18em;
+}
+.cover,
+.ground,
+.block,
+.wire,
+.bar {
+  display: none;
+}
+
+/* ---------- the boot slab ---------- */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--signal);
+  /* if the scripts never arrive, the column is under here */
+  animation: give-up 0s 6s forwards;
+}
+.wiping {
+  transform: translateY(100%);
+  transition: transform 0.62s linear 0.12s;
+}
+@keyframes give-up {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* ---------- tools ---------- */
+.tools {
+  position: fixed;
+  z-index: 40;
+  inset-inline-end: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1;
+}
+.tools[data-rtl] {
+  inset-inline: 16px auto;
+}
+.tools button,
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+.tools button:hover,
+.close:hover {
+  color: var(--on-highlighter);
+  background: var(--highlighter);
+}
+.whole svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.whole rect {
+  fill: var(--signal);
+}
+
+/* ============================== the plain column ============================== */
+.read .paper {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 24px 140px;
+}
+.read .masthead h1 {
+  font-size: clamp(44px, 12vw, 104px);
+  line-height: 1.02;
+}
+.read .sentence {
+  margin-top: 18px;
+  font-size: 17px;
+}
+.read .more1,
+.read .next {
+  display: none;
+}
+.read .part,
+.read .kicker,
+.read .corrections h2,
+.read .index h2,
+.read .imprintHead {
+  margin: 88px 0 28px;
+  padding-top: 12px;
+  border-top: 10px solid var(--ink);
+  font: 400 clamp(32px, 7vw, 52px) / 1.05 var(--head);
+}
+.read .kicker mark {
+  background: none;
+  color: inherit;
+  padding: 0;
+  margin: 0;
+}
+.read .lead {
+  font-size: clamp(24px, 4.4vw, 32px);
+  line-height: 1.25;
+}
+.read .more,
+.read .why {
+  margin-top: 24px;
+}
+.read .why h3,
+.read .findings h4,
+.read .result h4 {
+  font: 700 13px/1.4 var(--type);
+  text-transform: none;
+  margin-bottom: 6px;
+}
+.read .piece p + p {
+  margin-top: 12px;
+}
+.read .job,
+.read .note,
+.read .brief,
+.read .back {
+  max-width: 60ch;
+  padding: 26px 0 34px;
+  border-top: 2px solid var(--ink);
+}
+.read .head,
+.read .name,
+.read .briefHead,
+.read .backHead {
+  font-size: 34px;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+.read .role {
+  font: 700 16px/1.6 var(--type);
+}
+.read .meta,
+.read .see {
+  font-size: 13px;
+  margin: 6px 0 14px;
+}
+.read .see a,
+.read .out,
+.read .corrections a {
+  display: inline-block;
+  padding: 10px 0;
+}
+.read .out {
+  font-size: 14px;
+}
+.read .findings,
+.read .result {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: 2px solid var(--ink);
+}
+.read .findings li {
+  list-style: decimal;
+  margin-inline-start: 1.2em;
+}
+.read .findings li + li {
+  margin-top: 8px;
+}
+.read .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+.read .briefName {
+  font-weight: 600;
+  font-size: 22px;
+}
+.read .back li {
+  display: flex;
+  gap: 16px;
+  padding: 6px 0;
+}
+.read .backWhen {
+  flex: none;
+  width: 90px;
+  font-size: 13px;
+  padding-top: 3px;
+}
+.read .index dl > div + div {
+  margin-top: 18px;
+}
+.read .index dt {
+  font: 700 14px/1.5 var(--type);
+}
+.read .index dd {
+  display: inline;
+}
+.read .index dd + dd::before {
+  content: ' · ';
+}
+.read .colophon span {
+  display: block;
+}
+.read .addresses {
+  margin-top: 18px;
+}
+.read .addresses a {
+  display: block;
+  padding: 9px 0;
+}
+.read .addresses span {
+  display: block;
+  font: 13px/1.4 var(--type);
+}
+.read .addresses b {
+  font-size: 21px;
+  font-weight: 600;
+}
+
+/* ============================== the sheet ============================== */
+.sheet {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+.sheet .view {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.sheet .view::-webkit-scrollbar {
+  display: none;
+}
+.sheet .view[data-held] {
+  cursor: grabbing;
+}
+.sheet .paper {
+  position: relative;
+  min-width: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.sheet .piece {
+  position: absolute;
+  z-index: 3;
+  transition: opacity 0.18s linear;
+}
+.sheet .piece[data-depth='front'] {
+  z-index: 5;
+}
+.sheet .piece[data-depth='back'] {
+  z-index: 2;
+  opacity: 0.13;
+}
+.sheet .part,
+.sheet .index {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* slabs: 0 signal, 1 cobalt, 2 black, 3 highlighter */
+.root [data-slab='0'] {
+  --slab: var(--signal);
+}
+.root [data-slab='1'] {
+  --slab: var(--cobalt);
+}
+.root [data-slab='2'] {
+  --slab: var(--ink);
+}
+.root [data-slab='3'] {
+  --slab: var(--highlighter);
+}
+.sheet .cover {
+  display: block;
+  position: absolute;
+  z-index: 9;
+  inset: calc(-10 * var(--u));
+  background: var(--slab);
+  transform-origin: 100% 50%;
+  transition: transform 0.33s linear, visibility 0s 0.34s;
+  cursor: pointer;
+}
+.sheet .job .cover {
+  transform-origin: 50% 100%;
+}
+.sheet [data-open] > .cover {
+  visibility: hidden;
+  transform: scaleX(0);
+}
+.sheet .job[data-open] > .cover {
+  transform: scaleY(0);
+}
+
+/* ---------- the first corner ---------- */
+.sheet .masthead h1 {
+  font-size: var(--name);
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 3px 3px 0 var(--signal);
+}
+.sheet .masthead h1 span {
+  display: block;
+}
+.sheet .tuck {
+  display: flex;
+  align-items: center;
+  gap: calc(34 * var(--u));
+  margin-top: calc(26 * var(--u));
+  max-width: calc(var(--view-w) - var(--margin) * 1.6);
+}
+.sheet .sentence {
+  font-size: calc(21 * var(--u));
+  line-height: 1.45;
+  max-width: 34ch;
+}
+.sheet .more1 {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--u));
+  min-height: 44px;
+  font-size: calc(14 * var(--u));
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.sheet .more1 svg {
+  flex: none;
+  width: calc(96 * var(--u));
+  fill: var(--ink);
+  filter: drop-shadow(3px 3px 0 var(--highlighter));
+}
+.sheet .masthead[dir='rtl'] .more1 svg {
+  transform: scaleX(-1);
+}
+.byTouch {
+  display: none;
+}
+@media (hover: none) {
+  .byTouch {
+    display: inline;
+  }
+  .byHand {
+    display: none;
+  }
+}
+
+/* ---------- the editorial ---------- */
+.sheet .editorial {
+  width: calc(980 * var(--u));
+}
+.sheet h2.kicker {
+  font-family: var(--type);
+  font-size: calc(17 * var(--u));
+  font-weight: 700;
+  text-transform: none;
+}
+.sheet .lead {
+  margin-top: calc(22 * var(--u));
+  font-size: calc(70 * var(--u));
+  line-height: 1.04;
+  letter-spacing: -0.018em;
+}
+.sheet .lead[data-long='1'] {
+  font-size: calc(48 * var(--u));
+  line-height: 1.12;
+}
+.sheet .lead[data-long='2'] {
+  width: 60ch;
+  font-size: calc(26 * var(--u));
+  line-height: 1.32;
+  letter-spacing: 0;
+}
+.sheet .after {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: calc(70 * var(--u));
+  margin-top: calc(40 * var(--u));
+}
+.sheet .more {
+  width: calc(270 * var(--u));
+  font-size: calc(20 * var(--u));
+  line-height: 1.4;
+}
+.sheet .more p + p,
+.sheet .why p + p {
+  margin-top: 0.7em;
+}
+.sheet .why {
+  width: calc(430 * var(--u));
+  margin-top: calc(60 * var(--u));
+  padding: calc(18 * var(--u)) calc(22 * var(--u)) calc(22 * var(--u));
+  border: calc(3 * var(--u)) solid var(--ink);
+  background: var(--paper);
+  box-shadow: 3px 3px 0 3px var(--highlighter);
+  font-size: calc(20 * var(--u));
+  line-height: 1.4;
+}
+.sheet .why h3,
+.sheet .findings h4,
+.sheet .result h4 {
+  display: inline-block;
+  margin: calc(-18 * var(--u)) 0 calc(12 * var(--u));
+  margin-inline-start: calc(-22 * var(--u));
+  padding: calc(5 * var(--u)) calc(12 * var(--u)) calc(6 * var(--u));
+  color: var(--paper);
+  background: var(--ink);
+  font-size: calc(14 * var(--u));
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+/* ---------- a report ---------- */
+.sheet .job {
+  display: flex;
+  gap: calc(30 * var(--u));
+}
+.sheet .climb {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sheet .head {
+  writing-mode: vertical-rl;
+  text-orientation: sideways;
+  transform: rotate(180deg);
+  font-size: var(--cut);
+  line-height: 1.02;
+  white-space: nowrap;
+}
+.sheet .head span {
+  display: block;
+}
+.sheet .job[dir='rtl'] .head {
+  transform: none;
+}
+.sheet .bar {
+  display: block;
+  flex: 1;
+  width: calc(100% - 0.2 * var(--cut));
+  /* starts a little way below the name, and is not there at all when that leaves no room */
+  background: linear-gradient(var(--ink) 0 0) 0 100% / 100% calc(100% - 40 * var(--u)) no-repeat;
+}
+.sheet .col {
+  display: flex;
+  flex-direction: column;
+  width: calc(250 * var(--u));
+  padding-top: calc(12 * var(--u));
+}
+.sheet .job[data-rich] .col {
+  width: calc(600 * var(--u));
+}
+.sheet .role {
+  font: 400 calc(32 * var(--u)) / 1.3 var(--text);
+}
+.sheet .job[data-rich] .role {
+  font: 700 calc(19 * var(--u)) / 1.55 var(--type);
+}
+.sheet .meta {
+  margin-top: calc(10 * var(--u));
+  font-size: calc(14 * var(--u));
+  line-height: 1.5;
+}
+.sheet .story {
+  position: relative;
+  margin-top: calc(34 * var(--u));
+}
+.sheet .ground {
+  display: block;
+  position: absolute;
+  z-index: -1;
+  background: var(--signal);
+  box-shadow: 0 0 0 1px transparent;
+  mix-blend-mode: multiply;
+}
+.sheet .ground::after {
+  content: '';
+  position: absolute;
+  inset: 3px -3px -3px 3px;
+  border: 1.5px solid var(--ink);
+}
+.sheet .job[data-look='1'] .ground {
+  inset: calc(38 * var(--u)) calc(-10 * var(--u)) calc(-54 * var(--u)) 34%;
+}
+.sheet .job[data-look='2'] .ground {
+  inset: calc(-14 * var(--u)) 46% calc(-90 * var(--u)) calc(-30 * var(--u));
+  background: var(--highlighter);
+}
+.sheet .job[data-look='0'] .ground {
+  inset: 58% 8% calc(-40 * var(--u)) calc(60 * var(--u));
+}
+.sheet .lede {
+  font-size: calc(44 * var(--u));
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+}
+.sheet .thread {
+  width: calc(290 * var(--u));
+  margin-top: calc(18 * var(--u));
+  font-size: calc(18 * var(--u));
+  line-height: 1.42;
+}
+.sheet .job[data-look='2'] .thread {
+  margin-inline-start: calc(120 * var(--u));
+}
+/* the thread drops from the story and turns into the box a long way off */
+.sheet .drop {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding-top: calc(120 * var(--u));
+}
+.sheet .wire {
+  display: block;
+  position: absolute;
+  inset-inline-start: calc(26 * var(--u));
+  top: calc(26 * var(--u));
+  bottom: calc(64 * var(--u));
+  width: calc(100% - 442 * var(--u));
+  border: 0 solid var(--ink);
+  border-width: 0 0 calc(4 * var(--u)) 0;
+  border-inline-start-width: calc(4 * var(--u));
+}
+.sheet .wire::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: calc(-12 * var(--u));
+  bottom: calc(-14 * var(--u));
+  width: calc(20 * var(--u));
+  height: calc(24 * var(--u));
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.sheet .job[dir='rtl'] .wire::after {
+  transform: scaleX(-1);
+}
+.sheet .findings {
+  width: calc(400 * var(--u));
+  padding: calc(18 * var(--u)) calc(22 * var(--u)) calc(20 * var(--u));
+  border: calc(3 * var(--u)) solid var(--ink);
+  font-size: calc(18.5 * var(--u));
+  line-height: 1.36;
+}
+.sheet .findings li {
+  position: relative;
+  padding-inline-start: 1.6em;
+  counter-increment: finding;
+}
+.sheet .findings ol {
+  counter-reset: finding;
+}
+.sheet .findings li::before {
+  content: counter(finding);
+  position: absolute;
+  inset-inline-start: 0;
+  font: 700 0.8em/1.7 var(--type);
+}
+.sheet .findings li + li {
+  margin-top: calc(10 * var(--u));
+}
+.sheet .next {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: calc(6 * var(--u));
+  font-size: calc(14 * var(--u));
+}
+.sheet .next i {
+  font-style: normal;
+}
+.sheet .job[dir='rtl'] .next i {
+  transform: scaleX(-1);
+}
+/* a report with nothing but a post and its years gets a slab for company */
+.sheet .job:not([data-rich]) .meta b {
+  display: block;
+  margin-top: calc(4 * var(--u));
+  font: 400 calc(58 * var(--u)) / 1.1 var(--head);
+}
+.sheet .job:not([data-rich]) .meta span::after {
+  content: none;
+}
+.sheet .block {
+  display: block;
+  flex: 1;
+  min-height: calc(40 * var(--u));
+  margin: calc(20 * var(--u)) 30% 0 0;
+  background: var(--signal);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.sheet .job[data-look='2'] .block {
+  margin: calc(20 * var(--u)) 0 0 45%;
+  background: var(--cobalt);
+}
+.sheet .job[data-look='0'] .block {
+  margin: calc(20 * var(--u)) 12% 0 20%;
+  background: var(--highlighter);
+}
+
+/* a story without findings has the slab where the box would have stood */
+.sheet .job[data-rich] .block {
+  min-height: calc(90 * var(--u));
+  margin: calc(110 * var(--u)) 0 0 45%;
+  background: var(--cobalt);
+}
+.sheet .job[data-rich][data-look='1'] .block {
+  background: var(--highlighter);
+}
+
+/* ---------- a field note ---------- */
+.sheet .note {
+  width: calc(440 * var(--u));
+}
+.sheet .name {
+  color: var(--cobalt);
+  font-size: calc(62 * var(--u));
+  line-height: 1.06;
+}
+.sheet .strand {
+  width: calc(250 * var(--u));
+  margin-top: calc(14 * var(--u));
+  padding-inline-start: calc(18 * var(--u));
+  box-sizing: content-box;
+  border-inline-start: calc(4 * var(--u)) solid var(--ink);
+}
+.sheet .note[data-look='1'] .strand {
+  margin-inline-start: calc(70 * var(--u));
+}
+.sheet .strand .meta {
+  margin-top: 0;
+}
+.sheet .see {
+  font-size: calc(13 * var(--u));
+  line-height: 1.4;
+}
+.sheet .body {
+  text-wrap: pretty;
+  margin-top: calc(12 * var(--u));
+  font-size: calc(21 * var(--u));
+  line-height: 1.38;
+}
+.sheet .result {
+  width: calc(320 * var(--u));
+  margin-inline-start: auto;
+  margin-top: calc(22 * var(--u));
+  padding: calc(18 * var(--u)) calc(22 * var(--u));
+  color: var(--on-highlighter);
+  background: var(--highlighter);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: calc(18 * var(--u));
+  line-height: 1.36;
+}
+.sheet .result p + p {
+  margin-top: calc(9 * var(--u));
+}
+.sheet .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(14 * var(--u));
+  font-size: calc(13 * var(--u));
+  line-height: 1.6;
+}
+.sheet .result p + .tags {
+  margin-top: calc(12 * var(--u));
+}
+.sheet .out {
+  display: inline-block;
+  font-size: calc(14 * var(--u));
+  line-height: 1.5;
+  padding: 6px 0;
+}
+
+/* ---------- from the desk ---------- */
+.sheet .brief {
+  width: calc(400 * var(--u));
+  padding: calc(24 * var(--u)) calc(28 * var(--u)) calc(30 * var(--u));
+}
+.sheet .briefHead {
+  font-size: calc(40 * var(--u));
+  line-height: 1.08;
+}
+.sheet .briefText {
+  margin-top: calc(14 * var(--u));
+  font-size: calc(21 * var(--u));
+  line-height: 1.38;
+}
+.sheet .brief[data-look='method'] {
+  color: var(--on-cobalt);
+  background: var(--cobalt);
+  box-shadow: 3px 3px 0 var(--signal);
+}
+.sheet .brief[data-look='method'] :focus-visible {
+  outline-color: var(--on-cobalt);
+}
+.sheet .brief[data-look='next'] {
+  width: calc(560 * var(--u));
+  color: var(--on-highlighter);
+  background: var(--highlighter);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.sheet .brief[data-look='next']:not([data-long]) .briefText {
+  font-size: calc(38 * var(--u));
+  line-height: 1.14;
+}
+.sheet .brief[data-look='off'] {
+  width: calc(340 * var(--u));
+  padding: calc(14 * var(--u)) 0 0;
+  border-top: calc(14 * var(--u)) solid var(--ink);
+}
+.sheet .brief[data-look='side'] {
+  border: calc(3 * var(--u)) solid var(--ink);
+  box-shadow: 3px 3px 0 3px var(--signal);
+}
+.sheet .briefName {
+  margin-top: calc(10 * var(--u));
+  font-size: calc(30 * var(--u));
+  font-style: italic;
+  line-height: 1.15;
+}
+
+.sheet .back {
+  width: calc(480 * var(--u));
+  padding-top: calc(12 * var(--u));
+  border-top: calc(14 * var(--u)) solid var(--ink);
+}
+.sheet .backHead {
+  font-size: calc(58 * var(--u));
+  line-height: 1.1;
+  margin-bottom: calc(12 * var(--u));
+}
+.sheet .back li {
+  display: flex;
+  gap: calc(18 * var(--u));
+  padding: calc(8 * var(--u)) 0;
+  border-top: 1.5px solid var(--ink);
+  font-size: calc(18 * var(--u));
+  line-height: 1.35;
+}
+.sheet .backWhen {
+  flex: none;
+  width: calc(96 * var(--u));
+  font-size: calc(14 * var(--u));
+  line-height: 1.75;
+}
+
+.sheet .corrections {
+  width: calc(360 * var(--u));
+  padding: calc(20 * var(--u)) calc(24 * var(--u)) calc(22 * var(--u));
+  border: 1.5px solid var(--ink);
+  outline: 1.5px solid var(--ink);
+  outline-offset: calc(4 * var(--u));
+  font-size: calc(17 * var(--u));
+  line-height: 1.4;
+}
+.sheet .corrections:focus-visible {
+  outline: 4px solid var(--cobalt);
+}
+.sheet .corrections h2 {
+  font: 700 calc(16 * var(--u)) / 1.35 var(--type);
+  text-transform: none;
+}
+.sheet .dry {
+  margin-top: calc(6 * var(--u));
+  font-size: calc(13 * var(--u));
+}
+.sheet .corrections li {
+  margin-top: calc(12 * var(--u));
+}
+.corrections b {
+  font-weight: 600;
+}
+
+/* ---------- the last corner ---------- */
+.sheet .imprint {
+  width: calc(640 * var(--u));
+  padding: calc(26 * var(--u)) calc(34 * var(--u)) calc(30 * var(--u));
+  color: var(--on-cobalt);
+  background: var(--cobalt);
+  box-shadow: 3px 3px 0 var(--signal);
+}
+.sheet .imprint :focus-visible {
+  outline-color: var(--on-cobalt);
+}
+.sheet .imprintHead {
+  font-size: calc(110 * var(--u));
+  line-height: 1.05;
+}
+.sheet .colophon {
+  margin-top: calc(8 * var(--u));
+  font-size: calc(24 * var(--u));
+  line-height: 1.3;
+}
+.sheet .colophon span {
+  display: block;
+}
+.sheet .addresses {
+  margin-top: calc(24 * var(--u));
+}
+.sheet .addresses a {
+  display: flex;
+  align-items: baseline;
+  gap: calc(18 * var(--u));
+  min-height: 44px;
+  padding: calc(9 * var(--u)) 0;
+  border-top: 1.5px solid currentColor;
+}
+.sheet .addresses span {
+  flex: none;
+  width: calc(120 * var(--u));
+  font: 400 calc(14 * var(--u)) / 1.4 var(--type);
+}
+.sheet .addresses b {
+  min-width: 0;
+  font-size: calc(27 * var(--u));
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* ---------- print ---------- */
+.print,
+.print > * {
+  position: absolute;
+  pointer-events: none;
+}
+.print {
+  inset: 0;
+  border: calc(7 * var(--u)) solid var(--ink);
+}
+.creaseV {
+  top: 0;
+  bottom: 0;
+  width: 16px;
+  margin-left: -8px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 9%, transparent) 48%, color-mix(in srgb, var(--ink) 30%, transparent) 50%, #ffffffb0 54%, transparent);
+}
+.creaseH {
+  left: 0;
+  right: 0;
+  height: 16px;
+  margin-top: -8px;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--ink) 9%, transparent) 48%, color-mix(in srgb, var(--ink) 30%, transparent) 50%, #ffffffb0 54%, transparent);
+}
+.cross {
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 50% 0 / 1.5px 100% no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 0 50% / 100% 1.5px no-repeat;
+}
+.cross::after {
+  content: '';
+  position: absolute;
+  inset: 11px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+.panelNo {
+  color: var(--fine);
+  font-size: calc(13 * var(--u));
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.under {
+  background: var(--signal);
+  mix-blend-mode: multiply;
+}
+.edge {
+  display: flex;
+  line-height: 1;
+  white-space: nowrap;
+  font-family: var(--head);
+  text-transform: uppercase;
+}
+/* each word hangs from the edge by a rule of its own length */
+.edge::before {
+  content: '';
+  position: absolute;
+  background: var(--ink);
+}
+.edge[data-side='top']::before,
+.edge[data-side='bottom']::before {
+  left: 0;
+  width: 2px;
+  height: 100%;
+}
+.edge[data-side='top']::before {
+  top: 0;
+}
+.edge[data-side='bottom']::before {
+  bottom: 0;
+}
+.edge[data-side='left']::before,
+.edge[data-side='right']::before {
+  height: 2px;
+  width: 100%;
+}
+.edge[data-side='right']::before {
+  top: 0;
+  right: 0;
+}
+.edge[data-side='left']::before {
+  bottom: 0;
+  left: 0;
+}
+.edge > span {
+  padding: 0.22em 0 0.1em 0.3em;
+}
+.edge[data-side='right'] > span {
+  writing-mode: vertical-rl;
+  text-orientation: sideways;
+  padding: 0.3em 0.1em 0 0.1em;
+}
+.edge[data-side='left'] > span {
+  writing-mode: vertical-rl;
+  text-orientation: sideways;
+  transform: rotate(180deg);
+  padding: 0.3em 0.1em 0 0.1em;
+}
+.edge[data-group] {
+  font-family: var(--type);
+  font-weight: 700;
+  text-transform: none;
+}
+.edge[data-group] > span {
+  color: var(--on-highlighter);
+  background: var(--highlighter);
+  padding: 0.35em 0.5em;
+}
+
+.ornament {
+  mix-blend-mode: multiply;
+}
+.arrow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.arrow path {
+  fill: var(--signal);
+}
+.arrow path + path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.7;
+}
+.ornament[data-turn='0'] .arrow path:first-child {
+  fill: var(--highlighter);
+}
+.slabs i {
+  position: absolute;
+  mix-blend-mode: multiply;
+}
+.slabs i:first-child {
+  inset: 0 32% 26% 0;
+  background: var(--signal);
+}
+.slabs i:last-child {
+  inset: 34% 0 0 24%;
+  background: var(--cobalt);
+}
+.slabs[data-turn='0'] i:first-child {
+  inset: 16% 0 0 40%;
+  background: var(--highlighter);
+}
+.slabs[data-turn='0'] i:last-child {
+  inset: 0 26% 44% 0;
+  background: var(--signal);
+}
+.rules {
+  background: linear-gradient(var(--ink) 0 0) 0 0 / 100% 34% no-repeat, linear-gradient(var(--ink) 0 0) 0 52% / 100% 14% no-repeat, linear-gradient(var(--ink) 0 0) 0 74% / 100% 6% no-repeat,
+    linear-gradient(var(--ink) 0 0) 0 88% / 100% 2% no-repeat;
+}
+.bars {
+  background: linear-gradient(var(--ink) 0 0) 0 0 / 34% 100% no-repeat, linear-gradient(var(--ink) 0 0) 52% 0 / 14% 100% no-repeat, linear-gradient(var(--ink) 0 0) 74% 0 / 6% 100% no-repeat,
+    linear-gradient(var(--ink) 0 0) 88% 0 / 2% 100% no-repeat;
+}
+.target {
+  background:
+    linear-gradient(var(--ink) 0 0) 50% 0 / 3px 100% no-repeat,
+    linear-gradient(var(--ink) 0 0) 0 50% / 100% 3px no-repeat;
+}
+.target::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(180 * var(--u));
+  height: calc(180 * var(--u));
+  transform: translate(calc(-50% + 3px), calc(-50% + 3px));
+  border-radius: 50%;
+  border: calc(34 * var(--u)) solid var(--cobalt);
+}
+
+/* ---------- the locator ---------- */
+.sheet .tools {
+  --chart: 220px;
+  --chart-tall: 190px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 246px;
+}
+.sheet .corner {
+  grid-column: 1 / -1;
+  justify-self: end;
+}
+.sheet .tools button {
+  padding: 0 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.chart {
+  position: relative;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  overflow: hidden;
+  touch-action: none;
+  cursor: crosshair;
+}
+.chart i {
+  position: absolute;
+  background: var(--slab);
+}
+.chart i[data-open] {
+  background: color-mix(in srgb, var(--ink) 16%, transparent);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.chart b {
+  position: absolute;
+  box-shadow: 0 0 0 2px var(--paper), inset 0 0 0 3px var(--signal);
+  outline: 1px solid var(--ink);
+  outline-offset: 0;
+}
+
+.contents {
+  width: min(1100px, calc(100% - 32px));
+  max-width: none;
+  height: min(820px, calc(100% - 32px));
+  max-height: none;
+  margin: auto;
+  color: var(--ink);
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  overflow: hidden;
+}
+.contents::backdrop {
+  background: color-mix(in srgb, var(--ink) 62%, transparent);
+}
+.contentsIn {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1.5fr) minmax(260px, 1fr);
+  gap: 18px 32px;
+  height: 100%;
+  padding: 20px 24px 24px;
+}
+.contentsName {
+  font: 400 34px/1.1 var(--head);
+  text-transform: uppercase;
+  align-self: center;
+  overflow-wrap: anywhere;
+}
+.close {
+  justify-self: end;
+  font: 700 13px/1 var(--type);
+}
+.plan {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  container-type: size;
+}
+.plan .chart {
+  max-width: 100cqw;
+  max-height: 100cqh;
+  height: 100cqh;
+}
+.list {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.list h3 {
+  margin: 14px 0 2px;
+  font: 700 13px/1.6 var(--type) !important;
+  text-transform: none !important;
+}
+.list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 4px;
+  border-top: 1.5px solid var(--ink);
+  font-size: 18px;
+  line-height: 1.2;
+}
+.list a:focus-visible {
+  outline-offset: -4px;
+}
+.list a:hover {
+  color: var(--on-highlighter);
+  background: var(--highlighter);
+}
+.list i {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: var(--slab);
+}
+.list span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.list small {
+  flex: none;
+  font: 13px/1 var(--type);
+}
+
+/* ---------- tablet ---------- */
+.sheet[data-tier='tablet'] .editorial {
+  width: calc(680 * var(--u));
+}
+.sheet[data-tier='tablet'] .lead {
+  font-size: calc(54 * var(--u));
+}
+.sheet[data-tier='tablet'] .lead[data-long='1'] {
+  font-size: calc(38 * var(--u));
+}
+.sheet[data-tier='tablet'] .lead[data-long='2'] {
+  width: auto;
+  font-size: calc(24 * var(--u));
+}
+.sheet[data-tier='tablet'] .after {
+  gap: calc(40 * var(--u));
+}
+.sheet[data-tier='tablet'] .more {
+  width: calc(230 * var(--u));
+}
+.sheet[data-tier='tablet'] .why {
+  width: calc(370 * var(--u));
+}
+.sheet[data-tier='tablet'] .job[data-rich] .col {
+  width: calc(500 * var(--u));
+}
+.sheet[data-tier='tablet'] .lede {
+  font-size: calc(38 * var(--u));
+}
+.sheet[data-tier='tablet'] .findings {
+  width: calc(360 * var(--u));
+}
+.sheet[data-tier='tablet'] .wire {
+  width: calc(100% - 402 * var(--u));
+}
+.sheet[data-tier='tablet'] .note {
+  width: calc(390 * var(--u));
+}
+.sheet[data-tier='tablet'] .name {
+  font-size: calc(54 * var(--u));
+}
+.sheet[data-tier='tablet'] .imprint {
+  width: calc(580 * var(--u));
+}
+
+.sheet[data-tier='tablet'] .tools {
+  --chart: 200px;
+  --chart-tall: 150px;
+}
+/* room for a finger */
+.sheet:is([data-tier='tablet'], [data-tier='phone']) :is(.see a, .out, .corrections a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+}
+
+/* ---------- phone: a strip two phones wide ---------- */
+.sheet[data-tier='phone'] .sentence {
+  font-size: calc(16 * var(--u));
+}
+.sheet[data-tier='phone'] .tuck {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(14 * var(--u));
+  margin-top: calc(20 * var(--u));
+}
+.sheet[data-tier='phone'] .more1 svg {
+  width: calc(76 * var(--u));
+}
+.sheet[data-tier='phone'] .editorial {
+  width: calc(560 * var(--u));
+}
+.sheet[data-tier='phone'] .lead {
+  width: calc(330 * var(--u));
+  font-size: calc(36 * var(--u));
+}
+.sheet[data-tier='phone'] .lead[data-long='1'] {
+  font-size: calc(27 * var(--u));
+}
+.sheet[data-tier='phone'] .lead[data-long='2'] {
+  font-size: calc(20 * var(--u));
+}
+.sheet[data-tier='phone'] h2.kicker {
+  font-size: calc(14 * var(--u));
+}
+.sheet[data-tier='phone'] .after {
+  justify-content: space-between;
+  gap: calc(20 * var(--u));
+  margin-top: calc(24 * var(--u));
+}
+.sheet[data-tier='phone'] .more {
+  width: calc(210 * var(--u));
+  font-size: calc(18 * var(--u));
+}
+.sheet[data-tier='phone'] .why {
+  width: calc(310 * var(--u));
+  margin-inline-start: auto;
+  font-size: calc(18 * var(--u));
+}
+.sheet[data-tier='phone'] .job {
+  gap: calc(14 * var(--u));
+}
+.sheet[data-tier='phone'] .job[data-rich] .col {
+  width: calc(252 * var(--u));
+}
+.sheet[data-tier='phone'] .col {
+  width: calc(160 * var(--u));
+  padding-top: calc(4 * var(--u));
+}
+.sheet[data-tier='phone'] .role {
+  font-size: calc(22 * var(--u));
+}
+.sheet[data-tier='phone'] .job[data-rich] .role {
+  font-size: calc(15 * var(--u));
+}
+.sheet[data-tier='phone'] .job:not([data-rich]) .meta b {
+  font-size: calc(38 * var(--u));
+}
+.sheet[data-tier='phone'] .story {
+  margin-top: calc(18 * var(--u));
+}
+.sheet[data-tier='phone'] .lede {
+  font-size: calc(26 * var(--u));
+}
+.sheet[data-tier='phone'] .thread {
+  width: calc(220 * var(--u));
+  margin-inline-start: 0;
+  font-size: calc(17 * var(--u));
+}
+.sheet[data-tier='phone'] .drop {
+  padding-top: calc(84 * var(--u));
+}
+.sheet[data-tier='phone'] .wire {
+  width: 0;
+  bottom: auto;
+  height: calc(60 * var(--u));
+  inset-inline-start: calc(60 * var(--u));
+  border-width: 0;
+  border-inline-start-width: calc(4 * var(--u));
+}
+.sheet[data-tier='phone'] .wire::after {
+  inset-inline-end: auto;
+  inset-inline-start: calc(-12 * var(--u));
+  bottom: calc(-12 * var(--u));
+  width: calc(20 * var(--u));
+  height: calc(18 * var(--u));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.sheet[data-tier='phone'] .findings {
+  width: 100%;
+  padding: calc(18 * var(--u)) calc(16 * var(--u)) calc(16 * var(--u)) calc(22 * var(--u));
+  font-size: calc(17 * var(--u));
+}
+.sheet[data-tier='phone'] .note {
+  width: calc(300 * var(--u));
+}
+.sheet[data-tier='phone'] .name {
+  font-size: calc(38 * var(--u));
+}
+.sheet[data-tier='phone'] .strand {
+  width: calc(224 * var(--u));
+}
+.sheet[data-tier='phone'] .note[data-look='1'] .strand {
+  margin-inline-start: calc(34 * var(--u));
+}
+.sheet[data-tier='phone'] .body {
+  font-size: calc(18 * var(--u));
+}
+.sheet[data-tier='phone'] .result {
+  width: calc(250 * var(--u));
+  font-size: calc(17 * var(--u));
+}
+.sheet[data-tier='phone'] .brief {
+  width: calc(310 * var(--u));
+  padding: calc(18 * var(--u)) calc(20 * var(--u)) calc(22 * var(--u));
+}
+.sheet[data-tier='phone'] .brief[data-look='off'] {
+  width: calc(290 * var(--u));
+  padding: calc(12 * var(--u)) 0 0;
+}
+.sheet[data-tier='phone'] .brief[data-look='next'] {
+  width: calc(330 * var(--u));
+}
+.sheet[data-tier='phone'] .briefHead {
+  font-size: calc(30 * var(--u));
+}
+.sheet[data-tier='phone'] .briefText {
+  font-size: calc(18 * var(--u));
+}
+.sheet[data-tier='phone'] .brief[data-look='next']:not([data-long]) .briefText {
+  font-size: calc(26 * var(--u));
+}
+.sheet[data-tier='phone'] .briefName {
+  font-size: calc(24 * var(--u));
+}
+.sheet[data-tier='phone'] .back {
+  width: calc(330 * var(--u));
+}
+.sheet[data-tier='phone'] .backHead {
+  font-size: calc(40 * var(--u));
+}
+.sheet[data-tier='phone'] .corrections {
+  width: calc(300 * var(--u));
+}
+.sheet[data-tier='phone'] .imprint {
+  width: calc(346 * var(--u));
+  padding: calc(18 * var(--u)) calc(22 * var(--u)) calc(22 * var(--u));
+}
+.sheet[data-tier='phone'] .imprintHead {
+  font-size: calc(68 * var(--u));
+}
+.sheet[data-tier='phone'] .colophon {
+  font-size: calc(20 * var(--u));
+}
+.sheet[data-tier='phone'] .addresses a {
+  display: block;
+}
+.sheet[data-tier='phone'] .addresses span {
+  display: block;
+  width: auto;
+}
+.sheet[data-tier='phone'] .addresses b {
+  font-size: calc(23 * var(--u));
+}
+.sheet[data-tier='phone'] .cross {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+}
+.sheet[data-tier='phone'] .cross::after {
+  inset: 7px;
+}
+.sheet[data-tier='phone'] .target::before {
+  width: calc(80 * var(--u));
+  height: calc(80 * var(--u));
+  border-width: calc(16 * var(--u));
+}
+.sheet[data-tier='phone'] .print {
+  border-width: calc(4 * var(--u));
+}
+
+@media (max-width: 599px) {
+  .sheet .tools {
+    display: flex;
+    width: auto;
+    inset-inline-end: 12px;
+    bottom: 12px;
+  }
+  .sheet .corner {
+    display: none;
+  }
+  .sheet .whole {
+    width: 44px;
+    order: 2;
+    padding: 0;
+  }
+  .whole span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .contentsIn {
+    grid-template: auto minmax(0, 1fr) / 84px minmax(0, 1fr);
+    gap: 14px 18px;
+    padding: 14px;
+  }
+  .contentsName {
+    font-size: 22px;
+  }
+  .plan {
+    place-items: start center;
+  }
+}
+
+/* a phone on its side has no height to spare */
+@media (max-height: 500px) {
+  .sheet .corner {
+    display: none;
+  }
+}
+
+.read .dry {
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet .cover {
+    display: none;
+  }
+  .sheet .piece {
+    transition: none;
+  }
+  .boot {
+    background: var(--paper);
+  }
+  .wiping {
+    display: none;
+  }
+}
