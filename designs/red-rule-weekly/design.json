@@ -1,0 +1,19 @@
+{
+  "slug": "red-rule-weekly",
+  "name": "Red Rule Weekly",
+  "brief": "briefs/013-red-rule-weekly.md",
+  "summary": "An opinionated weekly review.",
+  "license": "MIT",
+  "settings": {
+    "voice": true,
+    "sections": ["about", "work", "projects", "skills", "education", "outside", "contact"],
+    "headlines": {},
+    "colors": {
+      "paper": "#fbf9f4",
+      "ink": "#191919",
+      "rule": "#cf1f2b",
+      "grey": "#6d6a66",
+      "tint": "#f0ebe1"
+    }
+  }
+}
