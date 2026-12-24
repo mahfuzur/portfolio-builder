@@ -1,0 +1,15 @@
+{
+  "slug": "cover-story",
+  "name": "Cover Story",
+  "brief": "briefs/015-cover-story.md",
+  "summary": "A black-and-white independent magazine.",
+  "license": "MIT",
+  "settings": {
+    "edition": "paper",
+    "cover": "discs",
+    "issue": "",
+    "season": "",
+    "grain": true,
+    "sections": ["about", "work", "projects", "sideProject", "skills", "education", "contact"]
+  }
+}
