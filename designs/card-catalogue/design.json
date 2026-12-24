@@ -1,0 +1,28 @@
+{
+  "slug": "card-catalogue",
+  "name": "Card Catalogue",
+  "brief": "briefs/029-card-catalogue.md",
+  "summary": "A wooden library card cabinet.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "skills", "study", "enquiries"],
+    "labels": {
+      "about": "About",
+      "work": "Work",
+      "projects": "Projects",
+      "skills": "Skills",
+      "study": "Study",
+      "enquiries": "Enquiries"
+    },
+    "ajar": true,
+    "colors": {
+      "oak": "#8a5a2b",
+      "shadow": "#5c3a1a",
+      "brass": "#c9a24b",
+      "stock": "#f3ead2",
+      "ink": "#2b2620",
+      "red": "#a63a2c",
+      "wall": "#cbbd9b"
+    }
+  }
+}

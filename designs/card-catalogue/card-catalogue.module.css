@@ -1,0 +1,1225 @@
+/* Everything on or in a drawer is measured in --u, one 520th of the drawer's own width,
+   so the drawer in the cabinet and the drawer run out in front of it are the same object. */
+.root {
+  --oak: #8a5a2b;
+  --shadow: #5c3a1a;
+  --brass: #c9a24b;
+  --stock: #f3ead2;
+  --ink: #2b2620;
+  --red: #a63a2c;
+  --wall: #cbbd9b;
+
+  --brass-lit: color-mix(in oklab, var(--brass), #fff6d8 48%);
+  --brass-dim: color-mix(in oklab, var(--brass), var(--shadow) 58%);
+  --dark: color-mix(in oklab, var(--shadow), #120a04 62%);
+  --manila: color-mix(in oklab, var(--stock), var(--brass) 34%);
+  --slip: color-mix(in oklab, var(--stock), #dfe9ee 70%);
+  --u: calc(100cqw / 520);
+  --fh: 312; /* height of a drawer front */
+  --ch: calc(var(--fh) - 31); /* height of a card in it */
+  --rise: 74; /* how far the card being read stands clear */
+  --view: 46deg;
+  --type: var(--font-typed), var(--font-noto), 'Noto Sans Mono CJK SC', 'Noto Sans Mono CJK JP', 'Noto Sans Mono CJK KR', 'Noto Sans Hebrew', 'Noto Sans Arabic', 'Courier New', monospace;
+
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow-x: clip;
+  color: var(--ink);
+  font-family: var(--type);
+  font-size: 15px;
+  line-height: 1.4;
+  font-variant-ligatures: none;
+  /* a lit wall, a skirting line, a floor */
+  background:
+    linear-gradient(to top, color-mix(in oklab, var(--shadow), #000 45%) 0, var(--shadow) 40px, color-mix(in oklab, var(--shadow), #000 60%) 41px, transparent 46px),
+    radial-gradient(120% 90% at 50% 0%, color-mix(in oklab, var(--wall), #fff 34%), transparent 70%),
+    linear-gradient(to top, color-mix(in oklab, var(--wall), var(--shadow) 34%), transparent 60%),
+    var(--wall);
+}
+.root :focus-visible {
+  outline: 3px solid var(--stock);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--ink);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---- the cabinet ---- */
+
+.cabinet {
+  --side: 26px;
+  position: relative;
+  width: min(100% - 96px, 1120px, max(720px, calc((100svh - 400px) * var(--cols) * 1.62 / var(--rows))));
+  margin: 34px auto 14px;
+  filter: none;
+}
+/* one or two drawers make a small case, not a wide one */
+.cabinet[data-small] {
+  width: min(100% - 48px, 600px);
+}
+.cabinet::before {
+  /* its shadow on the wall */
+  content: '';
+  position: absolute;
+  inset: 26px -26px 0;
+  background: color-mix(in oklab, var(--shadow), #000 40%);
+  opacity: 0.55;
+  filter: blur(26px);
+}
+.crown,
+.frieze,
+.ledge,
+.field,
+.plinth {
+  position: relative;
+  display: block;
+  background-color: var(--oak);
+  background-size: auto, 900px 560px;
+  background-blend-mode: normal, overlay;
+}
+.crown {
+  height: 40px;
+  margin: 0 -20px;
+  border-radius: 3px 3px 0 0;
+  background-image:
+    linear-gradient(
+      rgb(255 240 200 / 0.42) 0,
+      rgb(255 240 200 / 0.12) 2px,
+      rgb(255 240 200 / 0.08) 11px,
+      rgb(0 0 0 / 0.55) 12px,
+      rgb(0 0 0 / 0.1) 15px,
+      rgb(255 235 190 / 0.2) 21px,
+      rgb(0 0 0 / 0.1) 27px,
+      rgb(0 0 0 / 0.5) 33px,
+      rgb(255 235 190 / 0.16) 34px,
+      rgb(0 0 0 / 0.35) 40px
+    ),
+    url(./oak.webp);
+  clip-path: polygon(0 0, 100% 0, 100% 12px, calc(100% - 5px) 13px, calc(100% - 8px) 22px, calc(100% - 17px) 33px, calc(100% - 20px) 34px, calc(100% - 20px) 100%, 20px 100%, 20px 34px, 17px 33px, 8px 22px, 5px 13px, 0 12px);
+}
+.frieze {
+  display: grid;
+  align-items: center;
+  padding: 26px 34px 0;
+  background-image: linear-gradient(rgb(0 0 0 / 0.42), rgb(0 0 0 / 0) 22px, rgb(0 0 0 / 0.02) 70%, rgb(0 0 0 / 0.22)), url(./oak.webp);
+  background-position: 0 0, 200px 130px;
+}
+.frieze[data-card] {
+  grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
+}
+.plate {
+  position: relative;
+  container-type: inline-size;
+  align-self: center;
+  margin-bottom: 26px;
+  padding: 18px 0 16px;
+  min-height: 118px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  color: color-mix(in oklab, var(--shadow), #1a0e04 58%);
+  border-radius: 5px;
+  background:
+    radial-gradient(circle at 13px 50%, var(--brass-dim) 0 1px, var(--brass-lit) 1.6px 4px, var(--brass-dim) 5px, transparent 6px),
+    radial-gradient(circle at calc(100% - 13px) 50%, var(--brass-dim) 0 1px, var(--brass-lit) 1.6px 4px, var(--brass-dim) 5px, transparent 6px),
+    radial-gradient(circle at 24% 16%, rgb(255 255 255 / 0.95) 0, rgb(255 255 255 / 0.35) 5px, transparent 26px),
+    linear-gradient(101deg, transparent 12%, rgb(255 250 225 / 0.36) 24%, transparent 40%, transparent 62%, rgb(255 250 225 / 0.18) 74%, transparent 86%),
+    linear-gradient(var(--brass-lit), var(--brass));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    inset 0 -2px 1px var(--brass-dim),
+    inset 0 0 0 5px rgb(255 255 255 / 0.06),
+    inset 0 0 0 6px color-mix(in oklab, var(--brass-dim), transparent 40%),
+    0 1px 0 1px rgb(0 0 0 / 0.35),
+    0 5px 9px rgb(0 0 0 / 0.5);
+}
+.plate h1 {
+  padding: 0 7cqw;
+  font-family: var(--font-plate), 'Noto Serif CJK SC', 'Noto Serif Hebrew', 'Noto Naskh Arabic', serif;
+  font-size: calc(var(--name) * 1cqw);
+  line-height: 1.02;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 0 rgb(255 250 220 / 0.75), 0 -1px 0 rgb(0 0 0 / 0.35);
+}
+.plate p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.4em;
+  margin-top: 0.45em;
+  padding: 0 34px;
+  font-family: var(--font-plate), serif;
+  font-size: max(16px, 2.9cqw);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 0 rgb(255 250 220 / 0.6);
+}
+.plate p span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.frieze[data-card] .plate {
+  padding-inline-end: 34px;
+}
+.propped {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  margin: 0 0 -3px -34px;
+  transform: rotate(-2.2deg);
+  transform-origin: 0 100%;
+  padding: 20px 20px 26px;
+  min-height: 128px;
+  display: grid;
+  align-content: center;
+  font-size: clamp(15.5px, 1.4vw, 18px);
+  line-height: 1.42;
+  background: linear-gradient(168deg, color-mix(in oklab, var(--stock), #fff 45%), var(--stock) 55%, color-mix(in oklab, var(--stock), var(--shadow) 12%));
+  box-shadow: 0 0 1px rgb(0 0 0 / 0.6), -5px -2px 12px rgb(0 0 0 / 0.28), 0 3px 3px rgb(0 0 0 / 0.5);
+}
+.propped::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 11px;
+  height: 11px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--shadow);
+  box-shadow: inset 0 1px 2px #000;
+}
+.propped p {
+  overflow-wrap: anywhere;
+}
+.ledge {
+  height: 20px;
+  margin: 0 -10px;
+  background-image:
+    linear-gradient(rgb(255 240 200 / 0.5) 0, rgb(255 240 200 / 0.22) 5px, rgb(0 0 0 / 0) 6px, rgb(0 0 0 / 0.12) 13px, rgb(0 0 0 / 0.55) 20px), url(./oak.webp);
+  background-position: 0 0, 90px 420px;
+  border-radius: 2px;
+}
+
+/* the drawers, with a darker rail between them */
+.field {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px var(--side) 16px;
+  background-color: var(--shadow);
+  background-image: linear-gradient(rgb(0 0 0 / 0.6), transparent 14px), url(./oak.webp);
+  background-position: 0 0, 300px 0;
+}
+.field::before,
+.field::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--side) - 12px);
+  background: linear-gradient(90deg, rgb(255 235 190 / 0.22), transparent 3px, transparent calc(100% - 3px), rgb(0 0 0 / 0.5)), url(./oak-upright.webp), var(--oak);
+  background-blend-mode: normal, overlay;
+  background-size: auto, 256px 768px;
+}
+.field::before {
+  left: 0;
+}
+.field::after {
+  right: 0;
+}
+.field > li {
+  grid-column: span var(--d);
+  min-width: 0;
+}
+.plinth {
+  height: 58px;
+  margin: 0 -10px;
+  background-image:
+    linear-gradient(rgb(255 240 200 / 0.4) 0, rgb(255 240 200 / 0.1) 3px, rgb(0 0 0 / 0.1) 9px, rgb(0 0 0 / 0.6) 11px, rgb(255 240 200 / 0.14) 13px, rgb(0 0 0 / 0.05) 30px, rgb(0 0 0 / 0.5)), url(./oak.webp);
+  background-position: 0 0, 420px 300px;
+}
+.plinth::after {
+  /* cut away between the feet */
+  content: '';
+  position: absolute;
+  left: 84px;
+  right: 84px;
+  bottom: 0;
+  height: 22px;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(#0d0703, var(--dark));
+}
+
+.drawer {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 3px;
+  -webkit-tap-highlight-color: transparent;
+}
+.drawer:has([data-ajar]) {
+  position: relative;
+  z-index: 2;
+}
+.ajar[data-ajar] .front {
+  box-shadow:
+    inset 0 calc(3 * var(--u)) calc(2 * var(--u)) rgb(255 238 200 / 0.4),
+    inset 0 calc(-5 * var(--u)) calc(4 * var(--u)) rgb(0 0 0 / 0.42),
+    0 0 0 1px rgb(20 10 4 / 0.6),
+    0 calc(16 * var(--u)) calc(20 * var(--u)) rgb(0 0 0 / 0.55);
+}
+.root .drawer:focus-visible {
+  outline-offset: -1px;
+  position: relative;
+  z-index: 3;
+}
+.unit {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+}
+.unit > .front,
+.cavity,
+.frontAt,
+.scene {
+  height: calc(var(--fh) * var(--u));
+}
+.drawer .unit {
+  display: grid;
+}
+.drawer .unit > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.cavity {
+  /* two wooden runners in the dark */
+  background:
+    linear-gradient(90deg, var(--shadow), transparent 3%, transparent 97%, var(--shadow)),
+    linear-gradient(transparent 80%, var(--shadow) 80% 83%, #0a0502 84%),
+    radial-gradient(90% 90% at 50% 40%, #0a0502, var(--dark));
+  box-shadow: inset 0 calc(16 * var(--u)) calc(30 * var(--u)) #000;
+}
+
+/* ---- the front of a drawer ---- */
+
+.front {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(4 * var(--u));
+  background-color: color-mix(in oklab, var(--oak), #fff calc(4% + var(--tone) * 1.6%));
+  background-image:
+    linear-gradient(rgb(255 238 200 / 0.14), transparent 40%, rgb(0 0 0 / 0.2)),
+    url(./oak.webp);
+  background-size: auto, calc(1180 * var(--u)) auto;
+  background-position: 0 0, var(--gx, 0) var(--gy, 0);
+  background-blend-mode: normal, overlay;
+  box-shadow:
+    inset 0 calc(3 * var(--u)) calc(2 * var(--u)) rgb(255 238 200 / 0.4),
+    inset calc(3 * var(--u)) 0 calc(3 * var(--u)) rgb(255 238 200 / 0.16),
+    inset calc(-3 * var(--u)) 0 calc(3 * var(--u)) rgb(0 0 0 / 0.3),
+    inset 0 calc(-5 * var(--u)) calc(4 * var(--u)) rgb(0 0 0 / 0.42),
+    0 0 0 1px rgb(20 10 4 / 0.75),
+    0 3px 5px rgb(0 0 0 / 0.55);
+}
+.frame {
+  position: absolute;
+  left: 50%;
+  top: 15%;
+  width: calc(336 * var(--u));
+  height: calc(118 * var(--u));
+  transform: translateX(-50%);
+  padding: calc(11 * var(--u));
+  border-radius: calc(7 * var(--u));
+  background:
+    radial-gradient(circle at 12% 7%, #fff 0, transparent calc(13 * var(--u))),
+    linear-gradient(155deg, var(--brass-lit), var(--brass) 45%, var(--brass-dim));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    inset 0 -1px 1px rgb(60 30 0 / 0.6),
+    0 calc(5 * var(--u)) calc(8 * var(--u)) rgb(0 0 0 / 0.55);
+}
+/* two ears, each with a screw */
+.frame::before,
+.frame::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: calc(30 * var(--u));
+  height: calc(34 * var(--u));
+  margin-top: calc(-17 * var(--u));
+  z-index: -1;
+  border-radius: calc(17 * var(--u));
+  background:
+    linear-gradient(35deg, transparent 47%, rgb(40 20 0 / 0.75) 47% 53%, transparent 53%) 50% / calc(13 * var(--u)) calc(13 * var(--u)) no-repeat,
+    radial-gradient(circle, var(--brass-lit) 0 calc(5 * var(--u)), var(--brass-dim) calc(8 * var(--u)), transparent calc(9 * var(--u))),
+    linear-gradient(var(--brass), var(--brass-dim));
+}
+.frame::before {
+  left: calc(-20 * var(--u));
+}
+.frame::after {
+  right: calc(-20 * var(--u));
+}
+.label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: 0 calc(10 * var(--u));
+  text-align: center;
+  color: var(--ink);
+  background: linear-gradient(color-mix(in oklab, var(--stock), var(--shadow) 26%), var(--stock) 18%, color-mix(in oklab, var(--stock), #fff 30%));
+  box-shadow: inset 0 2px 3px rgb(40 20 0 / 0.55), 0 1px 0 rgb(255 255 255 / 0.5);
+}
+.labelTitle {
+  font-size: max(14px, calc(33 * var(--u)));
+  line-height: 1.12;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.labelNote {
+  font-size: max(11.5px, calc(20 * var(--u)));
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pull {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  width: calc(116 * var(--u));
+  height: calc(52 * var(--u));
+  margin-left: calc(-58 * var(--u));
+  border-radius: calc(10 * var(--u)) calc(10 * var(--u)) calc(58 * var(--u)) calc(58 * var(--u)) / calc(8 * var(--u)) calc(8 * var(--u)) calc(44 * var(--u)) calc(44 * var(--u));
+  background:
+    radial-gradient(circle at 32% 30%, #fff 0, rgb(255 255 255 / 0.55) calc(3 * var(--u)), transparent calc(15 * var(--u))),
+    linear-gradient(180deg, var(--brass-dim) 0, var(--brass-lit) 16%, var(--brass) 48%, var(--brass-dim) 100%);
+  box-shadow:
+    inset 0 -1px 1px rgb(255 240 190 / 0.5),
+    0 calc(3 * var(--u)) 0 color-mix(in oklab, var(--brass-dim), #000 45%),
+    0 calc(14 * var(--u)) calc(13 * var(--u)) calc(-1 * var(--u)) rgb(0 0 0 / 0.65);
+}
+.pull::before {
+  /* the flange it is screwed on by */
+  content: '';
+  position: absolute;
+  left: calc(-13 * var(--u));
+  right: calc(-13 * var(--u));
+  top: calc(-7 * var(--u));
+  height: calc(17 * var(--u));
+  border-radius: calc(8 * var(--u));
+  background:
+    radial-gradient(circle at calc(10 * var(--u)) 50%, var(--brass-dim) 0 calc(3 * var(--u)), transparent calc(4 * var(--u))),
+    radial-gradient(circle at calc(100% - 10 * var(--u)) 50%, var(--brass-dim) 0 calc(3 * var(--u)), transparent calc(4 * var(--u))),
+    linear-gradient(var(--brass-lit), var(--brass) 60%, var(--brass-dim));
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+}
+
+@media (hover: hover) {
+  .drawer .front {
+    transition: transform 0.12s linear;
+  }
+  .drawer:hover .unit > .front {
+    transform: translateY(calc(4 * var(--u))) scale(1.022);
+  }
+}
+
+/* ---- the drawer in the round ---- */
+
+.scene,
+.ajar {
+  position: relative;
+  display: block;
+  perspective: calc(1500 * var(--u));
+}
+.box {
+  --back: calc(14deg);
+  --gap: calc(min(36, 430 / var(--n)) * var(--u));
+  --push: calc(var(--rise) * 0.9 * var(--u)); /* how far the cards behind it are thumbed back */
+  --deep: calc(var(--gap) * var(--n) + var(--push) + 190 * var(--u));
+  position: relative;
+  width: 100%;
+  height: calc(var(--fh) * var(--u));
+  transform-style: preserve-3d;
+  transform: rotateX(calc(-1 * var(--view)));
+}
+.box > span,
+.frontAt {
+  position: absolute;
+  display: block;
+}
+.frontAt {
+  inset: 0;
+}
+.panel .front {
+  box-shadow:
+    inset 0 calc(3 * var(--u)) calc(2 * var(--u)) rgb(255 238 200 / 0.4),
+    inset 0 calc(-5 * var(--u)) calc(4 * var(--u)) rgb(0 0 0 / 0.42),
+    0 calc(26 * var(--u)) calc(40 * var(--u)) rgb(0 0 0 / 0.55);
+}
+/* top edge of the front board */
+.lip {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(17 * var(--u));
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg);
+  background: linear-gradient(rgb(255 240 205 / 0.38), rgb(255 240 205 / 0.2)), url(./oak.webp), var(--oak);
+  background-blend-mode: normal, overlay;
+  background-size: auto, calc(1180 * var(--u)) auto;
+}
+.floor {
+  left: calc(14 * var(--u));
+  right: calc(14 * var(--u));
+  bottom: calc(8 * var(--u));
+  height: var(--deep);
+  transform-origin: 50% 100%;
+  transform: translateZ(calc(-4 * var(--u))) rotateX(90deg);
+  background: linear-gradient(var(--shadow), #0d0703);
+}
+.side {
+  bottom: 0;
+  width: var(--deep);
+  height: calc(196 * var(--u));
+  transform-origin: 0 50%;
+  transform: translateZ(calc(-3 * var(--u))) rotateY(90deg);
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.1) 30%, rgb(0 0 0 / 0.25)), url(./oak.webp), var(--oak);
+  background-blend-mode: normal, overlay;
+  background-size: auto, calc(1180 * var(--u)) auto;
+}
+.side.left {
+  left: calc(13 * var(--u));
+}
+.side.right {
+  left: calc(507 * var(--u));
+}
+.rail {
+  top: calc((var(--fh) - 196) * var(--u));
+  width: calc(13 * var(--u));
+  height: var(--deep);
+  transform-origin: 50% 0;
+  transform: translateZ(calc(-3 * var(--u))) rotateX(-90deg);
+  background: linear-gradient(rgb(0 0 0 / 0.3), rgb(255 240 205 / 0.2) 20%), url(./oak-upright.webp), var(--oak);
+  background-blend-mode: normal, overlay;
+}
+.rail.left {
+  left: 0;
+}
+.rail.right {
+  right: 0;
+}
+.back {
+  left: calc(6 * var(--u));
+  right: calc(6 * var(--u));
+  bottom: 0;
+  height: calc(196 * var(--u));
+  transform: translateZ(calc(-1 * var(--deep)));
+  background: linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.5)), url(./oak.webp), var(--oak);
+  background-blend-mode: normal, overlay;
+}
+/* the block that props the last card */
+.block {
+  left: calc(60 * var(--u));
+  right: calc(60 * var(--u));
+  bottom: calc(8 * var(--u));
+  height: calc(222 * var(--u));
+  transform-origin: 50% 100%;
+  transform: translateZ(calc(-1 * (96 * var(--u) + var(--n) * var(--gap) + var(--push)))) rotateX(var(--back));
+  background: linear-gradient(rgb(255 240 205 / 0.3), rgb(0 0 0 / 0.1) 5%, rgb(0 0 0 / 0.4)), url(./oak.webp), var(--shadow);
+  background-blend-mode: normal, overlay;
+  border-radius: calc(6 * var(--u)) calc(6 * var(--u)) 0 0;
+}
+.cards {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.slot {
+  --lean: var(--back);
+  --up: 0px;
+  position: absolute;
+  left: calc(26 * var(--u));
+  bottom: calc(8 * var(--u));
+  width: calc(468 * var(--u));
+  height: calc(var(--ch) * var(--u));
+  transform-origin: 50% 100%;
+  transform: translateZ(calc(-1 * (96 * var(--u) + var(--i) * var(--gap) + var(--away, 0px)))) rotateX(var(--lean)) translateY(calc(-1 * var(--up)));
+  transition: transform 0.14s linear;
+}
+/* tipped on the hinge at its base: always the same eighteen degrees */
+.slot[data-at='front'] {
+  --lean: calc(var(--back) - 18deg);
+}
+.slot[data-at='behind'] {
+  --away: var(--push);
+}
+.slot[data-at='up'],
+.slot[data-at='gone'] {
+  --up: calc(var(--rise) * var(--u));
+}
+.slot[data-at='gone'] {
+  visibility: hidden;
+}
+.slot > button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.root .slot > button:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.slot > button:focus-visible .slotFace {
+  outline: 2px solid var(--red);
+  outline-offset: -4px;
+}
+.slotFace {
+  --cardc: var(--stock);
+  position: relative;
+  display: grid;
+  grid-template-columns: max(calc(94 * var(--u)), 6.9em) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: calc(12 * var(--u));
+  height: 100%;
+  padding: calc(5 * var(--u)) calc(20 * var(--u)) 0;
+  font-size: max(13px, calc(14 * var(--u)));
+  line-height: 1.38;
+  color: var(--ink);
+  border-radius: calc(3 * var(--u)) calc(3 * var(--u)) 0 0;
+  background: linear-gradient(color-mix(in oklab, var(--cardc), #fff 40%), var(--cardc) 12%, var(--cardc) 34%, color-mix(in oklab, var(--cardc), var(--shadow) 46%));
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 0.5px rgb(70 45 15 / 0.55), 0 0 calc(7 * var(--u)) rgb(30 15 0 / 0.4);
+}
+.slotFace[data-guide] {
+  --cardc: var(--manila);
+}
+.slotFace[data-slip] {
+  --cardc: var(--slip);
+}
+.slotHead {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--red);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.slotFace .mark {
+  grid-column: 1;
+  grid-row: 1;
+  white-space: nowrap;
+}
+.slotFace[data-guide] .slotHead,
+.slotFace[data-guide] .mark {
+  opacity: 0;
+}
+.slotBody {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  gap: calc(5 * var(--u));
+  padding-top: calc(6 * var(--u));
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+/* a guide stands a tab higher than the cards it leads */
+.tab {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: calc(68.5% - var(--tab) * 7%);
+  width: 30%;
+  height: calc(27 * var(--u));
+  padding: 0 calc(8 * var(--u));
+  line-height: calc(27 * var(--u));
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: calc(9 * var(--u)) calc(9 * var(--u)) 0 0;
+  background: linear-gradient(color-mix(in oklab, var(--manila), #fff 45%), color-mix(in oklab, var(--manila), #fff 22%));
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgb(70 45 15 / 0.5);
+}
+
+/* the first drawer, run out a hand's width: seen a little from above, the first few cards showing */
+.ajar .box {
+  --gap: calc(26 * var(--u));
+  --deep: calc(200 * var(--u));
+  transform: rotateX(0deg);
+  pointer-events: none;
+}
+.ajar .block,
+.ajar .floor,
+.ajar .back {
+  display: none;
+}
+.ajar[data-ajar] {
+  transform: translateY(calc(44 * var(--u))) scale(1.05);
+  animation: runout 0.42s linear;
+}
+.ajar[data-ajar] .box {
+  transform: rotateX(-21deg);
+  animation: runoutBox 0.35s linear;
+}
+@keyframes runout {
+  0% {
+    transform: none;
+  }
+  83% {
+    transform: translateY(calc(44 * var(--u))) scale(1.05);
+  }
+  92% {
+    transform: translateY(calc(44 * var(--u) - 3px)) scale(1.045);
+  }
+  100% {
+    transform: translateY(calc(44 * var(--u))) scale(1.05);
+  }
+}
+@keyframes runoutBox {
+  from {
+    transform: rotateX(0deg);
+  }
+  to {
+    transform: rotateX(-21deg);
+  }
+}
+
+/* ---- a drawer run out ---- */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgb(18 10 4 / 0.74);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s linear;
+}
+.root[data-open] .scrim {
+  opacity: 1;
+}
+.panel {
+  --w: min(520px, 41vw, 62svh);
+  --card: min(590px, 46vw);
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+}
+.panel [data-hit] {
+  pointer-events: auto;
+}
+.stage {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--w) * 0.26);
+  width: var(--w);
+  transform: translate(-50%, -50%);
+  transition: left 0.2s linear, top 0.2s linear;
+}
+.root[data-aside] .stage {
+  left: calc(50% - var(--card) / 2 - 20px);
+}
+.pullHit {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 56%;
+  width: calc(190 * var(--u));
+  height: calc(112 * var(--u));
+  min-height: 44px;
+  transform: translateX(-50%);
+  cursor: pointer;
+  border-radius: calc(16 * var(--u));
+}
+.bar {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px;
+  color: var(--ink);
+  white-space: nowrap;
+  background: linear-gradient(color-mix(in oklab, var(--stock), #fff 30%), var(--stock));
+  box-shadow: 0 0 0 1px rgb(60 35 10 / 0.6), 0 6px 14px rgb(0 0 0 / 0.5);
+}
+.bar button {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.bar button:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+.bar .shutBtn {
+  margin-left: 8px;
+  padding: 0 12px;
+  border-left: 1px dashed rgb(60 35 10 / 0.5);
+  color: var(--red);
+}
+
+/* ---- a card, read face on ---- */
+
+/* no typewriter keeps a level line: some words sit a hair high or low, some are struck lighter */
+.word[data-off='1'] {
+  position: relative;
+  top: -0.9px;
+}
+.word[data-off='2'] {
+  position: relative;
+  top: 0.9px;
+}
+.word[data-off='3'] {
+  position: relative;
+  top: 0.5px;
+  opacity: 0.86;
+}
+
+.lifted {
+  position: absolute;
+  left: calc(50% + var(--w) / 2 + 20px - var(--card) / 2);
+  top: 46%;
+  width: var(--card);
+  max-height: calc(100svh - 90px);
+  translate: 0 -50%;
+  overflow: auto;
+  filter: drop-shadow(0 18px 22px rgb(0 0 0 / 0.55)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.5));
+}
+.root .lifted:focus {
+  outline: none;
+  box-shadow: none;
+}
+.face {
+  --cardc: var(--stock);
+  position: relative;
+  display: grid;
+  grid-template-columns: 7.2em minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: 10px;
+  min-height: calc(var(--card, 480px) * 0.6);
+  padding: 26px 30px 42px;
+  font-size: 16px;
+  line-height: 1.44;
+  overflow-wrap: anywhere;
+  background: linear-gradient(172deg, color-mix(in oklab, var(--cardc), #fff 42%), var(--cardc) 46%, color-mix(in oklab, var(--cardc), var(--shadow) 9%));
+  /* the hole for the rod */
+  mask: radial-gradient(circle at 50% calc(100% - 21px), transparent 8.5px, #000 9.5px);
+}
+.face[data-guide] {
+  --cardc: var(--manila);
+}
+.face[data-slip] {
+  --cardc: var(--slip);
+}
+.heading {
+  grid-column: 2;
+  grid-row: 2;
+  color: var(--red);
+  font-size: 1.3em;
+  line-height: 1.22;
+  padding-inline-end: 84px;
+}
+.face .mark {
+  grid-column: 1;
+  grid-row: 2 / span 2;
+  padding-top: 0.28em;
+  line-height: 1.32;
+}
+.typed {
+  grid-column: 2;
+  grid-row: 3;
+  display: grid;
+  align-content: start;
+  gap: 0.55em;
+  padding-top: 0.45em;
+}
+.sub {
+  padding-bottom: 0.1em;
+}
+.li {
+  position: relative;
+  padding-inline-start: 1.5em;
+}
+.li::before {
+  content: '--';
+  position: absolute;
+  inset-inline-start: 0;
+}
+.lead {
+  color: color-mix(in oklab, var(--ink), var(--red) 0%);
+  text-transform: none;
+}
+.part {
+  font-size: 0.88em;
+  opacity: 0.85;
+}
+.link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.link:hover {
+  color: var(--red);
+}
+.slipTitle {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--ink);
+}
+.ruled {
+  padding: 0.5em 0 0.35em;
+  border-bottom: 1px dotted var(--ink);
+}
+.see {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 1em;
+  grid-column: 1 / -1;
+  grid-row: 4;
+  align-self: end;
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in oklab, var(--ink), transparent 72%);
+}
+.trace {
+  display: inline-block;
+  max-width: 100%;
+  margin-inline-end: 1em;
+}
+.trace button,
+.trace a {
+  display: inline;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+}
+.trace button:hover,
+.trace a:hover {
+  color: var(--red);
+}
+.putBack {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 14px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 0.92em;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.root .face :focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ---- without scripts: every drawer a heading, every card face up ---- */
+
+.plain {
+  position: relative;
+  padding: 40px max(24px, calc(50% - 560px)) 80px;
+  background: var(--shadow);
+}
+.plain h2 {
+  margin: 34px 0 16px;
+  font-size: 24px;
+  color: var(--stock);
+}
+.plain h2 span {
+  font-size: 16px;
+  margin-inline-start: 0.6em;
+}
+.plain ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr));
+  gap: 18px;
+}
+.plain .heading {
+  padding-inline-end: 0;
+}
+
+/* ---- tablet: a taller cabinet; an open card is held above its drawer ---- */
+
+@media (max-width: 999px) {
+  .cabinet {
+    --cols: var(--cols-t);
+    --rows: var(--rows-t);
+    width: min(100% - 72px, 760px);
+  }
+  .cabinet[data-small] {
+    width: min(100% - 72px, 620px);
+  }
+  .field > li {
+    grid-column: span var(--t);
+  }
+  .panel {
+    --w: min(560px, 74vw, 50svh);
+    --card: min(660px, 100vw - 48px);
+  }
+  .stage {
+    top: calc(56% + var(--w) * 0.2);
+  }
+  .root[data-aside] .stage {
+    left: 50%;
+    top: calc(100% - 80px - var(--w) * 0.27);
+  }
+  .lifted {
+    left: calc(50% - var(--card) / 2);
+    top: 5svh;
+    translate: none;
+    max-height: calc(100svh - 5svh - 80px - var(--w) * 0.55);
+  }
+  .root {
+    --rise: 96;
+  }
+  .face {
+    font-size: 17px;
+  }
+  .see > span:first-child {
+    padding-top: 10px;
+  }
+  .trace button,
+  .trace a {
+    display: inline-block;
+    padding: 10px 0;
+  }
+  .drawer:hover .unit > .front {
+    transform: none;
+  }
+}
+
+/* ---- phone: two drawers wide; an open drawer fills the screen ---- */
+
+@media (max-width: 599px) {
+  .root {
+    --fh: 372;
+    --rise: 150;
+  }
+  .cabinet {
+    --side: 14px;
+    margin: 20px auto 14px;
+  }
+  .cabinet,
+  .cabinet[data-small] {
+    width: calc(100% - 20px);
+  }
+  .crown {
+    margin: 0 -8px;
+    clip-path: polygon(0 0, 100% 0, 100% 12px, calc(100% - 3px) 22px, calc(100% - 8px) 33px, calc(100% - 8px) 100%, 8px 100%, 8px 33px, 3px 22px, 0 12px);
+  }
+  .ledge,
+  .plinth {
+    margin: 0 -4px;
+  }
+  .frieze,
+  .frieze[data-card] {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px 14px 0;
+  }
+  .plate {
+    min-height: 104px;
+    margin-bottom: 20px;
+  }
+  .plate p {
+    font-size: 17px;
+  }
+  .frieze[data-card] .plate {
+    padding-inline-end: 0;
+    margin-bottom: -6px;
+    padding-bottom: 24px;
+  }
+  .propped {
+    margin: 0 10px -3px 34px;
+    min-height: 0;
+    padding: 18px 18px 26px;
+    font-size: 16px;
+  }
+  .field {
+    gap: 8px;
+    padding: 10px var(--side) 12px;
+  }
+  .field::before,
+  .field::after {
+    width: calc(var(--side) - 6px);
+  }
+  .field > li {
+    grid-column: span var(--p);
+  }
+  .plinth {
+    height: 44px;
+  }
+  .frame {
+    top: 13%;
+    width: calc(424 * var(--u));
+    height: calc(156 * var(--u));
+  }
+  .frame::before,
+  .frame::after {
+    display: none;
+  }
+  .labelTitle {
+    font-size: max(15px, calc(40 * var(--u)));
+  }
+  .labelNote {
+    font-size: max(12px, calc(24 * var(--u)));
+  }
+  .pull {
+    width: calc(150 * var(--u));
+    height: calc(62 * var(--u));
+    margin-left: calc(-75 * var(--u));
+  }
+
+  .root[data-open] .scrim {
+    background: rgb(18 10 4 / 0.9);
+  }
+  .panel {
+    --view: 50deg;
+    --w: min(100vw - 28px, 58svh);
+    --card: calc(100vw - 20px);
+    pointer-events: auto;
+    touch-action: none;
+  }
+  .panel .box {
+    --gap: calc(min(80, 720 / var(--n)) * var(--u));
+  }
+  .stage,
+  .root[data-aside] .stage {
+    left: 50%;
+    top: calc(100% - 74px - var(--w) * 0.29);
+  }
+  .panel .slotFace {
+    grid-template-columns: minmax(3.4em, auto) minmax(0, 1fr);
+    column-gap: 0.9em;
+    font-size: 16px;
+    padding: 6px 14px 0;
+  }
+  .panel .tab {
+    height: calc(36 * var(--u));
+    line-height: calc(36 * var(--u));
+  }
+  .lifted {
+    top: 10px;
+    max-height: calc(100svh - 84px);
+    touch-action: pan-y;
+  }
+  .face {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto 1fr auto;
+    padding: 14px 18px 42px;
+    font-size: 16px;
+    line-height: 1.4;
+    min-height: 62svh;
+  }
+  .slipTitle {
+    grid-row: 1;
+    margin: 6px 0 8px;
+    padding-inline-end: 100px;
+    line-height: 34px;
+  }
+  .face .mark {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 6px 90px 12px 0;
+  }
+  .face .mark br {
+    display: none;
+  }
+  .heading {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    padding-inline-end: 0;
+  }
+  .typed {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+  .see {
+    grid-row: 5;
+    margin-top: 12px;
+    padding-top: 4px;
+  }
+  .see {
+    display: block;
+  }
+  .see > span:first-child {
+    display: block;
+    padding-top: 6px;
+  }
+  .trace {
+    display: block;
+    margin: 0;
+  }
+  .trace button,
+  .trace a {
+    padding: 11px 0;
+  }
+  .putBack {
+    top: 4px;
+    inset-inline-end: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    transition: none !important;
+    animation-duration: 0.001s !important;
+  }
+}
+
+/* a phone on its side: drawer and card stand next to each other, as on a desktop */
+@media (max-height: 520px) and (min-width: 600px) {
+  .panel {
+    --w: min(38vw, 92svh);
+    --card: min(560px, 54vw);
+  }
+  .stage {
+    top: calc(100% - 62px - var(--w) * 0.22);
+  }
+  .root[data-aside] .stage {
+    left: calc(var(--w) / 2 + 20px);
+    top: calc(100% - 62px - var(--w) * 0.22);
+  }
+  .lifted {
+    left: auto;
+    right: 12px;
+    top: 8px;
+    translate: none;
+    max-height: calc(100svh - 72px);
+    touch-action: pan-y;
+  }
+  .face {
+    font-size: 16px;
+    padding: 16px 22px 40px;
+  }
+}
