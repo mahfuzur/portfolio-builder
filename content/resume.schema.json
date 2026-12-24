@@ -1,0 +1,120 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Portfolio Builder résumé",
+  "description": "A subset of JSON Resume (jsonresume.org). Only basics.name is required. Other JSON Resume fields are allowed and ignored.",
+  "type": "object",
+  "required": ["basics"],
+  "definitions": {
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$",
+      "description": "YYYY, YYYY-MM or YYYY-MM-DD"
+    },
+    "url": { "type": "string", "pattern": "^https?://", "description": "A full link starting with http:// or https://" },
+    "strings": { "type": "array", "items": { "type": "string" } }
+  },
+  "properties": {
+    "basics": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "description": "Your name as you want it shown" },
+        "label": { "type": "string", "description": "What you do, in a few words" },
+        "summary": { "type": "string", "description": "A short introduction. Leave a blank line between paragraphs." },
+        "email": { "type": "string" },
+        "url": { "$ref": "#/definitions/url" },
+        "image": { "type": "string", "description": "Optional photo. No design requires one." },
+        "location": {
+          "type": "object",
+          "properties": {
+            "city": { "type": "string" },
+            "region": { "type": "string" },
+            "countryCode": { "type": "string" }
+          }
+        },
+        "profiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["network", "url"],
+            "properties": {
+              "network": { "type": "string", "description": "For example LinkedIn or GitHub" },
+              "username": { "type": "string" },
+              "url": { "$ref": "#/definitions/url" }
+            }
+          }
+        }
+      }
+    },
+    "work": {
+      "type": "array",
+      "description": "Jobs, newest first",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string", "description": "The employer" },
+          "position": { "type": "string" },
+          "url": { "$ref": "#/definitions/url" },
+          "startDate": { "$ref": "#/definitions/date" },
+          "endDate": { "$ref": "#/definitions/date", "description": "Leave out if you still work there" },
+          "summary": { "type": "string" },
+          "highlights": { "$ref": "#/definitions/strings" }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "highlights": { "$ref": "#/definitions/strings" },
+          "keywords": { "$ref": "#/definitions/strings" },
+          "url": { "$ref": "#/definitions/url" },
+          "startDate": { "$ref": "#/definitions/date" },
+          "endDate": { "$ref": "#/definitions/date" }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string", "description": "A group, for example Design" },
+          "keywords": { "$ref": "#/definitions/strings" }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["institution"],
+        "properties": {
+          "institution": { "type": "string" },
+          "studyType": { "type": "string", "description": "For example BSc" },
+          "area": { "type": "string", "description": "What you studied" },
+          "url": { "$ref": "#/definitions/url" },
+          "startDate": { "$ref": "#/definitions/date" },
+          "endDate": { "$ref": "#/definitions/date" }
+        }
+      }
+    },
+    "interests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "keywords": { "$ref": "#/definitions/strings" }
+        }
+      }
+    }
+  }
+}

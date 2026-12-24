@@ -1,0 +1,5 @@
+{
+  "basics": { "name": "", "url": "javascript:alert(1)", "email": "not-an-email" },
+  "work": "three jobs",
+  "projects": [{ "description": "no name", "startDate": "March 2020" }]
+}

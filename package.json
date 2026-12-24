@@ -1,0 +1,22 @@
+{
+  "name": "portfolio-builder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source catalogue of portfolio website designs. Pick one, fill it with your résumé, host it for free.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "node scripts/check-resume.mjs && next build",
+    "preview": "npx serve out",
+    "check:resume": "node scripts/check-resume.mjs",
+    "check:briefs": "node briefs/_tools/check.mjs"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

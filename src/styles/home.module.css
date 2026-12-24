@@ -1,0 +1,38 @@
+.home {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 64px 24px;
+  font-family: system-ui, sans-serif;
+  color: #1a1a17;
+}
+.home h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.home p {
+  margin-top: 12px;
+  color: #55524a;
+}
+.home ul {
+  margin-top: 32px;
+  display: grid;
+  gap: 12px;
+}
+.home li a {
+  display: block;
+  padding: 16px 20px;
+  border: 1px solid #d5d0c4;
+  border-radius: 10px;
+}
+.home li a:hover,
+.home li a:focus-visible {
+  border-color: #1a1a17;
+}
+.home li b {
+  display: block;
+  color: #1a1a17;
+}
+.home li span {
+  color: #55524a;
+}

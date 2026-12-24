@@ -1,0 +1,15 @@
+{
+  "slug": "console",
+  "name": "Console",
+  "brief": "briefs/001-console.md",
+  "summary": "A dark terminal the visitor types into.",
+  "license": "MIT",
+  "settings": {
+    "theme": "dark",
+    "sections": ["about", "story", "work", "stack", "resume", "contact"],
+    "colors": {
+      "dark": { "accent": "#8fd694", "highlight": "#e8c37a" },
+      "paper": { "accent": "#14532d", "highlight": "#8a4b00" }
+    }
+  }
+}

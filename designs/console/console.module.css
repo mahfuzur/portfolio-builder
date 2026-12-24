@@ -1,0 +1,385 @@
+.console {
+  --bg: #0d1110;
+  --panel: #161c19;
+  --line: #3a443d;
+  --text: #d7ddd8;
+  --strong: #f2f5f2;
+  --dim: #9aa69d;
+  --ok: #8fd694;
+  --dir: #e8c37a;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-console), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: clamp(14px, 1.15vw + 9px, 16px);
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+}
+.console[data-theme='paper'] {
+  --bg: #f3efe6;
+  --panel: #e9e3d5;
+  --line: #b9b2a0;
+  --text: #1a1a17;
+  --strong: #000;
+  --dim: #55524a;
+  --ok: #14532d;
+  --dir: #8a4b00;
+}
+
+.console header,
+.console main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 40px);
+}
+.console header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  color: var(--dim);
+  font-size: 13px;
+}
+.console header > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.console main {
+  padding-bottom: 40vh;
+}
+.console :focus-visible {
+  outline: 2px solid var(--ok);
+  outline-offset: 2px;
+}
+.console a,
+.link {
+  color: var(--ok);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.console a:hover,
+.link:hover {
+  color: var(--strong);
+}
+.dim {
+  color: var(--dim);
+}
+.ps {
+  color: var(--ok);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.console p {
+  margin: 0 0 0.8em;
+  max-width: 68ch;
+  overflow-wrap: anywhere;
+}
+.console h1 {
+  margin: 0.1em 0 0;
+  font-size: clamp(30px, 6vw, 56px);
+  line-height: 1.08;
+  font-weight: 700;
+  color: var(--strong);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.console h2 {
+  margin: 0 0 0.6em;
+  font-size: 1.15em;
+  color: var(--strong);
+}
+.console p.role {
+  color: var(--dir);
+  margin: 0.4em 0 1em;
+}
+
+.entry {
+  padding: 0 0 1.6em;
+  scroll-margin-top: 16px;
+}
+.entry .line {
+  color: var(--strong);
+}
+.entry .out {
+  padding-top: 0.4em;
+}
+
+.kbd,
+.chip {
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 14px;
+  min-height: 44px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+.kbd {
+  min-height: 36px;
+  flex: none;
+}
+.kbd kbd {
+  font: inherit;
+  color: var(--dim);
+  margin-left: 6px;
+}
+.kbd:hover,
+.chip:hover {
+  background: var(--panel);
+  border-color: var(--ok);
+}
+.chip:active {
+  transform: translateY(1px);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0.8em 0;
+}
+
+.help,
+.kv {
+  list-style: none;
+  margin: 0 0 0.8em;
+  padding: 0;
+  display: grid;
+  gap: 0.35em;
+}
+.help li,
+.kv > div {
+  display: grid;
+  grid-template-columns: minmax(9.5em, 15em) 1fr;
+  gap: 0 1.5em;
+}
+.help .link {
+  color: var(--dir);
+  text-align: left;
+}
+.kv dt,
+.kv dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  .help li,
+  .kv > div {
+    grid-template-columns: 1fr;
+    padding-bottom: 0.5em;
+  }
+}
+
+/* a short list of plain points, each marked like a line of output */
+.points {
+  list-style: none;
+  margin: 0 0 0.8em;
+  padding: 0;
+  max-width: 68ch;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 1.6em;
+  overflow-wrap: anywhere;
+}
+.points li::before {
+  content: '-';
+  position: absolute;
+  inset-inline-start: 0.2em;
+  color: var(--dim);
+}
+
+.prompt {
+  display: flex;
+  gap: 0.6em;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 1em;
+}
+.prompt input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: var(--strong);
+  font: inherit;
+  padding: 10px 0;
+  caret-color: var(--ok);
+}
+.prompt input::placeholder {
+  color: var(--dim);
+}
+.prompt input:focus-visible {
+  outline: none;
+}
+.prompt:focus-within {
+  border-top-color: var(--ok);
+}
+
+.storyList {
+  list-style: none;
+  margin: 0 0 0.8em;
+  padding: 0;
+  display: grid;
+  gap: 0.9em;
+}
+.storyList > li {
+  display: grid;
+  grid-template-columns: minmax(7em, 9.5em) 1fr;
+  gap: 0 1.5em;
+}
+.storyList b {
+  color: var(--strong);
+}
+.storyList p {
+  margin: 0.15em 0 0;
+}
+.storyList .points {
+  margin: 0.3em 0 0;
+}
+@media (max-width: 560px) {
+  .storyList > li {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* palette */
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: #000a;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16vh 16px 0;
+  z-index: 10;
+}
+.palette {
+  width: min(520px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  animation: pop 0.2s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.palette input {
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--strong);
+  font: inherit;
+  padding: 10px 8px 14px;
+  margin-bottom: 8px;
+}
+.palette input:focus-visible {
+  outline: none;
+}
+.palette ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.palette li button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 9.5em 1fr;
+  gap: 1em;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  padding: 10px;
+  cursor: pointer;
+}
+.palette li button[aria-current='true'] {
+  background: var(--bg);
+  color: var(--strong);
+}
+.palette .empty {
+  padding: 10px;
+}
+@media (max-width: 560px) {
+  .palette li button {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* first-load typing; everything is already in the page, this only replays it */
+@keyframes type {
+  from {
+    width: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+}
+.boot .typed {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  width: calc(var(--n) * 1ch);
+  animation: type 0.45s steps(6) both;
+}
+.boot .out {
+  animation: rise 0.45s ease-out both;
+}
+.boot0 .typed {
+  animation-delay: 0.25s;
+}
+.boot0 .out {
+  animation-delay: 0.8s;
+}
+.boot1 .line {
+  animation: rise 0.2s both 1.3s;
+}
+.boot1 .typed {
+  animation-delay: 1.4s;
+}
+.boot1 .out {
+  animation-delay: 1.9s;
+}
+.entry:not(.boot) .out {
+  animation: rise 0.3s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .console *,
+  .console {
+    animation: none !important;
+    transition: none !important;
+  }
+}

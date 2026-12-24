@@ -1,0 +1,95 @@
+{
+  "$schema": "./resume.schema.json",
+  "basics": {
+    "name": "Linnea Okafor",
+    "label": "Landscape architect",
+    "summary": "I design parks, schoolyards and waterfronts that still work in the rain. Most of my projects start with a wet, awkward piece of ground nobody else wanted.\n\nI like plans that a maintenance crew of two can keep alive for thirty years.",
+    "email": "linnea@example.com",
+    "url": "https://example.com",
+    "location": { "city": "Port Halden", "region": "Westmark" },
+    "profiles": [
+      { "network": "LinkedIn", "username": "linnea-okafor", "url": "https://example.com/in/linnea-okafor" },
+      { "network": "Instagram", "username": "linnea.draws", "url": "https://example.com/linnea.draws" }
+    ]
+  },
+  "work": [
+    {
+      "name": "Fernbank Studio",
+      "position": "Principal landscape architect",
+      "startDate": "2021-03",
+      "summary": "I lead a studio of six working on public parks and waterfront repair.",
+      "highlights": [
+        "Won the Saltmarsh Boardwalk commission in an open competition of 40 entries",
+        "Set up a planting trial yard so every new species is tested for two winters first"
+      ]
+    },
+    {
+      "name": "Tidewater Parks Trust",
+      "position": "Landscape architect",
+      "startDate": "2016-09",
+      "endDate": "2021-02",
+      "summary": "In-house designer for a trust that looks after 31 parks along the estuary.",
+      "highlights": [
+        "Rebuilt nine schoolyards as rain gardens, with the pupils drawing the first plans",
+        "Cut summer watering by a third by replacing lawn with meadow in four parks"
+      ]
+    },
+    {
+      "name": "Greyfield & Moss",
+      "position": "Junior designer",
+      "startDate": "2013-08",
+      "endDate": "2016-08",
+      "summary": "Drawings, models and site surveys for a practice converting old industrial land."
+    }
+  ],
+  "projects": [
+    {
+      "name": "Saltmarsh Boardwalk",
+      "description": "A 1.2 km raised walk across a restored tidal marsh, built to flood twice a year without damage.",
+      "highlights": [
+        "The deck sits on screw piles so no concrete went into the marsh",
+        "Bird hides double as outdoor classrooms for the two nearest schools"
+      ],
+      "keywords": ["Waterfront", "Ecology", "Public space"],
+      "startDate": "2021",
+      "endDate": "2024",
+      "url": "https://example.com/saltmarsh"
+    },
+    {
+      "name": "Kiln Yard Pocket Park",
+      "description": "A brickworks loading yard turned into a small park, keeping the old kiln as a shelter.",
+      "highlights": ["Every brick on site was lifted, cleaned and laid again as paving"],
+      "keywords": ["Reuse", "Urban park"],
+      "startDate": "2019",
+      "endDate": "2020",
+      "url": "https://example.com/kiln-yard"
+    },
+    {
+      "name": "Schoolyard Rain Gardens",
+      "description": "Nine asphalt schoolyards opened up so rain soaks into planted basins instead of the drains.",
+      "highlights": ["Pupils measure the water level after every storm and keep the record"],
+      "keywords": ["Education", "Drainage"],
+      "startDate": "2017",
+      "endDate": "2020"
+    }
+  ],
+  "skills": [
+    { "name": "Design", "keywords": ["Planting design", "Grading and drainage", "Play spaces", "Waterfronts"] },
+    { "name": "Drawing", "keywords": ["Hand sketching", "CAD", "Physical models"] },
+    { "name": "Working with people", "keywords": ["Community workshops", "Planning hearings", "Site supervision"] }
+  ],
+  "education": [
+    {
+      "institution": "Halden School of Design",
+      "studyType": "BSc",
+      "area": "Landscape Architecture",
+      "startDate": "2009",
+      "endDate": "2013"
+    }
+  ],
+  "interests": [
+    { "name": "Sea swimming" },
+    { "name": "Growing tomatoes badly" },
+    { "name": "Old maps" }
+  ]
+}

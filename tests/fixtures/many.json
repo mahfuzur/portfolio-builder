@@ -1,0 +1,147 @@
+{
+  "basics": {
+    "name": "Aurelio Benedikt Vandersteen-Kowalczyk",
+    "label": "Garden designer and long-distance walker with a very long job title that keeps going",
+    "summary": "One paragraph with an unbrokenwordthatgoesonandonandonandonandonandonandonandonandonandonandonandonandon to test wrapping.",
+    "profiles": [
+      {
+        "network": "Portfolio",
+        "url": "https://example.com/a/very/long/path/that/keeps/going/and/going/and/going/until/it/must/wrap"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Studio 15",
+      "position": "Designer",
+      "startDate": "2024",
+      "endDate": "2025"
+    },
+    {
+      "name": "Studio 14",
+      "position": "Designer",
+      "startDate": "2023",
+      "endDate": "2024"
+    },
+    {
+      "name": "Studio 13",
+      "position": "Designer",
+      "startDate": "2022",
+      "endDate": "2023"
+    },
+    {
+      "name": "Studio 12",
+      "position": "Designer",
+      "startDate": "2021",
+      "endDate": "2022"
+    },
+    {
+      "name": "Studio 11",
+      "position": "Designer",
+      "startDate": "2020",
+      "endDate": "2021"
+    },
+    {
+      "name": "Studio 10",
+      "position": "Designer",
+      "startDate": "2019",
+      "endDate": "2020"
+    },
+    {
+      "name": "Studio 9",
+      "position": "Designer",
+      "startDate": "2018",
+      "endDate": "2019"
+    },
+    {
+      "name": "Studio 8",
+      "position": "Designer",
+      "startDate": "2017",
+      "endDate": "2018"
+    },
+    {
+      "name": "Studio 7",
+      "position": "Designer",
+      "startDate": "2016",
+      "endDate": "2017"
+    },
+    {
+      "name": "Studio 6",
+      "position": "Designer",
+      "startDate": "2015",
+      "endDate": "2016"
+    },
+    {
+      "name": "Studio 5",
+      "position": "Designer",
+      "startDate": "2014",
+      "endDate": "2015"
+    },
+    {
+      "name": "Studio 4",
+      "position": "Designer",
+      "startDate": "2013",
+      "endDate": "2014"
+    },
+    {
+      "name": "Studio 3",
+      "position": "Designer",
+      "startDate": "2012",
+      "endDate": "2013"
+    },
+    {
+      "name": "Studio 2",
+      "position": "Designer",
+      "startDate": "2011",
+      "endDate": "2012"
+    },
+    {
+      "name": "Studio 1",
+      "position": "Designer",
+      "startDate": "2010",
+      "endDate": "2011"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Harbour Steps",
+      "description": "Invented project number 1."
+    },
+    {
+      "name": "Orchard Lane",
+      "description": "Invented project number 2."
+    },
+    {
+      "name": "Orchard Lane",
+      "description": "Invented project number 3."
+    },
+    {
+      "name": "Mill Pond",
+      "description": "Invented project number 4."
+    },
+    {
+      "name": "Quarry Garden",
+      "description": "Invented project number 5."
+    },
+    {
+      "name": "Tram Depot Yard",
+      "description": "Invented project number 6."
+    },
+    {
+      "name": "Glasshouse Row",
+      "description": "Invented project number 7."
+    },
+    {
+      "name": "Ferry Landing",
+      "description": "Invented project number 8."
+    },
+    {
+      "name": "Chalk Path",
+      "description": "Invented project number 9."
+    },
+    {
+      "name": "沙丘花园",
+      "description": "Invented project number 10."
+    }
+  ]
+}
