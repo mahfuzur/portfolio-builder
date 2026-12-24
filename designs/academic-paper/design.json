@@ -1,0 +1,19 @@
+{
+  "slug": "academic-paper",
+  "name": "Academic Paper",
+  "brief": "briefs/021-academic-paper.md",
+  "summary": "A journal article about one person: abstract, numbered sections, figures, footnotes and references, with a contents rail and footnotes that open on hover.",
+  "license": "MIT",
+  "settings": {
+    "title": "",
+    "sections": ["introduction", "background", "methods", "skills", "education", "discussion", "figures", "references"],
+    "colors": {
+      "page": "#fdfdfb",
+      "ink": "#1b1b1b",
+      "link": "#1a4b8c",
+      "rule": "#c9c9c9",
+      "tint": "#f4f1e8",
+      "caption": "#555555"
+    }
+  }
+}

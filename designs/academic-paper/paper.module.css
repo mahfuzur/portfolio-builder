@@ -1,0 +1,1047 @@
+.root {
+  --page: #fdfdfb;
+  --ink: #1b1b1b;
+  --link: #1a4b8c;
+  --rule: #c9c9c9;
+  --tint: #f4f1e8;
+  --caption: #555555;
+  --others: var(--ap-noto), var(--ap-arabic), var(--ap-hebrew), var(--ap-devanagari), var(--ap-bengali), var(--ap-tamil), var(--ap-thai), var(--ap-georgian), var(--ap-armenian), 'Noto Serif CJK SC', 'Songti SC', 'Hiragino Mincho ProN', serif;
+  --serif: var(--ap-stix), var(--others);
+  --sans: var(--ap-source), 'Helvetica Neue', Arial, var(--others);
+  --gap: 28px;
+  --margin: 184px;
+  --top: 64px;
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.55;
+  font-synthesis-style: none;
+  overflow-wrap: anywhere;
+  text-rendering: optimizeLegibility;
+}
+.root a:focus-visible,
+.root button:focus-visible,
+.root summary:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+.link {
+  color: var(--link);
+}
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 1px;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- the sheet: rail, article, margin --- */
+.sheet {
+  display: grid;
+  grid-template-columns: 220px 680px 200px;
+  column-gap: clamp(28px, calc((100vw - 1100px) / 4), 56px);
+  justify-content: center;
+}
+.article {
+  grid-column: 2;
+  position: relative;
+  min-width: 0;
+  padding: 44px 0 120px;
+}
+.rail {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 46px 0 28px;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.running {
+  padding-bottom: 14px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+}
+.running a {
+  display: block;
+}
+.running span {
+  display: block;
+  font-weight: 600;
+}
+.running i {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--caption);
+  font-style: normal;
+}
+.rail .toc {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  margin-inline-start: -12px;
+}
+.toc a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  padding: 4px 0;
+  padding-inline-start: 12px;
+}
+.rail .dense a {
+  padding-block: 2px;
+}
+.rail .dense a[aria-current]::before {
+  top: 0.65em;
+}
+.toc ol a {
+  grid-template-columns: 34px 1fr;
+  padding-inline-start: 34px;
+  color: var(--caption);
+}
+.toc a:hover {
+  color: var(--link);
+}
+.rail .toc a:focus-visible {
+  outline-offset: -2px;
+}
+.toc a[aria-current] {
+  color: var(--link);
+  font-weight: 600;
+}
+/* the marker that keeps your place: it is simply here, or there */
+.toc a[aria-current]::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.78em;
+  width: 6px;
+  height: 6px;
+  background: var(--link);
+}
+.toc li > a > span:last-child {
+  min-width: 0;
+}
+.railFoot {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  color: var(--caption);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.railFoot button {
+  display: block;
+  margin-top: 8px;
+  color: var(--link);
+  cursor: pointer;
+}
+.railFoot button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.bar {
+  display: none;
+}
+
+/* --- the first page --- */
+.front {
+  text-align: center;
+}
+.strap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 20px;
+  padding: 7px 0 6px;
+  border-block: 1px solid var(--ink);
+  border-top-width: 3px;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.strap span:first-child {
+  font-weight: 600;
+}
+.title {
+  margin: 46px auto 24px;
+  font-size: 35px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.author {
+  font-size: 21px;
+  line-height: 1.4;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.02em;
+}
+.affiliation {
+  font-style: italic;
+  line-height: 1.45;
+}
+.dates {
+  margin-top: 10px;
+  color: var(--caption);
+  font-family: var(--sans);
+  font-size: 14px;
+  text-wrap: balance;
+}
+.abstract {
+  margin-top: 30px;
+  padding: 20px 28px 22px;
+  background: var(--tint);
+  font-size: 17px;
+  text-align: justify;
+  hyphens: auto;
+}
+.abstract h2 {
+  margin-bottom: 6px;
+  font-weight: 700;
+  text-align: center;
+}
+.keywords {
+  margin-top: 12px;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: start;
+  hyphens: manual;
+}
+.keywords b {
+  margin-inline-end: 6px;
+  font-weight: 600;
+}
+.authorNote {
+  margin: 16px 28px 0;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: start;
+}
+.firstFoot {
+  display: none;
+  margin: 22px 0 0;
+  padding-top: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: start;
+  position: relative;
+}
+.firstFoot::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: 96px;
+  border-top: 1px solid var(--ink);
+}
+.firstFoot > span + span {
+  display: inline-block;
+}
+.firstFoot a {
+  color: var(--link);
+}
+.firstFoot > span:not(:last-child):not([aria-hidden])::after {
+  content: ',\00a0';
+}
+
+/* --- sections --- */
+.section {
+  margin-top: 44px;
+}
+.h2,
+.h3 {
+  display: flex;
+  gap: 0.7em;
+  line-height: 1.3;
+  scroll-margin-top: 44px;
+}
+.h2 {
+  margin-bottom: 10px;
+  font-size: 23px;
+  font-weight: 700;
+}
+.h3 {
+  margin-bottom: 4px;
+  font-size: 18.5px;
+  font-weight: 700;
+  font-style: italic;
+}
+.h3 .no {
+  font-style: normal;
+}
+.h3 > span:last-child {
+  min-width: 0;
+}
+.sub {
+  margin-top: 26px;
+}
+.sub.short + .short {
+  margin-top: 15px;
+}
+.p {
+  text-align: justify;
+  hyphens: auto;
+}
+.p + .p {
+  text-indent: 1.4em;
+}
+.p + .led {
+  margin-top: 5px;
+  text-indent: 0;
+}
+.p.ragged {
+  text-align: start;
+}
+.jobLine + .p {
+  text-indent: 0;
+}
+.lead {
+  font-weight: 600;
+}
+.list {
+  margin-top: 6px;
+  counter-reset: item;
+}
+.list li {
+  padding-inline-start: 2.2em;
+  text-indent: -1.8em;
+  text-align: justify;
+  hyphens: auto;
+  counter-increment: item;
+}
+.list li + li {
+  margin-top: 4px;
+}
+.list li::before {
+  content: '(' counter(item, lower-alpha) ')';
+  display: inline-block;
+  width: 1.8em;
+  text-indent: 0;
+}
+
+/* --- marks and the notes they open --- */
+.sup,
+.cite,
+.figRef {
+  position: relative;
+  color: var(--link);
+  white-space: nowrap;
+  text-indent: 0;
+}
+.sup {
+  padding: 0 0.12em;
+  font-family: var(--serif);
+  font-size: 0.68em;
+  font-weight: 500;
+  line-height: 0;
+  vertical-align: 0.5em;
+  font-variant-caps: normal;
+}
+.author .sup {
+  font-size: 1em;
+  vertical-align: 0.12em;
+}
+/* a larger place to point at than the figure itself */
+.sup::after,
+.cite::after {
+  content: '';
+  position: absolute;
+  inset: -0.35em -0.25em;
+}
+.sup::after {
+  inset: -0.95em -0.5em -1em;
+}
+.isOpen {
+  background: var(--tint);
+  text-decoration: none;
+}
+.figRef:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 1px;
+}
+.hair {
+  position: absolute;
+  height: 1px;
+  background: var(--link);
+  pointer-events: none;
+}
+.marginNote,
+.inlineNote {
+  background: var(--tint);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 14.5px;
+  font-style: normal;
+  font-weight: 400;
+  font-variant-caps: normal;
+  letter-spacing: 0;
+  line-height: 1.42;
+  text-align: start;
+  text-indent: 0;
+  hyphens: manual;
+}
+.marginNote {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: calc(100% + var(--gap) - 12px);
+  width: 212px;
+  padding: 9px 12px 11px;
+}
+.root[dir='rtl'] .marginNote {
+  right: calc(100% + var(--gap) - 12px);
+  left: auto;
+}
+.noteNo {
+  color: var(--link);
+  font-size: 0.75em;
+  line-height: 0;
+  vertical-align: 0.4em;
+}
+.noteHead {
+  display: block;
+  font-weight: 600;
+}
+.contactLine {
+  display: block;
+  margin-top: 5px;
+}
+.contactLine > span {
+  display: block;
+  color: var(--caption);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+.noteRef {
+  display: flex;
+  gap: 6px;
+}
+.noteRef + .noteRef {
+  margin-top: 8px;
+}
+.noteRef > span:last-child {
+  min-width: 0;
+}
+.noteRefNo {
+  white-space: nowrap;
+  color: var(--link);
+}
+.thumb {
+  display: block;
+}
+.thumb svg {
+  max-height: 260px;
+}
+.thumbText {
+  display: block;
+  margin-top: 8px;
+  color: var(--caption);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+/* --- figures --- */
+.figure {
+  margin: 26px 0 30px;
+  scroll-margin-top: 32px;
+}
+.figure figcaption {
+  position: relative;
+  margin-top: 14px;
+}
+.figure figcaption,
+.tableBox caption {
+  color: var(--caption);
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.42;
+  text-align: start;
+}
+.figure b,
+.tableBox caption b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.svg text {
+  fill: var(--ink);
+  font-family: var(--sans);
+  font-size: 13.5px;
+}
+.svg.narrowSvg text {
+  font-size: 13px;
+}
+.svg text.faint {
+  fill: var(--caption);
+  font-size: 12.5px;
+}
+.svg text.panel {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.svg .paperText {
+  paint-order: stroke;
+  stroke: var(--page);
+  stroke-width: 4px;
+}
+.marginNote .paperText,
+.inlineNote .paperText {
+  stroke: var(--tint);
+}
+.gridlines {
+  stroke: var(--rule);
+  stroke-width: 0.6;
+}
+.black,
+.blue {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.blue {
+  stroke: var(--link);
+  stroke-width: 1.4;
+}
+.open {
+  fill: var(--page);
+}
+.marginNote .open,
+.inlineNote .open {
+  fill: var(--tint);
+}
+.dot {
+  fill: var(--page);
+  stroke: var(--ink);
+  stroke-width: 1.1;
+}
+.dotBlue {
+  fill: var(--link);
+}
+.figure .narrowSvg {
+  display: none;
+}
+
+/* --- the table: ruled above and below, and under its head --- */
+.tableBox {
+  margin: 24px 0 28px;
+  scroll-margin-top: 32px;
+}
+.tableBox table {
+  width: 100%;
+  border-block: 1.5px solid var(--ink);
+  font-size: 16px;
+  line-height: 1.42;
+}
+.tableBox caption {
+  padding-bottom: 10px;
+}
+.tableBox th,
+.tableBox td {
+  padding: 7px 0;
+  padding-inline-end: 22px;
+  text-align: start;
+  vertical-align: top;
+}
+.tableBox thead th {
+  padding-block: 6px;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+}
+.tableBox tbody th {
+  width: 23%;
+  font-weight: 400;
+  font-style: italic;
+}
+.tableBox tbody td:nth-child(3) {
+  width: 36%;
+}
+.tableBox th:last-child,
+.tableBox td:last-child {
+  padding-inline-end: 0;
+}
+.tableBox tbody tr:first-child > * {
+  padding-top: 10px;
+}
+.tableBox tbody tr:last-child > * {
+  padding-bottom: 11px;
+}
+
+/* --- references, notes, correspondence --- */
+.refs {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.refs li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  margin-inline: -10px;
+  padding: 5px 10px;
+  scroll-margin-top: 90px;
+}
+.refs li > span {
+  min-width: 0;
+}
+.refs li:target {
+  background: var(--tint);
+}
+.refs b {
+  font-weight: 600;
+}
+.back {
+  display: inline-block;
+  color: var(--caption);
+  font-family: var(--sans);
+  font-size: 13.5px;
+}
+.back a {
+  color: var(--link);
+}
+.back a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.mark a {
+  scroll-margin-top: 40vh;
+}
+.contact dl {
+  margin-top: 10px;
+}
+.contact dl > div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  padding: 5px 0;
+  border-top: 1px solid var(--rule);
+}
+.contact dl > div:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.contact dt {
+  color: var(--caption);
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 28px;
+}
+
+.inlineNote {
+  display: grid;
+  grid-template-columns: 1fr 44px;
+  margin: 10px 0 14px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.inlineNote > div {
+  min-width: 0;
+  padding: 11px 0 13px 14px;
+}
+[dir='rtl'] .inlineNote > div {
+  padding: 11px 14px 13px 0;
+}
+.close {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.close path,
+.barLabel path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+/* --- a tablet, or a narrow window: no rail, but the margin stays --- */
+@media screen and (max-width: 1199px) {
+  .sheet {
+    display: block;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .rail {
+    display: none;
+  }
+  .article {
+    margin-inline-end: calc(var(--margin) + var(--gap));
+    padding-top: 40px;
+  }
+  .marginNote {
+    width: calc(var(--margin) + 20px);
+  }
+  /* the running head, figures and table use the whole sheet; an open note lies over them */
+  .strap,
+  .figure,
+  .tableBox {
+    margin-inline-end: calc(-1 * (var(--margin) + var(--gap)));
+  }
+  .figure .wideSvg {
+    max-width: 720px;
+  }
+  .p,
+  .abstract,
+  .list li {
+    text-align: start;
+    hyphens: manual;
+  }
+  .bar {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--page);
+    border-bottom: 1px solid var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .bar summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 920px;
+    height: 48px;
+    margin: 0 auto;
+    padding: 0 40px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .bar summary::-webkit-details-marker {
+    display: none;
+  }
+  .barLabel {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 600;
+  }
+  .bar details[open] .barLabel svg {
+    transform: rotate(90deg);
+  }
+  .barHere {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--caption);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .barPanel {
+    position: absolute;
+    inset-inline: 0;
+    max-height: calc(100vh - 49px);
+    max-height: calc(100dvh - 49px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin-top: 1px;
+    background: var(--page);
+    border-bottom: 1px solid var(--ink);
+  }
+  .barPanel .toc {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 12px 40px 20px;
+    columns: 2;
+    column-gap: 40px;
+  }
+  .toc a {
+    grid-template-columns: 24px 1fr;
+    align-items: center;
+    min-height: 44px;
+    padding-inline-start: 14px;
+    break-inside: avoid;
+  }
+  .toc ol a {
+    grid-template-columns: 40px 1fr;
+    padding-inline-start: 38px;
+  }
+  .toc a[aria-current]::before {
+    top: calc(50% - 3px);
+  }
+  .title {
+    margin-top: 40px;
+  }
+  .h2,
+  .h3,
+  .figure,
+  .tableBox {
+    scroll-margin-top: 72px;
+  }
+  .sup::after,
+  .cite::after,
+  .figRef::after {
+    content: '';
+    position: absolute;
+    inset: calc(50% - 22px) calc(50% - 22px);
+    min-width: 44px;
+  }
+  .p .link,
+  .list .link {
+    position: relative;
+  }
+  .p .link::after,
+  .list .link::after {
+    content: '';
+    position: absolute;
+    inset: -11px 0;
+  }
+  .where {
+    display: block;
+  }
+  .where + .where {
+    margin-top: 6px;
+  }
+  .where .comma {
+    display: none;
+  }
+  .where a {
+    display: inline-block;
+    padding: 11px 0;
+    margin: -11px 0;
+  }
+  .contact dl a,
+  .refs .link {
+    display: inline-block;
+    padding: 10px 0;
+    margin: -10px 0;
+  }
+  .gap {
+    display: none;
+  }
+  .back {
+    display: block;
+    margin: 2px 0 0;
+  }
+  .back a {
+    display: inline-block;
+    min-width: 44px;
+    padding: 10px 0;
+    margin: -8px 0;
+  }
+  .contact dl > div {
+    padding: 0;
+  }
+  .contact dl a {
+    padding: 9px 0;
+    margin: 0;
+  }
+  .contact dt {
+    line-height: 46px;
+  }
+  .contactLine .link {
+    display: block;
+    padding: 4px 0 10px;
+  }
+}
+
+/* --- a phone: one column, and notes open under their paragraph --- */
+@media screen and (max-width: 739px) {
+  .root {
+    font-size: 18px;
+    line-height: 1.52;
+  }
+  .sheet {
+    padding: 0 22px;
+  }
+  .bar summary {
+    padding: 0 22px;
+  }
+  .barPanel .toc {
+    padding: 8px 22px 16px;
+    columns: 1;
+  }
+  .article {
+    margin-inline-end: 0;
+    padding: 24px 0 88px;
+  }
+  .strap,
+  .figure,
+  .tableBox {
+    margin-inline-end: 0;
+  }
+  .strap {
+    font-size: 13px;
+  }
+  .title {
+    margin: 28px auto 18px;
+    font-size: 27px;
+    line-height: 1.22;
+  }
+  .author {
+    font-size: 20px;
+  }
+  .abstract {
+    margin: 24px -22px 0;
+    padding: 18px 22px 20px;
+    text-align: start;
+    hyphens: manual;
+  }
+  .authorNote {
+    margin-inline: 0;
+  }
+  .firstFoot {
+    display: block;
+  }
+  .firstFoot a {
+    display: inline-block;
+    padding: 11px 0;
+    margin: -8px 0;
+  }
+  .section {
+    margin-top: 38px;
+  }
+  .figure .wideSvg {
+    display: none;
+  }
+  .figure .narrowSvg {
+    display: block;
+    max-width: 460px;
+  }
+  .inlineNote .thumb svg {
+    max-width: 300px;
+    max-height: none;
+  }
+  .inlineNote .contactLine {
+    margin-top: 6px;
+  }
+  /* each row of the table becomes a short entry */
+  .tableBox table,
+  .tableBox caption,
+  .tableBox tbody,
+  .tableBox tr,
+  .tableBox th,
+  .tableBox td {
+    display: block;
+    width: auto;
+  }
+  .tableBox thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tableBox table {
+    position: relative;
+    border: 0;
+  }
+  .tableBox tbody {
+    border-block: 1.5px solid var(--ink);
+  }
+  .tableBox tbody tr {
+    padding: 11px 0 12px;
+  }
+  .tableBox tbody tr + tr {
+    border-top: 1px solid var(--rule);
+  }
+  .tableBox tbody tr > *,
+  .tableBox tbody tr:first-child > *,
+  .tableBox tbody tr:last-child > * {
+    padding: 0;
+  }
+  .tableBox tbody td:last-child:not(:nth-child(2)):not(.none)::before {
+    content: 'Where used: ';
+    color: var(--caption);
+    font-family: var(--sans);
+    font-size: 14px;
+  }
+  .tableBox .none {
+    display: none;
+  }
+  .contact dl > div {
+    grid-template-columns: 92px 1fr;
+  }
+  .refs li {
+    margin-inline: -22px;
+    padding-inline: 22px;
+  }
+}
+
+/* --- on paper --- */
+@media print {
+  .root {
+    background: none;
+    font-size: 10.5pt;
+    line-height: 1.42;
+  }
+  .rail,
+  .bar,
+  .marginNote,
+  .inlineNote,
+  .hair {
+    display: none;
+  }
+  .sheet {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+  .article {
+    margin: 0;
+    padding: 0;
+  }
+  .title {
+    margin: 26pt auto 14pt;
+    font-size: 21pt;
+  }
+  .author {
+    font-size: 13pt;
+  }
+  .firstFoot {
+    display: block;
+    font-size: 9.5pt;
+  }
+  .abstract,
+  .authorNote,
+  .refs,
+  .tableBox table {
+    font-size: 9.5pt;
+  }
+  .abstract {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .h2 {
+    font-size: 14pt;
+  }
+  .h3 {
+    font-size: 11.5pt;
+  }
+  .h2,
+  .h3 {
+    break-after: avoid;
+  }
+  .figure,
+  .tableBox,
+  .refs li,
+  .contact {
+    break-inside: avoid;
+  }
+  .isOpen {
+    background: none;
+  }
+}
