@@ -165,7 +165,7 @@ const Plan = ({ page }) => (
 
 const Drawing = ({ page }) => <Sketch draw={study(page.sketch, page.seed)} w={472} h={690} seed={(page.seed % 200) + 1} time={2.3} label={describe(page.sketch)} className={s.study} />
 
-const RoutePage = ({ page, rtl }) => <Route {...page} rtl={rtl} />
+const RoutePage = ({ page, rtl, pad }) => <Route {...page} rtl={rtl} pad={pad} />
 
 const Pencils = ({ page }) => (
   <div className={s.pencils} aria-hidden="true">

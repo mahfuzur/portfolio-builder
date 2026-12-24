@@ -16,6 +16,27 @@ export const slotOf = (n, side) => (side === 'L' ? 580 : 650) / Math.max(1, n)
 export const leftStops = (n) => place(n, 130, 710).map((y, i) => [i % 2 ? FAR : NEAR, Math.round(y)])
 export const rightStops = (n) => place(n, 700, 50).map((y, i) => [i % 2 ? FAR : NEAR, Math.round(y)])
 
+// On a tablet the two pages are one tall sheet, and the way runs down it in one go. The room
+// for each stop follows what model.js let it say, which depends on how full its page is in
+// the book; three stops or fewer spread out over the sheet.
+const PAD_TOP = 130
+const SPREAD = [0, 520, 400, 300]
+const ROOM = { L: [0, 236, 236, 165, 145, 116], R: [0, 236, 236, 180, 145, 116] }
+export function padStops(total) {
+  const left = Math.ceil(total / 2)
+  const at = []
+  let y = PAD_TOP
+  let half = y
+  for (let i = 0; i < total; i++) {
+    const room = SPREAD[total] || (i < left ? ROOM.L[left] : ROOM.R[total - left])
+    at.push([i % 2 ? FAR : NEAR, Math.round(y + room / 2)])
+    y += room
+    if (i === left - 1) half = y
+  }
+  // half: where the first page ends and the second begins
+  return { at, half, all: y }
+}
+
 // an S between two stops, so the line crosses the page where there is no writing
 const between = ([x, y], [nx, ny]) => {
   const d = ny - y
@@ -37,6 +58,11 @@ export function leftWay(stops) {
   })
   pts.push([PAGE_W + 34, GUTTER_Y])
   return pts
+}
+
+export function padWay(stops) {
+  const [first] = stops
+  return [[58, 118], [first[0] - 34, 128], ...stops.flatMap((s, i) => (stops[i + 1] ? [s, ...between(s, stops[i + 1])] : [s]))]
 }
 
 export function rightWay(stops) {

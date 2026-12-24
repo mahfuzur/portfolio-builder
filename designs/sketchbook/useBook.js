@@ -9,11 +9,14 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 // Below this scale the spread would shrink its text too far, so a single pad reads better.
 const LEAST = 0.74
 export const bookScale = () => Math.min((window.innerWidth - 124) / (W * 2), (window.innerHeight - 80) / H, 1.35)
+// A tablet held upright: the pad lies on the mat with room around it for tabs and pencils.
+const PAD_W = 740
+const PAD_H = 600
 const STILL = '(prefers-reduced-motion: reduce)'
 
 // Runs before first paint, so the page never flashes from one layout to another. If the
 // rest of the scripts never arrive, the book falls back to loose sheets after a while.
-export const bootScript = `(function(r){if(!r)return;var s=Math.min((innerWidth-124)/${W * 2},(innerHeight-80)/${H},1.35);r.dataset.sk=s>=${LEAST}?'book':'stack';r.style.setProperty('--sk-s',s);setTimeout(function(){if(!r.dataset.ready)delete r.dataset.sk},9000)})(document.currentScript&&document.currentScript.parentElement)`
+export const bootScript = `(function(r){if(!r)return;var s=Math.min((innerWidth-124)/${W * 2},(innerHeight-80)/${H},1.35);r.dataset.sk=s>=${LEAST}?'book':'stack';r.toggleAttribute('data-pad',s<${LEAST}&&innerWidth>=${PAD_W}&&innerHeight>=${PAD_H});r.style.setProperty('--sk-s',s);setTimeout(function(){if(!r.dataset.ready){delete r.dataset.sk;delete r.dataset.pad}},9000)})(document.currentScript&&document.currentScript.parentElement)`
 
 export function useBook(root, count, rtl) {
   const track = useRef(null)
@@ -21,6 +24,7 @@ export function useBook(root, count, rtl) {
   const shadow = useRef(null)
   const api = useRef({})
   const [mode, setMode] = useState('flow')
+  const [pad, setPad] = useState(false)
   const [spread, setSpread] = useState(0)
   const [still, setStill] = useState(false)
 
@@ -30,10 +34,13 @@ export function useBook(root, count, rtl) {
     const apply = () => {
       const scale = bookScale()
       const m = scale >= LEAST ? 'book' : 'stack'
+      const onMat = m === 'stack' && window.innerWidth >= PAD_W && window.innerHeight >= PAD_H
       el.dataset.sk = m
+      el.toggleAttribute('data-pad', onMat)
       el.dataset.ready = '1'
       el.style.setProperty('--sk-s', scale)
       setMode(m)
+      setPad(onMat)
       setStill(mq.matches)
     }
     apply()
@@ -352,14 +359,15 @@ export function useBook(root, count, rtl) {
     let shown = -1
 
     const measure = () => {
-      vh = fl.offsetHeight // 100lvh, so the address bar cannot shift the pages
+      vh = fl.offsetHeight // measured in lvh, so the address bar cannot shift the pages
+      const down = fl.offsetTop // on a tablet the pad starts a little way down the mat
       run = vh * 0.6
       let y = el.getBoundingClientRect().top + window.scrollY
       sheets.forEach((s, i) => {
         s.h = s.page.offsetHeight
         s.w = s.page.offsetWidth
         s.hold.style.height = `${s.h + (i ? run : 0)}px`
-        s.hold.style.top = `${vh - s.h - (i ? run : 0)}px`
+        s.hold.style.top = `${down + vh - s.h - (i ? run : 0)}px`
         s.slot.style.height = `${s.h + (i ? run : 0) + (i < sheets.length - 1 ? run : 0)}px`
         s.slot.style.marginTop = i ? `${-(vh + run)}px` : ''
         s.slot.style.zIndex = sheets.length - i
@@ -472,12 +480,12 @@ export function useBook(root, count, rtl) {
         hold.style.height = hold.style.top = slot.style.height = slot.style.marginTop = slot.style.zIndex = page.style.clipPath = ''
       })
     }
-  }, [mode, count, still, rtl])
+  }, [mode, pad, count, still, rtl])
 
   const go = useCallback((i) => {
     if (api.current.go) api.current.go(i)
     else track.current.querySelector(`[data-i="${i}"]`)?.scrollIntoView()
   }, [])
 
-  return { track, flap, shadow, api, mode, spread, still, go }
+  return { track, flap, shadow, api, mode, pad, spread, still, go }
 }

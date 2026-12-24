@@ -21,7 +21,7 @@ const COLOURS = ['blue', 'red', 'yellow', 'mat']
 
 // Two facing pages. In the book each is one side of a leaf; on a phone the two together
 // are one sheet of a pad, drawing above and writing below.
-const Spread = memo(function Spread({ spread, i, store, mode, rtl }) {
+const Spread = memo(function Spread({ spread, i, store, shape, pad, rtl }) {
   return (
     <section className={s.spread} style={{ '--row': i + 1 }} aria-label={spread.title}>
       <div className={s.binder} data-binder>
@@ -36,7 +36,7 @@ const Spread = memo(function Spread({ spread, i, store, mode, rtl }) {
                   <span className={s.holes} aria-hidden="true" />
                   <div className={s.content} data-roomy={page.roomy}>
                     <div className={s.fit} data-fit={['title', 'flow', 'plan'].includes(page.kind) || undefined}>
-                      <Body page={page} rtl={rtl} />
+                      <Body page={page} rtl={rtl} pad={pad} />
                     </div>
                     {page.over && (
                       <span className={s.over} aria-hidden="true">
@@ -44,7 +44,7 @@ const Spread = memo(function Spread({ spread, i, store, mode, rtl }) {
                       </span>
                     )}
                   </div>
-                  <DoodleLayer store={store} id={`${mode}:${page.id}`} />
+                  <DoodleLayer store={store} id={`${shape}:${page.id}`} />
                   <i className={s.shade} data-shade aria-hidden="true" />
                 </article>
               </div>
@@ -94,8 +94,10 @@ export default function Sketchbook({ resume, settings }) {
   const [open, setOpen] = useState(false)
   // only in the built HTML: it has to run before React does
   const boot = useSyncExternalStore(never, () => false, () => true)
-  const { track, flap, shadow, api, mode, spread, go } = useBook(root, spreads.length, rtl)
-  useDrawing(root, store, tool, mode)
+  const { track, flap, shadow, api, mode, pad, spread, go } = useBook(root, spreads.length, rtl)
+  // a page has another shape in each layout, so each keeps its own doodles
+  const shape = pad ? 'pad' : mode
+  useDrawing(root, store, tool, shape)
 
   const colours = useMemo(() => Object.fromEntries(COLOURS.filter((k) => HEX.test(settings?.colors?.[k])).map((k) => [`--${k}`, settings.colors[k]])), [settings])
   // Set by hand rather than through React, which must leave the scale on this element alone.
@@ -107,17 +109,17 @@ export default function Sketchbook({ resume, settings }) {
     }
   }, [colours])
 
-  // on the pad the tabs are a strip that scrolls: keep the current one in sight
+  // on the pad the tabs are a strip that scrolls, across on a phone and down on a tablet: keep the current one in sight
   useEffect(() => {
     const el = nav.current?.children[spread]
-    if (mode === 'stack' && el) nav.current.scrollTo({ left: el.offsetLeft - nav.current.clientWidth / 2 + el.offsetWidth / 2 })
+    if (mode === 'stack' && el) nav.current.scrollTo({ left: el.offsetLeft - nav.current.clientWidth / 2 + el.offsetWidth / 2, top: el.offsetTop - nav.current.clientHeight / 2 + el.offsetHeight / 2 })
   }, [spread, mode])
 
   const openPages = useMemo(() => {
     const now = spreads[Math.min(spread, spreads.length - 1)]
     const names = mode === 'stack' ? ['the drawing', 'the writing'] : rtl ? ['the right page', 'the left page'] : ['the left page', 'the right page']
-    return ['L', 'R'].map((side, i) => [`${mode}:${now[side].id}`, names[i]])
-  }, [spreads, spread, mode, rtl])
+    return ['L', 'R'].map((side, i) => [`${shape}:${now[side].id}`, names[i]])
+  }, [spreads, spread, mode, shape, rtl])
 
   // tabs share the height of the page; the ones with only a number need less
   const tabs = useMemo(() => {
@@ -153,7 +155,7 @@ export default function Sketchbook({ resume, settings }) {
               </nav>
             )}
             {spreads.map((sp, i) => (
-              <Spread key={sp.id} spread={sp} i={i} store={store} mode={mode} rtl={rtl} />
+              <Spread key={sp.id} spread={sp} i={i} store={store} shape={shape} pad={pad} rtl={rtl} />
             ))}
             <span ref={shadow} className={s.cast} aria-hidden="true">
               <i />
@@ -169,7 +171,7 @@ export default function Sketchbook({ resume, settings }) {
           <i className={s.shade} data-shade />
         </div>
       </div>
-      <Tray tool={tool} setTool={setTool} store={store} open={open} setOpen={setOpen} pages={openPages} touch={mode === 'stack'} />
+      <Tray tool={tool} setTool={setTool} store={store} open={open} setOpen={setOpen} pages={openPages} touch={mode === 'stack'} pad={pad} />
     </div>
   )
 }

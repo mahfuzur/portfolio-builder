@@ -9,7 +9,11 @@ A spiral-bound sketchbook lying open on a green cutting mat. Drawings pencil the
 - Points at a stop on the route, and a paper plane flies there.
 - Points at a drawing to have it drawn again, or at a kind of skill to lift its pencil.
 
-On a phone the book is a pad bound along the top. Each sheet flips up over the wire, with the drawing above and the writing below.
+It has three layouts, chosen by the room there is:
+
+- **Wide windows** (1280px): the open book, two facing pages, for as long as its writing stays large enough to read.
+- **A tablet held upright** (820px; from 740px wide and 600px tall): one pad lying on the mat, bound along the top, with index tabs down its side and the pencils along the bottom. Each sheet holds a whole spread, drawing above and writing below, and flips up over the wire. The route winds down the full sheet with the plane over it. A sheet with little on it leaves the rest of the paper to the visitor.
+- **A phone** (390px): the same pad filling the screen, with the tabs along the bottom, the route as a list, and the pencils behind a button.
 
 ## What it shows
 
@@ -56,5 +60,6 @@ Every page is in the document in reading order, and the large drawings have a te
 - Chinese, Japanese and Korean text uses the visitor's own system font. The Noto faces for those scripts would add several megabytes to every site.
 - The headings the book adds itself, such as "How I work", are in English whatever language the résumé is in.
 - Drawing needs a mouse, a finger or a pen. From the keyboard a visitor can pick up a pencil and clear a page, but not draw.
-- Doodles made in the book do not show on the phone pad, or the other way round, because the pages have different shapes.
-- With more than about ten spreads, the index tabs in the book are less than 44px tall. They are full size on the pad.
+- Doodles made in one of the three layouts do not show in the others, because the pages have different shapes. Turning a tablet on its side can change the layout.
+- On a tablet or a phone the sheets turn by scrolling, by the tabs or with the arrow keys, not by pulling a corner. A sheet with more on it than fits scrolls before it turns.
+- With more than about ten spreads, the index tabs in the book are less than 44px tall. They are full size on the pad, on a tablet and on a phone.

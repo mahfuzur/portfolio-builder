@@ -3,7 +3,7 @@ import Sketch from './Sketch'
 import { mark } from './library'
 import { schoolbooks, stretch, trail } from './scenes'
 import { Out, Title } from './Bits'
-import { PAGE_H, PAGE_W, leftStops, leftWay, rightStops, rightWay, survey } from './route'
+import { PAGE_H, PAGE_W, leftStops, leftWay, padStops, padWay, rightStops, rightWay, survey } from './route'
 import { script } from './model'
 import s from './sketchbook.module.css'
 
@@ -32,22 +32,32 @@ const Plane = ({ className, ...rest }) => (
   </svg>
 )
 
-export default function Route({ side, stops, first, total, rtl }) {
-  const { at, map } = useMemo(() => {
+export default function Route({ side, stops, first, total, rtl, pad }) {
+  const { at, map, tall, all } = useMemo(() => {
+    if (pad) {
+      // both halves of the sheet share one map; the first half draws it for the two of them
+      const { at: every, half, all } = padStops(total)
+      const top = side === 'L' ? 0 : half
+      const map = survey(padWay(every), every)
+      return { at: every.slice(first, first + stops.length).map(([x, y]) => [x, y - top]), map: { ...map, share: map.share.slice(first) }, tall: side === 'L' ? half : all - half, all }
+    }
     const at = side === 'L' ? leftStops(stops.length) : rightStops(stops.length)
-    return { at, map: survey((side === 'L' ? leftWay : rightWay)(at), at) }
-  }, [side, stops])
+    return { at, map: survey((side === 'L' ? leftWay : rightWay)(at), at), all: PAGE_H }
+  }, [side, stops, first, total, pad])
+  const whole = !pad || side === 'L'
   return (
     <>
       {side === 'L' && <Title seed={41}>How I got here</Title>}
-      <div className={s.way} data-side={side} aria-hidden="true">
-        <Sketch draw={map.draw} w={PAGE_W} h={PAGE_H} seed={side === 'L' ? 43 : 44} still />
-      </div>
-      <ol className={s.stops} start={first + 1} data-side={side}>
+      {whole && (
+        <div className={s.way} data-side={side} aria-hidden="true">
+          <Sketch draw={map.draw} w={PAGE_W} h={all} seed={side === 'L' ? 43 : 44} still />
+        </div>
+      )}
+      <ol className={s.stops} start={first + 1} data-side={side} style={pad ? { '--tall': `${tall}px` } : undefined}>
         {stops.map((it, i) => {
           const [x, y] = at[i]
           const last = first + i === total - 1
-          const fly = (e) => flyTo(e, side, map.share[i])
+          const fly = (e) => flyTo(e, pad ? 'L' : side, map.share[i])
           const draw = it.stretch ? stretch : it.school ? schoolbooks : mark(it.sketch, it.seed)
           const under = [it.when, it.sub].filter(Boolean).join(' · ')
           return (
@@ -74,9 +84,11 @@ export default function Route({ side, stops, first, total, rtl }) {
           )
         })}
       </ol>
-      <div className={`${s.way} ${s.sky}`} data-side={side} aria-hidden="true">
-        <Plane className={s.flyer} data-side={side} style={{ offsetPath: `path("${map.d}")`, '--rest': side === 'R' && stops.length ? `${map.share[stops.length - 1]}%` : '100%' }} />
-      </div>
+      {whole && (
+        <div className={`${s.way} ${s.sky}`} data-side={side} aria-hidden="true">
+          <Plane className={s.flyer} data-side={side} style={{ offsetPath: `path("${map.d}")`, '--rest': (pad || side === 'R') && map.share.length ? `${map.share[map.share.length - 1]}%` : '100%' }} />
+        </div>
+      )}
     </>
   )
 }

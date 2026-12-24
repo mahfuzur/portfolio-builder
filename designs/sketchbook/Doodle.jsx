@@ -168,7 +168,7 @@ function Tool({ id }) {
 }
 
 // `pages`: the pages now open, as [doodle id, what to call it]
-export function Tray({ tool, setTool, store, open, setOpen, pages, touch }) {
+export function Tray({ tool, setTool, store, open, setOpen, pages, touch, pad }) {
   // which of the open pages have marks on them
   const marked = useSyncExternalStore(
     store.subscribe,
@@ -210,7 +210,7 @@ export function Tray({ tool, setTool, store, open, setOpen, pages, touch }) {
         ))}
       </div>
       <p className={s.traySay} role="status" dir="ltr">
-        {tool === 'rubber' ? 'Press on a page to rub it clean.' : tool ? `${now.name} in hand.${touch ? '' : ' Esc puts it back.'}` : ''}
+        {tool === 'rubber' ? 'Press on a page to rub it clean.' : tool ? `${now.name} in hand.${pad ? ' Tap it again to put it back.' : touch ? '' : ' Esc puts it back.'}` : ''}
       </p>
       {marked.includes('1') && (
         <div className={s.trayNote}>
