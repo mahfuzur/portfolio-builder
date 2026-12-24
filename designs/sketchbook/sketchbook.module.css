@@ -1056,6 +1056,12 @@
   margin: 1px 0 2px;
   font: 400 31px/1.05 var(--hand), var(--script);
 }
+/* tall enough to tap, without pushing the lines apart */
+.stopText a {
+  display: inline-block;
+  padding: 10px 0;
+  margin: -10px 0;
+}
 .stopText li {
   position: relative;
   margin-top: 4px;

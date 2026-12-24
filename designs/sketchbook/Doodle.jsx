@@ -209,7 +209,7 @@ export function Tray({ tool, setTool, store, open, setOpen, pages, touch }) {
           </button>
         ))}
       </div>
-      <p className={s.traySay} role="status">
+      <p className={s.traySay} role="status" dir="ltr">
         {tool === 'rubber' ? 'Press on a page to rub it clean.' : tool ? `${now.name} in hand.${touch ? '' : ' Esc puts it back.'}` : ''}
       </p>
       {marked.includes('1') && (
