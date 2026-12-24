@@ -35,7 +35,7 @@ Edit `design.json` in this folder.
 | `start` | `"sheet"` or `"read"` | Whether the page opens as the sheet or as the plain column. |
 | `sections` | any of `about`, `work`, `projects`, `notes`, `education`, `skills`, `contact` | Which parts are printed. Remove one to leave it out. `notes` is the four small pieces from `extras`. The order of the sheet does not follow this list. |
 | `colors.paper`, `colors.ink` | a hex colour, `#rgb` or `#rrggbb` | The sheet and the type. |
-| `colors.signal`, `colors.cobalt`, `colors.highlighter` | a hex colour | The slabs. Text on cobalt and on the highlighter turns to paper or ink, whichever reads better. |
+| `colors.signal`, `colors.cobalt`, `colors.highlighter` | a hex colour | The slabs. Text on cobalt and on the highlighter turns to paper or ink, whichever reads better. Keep cobalt dark, because field-note titles are set in it on the paper, and keep signal bright, because ink is printed over it. |
 | `colors.fine` | a hex colour | The panel numbers. |
 
 ## Choices worth knowing

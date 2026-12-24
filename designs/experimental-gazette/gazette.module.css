@@ -216,6 +216,12 @@
 .read .piece p + p {
   margin-top: 12px;
 }
+.read .more,
+.read .why,
+.read .corrections ul,
+.read .index dl {
+  max-width: 60ch;
+}
 .read .job,
 .read .note,
 .read .brief,
@@ -1478,6 +1484,9 @@
     width: auto;
     inset-inline-end: 12px;
     bottom: 12px;
+  }
+  .sheet .tools[data-rtl] {
+    inset-inline: 12px auto;
   }
   .sheet .corner {
     display: none;

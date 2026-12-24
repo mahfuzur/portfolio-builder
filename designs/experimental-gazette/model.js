@@ -128,7 +128,7 @@ export function copy(resume, settings) {
 
   // the sentence under the name: the plainest true thing the résumé can say
   const where = place(basics.location)
-  const first = work[0]
+  const first = on('work') ? work[0] : null
   // the joining word is English, so it only joins Latin text
   const latin = (t) => !/[^\u0000-\u024f\u1e00-\u20ff]/.test(t)
   const joined = (a, word, b) => (a && b ? `${a}${latin(a + b) ? ` ${word} ` : ' · '}${b}` : a || b)
