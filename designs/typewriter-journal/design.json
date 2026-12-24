@@ -1,0 +1,27 @@
+{
+  "slug": "typewriter-journal",
+  "name": "Typewriter Journal",
+  "brief": "briefs/017-typewriter-journal.md",
+  "summary": "A private journal typed on aged paper.",
+  "license": "MIT",
+  "settings": {
+    "typing": "entries",
+    "pace": 14,
+    "notes": true,
+    "sections": ["about", "work", "projects", "education", "skills", "else", "contact"],
+    "earlier": [
+      { "was": "look good in the sun", "now": "still work in the rain." },
+      { "was": "I run a studio of two", "now": "I lead a studio of six" },
+      { "was": "Drawings, mostly.", "now": "Drawings, models and site surveys" },
+      { "was": "Nine car parks", "now": "Nine asphalt schoolyards" }
+    ],
+    "colors": {
+      "paper": "#efe6d2",
+      "ink": "#2a2622",
+      "faded": "#6b6258",
+      "ribbon": "#a3291f",
+      "stains": "#d9c8a3",
+      "desk": "#3b332b"
+    }
+  }
+}
