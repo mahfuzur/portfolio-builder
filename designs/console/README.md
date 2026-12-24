@@ -29,6 +29,14 @@ Edit `design.json` in this folder.
 
 Font: JetBrains Mono (SIL Open Font License), loaded at build time and served from your own site.
 
+## Widths
+
+- **Desktop (1280px):** one column, 920px at most. Names on the left, what they mean on the right.
+- **Tablet (820px):** the same two columns, with every command, folder and link at least 44px high. The line of commands under `about` stays on one line.
+- **Phone (390px):** each name sits above its description, and the buttons wrap under the prompt.
+
+On touch screens the Commands button drops its `Ctrl K` hint.
+
 ## Not done yet
 
 The brief asks for the prompt to mirror to the right for right-to-left scripts. Text in those scripts prints correctly, but the layout does not mirror yet.

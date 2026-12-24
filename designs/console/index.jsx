@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { JetBrains_Mono } from 'next/font/google'
 import { host, paragraphs, period, place, plainUrl, slugify } from '../../lib/format'
 import s from './console.module.css'
@@ -228,11 +228,21 @@ export default function Console({ resume, settings }) {
     }
   }
 
-  const Cmd = ({ c, children }) => (
-    <button type="button" className={s.link} onClick={() => run(c)}>
-      {children || c}
-    </button>
-  )
+  // `end` is the punctuation after a command in a sentence: it stays on the command's line
+  const Cmd = ({ c, end, children }) => {
+    const link = (
+      <button type="button" className={s.link} onClick={() => run(c)}>
+        {children || c}
+      </button>
+    )
+    if (!end) return link
+    return (
+      <span className={s.keep}>
+        {link}
+        {end}
+      </span>
+    )
+  }
   const Points = ({ items }) =>
     items.length > 0 && (
       <ul className={s.points}>
@@ -282,28 +292,28 @@ export default function Console({ resume, settings }) {
               {m.side.description && `: ${m.side.description}`}
             </p>
           )}
-          <p className={s.dim}>
+          <p className={`${s.dim} ${s.ask}`}>
             {more.length > 0 && (
               <>
                 Ask me more:{' '}
                 {more.map((k, i) => (
-                  <span key={k}>
-                    {i > 0 && ', '}
-                    <Cmd c={k} />
-                  </span>
+                  <Fragment key={k}>
+                    <Cmd c={k} end={i < more.length - 1 ? ',' : '.'} />{' '}
+                  </Fragment>
                 ))}
-                . Or type{' '}
               </>
             )}
-            {more.length === 0 && 'Type '}
-            <Cmd c="help" />.
+            <span className={s.keep}>
+              {more.length > 0 ? 'Or type ' : 'Type '}
+              <Cmd c="help" end="." />
+            </span>
           </p>
         </>
       )
     }
     if (out === 'story')
       return (
-        <ol className={s.storyList}>
+        <ol className={m.story.some((x) => x.when) ? s.storyList : `${s.storyList} ${s.undated}`}>
           {m.story.map((x, i) => (
             <li key={i}>
               <span className={s.dim}>{x.when}</span>
@@ -393,7 +403,7 @@ export default function Console({ resume, settings }) {
     if (out === 'theme') return <p className={s.dim}>Theme switched.</p>
     return (
       <p>
-        Command not found. Try <Cmd c="help" />.
+        Command not found. Try <Cmd c="help" end="." />
       </p>
     )
   }

@@ -68,6 +68,9 @@
   cursor: pointer;
   overflow-wrap: anywhere;
 }
+.keep {
+  white-space: nowrap;
+}
 .console a:hover,
 .link:hover {
   color: var(--strong);
@@ -89,6 +92,10 @@
   margin: 0 0 0.8em;
   max-width: 68ch;
   overflow-wrap: anywhere;
+}
+/* one line of commands, not prose: it may run the full width before it wraps */
+.console p.ask {
+  max-width: none;
 }
 .console h1 {
   margin: 0.1em 0 0;
@@ -246,6 +253,10 @@
   grid-template-columns: minmax(7em, 9.5em) 1fr;
   gap: 0 1.5em;
 }
+/* with no dates at all there is no column to keep for them */
+.storyList.undated > li {
+  grid-template-columns: 1fr;
+}
 .storyList b {
   color: var(--strong);
 }
@@ -325,6 +336,74 @@
   .palette li button {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+}
+
+/* Tablets and phones: everything that can be tapped is at least 44px high.
+   Width is asked as well as touch, so a narrow frame on a computer shows the same layout. */
+@media (max-width: 1024px), (pointer: coarse) {
+  .console {
+    --pad: calc((44px - 1.6em) / 2); /* what a line of text lacks to be 44px high */
+  }
+  .kbd,
+  .prompt input,
+  .palette input,
+  .palette li button {
+    min-height: 44px;
+  }
+
+  /* lists of commands, folders and links: the row itself is the target */
+  .help {
+    gap: 0;
+  }
+  .help li,
+  .kv > div {
+    align-items: baseline;
+  }
+  .help .link,
+  .kv a {
+    padding-block: var(--pad);
+  }
+  .kv a {
+    display: block;
+    width: fit-content;
+  }
+
+  /* links inside a sentence reach past their line without moving the text */
+  .console p a,
+  .console p .link {
+    padding-block: var(--pad);
+    margin-block: calc(-1 * var(--pad));
+  }
+  .console p a {
+    padding-block: calc((44px - 1.25em) / 2); /* the box of an inline link is shorter than its line */
+  }
+  /* except here, where a whole line of commands can wrap: taller lines keep their targets apart */
+  .console p.ask {
+    line-height: 44px;
+    margin-bottom: calc(0.8em - var(--pad));
+  }
+  .console p.ask .link {
+    padding: 0 0.6em;
+    margin: 0 -0.6em;
+  }
+}
+/* stacked on a phone, the spare height goes on the far side, so a name stays next to what it names */
+@media (max-width: 560px) {
+  .help li {
+    padding-bottom: 0;
+  }
+  .help .link {
+    padding-block: calc(2 * var(--pad)) 0;
+  }
+  .kv a {
+    padding-block: 0 calc(2 * var(--pad));
+  }
+}
+/* no Ctrl key to press */
+@media (hover: none) and (pointer: coarse) {
+  .kbd kbd {
+    display: none;
   }
 }
 
