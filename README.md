@@ -4,7 +4,7 @@ An open-source catalogue of portfolio website designs. Pick one, fill it with yo
 
 - **One résumé file.** Every design reads the same `content/resume.json`, so you type your details once and can switch designs without retyping.
 - **Your own site.** The build is plain static files. Put them on any free host. Nothing is stored for you and there are no accounts.
-- **200 design briefs.** Each brief in [`briefs/`](briefs/README.md) describes one distinct site. A brief that nobody has built yet is an open invitation.
+- **200 designs.** Each brief in [`briefs/`](briefs/README.md) describes one distinct site. They are being built one at a time; the gallery shows every brief, and a live demo for each one that is built.
 
 Status: early. One design is built so far, [Console](designs/console/README.md).
 
@@ -17,13 +17,13 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000 and choose a design. The sample person, Linnea Okafor, is invented, and so is everything about her.
+Open http://localhost:3000. That is the gallery: all 200 designs, with search and filters. Each design has its own page with its brief, and a live demo if it is built. The sample person in the demos, Linnea Okafor, is invented, and so is everything about her.
 
 ## Use your own details
 
 1. Edit `content/resume.json`. Only `basics.name` is required; leave out anything you do not have.
 2. Run `npm run check:resume`. It tells you in plain words what to fix.
-3. Run `npm run build`. Your site is in the `out/` folder.
+3. Run `DESIGN=console npm run build:site`, with the name of the design you chose. Your site is in the `out/` folder: one design at `/`, nothing else. `npm run dev:site` shows it while you edit.
 
 The file follows [JSON Resume](https://jsonresume.org/schema), so a résumé exported in that format needs few or no changes. `npm run check:resume` lists anything it does not accept. These are the parts the designs read:
 
@@ -38,7 +38,7 @@ The file follows [JSON Resume](https://jsonresume.org/schema), so a résumé exp
 
 Dates are written `2024`, `2024-06` or `2024-06-30`. Leave out `endDate` for a job you still have. Links must start with `http://` or `https://`.
 
-To build from another file without touching the sample: `RESUME=path/to/file.json npm run build`.
+To build from another file without touching the sample: `RESUME=path/to/file.json DESIGN=console npm run build:site`.
 
 ## Change how a design looks
 
@@ -49,12 +49,20 @@ Each design has a `design.json` in its folder with the settings it supports, and
 ```
 briefs/                the 200 design briefs, their registry and a checker
 content/resume.json    the one file you edit (ships with an invented person)
-designs/<slug>/        one folder per built design: index.jsx, styles, design.json, README
+designs/<slug>/        one folder per built design: index.jsx, styles, design.json, preview, README
 designs/index.js       the list of built designs
-lib/                   reading and checking the résumé, small text helpers
-src/pages/             the page shell: a list of designs and one demo page per design
+lib/                   reading and checking the résumé and the briefs, small text helpers
+src/gallery/           the gallery's own components and styles
+src/pages/             page files; each ends in .gallery.js, .site.js or .page.js (see below)
 tests/fixtures/        résumés used to test designs: almost empty, very full, and broken
 ```
+
+One source tree makes two different sites:
+
+| Command | What it builds | Page files it uses |
+| :--- | :--- | :--- |
+| `npm run build` | The gallery: `/`, `/designs/<slug>` for all 200, `/demo/<slug>` for built designs | `*.gallery.js` and `*.page.js` |
+| `npm run build:site` | One person's site: the chosen design at `/` | `*.site.js` and `*.page.js` |
 
 ## Build a design
 
@@ -78,7 +86,8 @@ Rules every design follows:
 ```bash
 npm run check:resume    # is content/resume.json valid?
 npm run check:briefs    # do all 200 briefs still follow the template?
-npm run build           # does everything build to static files?
+npm run build           # does the gallery build to static files?
+npm run build:site      # does a person's own site build?
 ```
 
 ## Licence
