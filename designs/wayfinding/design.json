@@ -1,0 +1,21 @@
+{
+  "slug": "wayfinding",
+  "name": "Wayfinding",
+  "brief": "briefs/148-wayfinding.md",
+  "summary": "Terminal signage: bold arrows, pictograms and colour-coded zones on yellow and black.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "headings": {},
+    "secondLines": {},
+    "projectJobs": {},
+    "pictograms": {},
+    "direction": "auto",
+    "colors": {
+      "sign": "#ffd21f",
+      "experience": "#0b5fd6",
+      "projects": "#0f8a4b",
+      "skills": "#e2491d"
+    }
+  }
+}

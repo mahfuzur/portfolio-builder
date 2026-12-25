@@ -1,0 +1,947 @@
+/* Flat colour, bars and steps. Nothing here eases, fades or casts a shadow. */
+.wayfinding {
+  --black: #111111;
+  --white: #ffffff;
+  --rule: 4px;
+  --side: 300px;
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--sign);
+  color: var(--black);
+  font-family: var(--font-sign), 'Arial Black', system-ui, sans-serif;
+  font-size: 20px;
+  line-height: 1.45;
+  font-weight: 400;
+}
+/* the design's own English words keep to the side the sign is on */
+.wayfinding[dir='rtl'] {
+  text-align: right;
+}
+.wayfinding > noscript {
+  display: none;
+}
+.wayfinding b,
+.wayfinding h1,
+.wayfinding h2,
+.wayfinding h3 {
+  font-weight: 800;
+}
+.wayfinding a:focus-visible,
+.wayfinding button:focus-visible {
+  outline: 4px solid var(--black);
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 8px var(--white);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- arrows and pictograms ---- */
+.arrow {
+  display: block;
+  flex: none;
+  width: 40px;
+  aspect-ratio: 1;
+}
+.arrow svg,
+.pictogram {
+  width: 100%;
+  height: 100%;
+}
+[dir='rtl'] .arrow svg,
+[dir='rtl'] .picture {
+  transform: scaleX(-1);
+}
+.needle {
+  transform-origin: 50px 50px;
+  transform: rotate(var(--angle));
+  transition: transform calc(var(--clicks) * 45ms) steps(var(--clicks), end);
+}
+/* the sign being set: every arrow starts straight up and clicks round when its turn comes */
+.opening {
+  animation: set calc(var(--first) * 90ms) steps(var(--first), end) calc(600ms + var(--set) * 300ms) backwards;
+}
+@keyframes set {
+  from {
+    transform: rotate(var(--up));
+  }
+}
+
+/* ---- the sign ---- */
+.board {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--sign);
+  color: var(--black);
+  border-inline-end: 8px solid var(--black);
+}
+.bar {
+  display: none;
+}
+.sheet {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.lines {
+  flex: none;
+}
+.lines > li {
+  border-bottom: var(--rule) solid var(--black);
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 8px 14px 8px 16px;
+}
+[dir='rtl'] .line {
+  padding: 8px 16px 8px 14px;
+}
+.lines > li > .line {
+  height: clamp(64px, calc((100dvh - 64px) / var(--count) - var(--rule)), 140px);
+}
+.line[data-here] {
+  background: var(--white);
+  color: var(--black);
+}
+.line[data-shown] {
+  background: var(--black);
+  color: var(--sign);
+}
+.code {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  background: var(--field);
+  color: var(--ink);
+  font: 700 34px/1 var(--font-code), ui-monospace, monospace;
+  letter-spacing: -0.04em;
+  padding-top: 0.12em;
+}
+.code[data-long] {
+  font-size: 19px;
+  white-space: nowrap;
+}
+.code[data-long='6'],
+.code[data-long='7'] {
+  font-size: 15px;
+}
+/* white on a white line needs an edge */
+.code[data-zone='education'] {
+  box-shadow: inset 0 0 0 3px var(--black);
+}
+.code[data-info] {
+  background: var(--black);
+  color: var(--white);
+  padding: 6px;
+}
+.words {
+  flex: 1;
+  min-width: 0;
+}
+.words > * {
+  display: block;
+}
+.line .words > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.words b {
+  font-size: 23px;
+  line-height: 1.2;
+}
+.line .words span {
+  font-size: 16px;
+  line-height: 1.3;
+}
+.point {
+  flex: none;
+}
+.time {
+  display: block;
+  margin-top: 2px;
+  font: 400 13px/1.2 var(--font-code), ui-monospace, monospace;
+  text-align: center;
+}
+.hint {
+  margin-top: auto;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.hint [data-for='touch'] {
+  display: none;
+}
+@media (hover: none) {
+  .hint [data-for='mouse'] {
+    display: none;
+  }
+  .hint [data-for='touch'] {
+    display: inline;
+  }
+}
+
+/* The second column stands exactly over the big letters of a gate, so no text is ever covered. */
+.column {
+  display: none;
+}
+.column .code {
+  width: 48px;
+  height: 48px;
+  font-size: 24px;
+}
+.column .words b {
+  font-size: 18px;
+}
+.column .words span {
+  font-size: 14px;
+}
+.column .arrow {
+  width: 26px;
+  margin: 0 auto;
+}
+.column li {
+  border-bottom: 2px solid var(--black);
+}
+@media (min-width: 1000px) {
+  .column {
+    position: absolute;
+    inset-block: 0;
+    /* it covers the black edge of the sign, so a pointer never falls between the two */
+    inset-inline-start: 100%;
+    width: calc(var(--side) + 8px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    background: var(--sign);
+    color: var(--black);
+    border-inline: 8px solid var(--black);
+  }
+  .lines > li[data-open] > .column {
+    display: block;
+  }
+  .column .line {
+    gap: 10px;
+    min-height: 72px;
+    padding: 8px 10px;
+  }
+}
+
+/* ---- the place you are standing ---- */
+.main {
+  position: relative;
+  min-width: 0;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+}
+.gate {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--field);
+  color: var(--ink);
+  outline: none;
+}
+.gate + .gate,
+.main > section + section > .gate:first-of-type {
+  border-top: var(--rule) solid var(--black);
+}
+.marks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 40px 0 40px 40px;
+}
+[dir='rtl'] .marks {
+  padding: 40px 40px 40px 0;
+}
+.big {
+  display: block;
+  font: 700 190px/0.8 var(--font-code), ui-monospace, monospace;
+  letter-spacing: -0.06em;
+  margin-inline-start: -0.05em;
+}
+.big[data-size='1'] {
+  font-size: 260px;
+}
+.big[data-size='3'] {
+  font-size: 128px;
+}
+.big[data-size='4'] {
+  font-size: 96px;
+}
+.big .pictogram {
+  width: 212px;
+  height: 212px;
+  margin-inline-start: 10px;
+}
+.picture {
+  width: 190px;
+  height: 190px;
+}
+.onward {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: auto;
+  min-height: 72px;
+  padding: 6px 12px 6px 0;
+}
+[dir='rtl'] .onward {
+  padding: 6px 0 6px 12px;
+}
+.onward .arrow {
+  width: 72px;
+}
+.onwardCode {
+  font: 700 48px/1 var(--font-code), ui-monospace, monospace;
+  letter-spacing: -0.04em;
+}
+.text {
+  container-type: inline-size;
+  min-width: 0;
+  padding: 44px 48px 48px 32px;
+  overflow-wrap: anywhere;
+}
+[dir='rtl'] .text {
+  padding: 44px 32px 48px 48px;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 24px;
+  margin-bottom: 28px;
+  padding-bottom: 14px;
+  border-bottom: var(--rule) solid currentColor;
+  font: 700 20px/1.2 var(--font-code), ui-monospace, monospace;
+}
+.meta b {
+  flex: 1;
+  font: 800 24px/1.2 var(--font-sign), 'Arial Black', system-ui, sans-serif;
+}
+.meta[data-large] b {
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.title {
+  font-size: clamp(28px, min(64px, calc(98cqi / var(--w))), 64px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+.title[data-long] {
+  font-size: clamp(26px, min(44px, calc(98cqi / var(--w))), 44px);
+  line-height: 1.08;
+}
+.text[data-bare] .title:not([data-long]) {
+  font-size: clamp(28px, min(96px, calc(98cqi / var(--w))), 96px);
+}
+.second {
+  margin-top: 14px;
+  font-size: 32px;
+  line-height: 1.2;
+}
+.when {
+  margin-top: 10px;
+  font: 700 28px/1.2 var(--font-code), ui-monospace, monospace;
+}
+.plates {
+  display: grid;
+  gap: var(--rule);
+  margin-top: 36px;
+}
+.plates ul {
+  display: grid;
+  gap: var(--rule);
+}
+.plate {
+  padding: 18px 24px;
+  background: var(--white);
+  color: var(--black);
+}
+.away,
+.sign2 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding: 10px 24px;
+  background: var(--black);
+  color: var(--white);
+}
+.away {
+  justify-content: space-between;
+}
+.away .arrow {
+  width: 32px;
+}
+.sign2 {
+  background: var(--sign);
+  color: var(--black);
+}
+.sign2 .words span {
+  font-size: 16px;
+  line-height: 1.3;
+}
+.sign2 .code {
+  width: 48px;
+  height: 48px;
+  font-size: 24px;
+}
+
+/* gate A: the marks lie across, and the name has the whole width */
+.gate[data-zone='about'] {
+  display: flex;
+  flex-direction: column;
+}
+.gate[data-zone='about'] .marks {
+  flex-direction: row;
+  align-items: center;
+  gap: 48px;
+  padding: 48px 48px 0;
+}
+.gate[data-zone='about'] .picture {
+  width: 200px;
+  height: 200px;
+}
+.gate[data-zone='about'] .onward {
+  margin: 0;
+}
+.gate[data-zone='about'] .onward .arrow {
+  width: 200px;
+}
+.gate[data-zone='about'] .onwardCode {
+  font-size: 96px;
+}
+.gate[data-zone='about'] .text {
+  margin-top: auto;
+  padding: 48px 48px 40px;
+}
+.name {
+  font-size: clamp(40px, calc(98cqi / var(--w)), 96px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.sentence {
+  margin-top: 12px;
+  font-size: 36px;
+  line-height: 1.22;
+}
+.sentence[data-long] {
+  font-size: 26px;
+  line-height: 1.3;
+}
+.row {
+  display: grid;
+  grid-template-columns: calc(var(--side) - 48px) minmax(0, 1fr);
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: var(--rule) solid currentColor;
+}
+.row + .row {
+  margin-top: 18px;
+}
+.facts {
+  padding-inline-end: 24px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.facts[data-wide] {
+  grid-column: 1 / -1;
+}
+.facts > span {
+  display: block;
+}
+.prose {
+  grid-column: 2;
+}
+.prose p + p {
+  margin-top: 0.7em;
+}
+
+/* gate D */
+.groups {
+  display: grid;
+  gap: var(--rule);
+}
+.groups li {
+  display: flex;
+}
+.tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 148px;
+  min-height: 148px;
+  padding: 26px;
+  background: var(--black);
+  color: var(--sign);
+}
+.tile .pictogram {
+  aspect-ratio: 1;
+  height: auto;
+}
+.group {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  padding: 24px 28px;
+  background: var(--white);
+  color: var(--black);
+}
+.group h3 {
+  font-size: 34px;
+  line-height: 1.1;
+}
+.group p {
+  margin-top: 8px;
+}
+
+/* the information point */
+.ways li {
+  border-bottom: var(--rule) solid currentColor;
+}
+.ways a {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 104px;
+  padding: 16px 0;
+}
+.ways .pictogram {
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+.ways .words b {
+  font-size: 32px;
+  line-height: 1.15;
+}
+.ways .words b[data-long] {
+  font-size: 22px;
+}
+
+/* what a preview is, and how to keep it */
+.note {
+  position: fixed;
+  z-index: 4;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  padding: 12px 20px;
+  background: var(--sign);
+  color: var(--black);
+  border: solid var(--black);
+  border-width: 6px 0 0 6px;
+  font-size: 18px;
+  line-height: 1.2;
+}
+[dir='rtl'] .note {
+  border-width: 6px 6px 0 0;
+}
+
+@media (hover: hover) {
+  .away:hover,
+  .ways a:hover {
+    background: var(--sign);
+    color: var(--black);
+  }
+  .sign2:hover {
+    background: var(--black);
+    color: var(--sign);
+  }
+  .onward:hover {
+    background: var(--ink);
+    color: var(--field);
+  }
+}
+
+/* ---- tablet: the open zone lists its gates inside the sign, and the marks lie across every gate ---- */
+@media (max-width: 999px) {
+  .wayfinding {
+    --side: 280px;
+  }
+  .lines > li > .line {
+    height: 88px;
+  }
+  .lines > li[data-inside] > .column {
+    display: block;
+    border-top: var(--rule) solid var(--black);
+  }
+  .column li:last-child {
+    border-bottom: 0;
+  }
+  .line,
+  [dir='rtl'] .line {
+    gap: 10px;
+    padding: 8px 10px;
+  }
+  .words b {
+    font-size: 21px;
+  }
+  .lines > li > .line .arrow {
+    width: 34px;
+  }
+  .lines > li > .line .code {
+    width: 48px;
+    height: 48px;
+    font-size: 30px;
+  }
+  .lines > li > .line .code[data-long] {
+    font-size: 16px;
+  }
+  .lines > li > .line .code[data-long='6'],
+  .lines > li > .line .code[data-long='7'] {
+    font-size: 13px;
+  }
+  .column .words b {
+    font-size: 16px;
+  }
+  .column .code {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+  .gate {
+    display: flex;
+    flex-direction: column;
+  }
+  .gate .marks,
+  .gate[data-zone='about'] .marks {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 36px 36px 0;
+  }
+  .big {
+    font-size: 130px;
+  }
+  .big[data-size='1'] {
+    font-size: 200px;
+  }
+  .big[data-size='3'] {
+    font-size: 92px;
+  }
+  .big .pictogram {
+    width: 160px;
+    height: 160px;
+    margin: 0;
+  }
+  .picture,
+  .gate[data-zone='about'] .picture {
+    width: 120px;
+    height: 120px;
+  }
+  .onward,
+  [dir='rtl'] .onward {
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+  }
+  .onward .arrow,
+  .gate[data-zone='about'] .onward .arrow {
+    width: 96px;
+  }
+  .onwardCode,
+  .gate[data-zone='about'] .onwardCode {
+    font-size: 40px;
+  }
+  .text,
+  [dir='rtl'] .text,
+  .gate[data-zone='about'] .text {
+    margin-top: 0;
+    padding: 44px 36px 48px;
+  }
+  .meta[data-large] b {
+    font-size: 54px;
+  }
+  .title {
+    font-size: clamp(28px, min(54px, calc(98cqi / var(--w))), 54px);
+  }
+  .second {
+    font-size: 28px;
+  }
+  .sentence {
+    font-size: 32px;
+  }
+  .row {
+    display: block;
+  }
+  .prose {
+    margin-top: 6px;
+  }
+}
+
+/* ---- phone: the sign is a bar across the top that drops open ---- */
+@media (max-width: 699px) {
+  .wayfinding {
+    --bar: 56px;
+    display: block;
+    font-size: 18px;
+  }
+  .board {
+    height: auto;
+    border: 0;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: var(--bar);
+    padding: 0 12px 0 6px;
+    border-bottom: var(--rule) solid var(--black);
+    text-align: start;
+    cursor: pointer;
+  }
+  [dir='rtl'] .bar {
+    padding: 0 6px 0 12px;
+  }
+  .bar .code {
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+    margin-block: -2px;
+  }
+  .bar b {
+    flex: 1;
+    font-size: 22px;
+    line-height: 1;
+  }
+  .bar .arrow {
+    width: 28px;
+  }
+  .barWord {
+    font-size: 16px;
+  }
+  .sheet {
+    display: none;
+  }
+  .board[data-menu] .sheet {
+    display: block;
+    position: absolute;
+    inset-inline: 0;
+    top: var(--bar);
+    height: auto;
+    overscroll-behavior: contain;
+    max-height: calc(100vh - var(--bar));
+    max-height: calc(100dvh - var(--bar));
+    background: var(--sign);
+    border-bottom: 8px solid var(--black);
+  }
+  .lines > li > .line {
+    height: auto;
+    min-height: 60px;
+  }
+  .line .words span {
+    font-size: 15px;
+  }
+  .opening {
+    animation-delay: 600ms;
+  }
+  .lines .opening {
+    animation: none;
+  }
+  /* gates as plain numbers, the way they hang over a corridor */
+  .lines > li > .column,
+  .lines > li[data-inside] > .column {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 10px 12px;
+    border: 0;
+  }
+  .column li {
+    border: 0;
+  }
+  .column .line,
+  [dir='rtl'] .column .line {
+    min-height: 0;
+    padding: 0;
+  }
+  .column .line .code {
+    width: 50px;
+    height: 48px;
+    font-size: 21px;
+  }
+  .column .line[data-here] .code {
+    box-shadow: inset 0 0 0 4px var(--black);
+    background: var(--white);
+    color: var(--black);
+  }
+  .column .words,
+  .column .point {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .hint {
+    display: none;
+  }
+
+  .gate {
+    min-height: calc(100vh - var(--bar));
+    min-height: calc(100svh - var(--bar));
+    scroll-margin-top: var(--bar);
+  }
+  .gate .marks,
+  .gate[data-zone='about'] .marks {
+    gap: 8px;
+    padding: 24px 20px 0;
+  }
+  .big {
+    font-size: 104px;
+  }
+  .big[data-size='1'] {
+    font-size: 150px;
+  }
+  .big[data-size='3'] {
+    font-size: 76px;
+  }
+  .big .pictogram {
+    width: 116px;
+    height: 116px;
+  }
+  .picture,
+  .gate[data-zone='about'] .picture {
+    width: 100px;
+    height: 100px;
+  }
+  .onward {
+    gap: 8px;
+  }
+  .onward .arrow,
+  .gate[data-zone='about'] .onward .arrow {
+    width: 76px;
+  }
+  .onwardCode,
+  .gate[data-zone='about'] .onwardCode {
+    font-size: 28px;
+  }
+  .text,
+  [dir='rtl'] .text,
+  .gate[data-zone='about'] .text {
+    padding: 28px 20px 36px;
+  }
+  .meta {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+  }
+  .meta b {
+    font-size: 21px;
+  }
+  .meta[data-large] b {
+    font-size: 44px;
+  }
+  .title,
+  .text[data-bare] .title:not([data-long]) {
+    font-size: clamp(26px, min(44px, calc(98cqi / var(--w))), 44px);
+  }
+  .title[data-long] {
+    font-size: clamp(24px, min(32px, calc(98cqi / var(--w))), 32px);
+  }
+  .second {
+    margin-top: 10px;
+    font-size: 24px;
+  }
+  .when {
+    font-size: 22px;
+  }
+  .sentence {
+    font-size: 26px;
+  }
+  .sentence[data-long] {
+    font-size: 21px;
+  }
+  .plates {
+    margin-top: 24px;
+  }
+  .plate {
+    padding: 14px 16px;
+  }
+  .away,
+  .sign2 {
+    padding: 10px 16px;
+    gap: 12px;
+  }
+  .sign2 .words b {
+    font-size: 20px;
+  }
+  .sign2 .arrow {
+    width: 32px;
+  }
+  .tile {
+    width: 84px;
+    min-height: 84px;
+    padding: 14px;
+  }
+  .group {
+    padding: 14px 16px;
+  }
+  .group h3 {
+    font-size: 24px;
+  }
+  .ways a {
+    gap: 16px;
+    min-height: 88px;
+  }
+  .ways .pictogram {
+    width: 44px;
+    height: 44px;
+  }
+  .ways .words b {
+    font-size: 23px;
+  }
+  .ways .words b[data-long] {
+    font-size: 18px;
+  }
+  .note {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .needle {
+    transition: none;
+  }
+  .opening {
+    animation: none;
+  }
+}
+
+@media print {
+  .wayfinding {
+    display: block;
+  }
+  .board,
+  .note {
+    display: none;
+  }
+  .gate {
+    min-height: 0;
+    print-color-adjust: exact;
+  }
+}
