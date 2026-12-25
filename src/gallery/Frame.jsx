@@ -1,5 +1,6 @@
 // A live demo inside the gallery: the real page in a frame, at desktop, tablet or phone size, scaled to fit.
 import { useEffect, useRef, useState } from 'react'
+import { Out } from './Icons'
 import s from './gallery.module.css'
 
 const SIZES = { desktop: [1280, 800], tablet: [820, 1180], phone: [390, 760] }
@@ -9,6 +10,11 @@ export default function Frame({ slug, name }) {
   const [size, setSize] = useState('desktop')
   const [width, setWidth] = useState(0)
   const box = useRef(null)
+
+  // a desktop page scaled into a phone's width cannot be read, so a narrow screen starts on the phone size
+  useEffect(() => {
+    if (window.innerWidth < 640) setSize('phone')
+  }, [])
 
   useEffect(() => {
     const ro = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width))
@@ -28,8 +34,11 @@ export default function Frame({ slug, name }) {
             </button>
           ))}
         </div>
+        <span className={s.frameSize} aria-hidden="true">
+          {w} × {h}
+        </span>
         <a className={s.open} href={`/demo/${slug}`}>
-          Open full screen
+          Open full screen <Out />
         </a>
       </div>
       <div ref={box} className={s.stage}>

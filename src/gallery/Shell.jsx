@@ -2,14 +2,20 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { sans, serif } from './fonts'
+import { Mark, Monitor, Moon, Sun } from './Icons'
 import s from './gallery.module.css'
 
-const THEMES = ['light', 'dark', 'system']
+const THEMES = [
+  ['light', 'Light theme', Sun],
+  ['dark', 'Dark theme', Moon],
+  ['system', 'Follow this device', Monitor],
+]
 const KEY = 'portfolio-builder-theme'
-// Runs before the page is painted, so a saved choice never flashes the other theme first.
-const early = `try{var t=localStorage.getItem('${KEY}');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`
+export const DENSITY = 'portfolio-builder-density'
+// Runs before the page is painted, so a saved choice never flashes the other theme or the other card size first.
+const early = `try{var d=document.documentElement,t=localStorage.getItem('${KEY}');if(t==='light'||t==='dark')d.dataset.theme=t;if(localStorage.getItem('${DENSITY}')==='compact')d.dataset.density='compact'}catch(e){}`
 
-export default function Shell({ total, built, children }) {
+export default function Shell({ children }) {
   const ref = useRef(null)
   const [theme, setTheme] = useState('system')
 
@@ -50,24 +56,40 @@ export default function Shell({ total, built, children }) {
     <div ref={ref} className={`${s.shell} ${sans.variable} ${serif.variable}`}>
       <script dangerouslySetInnerHTML={{ __html: early }} />
       <header className={s.bar}>
-        <Link href="/" className={s.mark}>
-          Portfolio Builder
-        </Link>
-        <span className={s.tally}>
-          {total} designs · {built} built
-        </span>
-        <div className={`${s.seg} ${s.theme}`} role="group" aria-label="Theme">
-          {THEMES.map((t) => (
-            <button key={t} type="button" aria-pressed={theme === t} onClick={() => choose(t)}>
-              {t}
-            </button>
-          ))}
+        <div className={s.barIn}>
+          <Link href="/" className={s.mark}>
+            <Mark />
+            Portfolio Builder
+          </Link>
+          <nav className={s.nav} aria-label="Main">
+            <Link href="/#designs">Designs</Link>
+            <Link href="/#how">How it works</Link>
+          </nav>
+          <div className={`${s.toggle} ${s.theme}`} role="group" aria-label="Theme">
+            {THEMES.map(([key, label, Icon]) => (
+              <button key={key} type="button" aria-pressed={theme === key} aria-label={label} title={label} onClick={() => choose(key)}>
+                <Icon />
+              </button>
+            ))}
+          </div>
         </div>
       </header>
       {children}
       <footer className={s.foot}>
-        <p>Open source under the MIT licence. Take a design, fill it with your résumé, host it yourself.</p>
-        <p>Every person shown in a demo is invented.</p>
+        <div className={s.footIn}>
+          <div className={s.footAbout}>
+            <p className={s.mark}>
+              <Mark />
+              Portfolio Builder
+            </p>
+            <p>Open-source portfolio designs. Take one, fill it with your résumé and host it yourself.</p>
+          </div>
+          <nav className={s.footNav} aria-label="Footer">
+            <Link href="/#designs">All designs</Link>
+            <Link href="/#how">How it works</Link>
+          </nav>
+          <p className={s.footNote}>MIT licence. Every person shown in a demo is invented.</p>
+        </div>
       </footer>
     </div>
   )

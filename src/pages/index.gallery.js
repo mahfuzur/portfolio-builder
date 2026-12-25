@@ -22,7 +22,7 @@ export default function Home({ cards, families }) {
         <meta name="description" content="An open-source catalogue of portfolio website designs. Pick one, fill it with your résumé, host it for free." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
-      <Shell total={cards.length} built={DESIGNS.length}>
+      <Shell>
         <Gallery cards={cards} families={families} built={built} />
       </Shell>
     </>

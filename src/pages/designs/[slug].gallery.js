@@ -1,11 +1,13 @@
 // One design in the catalogue: its brief, and its live demo when it has been built.
 import Head from 'next/head'
 import Link from 'next/link'
-import { DESIGNS, findDesign } from '../../../designs'
-import { FAMILIES, briefSlugs, loadBrief } from '../../../lib/briefs.mjs'
+import { findDesign } from '../../../designs'
+import { FAMILIES, briefSlugs, loadBrief, loadCards } from '../../../lib/briefs.mjs'
 import Brief from '../../gallery/Brief'
+import Card from '../../gallery/Card'
 import Chip from '../../gallery/Chip'
 import Frame from '../../gallery/Frame'
+import { Out } from '../../gallery/Icons'
 import Shell from '../../gallery/Shell'
 import s from '../../gallery/gallery.module.css'
 
@@ -15,12 +17,22 @@ export function getStaticPaths() {
 
 export function getStaticProps({ params }) {
   const brief = loadBrief(params.slug)
-  return { props: { brief, family: FAMILIES[brief.family], total: briefSlugs().length } }
+  // up to four designs of the same family, the nearest in catalogue order first
+  const all = loadCards()
+  const here = all.findIndex((c) => c.slug === brief.slug)
+  const related = all
+    .map((card, i) => ({ card, far: Math.abs(i - here) }))
+    .filter((x) => x.card.family === brief.family && x.card.slug !== brief.slug)
+    .sort((a, b) => a.far - b.far)
+    .slice(0, 4)
+    .map((x) => x.card)
+  return { props: { brief, family: FAMILIES[brief.family], related } }
 }
 
-const EFFORT = { 1: 'small', 2: 'medium', 3: 'large' }
+const EFFORT = { 1: 'Small', 2: 'Medium', 3: 'Large' }
+const capital = (word) => word[0].toUpperCase() + word.slice(1)
 
-export default function Design({ brief, family, total }) {
+export default function Design({ brief, family, related }) {
   const design = findDesign(brief.slug)
   return (
     <>
@@ -29,19 +41,37 @@ export default function Design({ brief, family, total }) {
         <meta name="description" content={brief.line} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
-      <Shell total={total} built={DESIGNS.length}>
+      <Shell>
         <main className={s.main}>
-          <p className={s.back}>
-            <Link href="/">All designs</Link>
-          </p>
+          <nav className={s.crumbs} aria-label="Breadcrumb">
+            <Link href="/">Designs</Link>
+            <span aria-hidden="true">/</span>
+            <Link href={`/?family=${brief.family}`}>{family}</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{brief.name}</span>
+          </nav>
+
           <header className={s.head}>
-            <p className={s.meta}>
-              <span>{brief.number}</span>
-              <span>{family}</span>
-            </p>
-            <h1>{brief.name}</h1>
-            <p className={s.lede}>{brief.lede}</p>
+            <div>
+              <p className={s.eyebrow}>Design {brief.number}</p>
+              <h1>{brief.name}</h1>
+              <p className={s.lede}>{brief.lede}</p>
+              {design && (
+                <p className={s.actions}>
+                  <a className={s.primary} href={`/demo/${brief.slug}`}>
+                    Open live demo <Out />
+                  </a>
+                  <a className={s.secondary} href="#use">
+                    Use this design
+                  </a>
+                </p>
+              )}
+            </div>
             <dl className={s.facts}>
+              <div>
+                <dt>Family</dt>
+                <dd>{family}</dd>
+              </div>
               <div>
                 <dt>Status</dt>
                 <dd>{design ? 'Built, with a live demo' : 'Brief only, not built yet'}</dd>
@@ -52,7 +82,7 @@ export default function Design({ brief, family, total }) {
               </div>
               <div>
                 <dt>Device load</dt>
-                <dd>{brief.cost}</dd>
+                <dd>{capital(brief.cost)}</dd>
               </div>
             </dl>
           </header>
@@ -60,13 +90,26 @@ export default function Design({ brief, family, total }) {
           {design ? (
             <>
               <Frame slug={brief.slug} name={brief.name} />
-              <section className={s.use}>
+              <section className={s.use} id="use">
                 <h2>Use this design</h2>
-                <ol>
-                  <li>Get the repository and run <code>npm install</code>.</li>
-                  <li>Put your details in <code>content/resume.json</code>.</li>
+                <ol className={s.howSteps}>
                   <li>
-                    Run <code>DESIGN={brief.slug} npm run build:site</code>. Your site is in the <code>out</code> folder, ready for any static host.
+                    <h3>Get the code</h3>
+                    <p>
+                      Get the repository and run <code>npm install</code>.
+                    </p>
+                  </li>
+                  <li>
+                    <h3>Add your résumé</h3>
+                    <p>
+                      Put your details in <code>content/resume.json</code>.
+                    </p>
+                  </li>
+                  <li>
+                    <h3>Build and host</h3>
+                    <p>
+                      Run <code>DESIGN={brief.slug} npm run build:site</code>. Your site is in the <code>out</code> folder, ready for any static host.
+                    </p>
                   </li>
                 </ol>
               </section>
@@ -75,7 +118,20 @@ export default function Design({ brief, family, total }) {
             <Chip colors={brief.colors} number={brief.number} large />
           )}
 
+          <h2 className={s.briefTitle}>The brief</h2>
           <Brief sections={brief.sections} />
+
+          {related.length > 0 && (
+            <section className={s.related}>
+              <h2>More in {family}</h2>
+              <ul className={s.grid}>
+                {related.map((c) => {
+                  const d = findDesign(c.slug)
+                  return <Card key={c.slug} card={c} preview={d?.preview} built={Boolean(d)} />
+                })}
+              </ul>
+            </section>
+          )}
 
           <nav className={s.steps} aria-label="Neighbouring designs">
             {brief.prev ? (
