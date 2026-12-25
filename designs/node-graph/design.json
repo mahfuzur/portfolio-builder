@@ -1,0 +1,34 @@
+{
+  "slug": "node-graph",
+  "name": "Node Graph",
+  "brief": "briefs/086-node-graph.md",
+  "summary": "A force-directed graph linking skills, projects and employers.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["work", "projects", "education", "skills", "topics", "side"],
+    "ties": {
+      "Planting design": ["Fernbank Studio", "Tidewater Parks Trust", "Saltmarsh Boardwalk"],
+      "Grading and drainage": ["Tidewater Parks Trust"],
+      "Play spaces": ["Schoolyard Rain Gardens"],
+      "Waterfronts": ["Fernbank Studio"],
+      "Hand sketching": ["Halden School of Design", "The Puddle Atlas"],
+      "CAD": ["Halden School of Design", "Greyfield & Moss"],
+      "Physical models": ["Halden School of Design", "Greyfield & Moss", "Kiln Yard Pocket Park"],
+      "Community workshops": ["Schoolyard Rain Gardens", "Tidewater Parks Trust"],
+      "Planning hearings": ["Fernbank Studio", "Saltmarsh Boardwalk"],
+      "Site supervision": ["Kiln Yard Pocket Park", "Saltmarsh Boardwalk"]
+    },
+    "belongs": {},
+    "maxNodes": 60,
+    "burst": true,
+    "direction": "auto",
+    "colors": {
+      "ground": "#f3f5f7",
+      "ink": "#1b2230",
+      "work": "#4a55c7",
+      "project": "#ef8a3c",
+      "skill": "#3fa37a",
+      "link": "#b7bfca"
+    }
+  }
+}

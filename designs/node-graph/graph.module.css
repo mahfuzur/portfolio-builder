@@ -1,0 +1,844 @@
+.root {
+  --sans: var(--ng-sans), var(--ng-noto), var(--ng-arabic), var(--ng-hebrew), 'Noto Sans', system-ui, sans-serif;
+  --mono: var(--ng-mono), ui-monospace, var(--ng-noto), var(--ng-arabic), var(--ng-hebrew), monospace;
+  --soft: color-mix(in srgb, var(--ink) 72%, var(--ground));
+  --line: 2px solid var(--ink);
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.root[data-live] {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  overflow: clip;
+}
+.root :focus-visible {
+  outline: 3px solid var(--work);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------- the stage */
+
+.stage {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overflow: clip;
+  direction: ltr;
+  background-color: var(--ground);
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--link) 85%, var(--ground)) 1.15px, transparent 1.6px);
+  background-size: 24px 24px;
+  background-position: calc(50% + 12px) calc(50% + 12px);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+}
+.stage:active {
+  cursor: grabbing;
+}
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+/* before the web runs only the person is there, already in the middle */
+.root:not([data-live]) .world {
+  left: 50%;
+  top: 50%;
+}
+.root:not([data-live]) .person {
+  transform: translate(-50%, -50%);
+}
+
+/* ----------------------------------------------------------------- nodes */
+
+.node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  max-width: 140px;
+  min-width: 44px;
+  text-align: center;
+  cursor: grab;
+  transition: opacity 0.25s;
+}
+.node::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+.node[data-dim] {
+  opacity: 0.2;
+}
+.node[data-held] {
+  z-index: 4;
+  cursor: grabbing;
+}
+.node[data-on] {
+  z-index: 3;
+}
+.node:focus-visible {
+  outline-offset: 6px;
+}
+
+.shape {
+  position: relative;
+  display: block;
+  flex: none;
+  z-index: 1; /* its ring lies over the label */
+  width: var(--s);
+  height: var(--s);
+}
+.shape::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--line);
+  background: var(--ink);
+  transition: scale 0.18s;
+}
+.shape[data-kind='person']::before,
+.shape[data-kind='skill']::before,
+.shape[data-kind='topic']::before,
+.shape[data-kind='more']::before {
+  border-radius: 50%;
+}
+.shape[data-kind='work']::before {
+  background: var(--work);
+}
+.shape[data-kind='study']::before {
+  border-style: dashed;
+  background: color-mix(in srgb, var(--work) 26%, var(--ground));
+}
+.shape[data-kind='project']::before,
+.shape[data-kind='side']::before {
+  inset: 14.65%;
+  rotate: 45deg;
+  background: var(--project);
+}
+.shape[data-kind='side']::before {
+  border-style: dashed;
+  background: color-mix(in srgb, var(--project) 40%, var(--ground));
+}
+.shape[data-kind='skill']::before {
+  background: var(--skill);
+}
+.shape[data-kind='topic']::before {
+  background: var(--ground);
+  box-shadow: inset 0 0 0 calc(var(--s) * 0.16) color-mix(in srgb, var(--skill) 60%, var(--ground));
+}
+.shape[data-kind='more']::before {
+  inset: 4px;
+  background: var(--skill);
+  box-shadow:
+    0 0 0 2.5px var(--ground),
+    0 0 0 4.5px var(--ink);
+}
+@media (hover: hover) {
+  .node:hover .shape::before {
+    scale: 1.08;
+  }
+}
+.node[data-held] .shape::before {
+  scale: 1.12;
+}
+.node[data-on] .shape::before,
+.node[data-meet] .shape::before {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.node[data-on] .shape[data-kind='more']::before {
+  outline: 0;
+}
+
+/* a pinned node is tacked down: a pale head with an ink rim */
+.tack {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  translate: -50% -50%;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--ground);
+  box-shadow: 0 3px 0 0 var(--ink);
+}
+.shape[data-small] .tack {
+  width: 9px;
+  height: 9px;
+  box-shadow: none;
+}
+
+.label {
+  position: relative;
+  margin-top: 5px;
+  padding: 0 3px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  background: color-mix(in srgb, var(--ground) 95%, transparent);
+}
+.node[data-kind='work'] .label,
+.node[data-kind='study'] .label,
+.node[data-kind='project'] .label,
+.node[data-kind='side'] .label {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.label small {
+  display: block;
+  margin-top: 1px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--soft);
+}
+.root[data-size='phone'] .node {
+  max-width: 116px;
+}
+
+/* ------------------------------------------------------------ the person */
+
+.person {
+  --r: 134px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  transition: opacity 0.25s;
+}
+.person[data-dim] > button {
+  background: color-mix(in srgb, var(--ink) 45%, var(--ground));
+}
+.person > button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--ground);
+  cursor: grab;
+  transition: background 0.25s;
+}
+.person[data-on] > button {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.person > button:focus-visible {
+  outline: 3px solid var(--work);
+  outline-offset: 5px;
+}
+.person [data-text] {
+  display: block;
+  width: 190px;
+  padding-bottom: 20px; /* the contact links take the foot of the disc */
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.person [data-text][data-whole] {
+  overflow-wrap: normal;
+}
+.person strong {
+  display: block;
+  font-size: 37px;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.person strong[data-long='yes'] {
+  font-size: 30px;
+}
+.person strong[data-long='very'] {
+  font-size: 26px;
+  line-height: 1.08;
+}
+.person strong + span {
+  display: block;
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.36;
+  text-wrap: balance;
+  color: color-mix(in srgb, var(--ground) 86%, var(--ink));
+}
+.root[data-size='phone'] .person strong {
+  font-size: 29px;
+}
+.root[data-size='phone'] .person strong[data-long] {
+  font-size: 24px;
+}
+.root[data-size='phone'] .person strong[data-long='very'] {
+  font-size: 21px;
+}
+.root[data-size='phone'] .person strong + span {
+  margin-top: 7px;
+  font-size: 14px;
+  line-height: 1.32;
+}
+
+/* contact links sit on the rim like beads */
+.bead {
+  --turn: calc(var(--i) * -47px / var(--r) * 1rad + 90deg);
+  position: absolute;
+  left: calc(var(--r) + cos(var(--turn)) * var(--r) - 18px);
+  top: calc(var(--r) + sin(var(--turn)) * var(--r) - 18px);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--ground);
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.bead::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+}
+@media (hover: hover) {
+  .bead:hover {
+    background: var(--ink);
+    color: var(--ground);
+  }
+}
+
+/* ------------------------------------------------- key, caption and tools */
+
+.legend {
+  position: absolute;
+  inset-inline-start: 20px;
+  top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4px;
+}
+.legend button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--ground);
+  background-clip: content-box;
+  border-bottom: 2px solid transparent;
+}
+.legend small {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--soft);
+}
+.legend button[aria-pressed='true'] {
+  border-bottom-color: var(--ink);
+}
+.root[data-size='phone'] .legend {
+  display: none;
+}
+
+.tools {
+  position: absolute;
+  inset-inline-start: 20px;
+  bottom: 20px;
+  display: flex;
+}
+.tools button {
+  height: 44px;
+  min-width: 44px;
+  margin-inline-end: -2px;
+  padding: 0 16px;
+  border: var(--line);
+  background: var(--ground);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.tools .sign {
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+}
+.tools .free {
+  margin-inline-start: 10px;
+}
+.tools button[aria-expanded='true'] {
+  background: var(--ink);
+  color: var(--ground);
+}
+@media (hover: hover) {
+  .tools button:hover {
+    background: var(--ink);
+    color: var(--ground);
+  }
+}
+.tools button:focus-visible {
+  z-index: 1;
+}
+/* on a phone the tools are a dock across the foot, with the caption on top of it */
+.root[data-size='phone'] .tools {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-top: var(--line);
+  background: var(--ground);
+}
+.root[data-size='phone'] .tools button {
+  flex: 1 1 auto;
+  height: 54px;
+  margin: 0;
+  padding: 0 8px;
+  border-width: 0;
+  border-inline-start-width: 2px;
+}
+.root[data-size='phone'] .tools button:first-child {
+  border-inline-start-width: 0;
+}
+.root[data-size='phone'] .tools button:focus-visible {
+  outline-offset: -5px;
+}
+
+.caption {
+  position: absolute;
+  inset-inline-end: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 44px;
+  max-width: min(620px, 46%);
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: end;
+  text-wrap: balance;
+  pointer-events: none;
+}
+.caption span {
+  padding: 3px 8px;
+  background: var(--ground);
+  overflow-wrap: anywhere;
+}
+.root[data-panel='side'] .caption {
+  inset-inline-end: 412px;
+  max-width: 420px;
+}
+.root[data-size='phone'] .caption {
+  left: 0;
+  right: 0;
+  bottom: 56px;
+  justify-content: flex-start;
+  max-width: none;
+  min-height: 40px;
+  padding: 0;
+  text-align: start;
+}
+.root[data-size='phone'] .caption span {
+  width: 100%;
+  padding: 9px 16px;
+  border-top: var(--line);
+}
+
+/* ------------------------------------------------------------- the panel */
+
+.card {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  animation: in 0.28s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.card:not([data-at='sheet']) {
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 392px;
+  border-inline-start: var(--line);
+  --in: 36px 0;
+}
+.card[data-at='left'] {
+  --in: -36px 0;
+}
+.card[data-at='sheet'] {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 54%;
+  border-top: var(--line);
+  --in: 0 44px;
+}
+.list[data-at='sheet'] {
+  max-height: 76%;
+}
+@keyframes in {
+  from {
+    opacity: 0;
+    translate: var(--in);
+  }
+}
+.hook {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+}
+.card:not([data-at='sheet']) .hook {
+  inset-inline-start: -17px;
+  top: 30px;
+}
+.card[data-at='sheet'] .hook {
+  inset-inline-start: 24px;
+  top: -17px;
+}
+.card header {
+  position: relative;
+  flex: none;
+  padding-block: 28px 14px;
+  padding-inline: 34px 68px;
+}
+.card[data-at='sheet'] header {
+  padding-block: 24px 10px;
+  padding-inline: 24px 68px;
+}
+.meta {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  color: var(--soft);
+}
+.card h2 {
+  margin-top: 4px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.card h2:focus {
+  outline: 0;
+}
+.card[data-at='sheet'] h2 {
+  font-size: 25px;
+}
+.role {
+  margin-top: 6px;
+  font-size: 17px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.card .close {
+  position: absolute;
+  inset-inline-end: 14px;
+  top: 18px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.card[data-at='sheet'] .close {
+  top: 10px;
+  inset-inline-end: 10px;
+}
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 34px 26px;
+  overflow-wrap: anywhere;
+}
+.card[data-at='sheet'] .body {
+  padding: 0 24px 20px;
+}
+.story > p:not(:first-child),
+.story > ul:not(:first-child),
+.story section > p + p {
+  margin-top: 12px;
+}
+.body section {
+  margin-top: 22px;
+}
+.body h3 {
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.quiet {
+  color: var(--soft);
+  font-size: 15px;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 18px;
+}
+.points li + li {
+  margin-top: 6px;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 1px;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.out,
+.page a {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.out {
+  display: inline-block;
+  padding: 10px 0;
+  margin: -10px 0;
+  font-weight: 500;
+}
+.near button,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 0;
+  text-align: start;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.near li + li,
+.list li + li {
+  border-top: 1px solid var(--link);
+}
+.near small,
+.row small {
+  flex: none;
+  margin-inline-start: auto;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--soft);
+}
+.near .shape,
+.row .shape {
+  margin: 0 3px;
+}
+.near button:focus-visible,
+.row:focus-visible {
+  outline-offset: -3px;
+}
+@media (hover: hover) {
+  .near button:hover span[dir],
+  .row:hover span[dir],
+  .card footer a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+}
+.pin {
+  height: 44px;
+  margin-top: 20px;
+  padding: 0 16px;
+  border: var(--line);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.pin[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--ground);
+}
+.card footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  padding: 6px 34px;
+  border-top: var(--line);
+}
+.card[data-at='sheet'] footer {
+  padding: 2px 24px;
+}
+.card footer a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* a tablet reads the story on one side of the sheet and the links on the other */
+.root[data-size='tablet'] .card:not(.list) .body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 0 48px;
+}
+.root[data-size='tablet'] .ties > section {
+  margin-top: 0;
+}
+.root[data-size='tablet'] .card:not(.list) .body > :only-child {
+  grid-column: 1 / -1;
+}
+.root[data-size='tablet'] .list .body {
+  columns: 2;
+  column-gap: 48px;
+}
+.root[data-size='tablet'] .list li {
+  break-inside: avoid;
+}
+.root[data-size='tablet'] .list h3 {
+  break-after: avoid;
+}
+
+/* ----------------------------------------- the outline, as a page of text */
+
+.page {
+  position: relative;
+  z-index: 3;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 64px 24px;
+  background: var(--ground);
+  overflow-wrap: anywhere;
+}
+/* shown only if the graph never starts */
+.page:not([data-live]) {
+  visibility: hidden;
+  height: 0;
+  padding-block: 0;
+  overflow: hidden;
+  animation: late 1ms 5s forwards;
+}
+@keyframes late {
+  to {
+    visibility: visible;
+    height: auto;
+    padding-block: 64px;
+  }
+}
+.page[data-live] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.page h1 {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.page h1 + p {
+  margin-top: 8px;
+  font-size: 19px;
+}
+.page p + p,
+.page p + ul,
+.page ul + p {
+  margin-top: 8px;
+}
+.page section {
+  margin-top: 36px;
+}
+.page h2 {
+  margin-bottom: 8px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.page section > ul > li {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--link);
+}
+.page li .shape {
+  margin-top: 4px;
+}
+.page h3 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    animation-duration: 1ms !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .root[data-live] {
+    height: auto;
+    overflow: visible;
+  }
+  .stage,
+  .legend,
+  .caption,
+  .tools,
+  .card {
+    display: none;
+  }
+  .page,
+  .page[data-live] {
+    position: static;
+    visibility: visible;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    animation: none;
+  }
+}
