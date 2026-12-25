@@ -1,0 +1,18 @@
+{
+  "slug": "neon-grid",
+  "name": "Neon Grid",
+  "brief": "briefs/060-neon-grid.md",
+  "summary": "Near-black navy with one electric cyan accent, luminous type and an animated perspective grid.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["experience", "projects", "skills", "education", "contact"],
+    "colors": {
+      "room": "#060a14",
+      "slab": "#0c1424",
+      "line": "#14425a",
+      "light": "#22e6ff"
+    },
+    "drift": 4,
+    "tilt": 3
+  }
+}
