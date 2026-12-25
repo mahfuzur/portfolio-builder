@@ -1,0 +1,19 @@
+{
+  "slug": "bauhaus-shapes",
+  "name": "Bauhaus Shapes",
+  "brief": "briefs/044-bauhaus-shapes.md",
+  "summary": "Primary circles, squares and triangles in a functional composition.",
+  "license": "MIT",
+  "settings": {
+    "opening": "turn",
+    "sections": ["about", "work", "projects", "skills", "education", "contact"],
+    "colors": {
+      "sheet": "#f0e9d8",
+      "red": "#d62828",
+      "blue": "#1d4e9e",
+      "yellow": "#f2b705",
+      "black": "#141414",
+      "grey": "#b9b4a6"
+    }
+  }
+}

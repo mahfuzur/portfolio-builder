@@ -1,0 +1,945 @@
+/* One sheet, measured in --u. --h is the height of the sheet above the name bar, --foot the height of the bar.
+   Three compositions: phone (up to 639px), upright (tablets and anything taller than wide), wide. */
+.poster {
+  --foot: 112px;
+  --h: max(calc(100vh - var(--foot)), 940px);
+  --h: max(calc(100dvh - var(--foot)), 940px);
+  --u: min(100vw, calc(var(--h) * 0.8));
+  --yy: calc(var(--h) / 100);
+  --edge: 32px;
+  --slack: 0px;
+  --bar: 0.058;
+  position: relative;
+  min-height: calc(var(--h) + var(--foot));
+  padding-top: calc(var(--h) + var(--foot) + 40px);
+  overflow: clip;
+  background: var(--sheet);
+  color: var(--black);
+  font-family: var(--bh-jost), var(--bh-noto), var(--bh-arabic), var(--bh-hebrew), var(--bh-devanagari), var(--bh-bengali), 'Century Gothic', sans-serif;
+  font-size: 17px;
+  line-height: 1.4;
+  isolation: isolate;
+}
+.poster[data-live] {
+  height: calc(var(--h) + var(--foot));
+  padding-top: 0;
+}
+/* faint grain of the paper, over everything that is printed */
+.poster::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 120;
+  pointer-events: none;
+  opacity: 0.1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .46 0 0 0 0 .4 0 0 0 2.6 -1.1'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.poster a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.poster a:hover {
+  background: var(--yellow);
+}
+.poster button {
+  cursor: pointer;
+}
+.poster :focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 3px;
+}
+.hidden,
+.rest {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: clip;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- the name bar */
+.name {
+  position: absolute;
+  z-index: 110;
+  top: var(--h);
+  left: 0;
+  right: 0;
+  height: var(--foot);
+  display: flex;
+  align-items: stretch;
+  gap: 28px;
+}
+.name h1 {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  min-width: 46vw;
+  max-width: 62vw;
+  padding: 0 36px 6px var(--edge);
+  background: var(--black);
+  color: var(--sheet);
+  font-size: min(calc(var(--foot) * 0.68), calc(56vw / var(--ems)));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+  overflow-wrap: anywhere;
+}
+.name h1 span {
+  text-wrap: balance;
+}
+.name p {
+  flex: 1 1 0;
+  min-width: 0;
+  align-self: center;
+  max-width: 34ch;
+  max-height: 3.75em;
+  font-size: 20px;
+  line-height: 1.25;
+  text-transform: lowercase;
+  text-wrap: balance;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.name button {
+  flex: none;
+  align-self: center;
+  margin-inline: auto var(--edge);
+  min-height: 48px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 2px solid var(--black);
+  font-weight: 700;
+  line-height: 1;
+}
+.name button span {
+  padding-bottom: 3px;
+}
+.name button svg {
+  width: 40px;
+  fill: currentColor;
+}
+.name button:hover {
+  background: var(--black);
+  color: var(--sheet);
+}
+.poster[data-rtl] .name,
+.poster[data-rtl] .name h1 {
+  direction: rtl;
+}
+
+/* on a phone the sentence stands at the head of the sheet instead */
+.lineUp {
+  display: none;
+}
+
+/* ---- small print and thin lines */
+.head {
+  display: contents;
+}
+.stage {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--h);
+  overflow: clip;
+}
+.caption,
+.hint {
+  position: absolute;
+  top: 24px;
+  line-height: 1.3;
+}
+.caption {
+  left: var(--edge);
+  max-width: 270px;
+  font-weight: 700;
+  text-transform: lowercase;
+}
+.caption span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.caption span + span {
+  font-weight: 400;
+}
+.caption[data-long] {
+  top: 16px;
+  max-width: 410px;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.caption[data-long] span {
+  display: inline;
+}
+.caption[data-long] span + span::before {
+  content: ' ';
+}
+.hint {
+  right: var(--edge);
+  width: 250px;
+}
+.hint [data-for='touch'] {
+  display: none;
+}
+@media (hover: none) {
+  .hint [data-for='touch'] {
+    display: inline;
+  }
+  .hint [data-for='mouse'] {
+    display: none;
+  }
+}
+.poster:not([data-live]) .hint {
+  visibility: hidden;
+}
+.poster[data-rtl] .caption {
+  left: auto;
+  right: var(--edge);
+  text-align: right;
+}
+.poster[data-rtl] .hint {
+  right: auto;
+  left: var(--edge);
+}
+.stage i {
+  position: absolute;
+  background: var(--black);
+}
+.stage .arc {
+  background: none;
+  border: 5px dotted var(--black);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  clip-path: polygon(50% 50%, 100% -8%, 108% -8%, 108% 88%);
+}
+.stage .arc {
+  left: calc(var(--tax) * 1%);
+  top: calc(var(--h) * var(--tay) / 100);
+  width: calc(var(--u) * var(--taw));
+  transform: translate(-50%, -50%) rotate(-24deg);
+}
+.stage .ruleA {
+  left: calc(var(--tvx) * 1%);
+  top: 0;
+  width: 2px;
+  height: calc(var(--tvh) * 1%);
+}
+.stage .ruleB {
+  left: 0;
+  right: 38%;
+  top: 96%;
+  height: 2px;
+}
+.stage .ruleC {
+  right: 0;
+  top: 73%;
+  width: 24%;
+  height: 2px;
+}
+.poster[data-rtl] .stage {
+  transform: scaleX(-1);
+}
+
+/* ---- shapes. The ink of a shape is multiplied onto the sheet; its lettering is a layer of its own above all
+   the inks, so it stays legible where two shapes overlap. Neither may sit in a box that makes a stacking context. */
+.shape {
+  --s: calc(var(--d) * var(--u));
+  --x: var(--tx);
+  --y: var(--ty);
+  --d: var(--td);
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * var(--yy) + var(--slack));
+  width: var(--s);
+  height: var(--s);
+  pointer-events: none;
+}
+.shape[data-kind='bar'] {
+  --thick: max(44px, calc(var(--u) * var(--bar)));
+  height: var(--thick);
+}
+.shape[data-kind='ring'] {
+  width: 92px;
+  height: 92px;
+  left: calc(100% - 100px);
+  top: calc(var(--h) - 126px);
+}
+.poster[data-rtl] .shape[data-kind='ring'] {
+  left: 100px;
+}
+.button,
+.ink,
+.print,
+.fixed {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+}
+.ink {
+  z-index: 2;
+  mix-blend-mode: multiply;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.shape[data-kind='bar'] .ink {
+  z-index: 3;
+}
+.print {
+  z-index: 22;
+}
+.fixed {
+  z-index: 90;
+}
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.button {
+  outline: none;
+}
+.poster .button:focus-visible {
+  outline: none;
+}
+.ink [data-ink='plate'] {
+  fill: var(--ink);
+}
+/* the second pass of the same ink, a hair out of register */
+.ink [data-ink='under'] {
+  fill: var(--ink);
+  opacity: 0.42;
+  transform: translate(3.5px, -4.5px);
+}
+.hit {
+  pointer-events: all;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.poster[data-fits='yes'] :is(.hit, .bar) {
+  touch-action: none;
+}
+.shape[data-zone='turn'] :is(.hit, .bar) {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' fill='none' stroke-linecap='square'%3E%3Cg stroke='%23f0e9d8' stroke-width='6'%3E%3Cpath d='M8 20a9.500 9.500 0 1 1 4 4'/%3E%3Cpath d='M4 15l4 5.500 5.500-4'/%3E%3C/g%3E%3Cg stroke='%23141414' stroke-width='2.600'%3E%3Cpath d='M8 20a9.500 9.500 0 1 1 4 4'/%3E%3Cpath d='M4 15l4 5.500 5.500-4'/%3E%3C/g%3E%3C/svg%3E") 16 16, alias;
+}
+.shape[data-held] :is(.hit, .bar) {
+  cursor: grabbing;
+}
+.tick {
+  stroke: var(--black);
+  stroke-width: 3px;
+  vector-effect: non-scaling-stroke;
+}
+.focus {
+  fill: none;
+  stroke: var(--black);
+  stroke-width: 4px;
+  stroke-dasharray: 10 5;
+  vector-effect: non-scaling-stroke;
+  transform: scale(1.045);
+  opacity: 0;
+}
+.button:focus-visible ~ .ink .focus {
+  opacity: 1;
+}
+.wedge {
+  fill: var(--black);
+}
+.rim {
+  fill: var(--sheet);
+  font-size: 54px;
+  font-weight: 700;
+  text-transform: lowercase;
+}
+.print {
+  pointer-events: none;
+  text-transform: lowercase;
+}
+.shape[data-kind='circle'] .print,
+.shape[data-kind='poly'] .print {
+  color: var(--sheet);
+}
+.print b,
+.print i {
+  display: block;
+  font-style: normal;
+  font-size: max(12px, calc(var(--s) * var(--k)));
+  line-height: 1.12;
+}
+.middle {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.middle b {
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-top: -0.16em;
+}
+.middle i {
+  width: 62%;
+  margin-top: 0.5em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.side {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+.words {
+  position: absolute;
+  text-align: center;
+}
+.words[data-flush] {
+  text-align: start;
+}
+.poster[data-rtl] .words[data-flush] {
+  text-align: end;
+}
+.words b,
+.words i {
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.words b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  text-wrap: balance;
+}
+.words i {
+  margin-top: 0.12em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.bar {
+  position: absolute;
+  inset: 0;
+  background: var(--black);
+  pointer-events: auto;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.bar::before {
+  content: '';
+  position: absolute;
+  inset: -2px -2px 2px 2px;
+  background: var(--black);
+  opacity: 0.4;
+}
+.bar::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  bottom: 0;
+  width: 26px;
+  height: 3px;
+  background: var(--black);
+}
+.poster[data-rtl] .bar::after {
+  left: auto;
+  right: 100%;
+}
+.shape[data-kind='bar'] .print {
+  display: flex;
+  align-items: center;
+  padding: 0 calc(var(--thick) * 0.42);
+  color: var(--sheet);
+}
+.poster[data-rtl] .shape[data-kind='bar'] .print {
+  direction: rtl;
+}
+.shape[data-kind='bar'] .print b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: max(17px, calc(var(--thick) * 0.42));
+  line-height: 1.3;
+  padding-bottom: 0.12em;
+  text-transform: lowercase;
+}
+.button:focus-visible ~ .ink .bar {
+  outline: 4px dashed var(--black);
+  outline-offset: 5px;
+}
+
+/* ---- the dial and its links */
+.dial {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 220px;
+}
+.ink .dial[data-ink='under'] {
+  fill: none;
+  transform: translate(16px, -20px);
+}
+.shape[data-kind='ring'] .hit {
+  fill: transparent;
+}
+.pointer {
+  fill: var(--black);
+}
+.button:focus-visible ~ .ink .pointer {
+  stroke: var(--sheet);
+  stroke-width: 40px;
+}
+.shape[data-kind='ring']:has(.button:focus-visible)::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border: 4px dashed var(--black);
+  border-radius: 50%;
+}
+.leads {
+  position: absolute;
+  left: calc(50% - 120px);
+  top: calc(50% - 160px);
+  width: 240px;
+  height: 320px;
+  overflow: visible;
+}
+.leads path {
+  stroke: var(--black);
+  stroke-width: 1.5px;
+}
+.links {
+  position: absolute;
+  right: calc(50% + 88px);
+  top: calc(50% - var(--n) * 22px);
+  text-align: right;
+}
+.poster[data-rtl] .links {
+  right: auto;
+  left: calc(50% + 88px);
+  text-align: left;
+}
+.links li {
+  height: 44px;
+}
+.links a,
+.links button {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  max-width: 130px;
+  margin-inline-start: auto;
+  padding-bottom: 3px;
+  pointer-events: auto;
+  text-transform: lowercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.poster .links a:hover,
+.poster .links button:hover {
+  background: none;
+  text-decoration: underline;
+}
+.links li[data-on] {
+  font-weight: 700;
+}
+
+/* ---- panels. Without scripts they follow the poster as plain text. */
+.panel {
+  margin: 0 var(--edge);
+  padding: 28px 0;
+  max-width: 640px;
+  border-top: 6px solid var(--black);
+}
+.panel article + article {
+  margin-top: 28px;
+}
+.panel h3 {
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-transform: lowercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.panel p,
+.panel li {
+  overflow-wrap: anywhere;
+}
+.panel p {
+  margin-top: 10px;
+}
+.panel .sub {
+  margin-top: 5px;
+  text-transform: lowercase;
+  line-height: 1.25;
+}
+.panel .tags {
+  text-transform: lowercase;
+  font-weight: 700;
+}
+.points {
+  margin-top: 10px;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 20px;
+}
+.points li + li {
+  margin-top: 6px;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.5em;
+  width: 9px;
+  height: 9px;
+  background: var(--black);
+}
+.list,
+.plain {
+  margin-top: 12px;
+}
+.list li + li {
+  margin-top: 9px;
+}
+.list li > :first-child {
+  font-weight: 700;
+  line-height: 1.25;
+}
+.list small,
+.list .note {
+  display: block;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.plain {
+  font-size: 20px;
+  line-height: 1.35;
+  text-transform: lowercase;
+}
+.panel .address a {
+  display: inline-block;
+  padding: 2px 0;
+}
+.section {
+  margin-bottom: 18px;
+  text-transform: lowercase;
+}
+.poster[data-live] .section {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: clip;
+  clip-path: inset(50%);
+}
+.poster:not([data-live]) .rest {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  white-space: normal;
+}
+.poster:not([data-live]) .list .rest {
+  display: block;
+}
+.poster:not([data-live]) .panel [aria-hidden] {
+  display: none;
+}
+
+.poster[data-live] .panel:not([data-open]),
+.poster[data-live] .panel article:not([data-on]) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: clip;
+  clip-path: inset(50%);
+}
+.poster[data-live] .panel[data-open] {
+  position: absolute;
+  z-index: 100;
+  width: 312px;
+  max-height: calc(var(--h) - 40px);
+  margin: 0;
+  padding: 14px 18px 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--sheet);
+  animation: set 0.26s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.panel[data-open] article[data-on] {
+  margin: 0;
+  animation: set 0.26s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes set {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.foot button {
+  min-height: 44px;
+  padding: 0 14px 3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--black);
+  color: var(--sheet);
+  font-weight: 700;
+}
+.foot button:hover {
+  background: var(--red);
+}
+.foot svg {
+  width: 20px;
+  margin-bottom: -3px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+}
+.foot span {
+  margin-inline-start: auto;
+}
+.lead {
+  position: absolute;
+  z-index: 99;
+  height: 6px;
+  background: var(--black);
+}
+
+/* ---- upright */
+@media (min-width: 640px) and (max-width: 1023px), (min-width: 640px) and (max-aspect-ratio: 1/1) {
+  .name {
+    gap: 22px;
+  }
+  .name h1 {
+    min-width: 40vw;
+    max-width: 52vw;
+    padding-inline-end: 26px;
+    font-size: min(calc(var(--foot) * 0.62), calc(43vw / var(--ems2)));
+  }
+  .name h1[data-long] {
+    font-size: min(calc(var(--foot) * 0.4), calc(43vw / var(--ems2)));
+  }
+  .name p {
+    font-size: 18px;
+    max-height: 5em;
+    -webkit-line-clamp: 4;
+  }
+  .name button svg {
+    display: none;
+  }
+}
+
+/* ---- wide */
+@media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+  .poster {
+    --foot: clamp(84px, 12.5vh, 132px);
+    --h: max(calc(100vh - var(--foot)), 560px);
+    --h: max(calc(100dvh - var(--foot)), 560px);
+    --u: min(var(--h), 62vw);
+    --bar: 0.068;
+    --edge: 36px;
+  }
+  .hint {
+    top: 31%;
+    width: 180px;
+  }
+  .stage .arc {
+    left: calc(var(--wax) * 1%);
+    top: calc(var(--h) * var(--way) / 100);
+    width: calc(var(--u) * var(--waw));
+    transform: translate(-50%, -50%);
+  }
+  .stage .ruleA {
+    left: calc(var(--wvx) * 1%);
+    height: calc(var(--wvh) * 1%);
+  }
+  .stage .ruleB {
+    top: 93%;
+  }
+  .stage .ruleC {
+    right: 0;
+    top: 66%;
+    width: 21%;
+  }
+  .shape {
+    --x: var(--wx);
+    --y: var(--wy);
+    --d: var(--wd);
+  }
+}
+
+/* a small laptop: the bars keep clear of the links of the dial */
+@media (min-width: 1024px) and (max-width: 1180px) and (min-aspect-ratio: 1/1) {
+  .shape[data-kind='bar'] {
+    left: calc(var(--x) * 1% - 48px);
+  }
+  .poster[data-rtl] .shape[data-kind='bar'] {
+    left: calc(var(--x) * 1% + 48px);
+  }
+}
+
+/* ---- phone */
+@media (max-width: 639px) {
+  .poster {
+    --foot: 72px;
+    --u: min(100vw, 460px);
+    /* a short sheet still fills the screen, and what is on it stands a little lower */
+    --screen: calc(100vh - var(--foot));
+    --screen: calc(100dvh - var(--foot));
+    --h: max(calc(var(--tall) * var(--u)), var(--screen));
+    --slack: max(0px, calc((var(--screen) - var(--tall) * var(--u)) * 0.36));
+    --yy: var(--u);
+    --edge: 16px;
+  }
+  .shape {
+    --x: var(--px);
+    --y: var(--py);
+    --d: var(--pd);
+  }
+  .shape[data-kind='ring'] {
+    top: calc(var(--y) * var(--yy) + var(--slack));
+  }
+  .stage .arc {
+    left: calc(var(--pax, 50) * 1%);
+    top: calc(var(--u) * var(--pay, 0.5) + var(--slack));
+    width: calc(var(--u) * var(--paw, 1));
+    transform: translate(-50%, -50%) rotate(var(--parc, 0deg));
+  }
+  .stage .ruleA {
+    left: auto;
+    right: 16px;
+    top: 48%;
+    height: 24%;
+  }
+  .stage .ruleB {
+    top: calc(var(--h) - var(--u) * 0.1);
+    right: 30%;
+  }
+  .stage .ruleC {
+    display: none;
+  }
+  .poster[data-live] .panel[data-open] {
+    width: calc(100vw - 32px);
+    max-height: none;
+  }
+  .poster[data-live] .name {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+  }
+  .name {
+    background: var(--black);
+    gap: 0;
+  }
+  .name h1 {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: none;
+    padding: 6px 12px 10px var(--edge);
+    font-size: clamp(17px, calc(74vw / var(--ems2)), 40px);
+    line-height: 1.02;
+  }
+  .name h1[data-long] {
+    font-size: clamp(17px, calc(74vw / var(--ems2)), 26px);
+  }
+  .name p {
+    display: none;
+  }
+  .name button {
+    width: 56px;
+    height: 48px;
+    margin-inline-end: 10px;
+    padding: 0;
+    justify-content: center;
+    color: var(--sheet);
+  }
+  .name button span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .name :focus-visible {
+    outline-color: var(--yellow);
+  }
+  .head {
+    position: absolute;
+    top: 16px;
+    left: var(--edge);
+    right: var(--edge);
+    display: block;
+  }
+  .poster .caption,
+  .poster .hint {
+    position: static;
+    width: auto;
+    max-width: none;
+  }
+  .lineUp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    margin: 8px 0;
+    font-size: 23px;
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+    text-transform: lowercase;
+    text-wrap: balance;
+  }
+  .hint {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .poster[data-live] .panel[data-open],
+  .panel[data-open] article[data-on] {
+    animation: none;
+  }
+}
+@media (hover: none) {
+  .panel .address {
+    margin-top: 2px;
+  }
+  .panel .address a,
+  .list li > a {
+    display: inline-block;
+    min-height: 44px;
+    padding: 9px 0;
+  }
+}
