@@ -1,0 +1,21 @@
+{
+  "slug": "microfilm-reader",
+  "name": "Microfilm Reader",
+  "brief": "briefs/158-microfilm-reader.md",
+  "summary": "An archive reading machine.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "opening": "about",
+    "direction": "auto",
+    "dust": true,
+    "colors": {
+      "machine": "#8b9094",
+      "room": "#1a1c1e",
+      "glow": "#e9ebd8",
+      "film": "#0c0d0c",
+      "ink": "#2c2a24",
+      "amber": "#f0a73a"
+    }
+  }
+}
