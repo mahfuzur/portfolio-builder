@@ -1,0 +1,1045 @@
+/* The room is dark; the only light comes up through the slide. */
+.room {
+  --lilac: color-mix(in srgb, var(--violet) 48%, #fff);
+  --sea: color-mix(in srgb, var(--teal) 72%, #fff);
+  --ink: color-mix(in srgb, var(--violet) 52%, #120a22);
+  --hair: color-mix(in srgb, var(--note) 24%, var(--surround));
+  --quiet: color-mix(in srgb, var(--note) 74%, var(--surround));
+  --mark-font: var(--ms-mark), 'Arial Narrow', sans-serif;
+  background: var(--surround);
+  color: var(--note);
+  font: 400 1.0625rem/1.5 var(--ms-note), Georgia, serif;
+  font-optical-sizing: auto;
+  overflow-wrap: anywhere;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.room[data-live]:not([data-text]) {
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  position: relative;
+}
+.room :focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+}
+.room button {
+  cursor: pointer;
+  text-align: start;
+}
+
+/* --- the bench: desktop first, disc in the middle ------------------------- */
+.bench {
+  --disc: min(80vh, 100vw - 556px);
+  --disc: min(80svh, 100vw - 556px);
+  --edge: 30px;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  grid-template: 'who disc notes' auto 'turret disc notes' 1fr / minmax(0, 1fr) var(--disc) minmax(0, 1fr);
+  align-items: center;
+  padding: clamp(20px, 6vh, 56px) var(--edge);
+  column-gap: 24px;
+}
+.room[data-text] .bench {
+  display: block;
+  height: auto;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 48px 24px 0;
+}
+.room[data-text] .outline {
+  padding-top: 28px;
+}
+.room[data-text] :is(.disc, .turret, .notes) {
+  display: none;
+}
+
+.who {
+  grid-area: who;
+  align-self: start;
+}
+.who h1 {
+  font-style: italic;
+  font-weight: 380;
+  font-size: clamp(2rem, 3.7vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: color-mix(in srgb, var(--field) 92%, var(--note));
+  text-wrap: balance;
+}
+.who[data-size='mid'] h1 {
+  font-size: clamp(1.8rem, 3vw, 2.9rem);
+}
+.who[data-size='small'] h1 {
+  font-size: clamp(1.4rem, 1.95vw, 2.1rem);
+  line-height: 1.1;
+  overflow-wrap: break-word;
+}
+.who p {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--hair);
+  font-style: italic;
+  font-size: 1.125rem;
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+/* --- the lit field -------------------------------------------------------- */
+.disc {
+  grid-area: disc;
+  position: relative;
+  width: var(--disc);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  container-type: size;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  background: radial-gradient(circle, var(--field) 82%, color-mix(in srgb, var(--field) 72%, #000) 100%);
+}
+/* what little light spills onto the eyepiece round it */
+.disc::before {
+  content: '';
+  position: absolute;
+  inset: -5%;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, color-mix(in srgb, var(--field) 26%, transparent) 90%, transparent 100%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.room .disc:focus-visible {
+  outline-offset: 6px;
+}
+.disc[data-drag],
+.disc[data-drag] * {
+  cursor: grabbing;
+}
+.still,
+.lens,
+.lens canvas,
+.reticle,
+.tags,
+.leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.still {
+  border-radius: 50%;
+}
+.room[data-live] .still {
+  visibility: hidden;
+}
+.room[data-live] .disc {
+  background: none;
+}
+.glass {
+  fill: #fff;
+  fill-opacity: 0.35;
+  stroke: var(--teal);
+  stroke-opacity: 0.35;
+  stroke-width: 0.6;
+}
+.blotA {
+  fill: var(--rose);
+  fill-opacity: 0.7;
+}
+.blotB {
+  fill: color-mix(in srgb, var(--rose) 55%, var(--violet));
+  fill-opacity: 0.6;
+}
+.gum {
+  fill: #e8dfca;
+}
+.reticle {
+  pointer-events: none;
+}
+.reticle path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.26;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.tags {
+  border-radius: 50%;
+  overflow: hidden;
+  overflow: clip;
+  color: var(--ink);
+  transition: opacity 0.28s;
+}
+.tags[data-moving] {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: 0.08s;
+}
+.room .tags :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.spot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: block;
+}
+.caption {
+  position: absolute;
+  top: calc(100% - 1cqw);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 600 clamp(0.8125rem, 2.35cqw, 1.0625rem) / 1.2 var(--mark-font);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+.caption b {
+  margin-inline-start: 0.4em;
+  font-weight: 500;
+  opacity: 0.8;
+}
+.spot:hover .caption,
+.spot[data-under] .caption,
+.cell:hover span,
+.cell[data-under] span,
+.tag:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+/* a small disc: the captions stand close, so they give up their counts */
+@container (max-width: 340px) {
+  .caption {
+    letter-spacing: 0;
+  }
+  .caption b {
+    display: none;
+  }
+}
+.gummed {
+  border-radius: 2px;
+}
+.gummed .caption {
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.endlabel {
+  position: absolute;
+  width: 38cqw;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  text-align: center;
+  font-style: italic;
+  font-size: clamp(1rem, 3.5cqw, 1.6rem);
+  line-height: 1.05;
+}
+.endlabel span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.endlabel[data-size='small'] {
+  font-size: clamp(0.9rem, 2.9cqw, 1.4rem);
+}
+
+.cell {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--turn));
+  border-radius: 99vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.room .cell {
+  text-align: center;
+}
+.cell span {
+  width: 76%;
+  margin-top: 34%;
+  font: 600 clamp(0.8125rem, calc(var(--size) * 5.6cqw), 1.3rem) / 1.1 var(--mark-font);
+  letter-spacing: 0.01em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  text-wrap: balance;
+}
+.cell[data-shape='rod'] span {
+  width: 62%;
+  margin: 0;
+  margin-inline-start: 18%;
+  font-size: clamp(0.8125rem, calc(var(--size) * 7.6cqw), 1.3rem);
+  -webkit-line-clamp: 2;
+}
+.cell[data-group] span {
+  margin: 0;
+  width: auto;
+  max-width: 88%;
+  padding: 0.1em 0.45em;
+  background: color-mix(in srgb, var(--field) 88%, transparent);
+  border-radius: 2px;
+}
+
+.leaders {
+  pointer-events: none;
+  overflow: visible;
+}
+.leaders polyline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+}
+.leaders circle {
+  fill: var(--ink);
+}
+.leaders .hit {
+  fill: transparent;
+  pointer-events: all;
+  cursor: pointer;
+}
+.tag {
+  position: absolute;
+  transform: translateY(-50%);
+  min-width: 62px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.tag[data-side='left'] {
+  justify-content: flex-end;
+}
+.room .tag[data-side='right'] {
+  text-align: left;
+}
+.room .tag[data-side='left'] {
+  text-align: right;
+}
+.tag span {
+  font: 600 clamp(0.8125rem, 2.3cqw, 1.0625rem) / 1.14 var(--mark-font);
+  letter-spacing: 0.01em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines);
+  overflow: hidden;
+  padding: 1px 3px;
+  background: color-mix(in srgb, var(--field) 62%, transparent);
+  box-shadow: 0 0 7px 5px color-mix(in srgb, var(--field) 62%, transparent);
+  border-radius: 6px;
+}
+.card {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 12cqw 27cqw;
+  text-align: center;
+}
+.card span {
+  font-style: italic;
+  font-size: clamp(1.4rem, 6.6cqw, 3.2rem);
+  line-height: 1.05;
+}
+.card small {
+  font: 600 clamp(0.8125rem, 2.4cqw, 1.0625rem) / 1.25 var(--mark-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* --- the turret ----------------------------------------------------------- */
+.turret {
+  grid-area: turret;
+  align-self: end;
+}
+.power {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.9rem minmax(0, 1fr) 72px;
+  align-items: center;
+  width: calc(100% + 24px);
+  min-height: 50px;
+  color: var(--quiet);
+}
+.power b {
+  justify-self: start;
+  font: 600 1.375rem/1 var(--mark-font);
+  letter-spacing: 0.01em;
+}
+.power > span {
+  font: 500 1rem/1.12 var(--mark-font);
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  padding-inline-end: 6px;
+}
+/* one objective: a stepped steel barrel with its colour band, longer as the power goes up */
+.power i {
+  --long: 34px;
+  --band: var(--rose);
+  justify-self: end;
+  width: var(--long);
+  height: 26px;
+  background:
+    linear-gradient(var(--band), var(--band)) 62% 0 / 3px 100% no-repeat,
+    linear-gradient(#0003, #fff5 32%, #0000 55%, #0007) 0 0 / 100% 100%,
+    #8b8a86;
+  clip-path: polygon(0 0, 70% 0, 70% 14%, 88% 20%, 100% 34%, 100% 66%, 88% 80%, 70% 86%, 70% 100%, 0 100%);
+  opacity: 0.55;
+  transition: transform 0.35s, opacity 0.35s;
+  transform: translateX(-14px);
+}
+.power[data-power='10'] i {
+  --long: 42px;
+  --band: color-mix(in srgb, var(--rose) 45%, var(--violet));
+}
+.power[data-power='40'] i {
+  --long: 51px;
+  --band: var(--violet);
+}
+.power[data-power='100'] i {
+  --long: 60px;
+  --band: var(--teal);
+}
+[dir='rtl'] .power i {
+  transform: translateX(14px) scaleX(-1);
+}
+.power:hover {
+  color: var(--note);
+}
+.power:hover i {
+  opacity: 0.85;
+}
+.power[aria-current] {
+  color: color-mix(in srgb, var(--field) 90%, #fff);
+}
+.power[aria-current] i {
+  opacity: 1;
+  transform: none;
+}
+[dir='rtl'] .power[aria-current] i {
+  transform: scaleX(-1);
+}
+.power[data-ahead] > span {
+  color: color-mix(in srgb, var(--note) 62%, var(--surround));
+}
+.room .power:disabled {
+  cursor: default;
+  color: color-mix(in srgb, var(--note) 42%, var(--surround));
+}
+.power:disabled i {
+  opacity: 0.22;
+}
+.label {
+  margin-top: 16px;
+  min-height: 46px;
+  padding: 0 1.5rem;
+  background: #e9e0cb;
+  color: #2b2238;
+  border-radius: 2px;
+  font: 600 1rem/1 var(--mark-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.label:hover,
+.label[aria-current] {
+  background: #fff9ea;
+}
+
+/* --- the notes ------------------------------------------------------------ */
+.notes {
+  --gap: 28px;
+  grid-area: notes;
+  align-self: stretch;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.clip {
+  overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: 4px;
+  flex: 1 1 0;
+  min-height: 0;
+}
+.flow {
+  height: 100%;
+  columns: 1;
+  column-gap: var(--gap);
+  column-fill: auto;
+  orphans: 2;
+  widows: 2;
+}
+.flow > * + * {
+  margin-top: 0.7rem;
+}
+.kicker {
+  font: 500 1rem/1.25 var(--mark-font);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+.title,
+.word,
+.whole {
+  font-weight: 420;
+  color: var(--lilac);
+  break-after: avoid;
+  text-wrap: pretty;
+}
+.flow > .kicker + h2 {
+  margin-top: 0.25rem;
+}
+.title {
+  font-size: 1.75rem;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.word {
+  font-size: 2.25rem;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+.whole {
+  font-size: 1.5rem;
+  line-height: 1.28;
+}
+.meta {
+  font: 500 1.0625rem/1.3 var(--mark-font);
+  letter-spacing: 0.025em;
+  color: var(--quiet);
+}
+.flow > h2 + .meta {
+  margin-top: 0.4rem;
+}
+.notes[data-kind='detail'] .flow > p:not([class]) {
+  font-size: 1.3125rem;
+  line-height: 1.42;
+}
+.linkline {
+  break-inside: avoid;
+}
+.linkline span {
+  display: block;
+  font: 500 1rem/1.3 var(--mark-font);
+  letter-spacing: 0.04em;
+  color: var(--quiet);
+}
+.linkline a,
+.outline a {
+  color: var(--sea);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.linkline a {
+  display: inline-block;
+  padding: 0.3rem 0;
+}
+.linkline a:hover,
+.outline a:hover {
+  color: color-mix(in srgb, var(--sea) 60%, #fff);
+}
+.index li {
+  break-inside: avoid;
+  border-top: 1px solid var(--hair);
+}
+.index li:last-child {
+  border-bottom: 1px solid var(--hair);
+}
+.index button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0;
+  line-height: 1.3;
+}
+.index span,
+.index small {
+  display: block;
+}
+.index small {
+  font: 500 1rem/1.25 var(--mark-font);
+  letter-spacing: 0.02em;
+  color: var(--quiet);
+}
+.index button:hover span {
+  color: var(--lilac);
+}
+.hint {
+  font-style: italic;
+  color: var(--quiet);
+}
+.foot {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.9rem;
+  margin-top: 1rem;
+  padding-top: 0.4rem;
+  font: 500 1rem/1.15 var(--mark-font);
+  letter-spacing: 0.025em;
+}
+.foot button {
+  min-height: 46px;
+}
+.closer {
+  flex: 1 0 100%;
+  color: var(--rose);
+  font-weight: 600;
+}
+.closer:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.turn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 34px;
+  max-width: 100%;
+}
+.turn span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.turn[data-wide] {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.turn i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+  margin-inline-end: 4px;
+}
+.turn i[data-to='back'] {
+  transform: rotate(-135deg);
+  margin-inline: 4px 0;
+}
+[dir='rtl'] .turn i {
+  transform: rotate(-135deg);
+}
+[dir='rtl'] .turn i[data-to='back'] {
+  transform: rotate(45deg);
+}
+.turn:hover {
+  color: var(--lilac);
+}
+.count {
+  color: var(--quiet);
+}
+.astext {
+  flex: 1 0 100%;
+  color: var(--quiet);
+  text-decoration: underline;
+  text-decoration-color: var(--hair);
+  text-underline-offset: 0.25em;
+}
+.astext:hover {
+  color: var(--note);
+}
+
+/* --- the outline ---------------------------------------------------------- */
+.outline {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.room[data-live]:not([data-text]) .outline,
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.outline section + section {
+  margin-top: 3rem;
+}
+.outline h2 {
+  font: 600 1.25rem/1.2 var(--mark-font);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  color: var(--rose);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--hair);
+  margin-bottom: 1rem;
+}
+.outline h3 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--lilac);
+}
+.outline section > ul > li + li {
+  margin-top: 1.75rem;
+}
+.outline section > p + ul {
+  margin-top: 1.75rem;
+}
+.outline p + p,
+.outline p + ul {
+  margin-top: 0.5rem;
+}
+.points {
+  list-style: disc;
+  padding-inline-start: 1.2rem;
+  margin-top: 0.4rem;
+}
+.outline .links li + li {
+  margin-top: 0.6rem;
+}
+.links a {
+  display: inline-block;
+  padding: 0.4rem 0;
+  margin-inline-start: 0.4rem;
+}
+.closetext {
+  position: sticky;
+  top: 12px;
+  z-index: 1;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  margin-bottom: 2rem;
+  background: var(--field);
+  color: var(--ink);
+  border-radius: 2px;
+  font: 600 1rem/1 var(--mark-font);
+  letter-spacing: 0.04em;
+}
+
+/* before the lens is lit the controls keep their places, unseen */
+.room:not([data-live]) :is(.turret, .notes, .reticle) {
+  visibility: hidden;
+}
+
+/* scripts without an italic stand upright, and their small letters get more room */
+[dir='rtl'] :is(.who h1, .who p, .endlabel, .card span, .hint) {
+  font-style: normal;
+}
+[dir='rtl'] :is(.tag, .cell) span {
+  font-size: max(1rem, 2.4cqw);
+}
+
+/* --- tablet, held upright: name and sentence side by side over a large disc ---- */
+@media (min-width: 600px) and (max-width: 999px) {
+  .bench {
+    --edge: 44px;
+    --disc: min(100vw - 100px, 100vh - 500px);
+    --disc: min(100vw - 100px, 100svh - 500px);
+    grid-template: 'who' auto 'disc' auto 'turret' auto 'notes' minmax(0, 1fr) / minmax(0, 1fr);
+    justify-items: center;
+    align-items: start;
+    row-gap: 20px;
+    padding-block: 34px 22px;
+  }
+  .who {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 32px;
+  }
+  .who[data-size] h1 {
+    font-size: 2.9rem;
+  }
+  .who[data-size='small'] h1 {
+    font-size: 1.9rem;
+  }
+  .who p {
+    margin: 0;
+    padding: 0 0 0.3rem;
+    border: 0;
+  }
+  .notes {
+    --gap: 36px;
+    width: 100%;
+    justify-self: stretch;
+  }
+  .flow {
+    columns: 2;
+  }
+  .foot {
+    flex-wrap: nowrap;
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--hair);
+  }
+  .closer,
+  .astext {
+    flex: none;
+  }
+  .turn {
+    min-width: 46px;
+    justify-content: center;
+  }
+  .turn[data-wide] {
+    justify-content: flex-start;
+  }
+}
+
+/* --- the turret as a row, its barrels pointing up at the disc ---------------- */
+@media (max-width: 999px) {
+  .turret {
+    align-self: start;
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    justify-content: center;
+    align-items: stretch;
+  }
+  .turret ol {
+    display: flex;
+    gap: 6px;
+    flex: 1;
+  }
+  .turret li {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .power {
+    width: 100%;
+    height: 56px;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 10px;
+    padding: 0 12px;
+    border: 1px solid var(--hair);
+    border-radius: 3px;
+  }
+  .power > span {
+    font-size: 0.9375rem;
+    letter-spacing: 0.02em;
+    padding: 0;
+  }
+  .power i {
+    position: absolute;
+    inset-inline: 12px;
+    top: -1px;
+    width: auto;
+    height: 3px;
+    clip-path: none;
+    background: var(--band);
+    opacity: 0;
+    transform: none;
+  }
+  [dir='rtl'] .power i {
+    transform: none;
+  }
+  .power[aria-current] {
+    border-color: color-mix(in srgb, var(--note) 60%, var(--surround));
+    background: color-mix(in srgb, var(--note) 9%, var(--surround));
+  }
+  .power[aria-current] i {
+    opacity: 1;
+  }
+  .linkline a {
+    padding: 0.62rem 0;
+  }
+  .label {
+    margin: 0;
+    height: 56px;
+  }
+}
+
+/* --- phone: the disc fills the width, the notes turn like pages --------------- */
+@media (max-width: 599px) {
+  .bench {
+    --edge: 20px;
+    --disc: max(290px, min(100vw - 8px, 100vh - 440px));
+    --disc: max(290px, min(100vw - 8px, 100svh - 440px));
+    grid-template: 'who' auto 'disc' auto 'turret' auto 'notes' minmax(0, 1fr) / minmax(0, 1fr);
+    justify-items: center;
+    align-items: start;
+    row-gap: 10px;
+    padding-block: 14px 8px;
+  }
+  .who {
+    width: 100%;
+  }
+  .who[data-size] h1 {
+    font-size: 1.75rem;
+  }
+  .who[data-size='small'] h1 {
+    font-size: 1.25rem;
+  }
+  .who p {
+    margin-top: 0.25rem;
+    padding: 0;
+    border: 0;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  .endlabel {
+    display: none;
+  }
+  .gummed .caption {
+    letter-spacing: 0.01em;
+  }
+  .turret,
+  .turret ol {
+    gap: 5px;
+  }
+  .power {
+    height: 48px;
+    min-height: 48px;
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+  .room .power {
+    text-align: center;
+  }
+  .power b {
+    justify-self: center;
+    font-size: 1.1875rem;
+  }
+  .power > span {
+    display: none;
+  }
+  .label {
+    height: 48px;
+    padding: 0 0.95rem;
+    letter-spacing: 0.05em;
+  }
+  .notes {
+    width: 100%;
+    justify-self: stretch;
+  }
+  .flow > * + * {
+    margin-top: 0.45rem;
+  }
+  .title {
+    font-size: 1.4375rem;
+  }
+  .word {
+    font-size: 1.75rem;
+  }
+  .whole {
+    font-size: 1.25rem;
+  }
+  .notes[data-kind='detail'] .flow > p:not([class]) {
+    font-size: 1.125rem;
+  }
+  .index button {
+    min-height: 48px;
+  }
+  .foot {
+    flex-wrap: nowrap;
+    gap: 0 0.7rem;
+    margin-top: 0.25rem;
+    padding-top: 0;
+    border-top: 1px solid var(--hair);
+  }
+  .foot button {
+    min-height: 48px;
+  }
+  .closer,
+  .astext {
+    flex: none;
+  }
+  .turn {
+    min-width: 48px;
+    justify-content: center;
+  }
+  .turn[data-wide] {
+    justify-content: flex-start;
+  }
+  .turn[data-wide] span {
+    -webkit-line-clamp: 1;
+  }
+  .outline {
+    padding: 32px 20px 72px;
+  }
+  .room[data-text] .bench {
+    padding: 28px 20px 0;
+  }
+}
+
+/* a window lower than the controls: the page grows instead of squeezing them */
+@media (min-width: 1000px) and (max-height: 599px), (max-width: 999px) and (max-height: 619px) {
+  .room[data-live]:not([data-text]) {
+    height: auto;
+    overflow: visible;
+  }
+  .bench {
+    height: 620px;
+    --disc: min(496px, 100vw - 556px);
+  }
+}
+@media (max-width: 999px) and (max-height: 619px) {
+  .bench {
+    height: 780px;
+    --disc: min(100vw - 40px, 380px);
+  }
+}
+
+/* no scripts, or no graphics: the still slide, then the outline under it */
+.room[data-dark] .bench {
+  height: auto;
+}
+.room[data-dark] :is(.turret, .notes) {
+  display: none;
+}
+@media (scripting: none) {
+  .bench {
+    height: auto;
+  }
+  .room .turret,
+  .room .notes {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tags,
+  .power i {
+    transition: none;
+  }
+}
+
+@media print {
+  .room,
+  .room[data-live]:not([data-text]) {
+    height: auto;
+    overflow: visible;
+    background: none;
+    color: #000;
+  }
+  .bench {
+    display: block;
+    height: auto;
+    padding: 0;
+  }
+  .disc,
+  .turret,
+  .notes,
+  .closetext {
+    display: none;
+  }
+  .room .who h1,
+  .room .outline :is(h2, h3, a, p) {
+    color: #000;
+  }
+  .room[data-live]:not([data-text]) .outline {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}

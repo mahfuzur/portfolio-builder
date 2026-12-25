@@ -1,0 +1,19 @@
+{
+  "slug": "microscope",
+  "name": "Microscope",
+  "brief": "briefs/126-microscope.md",
+  "summary": "A circular eyepiece view over a glass slide.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "reticle": true,
+    "colors": {
+      "surround": "#0b0b0d",
+      "field": "#f3efe4",
+      "cell": "#e58aa6",
+      "nucleus": "#5b4a9e",
+      "link": "#2f8f8a",
+      "note": "#d9d6cc"
+    }
+  }
+}
