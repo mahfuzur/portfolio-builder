@@ -1,0 +1,31 @@
+{
+  "slug": "molecule-model",
+  "name": "Molecule Model",
+  "brief": "briefs/143-molecule-model.md",
+  "summary": "A ball-and-stick model that can be turned in the hand.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "words": {
+      "Planting design": ["planting", "planted", "meadow"],
+      "Grading and drainage": ["rain gardens", "built to flood", "drains"],
+      "Play spaces": ["schoolyards", "schoolyard"],
+      "Waterfronts": ["boardwalk", "estuary"],
+      "Hand sketching": ["drawings", "hand-drawn"],
+      "Physical models": ["models"],
+      "Community workshops": ["pupils"],
+      "Site supervision": ["site surveys", "on site", "screw piles"]
+    },
+    "belongs": {},
+    "spin": true,
+    "direction": "auto",
+    "colors": {
+      "bench": "#f2f0ea",
+      "ink": "#20242b",
+      "first": "#e4572e",
+      "second": "#2e86ab",
+      "third": "#f3c13a",
+      "stick": "#8d939c"
+    }
+  }
+}
