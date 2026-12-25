@@ -227,6 +227,11 @@
 .reading .heavy {
   -webkit-text-stroke: 0.05em currentColor;
 }
+/* what is told again is black in the figure, but no longer heavy */
+.glass .heavy .fill,
+.reading .heavy .fill {
+  -webkit-text-stroke: 0;
+}
 
 /* ---- the lens ---- */
 .lens {

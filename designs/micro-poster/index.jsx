@@ -87,9 +87,10 @@ export default function MicroPoster({ resume, settings }) {
     const body = css.getPropertyValue('--mp-body')
     const all = model.bands.map((b) => b.text).join(' ')
     const load = Promise.all([document.fonts.load(`900 100px ${head}`, model.name.toUpperCase()), document.fonts.load(`500 20px ${body}`, all), document.fonts.load(`750 20px ${body}`, all)])
-    const late = new Promise((r) => setTimeout(r, 3000))
-    Promise.race([load, late]).catch(() => {}).then(() => {
+    // everything on the sheet is measured, so it is measured again if a typeface arrives after the wait is over
+    const fit = () => {
       if (off) return
+      laid.current = null
       const ruler = document.createElement('span')
       ruler.className = s.ruler
       root.current.append(ruler)
@@ -100,9 +101,15 @@ export default function MicroPoster({ resume, settings }) {
       setTitle(fitName(model.name, wide))
       ruler.remove()
       setReady(true)
+    }
+    const wait = setTimeout(fit, 3000)
+    load.catch(() => {}).then(() => {
+      clearTimeout(wait)
+      fit()
     })
     return () => {
       off = true
+      clearTimeout(wait)
     }
   }, [model])
 

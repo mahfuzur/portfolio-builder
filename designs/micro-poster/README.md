@@ -29,11 +29,11 @@ From across the room it is a poster: a name in heavy condensed capitals, one sen
 
 ## How the sheet is filled
 
-The brief asks for one running text. Set in full-width lines it could not be read when enlarged: a line would be six screens wide. So the sheet is set in narrow columns, one of which fits a phone at reading size, and **every column holds the whole résumé from top to bottom**. Each part of the résumé is a band across all the columns, so its place on the sheet is the same wherever you point. Side by side, the columns give the statements of a band in a different order, so that neighbours do not repeat each other. One column is the document for screen readers and carries the red marks; the others are marked as decoration.
+The brief asks for one running text. Set in full-width lines it could not be read when enlarged: a line would be two to four screens wide. So the sheet is set in narrow columns, one of which fits a phone at reading size, and **every column holds the whole résumé from top to bottom**. Each part of the résumé is a band across all the columns, so its place on the sheet is the same wherever you point. Side by side, the columns give the statements of a band in a different order, so that neighbours do not repeat each other. One column is the document for screen readers and carries the red marks; the others are marked as decoration.
 
 - **The size of the type** is solved between 2.5 and 4px so that the résumé fills a column once. (The brief allows up to 5px; at 4px the capitals are three pixels high and the edge of the figure is cleaner.) Scripts with dense letters stay at 4px.
 - **A long résumé** makes the type smaller first and then the sheet taller. Nothing is cut. On a tall sheet the two initials stand one above the other.
-- **A short résumé** leaves lines over. They are shared out, more to the longer parts, and each band tells its own text again until its lines are full; a very short one takes turns with the name. The brief wants repeats in the pale tint only, but then a résumé of one job would have no figure at all. So the repeats fill the figure too, in full ink, and it is always complete. Under the lens and at reading size the repeats in the ground are a shade paler than the first telling. They are hidden from screen readers.
+- **A short résumé** leaves lines over. They are shared out, more to the longer parts, and each band tells its own text again until its lines are full; a very short one takes turns with the name. The brief wants repeats in the pale tint only, but then a résumé of one job would have no figure at all. So the repeats fill the figure too, in full ink, and it is always complete. Under the lens and at reading size the first telling is the heavier one: the repeats are lighter in weight in the figure and a shade paler in the ground. They are hidden from screen readers.
 - **The figure** is drawn by code and traced into an outline. Two layers of the same live text lie on top of each other, a pale one and a heavy one, and the heavy one shows through the outline. No picture is involved at any size. The weight is a stroke round the letters, so the lines break in the same places in both.
 - **At reading size** the lines and the gaps between columns are opened up, and the pale words are set dark enough to read.
 
@@ -56,13 +56,18 @@ Fonts: Big Shoulders and Inter (both SIL Open Font License), loaded at build tim
 - **Tablet (820px):** a larger sheet with the key beside it and the buttons in a row below. At reading size, two whole columns.
 - **Phone (390px):** the sheet fits the width, the key is a table of contents under it, and the lens, 148px across, only shows the first words. At reading size, one column. Nothing scrolls sideways.
 
-## Where it departs from the brief
+## Not done yet
 
+Where it does something other than the brief asks:
+
+- The text runs in columns that each hold the whole résumé, not in lines across the sheet. The reason is under "How the sheet is filled".
+- Repeats fill the figure in full ink, not only the ground in the pale tint. Otherwise a short résumé would have no figure.
+- The type is 4px at most, where the brief allows 5.
 - The lens opens at 4×, not 8×. Type of 4px at 8× is 32px high, and eleven letters fill the glass; at 4× it shows a readable line.
 - Big Shoulders Display is no longer offered under that name. It is the large optical size of Big Shoulders, which is used here.
 - A strip of pale ground lies above the figure, deep enough that the lens, resting on the first line of About, does not cover the name.
 
-## Not done yet
+What is missing:
 
 - The section names, the key and the buttons are in English whatever the language of the résumé.
 - For right-to-left résumés the sheet, its lines and its columns run from the right, but the key and the buttons stay on the sides they have.
