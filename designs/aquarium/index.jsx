@@ -258,7 +258,7 @@ export default function Aquarium({ resume, settings }) {
       <noscript>
         <style>{`[data-aquarium]{height:auto!important;min-height:100vh;overflow:visible!important;display:flex!important;flex-direction:column}
 [data-aquarium] canvas,[data-aquarium] [data-script]{display:none!important}
-[data-aquarium] [data-list]{position:static!important;clip-path:none!important;opacity:1!important;overflow:visible!important;animation:none!important}
+[data-aquarium] [data-list]{position:static!important;clip-path:none!important;opacity:1!important;overflow:visible!important;pointer-events:auto!important;animation:none!important}
 [data-aquarium]{align-items:center;padding:16px}
 [data-aquarium]>*{width:100%!important;max-width:760px}
 [data-aquarium]>div:first-of-type{display:none}
