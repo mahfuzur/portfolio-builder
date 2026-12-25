@@ -1,0 +1,522 @@
+/* One typeface, one size, one line height: everything sits on a grid of characters.
+   The only larger letters are the name, which are exactly double size. */
+.page {
+  --ground: #1a1208;
+  --text: #ffb000;
+  --bright: #ffd98a;
+  --past: #b98022;
+  --bar: #3a2a10;
+  --size: 17px;
+  --line: 26px;
+  --cols: 72ch;
+  --cx: 10px;
+  --cy: 20px;
+  --glow: none;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, var(--cols)) auto;
+  justify-content: center;
+  column-gap: 64px;
+  padding: 52px 32px 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--ta-mono), var(--ta-noto), var(--ta-arabic), var(--ta-hebrew), 'Noto Sans Mono CJK SC', 'PingFang SC', 'Microsoft YaHei', ui-monospace, Menlo, Consolas, monospace;
+  font-size: var(--size);
+  line-height: var(--line);
+  font-variant-ligatures: none;
+  text-shadow: var(--glow);
+  accent-color: var(--text);
+}
+.page[data-glow] {
+  --glow: 0 0 9px color-mix(in srgb, currentColor 42%, transparent);
+}
+.page ::selection {
+  background: var(--text);
+  color: var(--ground);
+  text-shadow: none;
+}
+.page h1,
+.page h2,
+.page h3,
+.page p,
+.page li,
+.page a {
+  overflow-wrap: anywhere;
+}
+.page i {
+  font-style: normal;
+}
+.page a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.page a:hover {
+  background: var(--bar);
+  color: var(--bright);
+}
+.page a:focus-visible {
+  outline: 2px solid var(--bright);
+  outline-offset: 3px;
+}
+
+.column {
+  position: relative;
+  padding-bottom: 48px;
+}
+.name {
+  color: var(--bright);
+  font-weight: 600;
+}
+
+/* ---------- title ---------- */
+
+.title {
+  margin-bottom: var(--line);
+}
+.title h1 {
+  color: var(--bright);
+  font-weight: 600;
+  font-size: calc(var(--size) * 2);
+  line-height: calc(var(--line) * 2);
+  letter-spacing: 0;
+}
+.sentence {
+  margin-top: var(--line);
+}
+
+/* ---------- the transcript ---------- */
+
+.block + .block {
+  margin-top: calc(var(--line) / 2);
+}
+.block[data-kind='chosen'] {
+  margin-top: var(--line);
+}
+/* what has been said already dims a step */
+.block:not([data-now]),
+.block:not([data-now]) :is(.name, .chosen, .room, .copied) {
+  transition: color 0.7s linear;
+}
+.block:not([data-now]) {
+  color: var(--past);
+  text-shadow: none;
+}
+.block:not([data-now]) .name {
+  color: var(--past);
+}
+.chosen {
+  position: relative;
+  padding-inline-start: 3ch;
+  color: var(--bright);
+}
+.chosen::before {
+  content: '>';
+  position: absolute;
+  inset-inline-start: 0;
+}
+.block:not([data-now]) .chosen {
+  color: inherit;
+}
+.room {
+  color: var(--bright);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1ch;
+}
+.block:not([data-now]) .room {
+  color: inherit;
+}
+.points li,
+.links li {
+  padding-inline-start: 2ch;
+}
+.points li > i {
+  display: inline-block;
+  width: 2ch;
+  margin-inline-start: -2ch;
+  white-space: pre;
+}
+.copied {
+  color: var(--bright);
+}
+.block:not([data-now]) .copied {
+  color: inherit;
+}
+.notes {
+  counter-reset: note;
+}
+.notes li {
+  counter-increment: note;
+  position: relative;
+  padding-inline-start: 4ch;
+}
+.notes li::before {
+  content: counter(note) '.';
+  position: absolute;
+  inset-inline-start: 0;
+}
+.book {
+  padding: calc(var(--line) / 2) 2ch;
+  border-block: 1px solid currentColor;
+}
+.book .notes {
+  margin-top: calc(var(--line) / 2);
+}
+
+/* the words are in the page before they are told; only the told ones are painted */
+.block[data-telling],
+.block[data-telling] * {
+  color: transparent !important;
+  text-shadow: none !important;
+}
+.block[data-telling] a:hover {
+  background: none;
+}
+.block[data-telling]::highlight(told),
+.block[data-telling] *::highlight(told) {
+  color: var(--text);
+}
+.block[data-telling] .name::highlight(told),
+.block[data-telling] .copied::highlight(told),
+.block[data-telling] .copied *::highlight(told) {
+  color: var(--bright);
+}
+.cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.55em;
+  background: var(--text);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- choices ---------- */
+
+.choices {
+  margin-top: var(--line);
+}
+.choices li {
+  animation: arrive 0.01s linear both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+.choices button {
+  position: relative;
+  display: flex;
+  gap: 2ch;
+  width: 100%;
+  padding: 4px 1ch;
+  text-align: start;
+  cursor: pointer;
+  text-shadow: inherit;
+}
+.choices kbd {
+  flex: none;
+  font: inherit;
+  color: var(--past);
+}
+.choices small {
+  font-size: inherit;
+  color: var(--past);
+}
+.choices button[data-seen],
+.choices button[data-seen] .name {
+  color: var(--past);
+  text-shadow: none;
+}
+.choices button:hover,
+.choices button[data-pick] {
+  background: var(--bar);
+}
+.choices button[data-pick],
+.choices button[data-pick] :is(kbd, .name, small),
+.choices button:hover,
+.choices button:hover :is(kbd, .name, small) {
+  color: var(--bright);
+}
+.choices button:focus {
+  outline: none;
+}
+.choices button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+.always {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1ch;
+  margin-top: calc(var(--line) / 2);
+}
+.always [data-kind='map'] {
+  display: none;
+}
+
+/* ---------- map and pocket ---------- */
+
+.side {
+  position: sticky;
+  top: 52px;
+  align-self: start;
+  width: calc(31 * var(--cx));
+}
+.map {
+  display: grid;
+  grid-template-columns: repeat(var(--w), var(--cx));
+  grid-template-rows: repeat(var(--h), var(--cy));
+  width: calc(var(--w) * var(--cx));
+  font-size: calc(var(--cy) * 0.75);
+  line-height: var(--cy);
+  text-align: center;
+}
+.stroke {
+  --t: 1px;
+  /* the character itself stays in the page; its strokes are drawn here, edge to edge */
+  overflow: hidden;
+  color: transparent;
+  text-shadow: none;
+  background:
+    linear-gradient(var(--past) 0 0) 50% 0 / calc(var(--u) * var(--t)) 50% no-repeat,
+    linear-gradient(var(--past) 0 0) 50% 100% / calc(var(--d) * var(--t)) 50% no-repeat,
+    linear-gradient(var(--past) 0 0) 0 50% / calc(var(--l) * 50%) var(--t) no-repeat,
+    linear-gradient(var(--past) 0 0) 100% 50% / calc(var(--r) * 50%) var(--t) no-repeat;
+}
+.stroke[data-dash] {
+  mask: linear-gradient(#000 0 0) 50% 50% / 60% 60% no-repeat;
+}
+.cell {
+  display: grid;
+  grid-template-rows: repeat(3, var(--cy));
+  color: var(--text);
+}
+.cell b {
+  grid-row: 2;
+  font-weight: 400;
+}
+.cell small {
+  grid-row: 3;
+  font-size: 0.86em;
+  color: var(--past);
+}
+.cell[data-here] {
+  background: var(--bar);
+  margin: calc(var(--cy) * -0.5 + 4px) calc(var(--cx) * -0.5 + 4px);
+  padding: calc(var(--cy) * 0.5 - 4px) calc(var(--cx) * 0.5 - 4px);
+}
+.cell[data-here] b,
+.cell[data-here] small {
+  color: var(--bright);
+}
+.cell[data-here] b {
+  font-weight: 600;
+}
+.unknown {
+  align-self: center;
+  color: var(--past);
+}
+.rung {
+  color: var(--text);
+}
+.key {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--past);
+}
+.pocket {
+  margin-top: var(--line);
+  padding-top: calc(var(--line) / 2);
+  border-top: 1px solid var(--past);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text);
+}
+.pocket ol {
+  margin-top: 8px;
+  color: var(--past);
+}
+.pocket li {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.pocket li + li {
+  margin-top: 8px;
+}
+.pocket li:last-child {
+  color: var(--bright);
+}
+
+/* ---------- the written-out story ---------- */
+
+.told section + section,
+.thing {
+  margin-top: var(--line);
+}
+.told section > * + *,
+.thing > * + * {
+  margin-top: calc(var(--line) / 2);
+}
+.told section > .thing {
+  margin-top: var(--line);
+}
+.page[data-live] .told {
+  display: none;
+}
+/* with scripts the story is told instead, so the written one waits; it still comes if they never start */
+@media (scripting: enabled) {
+  .page:not([data-live]) .told {
+    animation: arrive 0.01s 5s both;
+  }
+}
+.sheet {
+  display: none;
+}
+
+/* ---------- right-to-left ---------- */
+
+.page[data-rtl] {
+  direction: rtl;
+}
+.page[data-rtl] .chosen > span,
+.page[data-rtl] .choices button > span {
+  display: block;
+  text-align: right;
+}
+.page[data-rtl] :is(.title, .log, .told, .side) :is(h1, h2, h3, p, li) {
+  text-align: right;
+}
+
+/* ---------- tablet: a narrower column, so the map stays beside it ---------- */
+
+@media (max-width: 1240px) {
+  .page {
+    --cx: 9px;
+    --cy: 18px;
+    column-gap: 40px;
+  }
+}
+@media (max-width: 960px) {
+  .page {
+    --cx: 8px;
+    --cy: 16px;
+    column-gap: 28px;
+    padding: 44px 28px 0;
+  }
+}
+@media (max-width: 1240px), (pointer: coarse) {
+  .choices li {
+    margin-bottom: 4px;
+  }
+  .choices button {
+    align-items: center;
+    min-height: 48px;
+    padding: 8px 1.5ch;
+    background: color-mix(in srgb, var(--bar) 55%, var(--ground));
+  }
+  .always {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 4px;
+  }
+  .always li {
+    display: grid;
+  }
+  .always [data-kind='notebook'] {
+    grid-column: 1 / -1;
+  }
+  /* 44px to a link, without pulling its first line away from its number */
+  .linked {
+    padding-block: 9px;
+  }
+  .linked a {
+    padding-block: 12px;
+  }
+}
+
+/* ---------- phone: 36 characters, and the map is one of the choices ---------- */
+
+@media (max-width: 720px) {
+  .page {
+    /* 36 characters across: a letter is 0.65 of its size wide */
+    --size: clamp(15px, calc((100vw - 32px) / 23.5), 17px);
+    --cx: 11px;
+    --cy: 21px;
+    display: block;
+    padding: 28px 16px 0;
+  }
+  .side {
+    display: none;
+  }
+  .always [data-kind='notebook'] {
+    grid-column: auto;
+  }
+  .always [data-kind='map'] {
+    display: grid;
+  }
+  .always kbd {
+    display: none;
+  }
+  .room {
+    letter-spacing: 0.5ch;
+  }
+}
+
+/* ---------- no motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .choices li,
+  .page:not([data-live]) .told {
+    animation: none;
+  }
+  .block:not([data-now]),
+  .block:not([data-now]) :is(.name, .chosen, .room, .copied) {
+    transition: none;
+  }
+}
+
+/* ---------- paper: the notebook, or the whole story while the notebook is empty ---------- */
+
+@media print {
+  .page,
+  .page * {
+    color: #000 !important;
+    text-shadow: none !important;
+    background: none !important;
+  }
+  .page {
+    display: block;
+    padding: 0;
+    font-size: 11pt;
+    line-height: 16pt;
+    --size: 11pt;
+    --line: 16pt;
+  }
+  .column {
+    min-height: 0 !important;
+  }
+  .log,
+  .choices,
+  .side,
+  .cursor {
+    display: none !important;
+  }
+  .sheet,
+  .page[data-live] .told:not([data-kept]) {
+    display: block;
+  }
+  .thing,
+  .sheet li {
+    break-inside: avoid;
+  }
+  .sheet li {
+    padding-block: 4pt;
+  }
+}

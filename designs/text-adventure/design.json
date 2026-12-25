@@ -1,0 +1,19 @@
+{
+  "slug": "text-adventure",
+  "name": "Text Adventure",
+  "brief": "briefs/095-text-adventure.md",
+  "summary": "Interactive fiction.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "speed": 40,
+    "glow": true,
+    "colors": {
+      "ground": "#1a1208",
+      "text": "#ffb000",
+      "bright": "#ffd98a",
+      "past": "#b98022",
+      "bar": "#3a2a10"
+    }
+  }
+}
