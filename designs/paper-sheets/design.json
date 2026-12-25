@@ -1,0 +1,26 @@
+{
+  "slug": "paper-sheets",
+  "name": "Paper Sheets",
+  "brief": "briefs/062-paper-sheets.md",
+  "summary": "Flat coloured sheets with soft shadows and a bold accent.",
+  "license": "MIT",
+  "settings": {
+    "deal": true,
+    "sections": ["experience", "projects", "skills", "education", "contact"],
+    "labels": {
+      "about": "About",
+      "experience": "Experience",
+      "projects": "Projects",
+      "skills": "Skills",
+      "education": "Education",
+      "contact": "Get in touch"
+    },
+    "colors": {
+      "table": "#e9ecee",
+      "experience": "#3a3f96",
+      "projects": "#0e8574",
+      "skills": "#f5b21f",
+      "contact": "#ff5a4d"
+    }
+  }
+}
