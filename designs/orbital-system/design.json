@@ -1,0 +1,19 @@
+{
+  "slug": "orbital-system",
+  "name": "Orbital System",
+  "brief": "briefs/102-orbital-system.md",
+  "summary": "A small solar system on a star field.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "education", "experience", "skills", "projects", "outside", "contact"],
+    "pace": 1,
+    "colors": {
+      "space": "#0b1026",
+      "star": "#f5c95b",
+      "orbit": "#3a4a7a",
+      "text": "#e8ebf5",
+      "experience": "#c9643f",
+      "projects": "#4fb3a5"
+    }
+  }
+}
