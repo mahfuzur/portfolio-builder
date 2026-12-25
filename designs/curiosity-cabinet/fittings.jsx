@@ -1,4 +1,5 @@
 // The fixed kinds of object: certificate, rack of vials, luggage tags, pressed fern, spare drawer.
+import { fan } from './layout'
 import { B, C, Hid, INK, L, P, S, T, at, box, el, range, wob } from './pen'
 
 const RIBBONS = [C.red, C.blue, C.moss, C.plum, C.rust]
@@ -111,9 +112,7 @@ export function Fern() {
 
 // The key in the cabinet's lock, with one luggage tag for each link.
 export function Tags({ names }) {
-  const shown = names.slice(0, 6)
-  const n = shown.length
-  const spread = Math.min(24, 84 / Math.max(n, 1))
+  const hung = fan(names.length)
   return (
     <svg viewBox="0 0 420 640" aria-hidden="true" focusable="false">
       <P d="M210 8C250 8 262 34 256 62C250 86 252 102 240 120Q226 134 210 136Q194 134 180 120C168 102 170 86 164 62C158 34 170 8 210 8Z" f={C.gold} shade="metal" />
@@ -122,9 +121,8 @@ export function Tags({ names }) {
       <path d="M196 74h28v44h-28Z" fill={C.brass} stroke={INK} strokeWidth="3.4" />
       <path d={`${el(210, 156, 50, 48)}${el(210, 158, 25, 24)}`} fill={C.brass} fillRule="evenodd" stroke={C.brass} strokeWidth="6" />
       <path d={`${el(210, 156, 50, 48)}${el(210, 158, 25, 24)}`} fill="url(#cc-metal)" fillRule="evenodd" stroke={INK} strokeWidth="4" />
-      {shown.map((name, i) => {
-        const a = (i - (n - 1) / 2) * spread
-        const drop = 62 + ((i * 47) % 64)
+      {hung.map(({ a, drop }, i) => {
+        const name = names[i]
         const word = [...name].length > 22 ? `${[...name].slice(0, 20).join('')}…` : name
         return (
           <g key={i} transform={`translate(210 186) rotate(${-a})`}>

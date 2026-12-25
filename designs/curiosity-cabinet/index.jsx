@@ -241,7 +241,7 @@ export default function CuriosityCabinet({ resume, settings }) {
     let sum = 0
     let spent = false
     let size = 0
-    let inward = 0 // the way the wheel was turned to come in
+    let inward = 0 // the way this visitor turns the wheel to come nearer: whichever way they turn it first
     // the object nearest to a point on the screen
     const nearest = (x, y) => {
       let best = null
@@ -270,6 +270,8 @@ export default function CuriosityCabinet({ resume, settings }) {
       if (scrolls(sheet) && !e.ctrlKey) return
       // a cabinet taller than the window is scrolled first
       if (!level && !e.ctrlKey && base.page > vp.h + 1) return
+      // there is nothing further out than the whole cabinet
+      if (!level && !e.ctrlKey && inward && Math.sign(e.deltaY) !== inward) return
       e.preventDefault()
       const t = performance.now()
       const d = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 30 : 1)
@@ -289,11 +291,9 @@ export default function CuriosityCabinet({ resume, settings }) {
       const way = Math.sign(sum)
       spent = true
       busy = t
-      if (!level) {
-        if (e.ctrlKey && way > 0) return
-        inward = e.ctrlKey ? -1 : way
-      }
-      if (way === (inward || -1)) {
+      // a pinch on a trackpad arrives as a wheel with Control held, and always means the same
+      if (!e.ctrlKey && !inward) inward = level < 2 ? way : -way
+      if (way === (e.ctrlKey ? -1 : inward)) {
         if (level < 2) into(nearest(e.clientX, e.clientY) || id)
       } else out()
     }

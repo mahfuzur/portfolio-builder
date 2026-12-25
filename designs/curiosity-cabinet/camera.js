@@ -22,7 +22,7 @@ export function extent(kind, spot, phone) {
 // make out, it keeps its size and the page scrolls.
 export function whole(a, vp) {
   const phone = a.most === 2
-  const over = phone ? 24 : a.lock ? 360 : 80
+  const over = phone ? 24 : Math.max(140, a.beside * 2)
   const pad = phone ? { t: 14, b: 60 } : { t: Math.round(vp.h * 0.022), b: 46 }
   const across = vp.w / (a.W + over)
   let s = Math.min(across, (vp.h - pad.t - pad.b) / a.H, 0.5)

@@ -41,6 +41,18 @@ function pack(sections, cols) {
   return rows
 }
 
+// How the luggage tags hang from the key: the angle of each and the length of its string
+export function fan(count) {
+  const n = Math.min(count, 6)
+  const spread = Math.min(24, 84 / Math.max(n, 1))
+  return Array.from({ length: n }, (_, i) => ({ a: (i - (n - 1) / 2) * spread, drop: 62 + ((i * 47) % 64) }))
+}
+// how far they swing out to one side of it
+const reach = (count) => Math.max(...fan(count).map(({ a, drop }) => {
+  const r = (Math.abs(a) * Math.PI) / 180
+  return Math.sin(r) * (drop + 268) + Math.cos(r) * 54
+}))
+
 export function arrange(m, most) {
   // a small collection gets a narrower cabinet, so that it stands nearer
   const widest = Math.max(...m.sections.map((sec) => sec.items.reduce((n, x) => n + wide(x, most), 0)))
@@ -91,7 +103,9 @@ export function arrange(m, most) {
     } else lock = { x: flip(W - f.stile / 2), y: f.top + Math.min(rows.length - 1, 2) * ROW + 150 }
     spots.contact = { x: lock.x, y: lock.y + 420, w: 420, row: most === 2 ? rows.length : Math.min(rows.length - 1, 2) }
   }
+  // what the tags need beside the cabinet
+  const beside = lock && most !== 2 ? Math.max(100, reach(m.contact.links.length) - f.stile / 2 + 30) : 0
   const floor = H // where the plinth begins
   H += f.base
-  return { most, cols, W, H, frame: f, rows: rows.length, spots, plates, dividers, lock, floor, bottom: f.top + rows.length * ROW }
+  return { most, cols, W, H, frame: f, rows: rows.length, spots, plates, dividers, lock, beside, floor, bottom: f.top + rows.length * ROW }
 }

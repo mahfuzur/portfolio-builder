@@ -12,7 +12,7 @@ The thirty objects are drawn in code. They have no maker, no brand and no famous
 
 | | |
 | :--- | :--- |
-| Mouse wheel, trackpad | one turn is one step in; the other way steps back |
+| Mouse wheel, trackpad | one turn is one step in, whichever way it is first turned; the other way steps back |
 | Two fingers | spread to step in, pinch to step back |
 | Dragging | moves along the shelves; at full zoom a swipe goes to the next object |
 | Tab, arrow keys, Home, End | move through the objects, and the view goes along |
@@ -66,7 +66,7 @@ A cabinet that would have to shrink too far to fit a wide screen keeps its size 
 
 ## Light and text
 
-Darkness lies on the drawings only. The card, the labels, the plates and the notes are above it, so the beam never takes a word away. With reduced motion there is no beam, everything is lit, and the view cuts from step to step. Without scripts the page is a printed catalogue: every label and note in order, under its heading, with a small picture.
+Darkness lies on the drawings only. The card, the labels, the plates and the notes are above it, so the beam never dims them. The one exception is the writing on the vials, which is part of the drawing: it dims with it, and the same words are on the note. With reduced motion there is no beam, everything is lit, and the view cuts from step to step. Without scripts the page is a printed catalogue: every label and note in order, under its heading, with a small picture.
 
 For a right-to-left name the shelves fill from the right.
 
