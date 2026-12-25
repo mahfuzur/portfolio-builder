@@ -1,0 +1,20 @@
+{
+  "slug": "quiet-luxury",
+  "name": "Quiet Luxury",
+  "brief": "briefs/055-quiet-luxury.md",
+  "summary": "Vast white space, one refined serif, oversized headlines and unhurried full-screen showcases that slowly scale as they come into view.",
+  "license": "MIT",
+  "settings": {
+    "colors": {
+      "field": "#f8f5f0",
+      "ink": "#1c1a18",
+      "stone": "#b9b0a3",
+      "shadow": "#e6e0d6",
+      "clay": "#8c6a52"
+    },
+    "sections": ["about", "experience", "projects", "skills", "extras", "education", "contact"],
+    "plates": {},
+    "direction": "auto",
+    "words": {}
+  }
+}

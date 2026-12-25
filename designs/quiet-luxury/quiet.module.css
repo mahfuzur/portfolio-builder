@@ -1,0 +1,619 @@
+/* Phone first: scenes at their natural height, the plate above, the words below.
+   From 700px a scene is one screen and its parts stand apart in it. */
+.root {
+  --edge: 24px;
+  --quiet: color-mix(in srgb, var(--ink) 68%, var(--field));
+  position: relative;
+  min-height: 100svh;
+  background: var(--field);
+  color: var(--ink);
+  font-family: var(--ql-hanken), 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans', 'Noto Sans CJK SC', sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.probe {
+  position: absolute;
+  width: 1px;
+  height: 100svh;
+  visibility: hidden;
+}
+.main {
+  position: relative;
+  transition: opacity 0.36s ease;
+}
+.root[data-away] .main {
+  opacity: 0;
+}
+
+.scene {
+  --over: 0px;
+  position: relative;
+}
+.stage {
+  position: relative;
+}
+.scene:last-child .stage {
+  min-height: 100svh;
+}
+.layer {
+  --size: min(45svh, 100vw - 48px);
+  height: calc(var(--size) + 5svh); /* kept while a far plate is not drawn */
+  padding-top: 5svh;
+}
+.plate {
+  width: var(--size);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  overflow: visible;
+}
+.inner {
+  padding: 20px var(--edge) 104px;
+}
+.scene[data-scene='also'] .inner,
+.scene[data-scene='education'] .inner {
+  padding-top: 18svh;
+  padding-bottom: 18svh;
+}
+[data-mode='flow'] [data-near='false'] .plate {
+  display: none;
+}
+[data-mode='flow'] [data-near='true'] .layer,
+[data-mode='flow'] [data-near='true'] .text {
+  will-change: transform;
+}
+
+/* words */
+.title {
+  font-family: var(--ql-bodoni), var(--ql-noto), var(--ql-amiri), var(--ql-frank), 'Songti SC', 'Noto Serif CJK SC', 'Hiragino Mincho ProN', 'Yu Mincho', 'Nanum Myeongjo', 'Bodoni 72', Didot, serif;
+  font-weight: 400;
+  font-variation-settings: 'opsz' 72;
+  font-size: min(calc(var(--phone) * 1vw), calc(75svh / var(--phone-lines)));
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.title:focus {
+  outline: none;
+}
+.label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 1.8em;
+  margin-bottom: 18px;
+  max-width: 62ch;
+}
+.label,
+.inset,
+.rows dd,
+.schools h3 {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+/* a mirrored page keeps its edge even where a line is in another script */
+.root[dir='rtl'] {
+  text-align: right;
+}
+.root[dir='ltr'] {
+  text-align: left;
+}
+.root[dir='rtl'] :is(.title, .label, .inset, .rows dd, .schools h3) {
+  letter-spacing: 0;
+}
+.root[dir='rtl'] :is(.label, .inset, .rows dd, .schools h3) {
+  font-size: 17px;
+}
+.title[data-tall] {
+  line-height: 1.16;
+  padding-bottom: 0.16em;
+}
+.small {
+  margin-top: 26px;
+  max-width: 34ch;
+}
+.small p + p {
+  margin-top: 0.8em;
+}
+.inset {
+  display: block;
+  margin-top: 1.5em;
+  color: var(--quiet);
+}
+.rest {
+  display: none;
+}
+.small[data-open] span.rest {
+  display: inline;
+}
+.small[data-open] p.rest {
+  display: block;
+}
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.8em;
+}
+.word {
+  color: var(--clay);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  cursor: pointer;
+}
+.words .word {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.word:hover {
+  color: var(--ink);
+}
+.word:focus-visible,
+.foot a:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 4px;
+}
+
+/* skills: each area one wide-tracked line */
+.rows {
+  margin-top: 30px;
+  display: grid;
+  gap: 26px;
+}
+.rows dt {
+  color: var(--quiet);
+}
+.rows dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2em;
+  margin-top: 4px;
+}
+
+/* also: a plain list in two columns */
+.lists {
+  margin-top: 36px;
+  display: grid;
+  gap: 40px;
+}
+.lists .inset {
+  margin: 0 0 12px;
+}
+.lists li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5em;
+  padding: 5px 0;
+}
+.when {
+  color: var(--quiet);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.schools {
+  margin-top: 40px;
+  display: grid;
+  gap: 32px;
+}
+.schools p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5em;
+}
+
+/* the last scene stands on its plate's own tone */
+.scene[data-scene='contact'] {
+  background: var(--shadow);
+}
+.disc {
+  display: none;
+}
+.scene[data-scene='contact'] .inner {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 80px;
+}
+.links {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 1.3em;
+  font-family: var(--ql-bodoni), var(--ql-noto), var(--ql-amiri), var(--ql-frank), 'Songti SC', 'Hiragino Mincho ProN', 'Nanum Myeongjo', serif;
+  font-size: 27px;
+  line-height: 1.3;
+}
+.links .word {
+  display: inline-block;
+  padding: 6px 0;
+  text-underline-offset: 0.2em;
+}
+
+.scene:is([data-scene='contact'], [data-scene='education']) .title {
+  font-variation-settings: 'opsz' 60;
+}
+.links {
+  font-variation-settings: 'opsz' 28;
+}
+
+/* pinned scenes. Where a scene begins and how long it lasts must agree with lens.js */
+[data-mode='flow'] .scene[data-scene='contact'],
+[data-mode='lens'] .scene {
+  background: none;
+}
+[data-mode='flow'] .scene[data-scene='contact'] {
+  height: calc(230svh + var(--over));
+}
+[data-mode='flow'] .scene[data-scene='contact'] .stage,
+[data-mode='lens'] .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+[data-mode='flow'] .scene[data-scene='contact'] .text,
+[data-mode='lens'] .text {
+  position: absolute;
+  inset: 0 0 auto;
+}
+[data-mode='flow'] .disc,
+[data-mode='lens'] .disc {
+  display: block;
+  position: absolute;
+  width: min(80vw, 60svh);
+  aspect-ratio: 1;
+  inset-inline-start: calc(50vw - min(80vw, 60svh) / 2);
+  top: 12svh;
+}
+.disc svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.stage[data-full='true'] {
+  background: var(--shadow);
+}
+
+/* the foot */
+.foot {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  padding: 0 var(--edge);
+  background: var(--field);
+}
+.root[data-ground] .foot {
+  background: var(--shadow);
+}
+.foot[hidden] {
+  display: none;
+}
+.rule {
+  height: 1px;
+  background: var(--stone);
+}
+.rule div {
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: 0 0;
+}
+.root[dir='rtl'] .rule div {
+  transform-origin: 100% 0;
+}
+.foot ol {
+  display: flex;
+  justify-content: space-between;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -14px;
+}
+.foot ol::-webkit-scrollbar {
+  display: none;
+}
+.foot li {
+  position: relative;
+  flex: none;
+}
+.foot a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 52px;
+  font-size: 16px;
+  color: var(--quiet);
+}
+.foot a:focus-visible {
+  outline-offset: -4px;
+}
+.foot a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.foot a:hover {
+  color: var(--ink);
+}
+.tip {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* a phone on its side: plate and words stand next to each other */
+@media (min-width: 560px) and (max-height: 559px) {
+  .scene:not([data-scene='contact'], [data-scene='also'], [data-scene='education']) .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 36vw;
+    align-items: center;
+    min-height: 100svh;
+  }
+  .layer {
+    --size: min(60svh, 32vw);
+    order: 2;
+    align-self: start;
+    padding: 10svh 0 0;
+  }
+  .title {
+    font-size: min(calc(var(--phone) * 0.64vw), calc(60svh / var(--phone-lines)));
+  }
+}
+
+@media (min-width: 700px) and (min-height: 560px) {
+  .root {
+    --edge: 6vw;
+    font-size: 18px;
+  }
+  .stage {
+    min-height: 100svh;
+  }
+  .layer {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    padding: 0;
+    transform-origin: 50% 46%;
+  }
+  .plate {
+    --size: min(66vw, 48svh);
+    position: absolute;
+    width: var(--size);
+    margin: 0;
+    inset-inline-start: calc(60vw + var(--px) * 1vw - var(--size) / 2);
+    top: calc(31svh + var(--py) * 1svh - var(--size) / 2);
+  }
+  .scene[data-scene='project'] .plate {
+    --size: min(80vw, 58svh);
+    top: calc(33svh + var(--py) * 1svh - var(--size) / 2);
+  }
+  .text {
+    position: relative;
+  }
+  .inner,
+  .scene[data-scene] .inner {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 8svh var(--edge) 124px;
+  }
+  .title {
+    font-size: min(calc(var(--tablet) * 1vw), calc(46svh / var(--tablet-lines)));
+    font-variation-settings: 'opsz' 96;
+    line-height: 0.94;
+  }
+  .label,
+  .inset,
+  .rows dd,
+  .schools h3 {
+    font-size: 13px;
+    line-height: 1.7;
+    letter-spacing: 0.2em;
+  }
+  .schools h3 {
+    font-size: 15px;
+  }
+  .small {
+    margin-top: 38px;
+    margin-inline-start: auto;
+    width: 34ch;
+    max-width: 100%;
+  }
+  .rows,
+  .schools {
+    margin-top: 48px;
+  }
+  .lists {
+    margin-top: 56px;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  .lists[data-lists='1'] {
+    grid-template-columns: 1fr;
+  }
+  .lists[data-lists='1'] ul {
+    columns: 2;
+    column-gap: 48px;
+  }
+  .lists li {
+    break-inside: avoid;
+  }
+  .links {
+    font-size: 34px;
+  }
+
+  [data-mode='lens'] .scene {
+    height: calc(400svh + var(--over));
+    margin-top: -200svh;
+    pointer-events: none;
+  }
+  [data-mode='lens'] .scene[data-first] {
+    height: calc(250svh + var(--over));
+    margin-top: 0;
+  }
+  /* with no contact scene to pass into, the last one stays */
+  [data-mode='lens'] .scene:last-child {
+    height: calc(310svh + var(--over));
+  }
+  [data-mode='lens'] .scene[data-first]:last-child {
+    height: calc(160svh + var(--over));
+  }
+  [data-mode='lens'] .scene[data-scene='contact'] {
+    height: calc(310svh + var(--over));
+    margin-top: -180svh;
+  }
+  [data-mode='lens'] .stage {
+    pointer-events: auto;
+  }
+  [data-mode='lens'] .scene:not([data-near='true']) .plate {
+    display: none;
+  }
+  [data-mode='lens'] [data-near='true'] :is(.layer, .text) {
+    will-change: transform;
+  }
+  [data-mode='lens'] .disc {
+    width: min(66vw, 48svh);
+    inset-inline-start: calc(60vw - min(66vw, 48svh) / 2);
+    top: 10svh;
+  }
+
+  /* a text longer than the screen thins out before it reaches the numerals */
+  [data-mode='lens'] [data-long]:not([data-scene='contact']) .stage {
+    mask-image: linear-gradient(transparent, #000 7svh, #000 calc(100% - 88px), transparent calc(100% - 66px));
+  }
+  .foot {
+    padding-bottom: 14px;
+    background: none;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 560px) {
+  .root {
+    --edge: 5vw;
+    font-size: clamp(16px, 1.25vw, 22px);
+  }
+  .plate {
+    --size: min(40vw, 62svh);
+    inset-inline-start: calc(64vw + var(--px) * 1vw - var(--size) / 2);
+    top: calc(37svh + var(--py) * 1svh - var(--size) / 2);
+  }
+  .scene[data-scene='project'] .plate {
+    --size: min(50vw, 74svh);
+    inset-inline-start: calc(57vw + var(--px) * 1vw - var(--size) / 2);
+    top: calc(41svh + var(--py) * 1svh - var(--size) / 2);
+  }
+  .inner,
+  .scene[data-scene] .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: 4vw;
+    padding: 9svh var(--edge) 15svh;
+  }
+  .title {
+    font-size: min(calc(var(--wide) * 1vw), calc(54svh / var(--wide-lines)));
+    margin-inline-start: -0.04em;
+  }
+  /* the width fit.js reckons with, whatever the small text beside it takes */
+  .scene:is([data-scene='about'], [data-scene='job'], [data-scene='project'], [data-scene='said']) .title {
+    width: 69vw;
+  }
+  .label {
+    margin-bottom: 24px;
+  }
+  .small {
+    width: 28ch;
+    margin: 0;
+  }
+  .rows,
+  .schools,
+  .lists {
+    margin: 0;
+  }
+  .rows {
+    width: 50vw;
+  }
+  .rows dd {
+    gap: 0 1.7em;
+    letter-spacing: 0.16em;
+  }
+  .scene[data-scene='skills'] .plate {
+    top: calc(34svh - var(--size) / 2);
+  }
+  .lists {
+    width: 54vw;
+  }
+  .schools {
+    width: 38vw;
+  }
+  .schools h3 {
+    font-size: max(15px, 1.25vw);
+  }
+  .scene[data-scene='contact'] .inner {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: end;
+    row-gap: 5svh;
+  }
+  .links {
+    margin: 0;
+    font-size: clamp(30px, 2.9vw, 56px);
+  }
+  [data-mode='lens'] .disc {
+    width: min(40vw, 62svh);
+    inset-inline-start: calc(68vw - min(40vw, 62svh) / 2);
+    top: calc(39svh - min(40vw, 62svh) / 2);
+  }
+  .foot {
+    padding-bottom: 18px;
+  }
+  .foot a {
+    font-size: 15px;
+    height: 44px;
+  }
+}
+
+/* a pointer resting on a numeral reads its scene's name */
+@media (hover: hover) {
+  .foot li:hover .tip,
+  .foot a:focus-visible .tip {
+    width: max-content;
+    max-width: 30ch;
+    height: auto;
+    clip-path: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    bottom: calc(100% + 10px);
+    inset-inline-start: 14px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--field);
+    pointer-events: none;
+  }
+  .root[data-ground] .tip {
+    background: var(--shadow);
+  }
+  .foot li:nth-last-child(-n + 3):not(:first-child) .tip {
+    inset-inline: auto 14px;
+  }
+  .foot ol:has(a:hover, a:focus-visible) {
+    overflow: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main {
+    transition: none;
+  }
+}
