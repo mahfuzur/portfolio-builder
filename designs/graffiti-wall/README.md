@@ -60,7 +60,7 @@ The page itself never scrolls.
 
 `model.js` turns the résumé into things on a wall, and `layout.js` hangs them once the browser has measured them. `piece.js` paints the lettering, `concrete.js` the wall, `paper.js` the cards, posters and stickers, and `spray.js` is the can. The words are ordinary headings, paragraphs and links. While a card is up its cut letters are drawn from where the browser set those words, and when it falls the page's own text is what stays. The concrete is painted in squares as they come near the window, and nothing runs while no paint is moving.
 
-With reduced motion paint is flat, there are no droplets, drips or falling cards, and nothing moves by itself. Without scripts, or without canvas, the same words are posters on a grey page. That is also what is printed.
+With reduced motion the wall opens finished, with every stencil already sprayed, and nothing moves by itself. "Start again" puts the stencils up for whoever wants to spray; paint is then flat, with no droplets, drips or falling cards. Without scripts, or without canvas, the same words are posters on a grey page. That is also what is printed.
 
 ## Not done yet
 

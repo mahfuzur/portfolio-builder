@@ -7,7 +7,7 @@ export function Can({ color }) {
       <path d="M20 62q0-14 13-16" fill="none" stroke="#e9ebed" strokeWidth="4" strokeLinecap="round" />
       <path d="M9 66h52v92q0 8-8 8H17q-8 0-8-8z" fill={color} stroke="#16161a" strokeWidth="3" />
       <path d="M9 88h52v40H9z" fill="#fff8e6" stroke="#16161a" strokeWidth="2.5" />
-      <path d="M14 122l10-26 9 16 8-20 15 30z" fill={color} stroke="#16161a" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M35 91c4 7 11 12 11 20a11 11 0 01-22 0c0-8 7-13 11-20z" fill={color} stroke="#16161a" strokeWidth="2.5" strokeLinejoin="round" />
       <path d="M17 72v88" stroke="#fff" strokeOpacity=".5" strokeWidth="5" strokeLinecap="round" />
       <path d="M53 70v94" stroke="#000" strokeOpacity=".18" strokeWidth="9" />
       <path d="M8 66h54" stroke="#16161a" strokeWidth="4" strokeLinecap="round" />

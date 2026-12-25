@@ -234,12 +234,17 @@ export default function GraffitiWall({ resume, settings }) {
       document.fonts.load(`700 40px ${face('--gw-stencil')}`, 'Aa'),
       ...['--gw-noto', '--gw-arabic', '--gw-hebrew'].map((v) => document.fonts.load(`900 40px ${face(v)}`, text)),
     ]).catch(() => {})
-    Promise.race([wait, new Promise((r) => setTimeout(r, 4000))]).then(() => !off && setLive(true))
+    Promise.race([wait, new Promise((r) => setTimeout(r, 4000))]).then(() => {
+      if (off) return
+      // with reduced motion the wall is met finished; "Start again" puts the stencils up for whoever wants to spray
+      if (reduced()) setDone(new Set(stencils.map((i) => i.id)))
+      setLive(true)
+    })
     setTouch(window.matchMedia('(pointer: coarse)').matches)
     return () => {
       off = true
     }
-  }, [m])
+  }, [m, stencils])
 
   // how large the window on to the wall is. The address bar of a phone coming and going is not a new window.
   useBeforePaint(() => {
@@ -338,8 +343,10 @@ export default function GraffitiWall({ resume, settings }) {
     // the can waits by the first stencil that still hangs
     const rest = () => {
       const next = m.items.find((i) => i.kind === 'stencil' && !now.current.done.has(i.id))
-      const b = next ? plan.at[next.id] : plan.pieces.about
-      engine.aim(b.x + (m.rtl ? 40 : b.w - 74), b.y + (next ? Math.min(b.h * 0.42, 150) : b.h + 6))
+      // with nothing left to spray it stays out of the way until the pointer brings it
+      if (!next) return engine.aim(-400, -400)
+      const b = plan.at[next.id]
+      engine.aim(b.x + (m.rtl ? 40 : b.w - 74), b.y + Math.min(b.h * 0.42, 150))
     }
     // the opening: the line of light goes along the name in one pass
     const light = shines.current.about?.querySelector('[data-light]')
