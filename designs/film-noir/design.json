@@ -1,0 +1,13 @@
+{
+  "slug": "film-noir",
+  "name": "Film Noir",
+  "brief": "briefs/108-film-noir.md",
+  "summary": "Black-and-white cinema: venetian-blind shadows, street-lamp pools, a narrator's voice in title cards.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "skills", "work", "projects", "outside", "contact"],
+    "cases": 8,
+    "grain": true,
+    "brass": "#c9b26a"
+  }
+}
