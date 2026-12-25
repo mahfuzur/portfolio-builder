@@ -1,0 +1,19 @@
+{
+  "slug": "blueprint",
+  "name": "Blueprint",
+  "brief": "briefs/034-blueprint.md",
+  "summary": "An architect's drawing sheet in white line on blue.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["notes", "plan", "details", "section", "schedule", "queries"],
+    "folds": true,
+    "colors": {
+      "sheet": "#1f4e8c",
+      "border": "#163a69",
+      "line": "#eaf2fb",
+      "grid": "#4f79b0",
+      "fold": "#6f93c4",
+      "highlight": "#f2d35e"
+    }
+  }
+}
