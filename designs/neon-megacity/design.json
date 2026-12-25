@@ -1,0 +1,17 @@
+{
+  "slug": "neon-megacity",
+  "name": "Neon Megacity",
+  "brief": "briefs/091-neon-megacity.md",
+  "summary": "A rain-slicked future city at night: stacked signage, holograms and hard magenta and yellow light.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "colors": {
+      "first": "#ff2e88",
+      "second": "#ffd319"
+    },
+    "rain": 1,
+    "glitch": true,
+    "cityWords": true
+  }
+}

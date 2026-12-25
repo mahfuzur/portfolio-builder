@@ -1,0 +1,1495 @@
+/* The tower stands on the left (on the right for scripts read from the right) and the city opens beside it.
+   --edge is how far the tower reaches, --side where the signs begin, --run how wide they are. */
+.root {
+  --night: #0a0714;
+  --wet: #1b2a4a;
+  --ice: #e6f7ff;
+  --haze: #6a3fa0;
+  --pale: #cfc4e6;
+  --board: #0c0818;
+  --sign-face: var(--nm-sign), var(--nm-noto), var(--nm-arabic), var(--nm-hebrew), var(--nm-devanagari), var(--nm-bengali), 'Noto Sans CJK SC', 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', sans-serif;
+  --text-face: var(--nm-text), var(--nm-noto), var(--nm-arabic), var(--nm-hebrew), var(--nm-devanagari), var(--nm-bengali), 'Noto Sans CJK SC', 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', sans-serif;
+  --edge: calc(420px + 37vw);
+  --run: 820px;
+  --side: max(190px, calc(var(--edge) - 760px));
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--night);
+  color: var(--ice);
+  font: 400 17px/1.55 var(--text-face);
+  color-scheme: dark;
+}
+
+/* light by number */
+.root [data-ink='0'],
+.root [data-tone='0'] {
+  --c: var(--first);
+}
+.root [data-ink='1'],
+.root [data-tone='1'] {
+  --c: var(--second);
+}
+.root [data-ink='2'],
+.root [data-tone='2'] {
+  --c: #8fdcff;
+}
+.root [data-ink='3'],
+.root [data-tone='3'] {
+  --c: #a477ff;
+}
+.root [data-ink],
+.root [data-tone] {
+  --hot: color-mix(in srgb, var(--c) 42%, #fff);
+}
+
+.root a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, var(--ice) 50%, transparent);
+}
+.root a:hover {
+  text-decoration-color: currentColor;
+}
+.root :focus-visible {
+  outline: 3px solid var(--ice);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+.root [tabindex='-1']:focus {
+  outline: none;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.probe {
+  position: absolute;
+  top: 0;
+  width: var(--edge);
+  height: 0;
+  visibility: hidden;
+}
+
+/* ---------- the picture behind ---------- */
+.stage {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
+  z-index: 0;
+  pointer-events: none;
+}
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.root[data-gl] .backdrop {
+  display: none;
+}
+
+.tower {
+  position: relative;
+  z-index: 1;
+}
+/* the wall, until the picture has one of its own: it hangs from the edge of the roof and is cut off at the pavement */
+.tower {
+  overflow-y: clip;
+}
+.coping::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  inset-inline-start: 0;
+  width: var(--edge);
+  height: 60000px;
+  background:
+    repeating-linear-gradient(0deg, #06040d 0 2px, transparent 2px 128px),
+    repeating-linear-gradient(90deg, #06040d 0 2px, transparent 2px 256px),
+    linear-gradient(90deg, #150e28, #1b1233);
+  border-inline-end: 3px solid #3d2c66;
+}
+.root[data-gl] .coping::after {
+  display: none;
+}
+
+/* ---------- the level counter: a lift panel ---------- */
+.counter {
+  position: fixed;
+  z-index: 5;
+  inset-inline-start: 18px;
+  top: 50vh;
+  translate: 0 -50%;
+  width: 146px;
+  padding: 14px 8px 10px 10px;
+  background: #0c0818f0;
+  border: 1px solid #3a2b62;
+  border-radius: 10px;
+  font-family: var(--sign-face);
+}
+.counter p {
+  padding: 0 6px 8px;
+  border-bottom: 1px solid #3a2b62;
+  margin-bottom: 6px;
+}
+.counter p b {
+  display: block;
+  font-size: 52px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--second);
+  text-shadow: 0 0 14px color-mix(in srgb, var(--second) 60%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+.counter p span {
+  display: none;
+}
+.counter ol {
+  position: relative;
+}
+.counter li a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding-inline: 12px 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--pale);
+  text-decoration: none;
+  border-radius: 5px;
+}
+.counter li a b {
+  min-width: 1.35em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.counter li a:hover,
+.counter li a[aria-current] {
+  color: #fff;
+}
+.counter li a:hover {
+  background: #ffffff12;
+}
+/* the cab runs down its shaft */
+.cab {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 11px;
+  width: 4px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--second);
+  box-shadow: 0 0 10px var(--second);
+  translate: 0 calc(var(--at, 0) * 44px);
+}
+
+/* ---------- tube lettering ---------- */
+.tube {
+  display: inline;
+}
+.letters {
+  display: inline-block;
+  white-space: nowrap;
+}
+.ch {
+  position: relative;
+  display: inline-block;
+  color: #1a1130;
+  -webkit-text-stroke: 0.045em #3a2a5c;
+  paint-order: stroke fill;
+}
+/* two skins over the dead glass: a wide one of colour, a thin white-hot one inside it */
+.ch::before,
+.ch::after {
+  content: attr(data-ch);
+  position: absolute;
+  inset: 0;
+  paint-order: stroke fill;
+}
+.ch::before {
+  color: transparent;
+  -webkit-text-stroke: 0.1em var(--c);
+  text-shadow:
+    0 0 0.09em var(--c),
+    0 0 0.26em var(--c),
+    0 0 0.7em color-mix(in srgb, var(--c) 70%, transparent);
+}
+.ch::after {
+  color: color-mix(in srgb, var(--c) 24%, #0a0714);
+  -webkit-text-stroke: 0.04em color-mix(in srgb, var(--c) 18%, #fff);
+}
+/* the levels are written in single tubes: the letter itself is the light */
+.head .ch,
+.name[data-slim] .ch {
+  color: #2b1f47;
+  -webkit-text-stroke: 0;
+}
+.head .ch::before,
+.name[data-slim] .ch::before {
+  -webkit-text-stroke: 0.05em var(--c);
+}
+.head .ch::after,
+.name[data-slim] .ch::after {
+  color: color-mix(in srgb, var(--c) 16%, #fff);
+  -webkit-text-stroke: 0;
+}
+.brNarrow {
+  display: none;
+}
+
+/* off */
+.root[data-live] [data-sign]:not([data-lit], [data-kind='opening']) .ch::before,
+.root[data-live] [data-sign]:not([data-lit], [data-kind='opening']) .ch::after {
+  visibility: hidden;
+}
+/* the rooftop strikes as the page opens, with or without scripts */
+[data-kind='opening'] .ch::before,
+[data-kind='opening'] .ch::after {
+  animation: catch 0.16s calc(0.7s + var(--i) * 45ms) both;
+}
+[data-kind='opening'] .ch[data-stutter]::before,
+[data-kind='opening'] .ch[data-stutter]::after {
+  animation: stutter 1.6s calc(0.7s + var(--i) * 45ms) both;
+}
+.under > *,
+.nameMirror {
+  animation: rise 0.25s 1.5s both;
+}
+@keyframes rise {
+  0% {
+    opacity: 0.15;
+  }
+}
+/* coming on */
+.root[data-live] [data-lit]:not([data-how]) .ch::before,
+.root[data-live] [data-lit]:not([data-how]) .ch::after {
+  animation: catch 0.16s calc(var(--i) * 26ms) both;
+}
+.root[data-live] [data-lit]:not([data-how]) .ch[data-stutter]::before,
+.root[data-live] [data-lit]:not([data-how]) .ch[data-stutter]::after {
+  animation: stutter 1.5s calc(var(--i) * 26ms) both;
+}
+/* visibility, not opacity: dozens of letters fading at once each ask the browser for a layer, and it loses some */
+@keyframes catch {
+  0%,
+  59% {
+    visibility: hidden;
+  }
+  60%,
+  100% {
+    visibility: visible;
+  }
+}
+/* two dips in a second and a half: well under three flashes a second */
+@keyframes stutter {
+  0%,
+  9% {
+    visibility: hidden;
+  }
+  10%,
+  28% {
+    visibility: visible;
+  }
+  29%,
+  60% {
+    visibility: hidden;
+  }
+  61%,
+  100% {
+    visibility: visible;
+  }
+}
+
+/* ---------- boards ---------- */
+.board {
+  position: relative;
+  padding: 30px 34px 32px;
+  overflow-wrap: anywhere;
+}
+.board > :not(.plate),
+.under > :not(.plate),
+.lower summary > :not(.plate) {
+  position: relative;
+}
+.board p + p,
+.board p + .points {
+  margin-top: 0.75em;
+}
+.plate {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 12px 12px, #4a3a74 2.5px, transparent 3.2px) 0 0 / 100% 100%,
+    linear-gradient(180deg, #140d28, var(--board) 40%);
+  background:
+    radial-gradient(circle 3px at 9px 9px, #57448a 60%, transparent 100%),
+    radial-gradient(circle 3px at calc(100% - 9px) 9px, #57448a 60%, transparent 100%),
+    radial-gradient(circle 3px at 9px calc(100% - 9px), #57448a 60%, transparent 100%),
+    radial-gradient(circle 3px at calc(100% - 9px) calc(100% - 9px), #57448a 60%, transparent 100%),
+    linear-gradient(180deg, #140d28, var(--board) 45%);
+  box-shadow:
+    0 0 0 1px #3a2b62,
+    0 18px 30px -8px #000c;
+}
+/* the tube that runs round a board */
+.plate i {
+  position: absolute;
+  inset: 11px;
+  border: 3px solid var(--hot);
+  border-radius: 12px;
+  box-shadow:
+    0 0 5px var(--c),
+    0 0 20px color-mix(in srgb, var(--c) 75%, transparent),
+    inset 0 0 5px var(--c),
+    inset 0 0 18px color-mix(in srgb, var(--c) 45%, transparent);
+  transition: opacity 0.12s;
+}
+.plate.bare i {
+  display: none;
+}
+.root[data-live] [data-sign]:not([data-lit], [data-kind='opening']) .plate i {
+  opacity: 0.1;
+}
+.root[data-live] [data-sign] :is(.board, .window, .blade, .hung, .stall h3) > :not(.plate),
+.root[data-live] .board[data-sign] > :not(.plate) {
+  transition: opacity 0.18s;
+}
+.root[data-live] [data-sign]:not([data-lit]) :is(.board, .window, .blade, .hung) > :not(.plate),
+.root[data-live] .board[data-sign]:not([data-lit]) > :not(.plate) {
+  opacity: 0.22;
+}
+.board h3 {
+  font: 700 28px/1.18 var(--sign-face);
+  text-wrap: balance;
+}
+.points {
+  display: grid;
+  gap: 0.5em;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 22px;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 0.68em;
+  width: 10px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--hot);
+}
+.when {
+  font-family: var(--sign-face);
+  font-weight: 500;
+  color: var(--pale);
+}
+
+/* ---------- rooftop ---------- */
+.roof {
+  position: relative;
+}
+.rig {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: calc(100vh - 118px);
+  min-height: calc(100svh - 118px);
+  padding-top: clamp(72px, 15vh, 150px);
+  padding-bottom: 46px;
+  margin-inline-start: var(--side);
+}
+.name {
+  position: relative;
+  padding-inline-end: 24px;
+}
+.name h1 {
+  font-family: var(--sign-face);
+  font-weight: 700;
+  font-size: min(172px, calc((100vw - var(--side) - 56px) / var(--broad)));
+  line-height: 1.06;
+}
+.scaffold {
+  position: absolute;
+  inset-inline: -14px 40px;
+  top: clamp(40px, 10vh, 110px);
+  bottom: 0;
+  width: calc(100% - 26px);
+  height: calc(100% - clamp(40px, 10vh, 110px));
+}
+.under {
+  position: relative;
+  margin-top: clamp(22px, 4vh, 44px);
+  max-width: 660px;
+  padding: 30px 36px 32px;
+  overflow-wrap: anywhere;
+}
+.label {
+  font: 700 30px/1.2 var(--sign-face);
+  text-wrap: balance;
+}
+.label[data-long] {
+  font-size: 23px;
+}
+.place {
+  color: var(--pale);
+  font-family: var(--sign-face);
+  font-weight: 500;
+  margin-top: 2px;
+}
+.sentence {
+  font-size: 20px;
+  line-height: 1.45;
+  margin-top: 12px;
+  text-wrap: pretty;
+}
+.coping {
+  position: relative;
+  height: 0;
+}
+.coping::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0 auto;
+  top: -9px;
+  width: calc(var(--edge) + 16px);
+  height: 20px;
+  background: linear-gradient(180deg, #59428c 0 2px, #1b1236 2px 60%, #0a0714);
+  box-shadow: 0 10px 22px #000a;
+}
+.gear {
+  position: absolute;
+  bottom: 8px;
+  inset-inline-start: calc(var(--edge) - 330px);
+  width: 330px;
+  height: auto;
+}
+.beacon {
+  fill: color-mix(in srgb, var(--first) 60%, #fff);
+  filter: drop-shadow(0 0 6px var(--first)) drop-shadow(0 0 14px var(--first));
+}
+/* the name again, upside down in the running water on the wall */
+.mirror {
+  display: block;
+  font: 700 1em/1 var(--sign-face);
+  color: var(--c);
+  transform: scaleY(-1);
+  filter: blur(7px);
+  opacity: 0.5;
+  white-space: nowrap;
+  user-select: none;
+  transition: opacity 0.4s;
+}
+.root[data-live] [data-sign]:not([data-lit]) .mirror {
+  opacity: 0;
+}
+.nameMirror {
+  position: absolute;
+  top: 14px;
+  inset-inline-start: var(--side);
+  font-size: min(172px, calc((100vw - var(--side) - 56px) / var(--broad)));
+  line-height: 1.06;
+  opacity: 0.2;
+  filter: blur(12px);
+  max-width: calc(var(--edge) - var(--side));
+  overflow: hidden;
+  mask-image: linear-gradient(0deg, #000, transparent 90%);
+}
+.ghost {
+  position: absolute;
+  pointer-events: none;
+  inset-inline-start: calc(var(--edge) + (100vw - var(--edge)) * 0.5 - 95px);
+  top: 330px;
+  width: 190px;
+  height: 190px;
+}
+.roofGhost {
+  top: auto;
+  bottom: auto;
+  top: calc(100vh - 400px);
+  inset-inline-start: calc(var(--edge) + (100vw - var(--edge)) * 0.52 - 110px);
+  width: 220px;
+  height: 220px;
+}
+
+.about {
+  position: relative;
+  width: var(--run);
+  margin-inline-start: var(--side);
+  padding-top: 130px;
+  display: grid;
+  gap: 44px;
+}
+.long {
+  padding: 40px 48px 42px;
+  font-size: 21px;
+  line-height: 1.5;
+}
+.asides {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 1), 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.asides[data-n='2'] {
+  --n: 2;
+}
+.asides[data-n='3'] {
+  --n: 3;
+}
+.asides .board {
+  padding: 30px 30px 32px;
+}
+.asides h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+/* ---------- a level ---------- */
+.level {
+  position: relative;
+  padding-top: 118px;
+  margin-top: 150px;
+}
+.slab {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: calc(var(--edge) + 34px);
+  height: 30px;
+  background: linear-gradient(180deg, #6b52a5 0 2px, #1d1338 2px 55%, #0a0714);
+  box-shadow: 0 16px 30px #000b;
+}
+.slab::after {
+  /* water off the lip */
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 26px;
+  background: repeating-linear-gradient(90deg, transparent 0 37px, #8fdcff40 37px 38.5px, transparent 38.5px 90px, #8fdcff30 90px 91px, transparent 91px 133px);
+  mask-image: linear-gradient(#000, transparent);
+}
+.storey {
+  position: absolute;
+  top: 52px;
+  inset-inline-end: calc(100vw - var(--edge) + 34px);
+  font: 700 230px/0.8 var(--sign-face);
+  letter-spacing: -0.04em;
+  color: #b9a2ef;
+  opacity: 0.17;
+}
+.head {
+  position: relative;
+  display: inline-block;
+  margin-inline-start: var(--side);
+  margin-bottom: 62px;
+}
+.head h2 {
+  font: 500 92px/1 var(--sign-face);
+}
+.ledge {
+  position: absolute;
+  inset-inline: -18px -26px;
+  top: calc(100% + 10px);
+  height: 11px;
+  background: linear-gradient(180deg, var(--c), #1d1338 3px, #0a0714);
+  box-shadow: 0 8px 14px #000a;
+}
+.ledge .mirror {
+  position: absolute;
+  top: 6px;
+  inset-inline-start: 18px;
+  font-size: 92px;
+  font-weight: 500;
+  line-height: 0.9;
+  mask-image: linear-gradient(0deg, #000, transparent 75%);
+}
+
+/* ---------- skybridge: jobs ---------- */
+.bridge {
+  position: absolute;
+  top: -28px;
+  inset-inline-start: var(--edge);
+  width: calc(100vw - var(--edge));
+  height: 150px;
+}
+.jobs {
+  position: relative;
+  width: var(--run);
+  margin-inline-start: var(--side);
+  display: grid;
+  gap: 46px;
+}
+/* the mast every board hangs on */
+.jobs::before {
+  content: '';
+  position: absolute;
+  inset-block: -40px;
+  inset-inline-start: 72px;
+  width: 16px;
+  background: linear-gradient(90deg, #0a0714, #453371 45%, #0a0714);
+}
+.job {
+  position: relative;
+  width: calc(100% - 156px);
+}
+.job:nth-child(2n) {
+  margin-inline-start: 34px;
+}
+.job:nth-child(3n) {
+  margin-inline-start: 14px;
+}
+/* the years hang off the corner of the tower on an arm */
+.blade {
+  position: absolute;
+  inset-inline-start: calc(100% + 26px);
+  top: 18px;
+  min-width: 124px;
+  padding: 24px 22px 22px;
+  text-align: center;
+  font: 700 32px/1.1 var(--sign-face);
+  color: var(--hot);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--c) 80%, transparent);
+}
+.blade > :not(.plate, .arm, .sr) {
+  position: relative;
+  display: block;
+}
+.blade > i {
+  width: 26px;
+  height: 3px;
+  margin: 7px auto 8px;
+  background: var(--hot);
+}
+.blade .arm {
+  position: absolute;
+  inset-inline-start: -40px;
+  top: 34px;
+  width: 50px;
+  height: 9px;
+  background: linear-gradient(180deg, #59428c, #0a0714);
+}
+.job .where {
+  font: 500 19px/1.35 var(--sign-face);
+  color: var(--pale);
+  margin-top: 3px;
+}
+.lower {
+  width: var(--run);
+  margin-inline-start: var(--side);
+  margin-top: 46px;
+}
+.lower summary {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  padding: 26px 40px;
+  font: 700 24px/1.2 var(--sign-face);
+  cursor: pointer;
+  list-style: none;
+}
+.lower summary::-webkit-details-marker {
+  display: none;
+}
+.lower summary:hover {
+  color: #fff;
+}
+.lower[open] .closed,
+.lower:not([open]) .opened {
+  display: none;
+}
+.lower :is(.jobs, .shops) {
+  margin-inline-start: 0;
+  margin-top: 46px;
+}
+
+/* ---------- arcade: shops ---------- */
+.shops {
+  position: relative;
+  width: var(--run);
+  margin-inline-start: var(--side);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 58px 44px;
+  align-items: start;
+}
+/* neighbours do not line up: a street, not a table */
+.shops > li:nth-child(2n) {
+  margin-top: 54px;
+}
+.shops > li:nth-child(2n + 3) {
+  margin-top: -10px;
+}
+.shopSign {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-height: 136px;
+  padding: 26px 40px;
+  margin-inline: -12px;
+  text-align: center;
+}
+.shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+[dir='rtl'] .shape {
+  transform: scaleX(-1);
+}
+.shape path {
+  fill: none;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.shape .shapeBack {
+  fill: color-mix(in srgb, var(--c) 12%, #0c0818);
+  stroke: #3a2b62;
+  stroke-width: 15px;
+}
+.shape .shapeGlow {
+  stroke: var(--c);
+  stroke-width: 6px;
+  filter: drop-shadow(0 0 5px var(--c)) drop-shadow(0 0 16px var(--c));
+}
+.shape .shapeCore {
+  stroke: color-mix(in srgb, var(--c) 18%, #fff);
+  stroke-width: 2.5px;
+}
+.shape .bulbs {
+  stroke: #fff3c4;
+  stroke-width: 5px;
+  stroke-linecap: round;
+  stroke-dasharray: 0 15;
+}
+.shape path {
+  transition: opacity 0.12s;
+}
+.root[data-live] [data-sign]:not([data-lit]) .shape path:not(.shapeBack) {
+  opacity: 0.1;
+}
+.shopSign h3 {
+  position: relative;
+  font: 700 32px/1.08 var(--sign-face);
+  color: color-mix(in srgb, var(--c) 28%, #fff);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--c) 80%, transparent);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  transition: opacity 0.14s;
+}
+.root[data-live] [data-sign]:not([data-lit]) .shopSign h3 {
+  opacity: 0.25;
+}
+.shopSign[data-long] h3 {
+  font-size: 24px;
+  line-height: 1.16;
+}
+.shopSign[data-pad='arrow'] {
+  padding-inline: 26px 66px;
+}
+.shopSign[data-pad='arch'] {
+  padding-top: 52px;
+}
+.shopSign[data-pad='shield'] {
+  padding-bottom: 46px;
+}
+.window {
+  position: relative;
+  padding: 30px 28px 28px;
+  margin-top: -6px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 13%, #0c0818), #0c0818 90px);
+  border: 3px solid #2c1f4d;
+  border-bottom: 12px solid #2c1f4d;
+  box-shadow: 0 18px 30px -8px #000c;
+  overflow-wrap: anywhere;
+}
+.window > * + * {
+  margin-top: 12px;
+}
+.stickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.stickers li {
+  padding: 2px 10px 3px;
+  border: 1.5px solid color-mix(in srgb, var(--c) 60%, #0c0818);
+  border-radius: 3px;
+  font: 500 16px/1.5 var(--sign-face);
+}
+.visit a {
+  display: inline-block;
+}
+.shops.single {
+  grid-template-columns: minmax(0, 560px);
+}
+.doors.single {
+  grid-template-columns: minmax(0, 660px);
+}
+
+/* ---------- market: skills ---------- */
+.stalls {
+  width: var(--run);
+  margin-inline-start: var(--side);
+  display: grid;
+  gap: 58px;
+}
+.stall {
+  position: relative;
+  padding-bottom: 8px;
+}
+.awning {
+  position: relative;
+  z-index: 2;
+  width: calc(100% + 28px);
+  margin-inline: -14px;
+  height: 76px;
+  transition: opacity 0.2s;
+}
+.stall h3 {
+  position: absolute;
+  z-index: 3;
+  top: 10px;
+  inset-inline-start: 22px;
+  max-width: calc(100% - 44px);
+  padding: 3px 16px 5px;
+  background: #0c0818;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px #3a2b62;
+  font: 700 26px/1.2 var(--sign-face);
+  overflow-wrap: anywhere;
+}
+.hung {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  padding: 0 14px;
+  margin-top: -20px;
+}
+.hung li {
+  --drop: 52px;
+  position: relative;
+  padding-top: var(--drop);
+  max-width: 100%;
+  transform-origin: 50% 0;
+}
+.hung li[data-drop='1'] {
+  --drop: 74px;
+}
+.hung li[data-drop='2'] {
+  --drop: 62px;
+}
+/* two chains */
+.hung li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  height: var(--drop);
+  inset-inline: 18px;
+  border-inline: 3px double #b8a4e6;
+}
+.hung span {
+  position: relative;
+  display: block;
+  padding: 10px 18px 11px;
+  background: #0c0818;
+  border: 2.5px solid var(--hot);
+  border-radius: 7px;
+  box-shadow:
+    0 0 0 5px #0c0818,
+    0 0 0 6px #3a2b62,
+    0 0 20px 3px color-mix(in srgb, var(--c) 60%, transparent),
+    inset 0 0 12px color-mix(in srgb, var(--c) 34%, transparent);
+  font: 500 18px/1.25 var(--sign-face);
+  overflow-wrap: anywhere;
+}
+.hung li[data-tone='1'] span {
+  border-radius: 24px;
+}
+.hung li[data-tone='2'] span {
+  border-radius: 2px;
+}
+
+/* ---------- old streets: education ---------- */
+.doors {
+  width: var(--run);
+  margin-inline-start: var(--side);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px 48px;
+}
+.doors > li {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 26px 26px;
+  align-items: end;
+}
+.painted {
+  position: relative;
+  grid-column: 1 / -1;
+  align-self: end;
+  padding: 22px 28px 24px;
+  background: #1b2a4a;
+  box-shadow:
+    inset 0 0 0 3px #0a0714,
+    inset 0 0 0 6px #3a5080,
+    0 14px 24px -6px #000c;
+}
+.painted[data-paint='1'] {
+  background: #3b2360;
+  box-shadow:
+    inset 0 0 0 3px #0a0714,
+    inset 0 0 0 6px #6a4fa6,
+    0 14px 24px -6px #000c;
+}
+.painted[data-paint='2'] {
+  background: #4a1c3f;
+  box-shadow:
+    inset 0 0 0 3px #0a0714,
+    inset 0 0 0 6px #84406f,
+    0 14px 24px -6px #000c;
+}
+.painted h3 {
+  font: 700 32px/1.12 var(--sign-face);
+  color: #f3f8ff;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  filter: url(#nm-worn);
+}
+/* lamps over the sign: the only light the old streets have */
+.lamps {
+  position: absolute;
+  inset: -20px 0 0;
+  background:
+    radial-gradient(ellipse 60px 9px at 22% 9px, #fff3c4 40%, transparent 100%),
+    radial-gradient(ellipse 60px 9px at 78% 9px, #fff3c4 40%, transparent 100%),
+    radial-gradient(ellipse 40% 90% at 22% 0, color-mix(in srgb, var(--second) 42%, transparent), transparent),
+    radial-gradient(ellipse 40% 90% at 78% 0, color-mix(in srgb, var(--second) 42%, transparent), transparent);
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.root[data-live] [data-sign]:not([data-lit]) .lamps {
+  opacity: 0;
+}
+.door {
+  width: 150px;
+  height: auto;
+}
+.brass {
+  align-self: center;
+  padding: 20px 24px 22px;
+  font-size: 18px;
+}
+
+/* ---------- the pavement: contact ---------- */
+.street {
+  padding-bottom: 0;
+}
+.box {
+  position: relative;
+  width: min(640px, var(--run));
+  margin-inline-start: var(--side);
+  padding: 26px 26px 34px;
+  display: grid;
+  grid-template-columns: 1fr 104px;
+  gap: 24px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--second) 82%, #fff), var(--second) 45%, color-mix(in srgb, var(--second) 86%, #a04a00));
+  color: #0a0714;
+  border: 9px solid #17102b;
+  border-top-width: 62px;
+  border-bottom-width: 26px;
+  border-radius: 10px 10px 0 0;
+  box-shadow:
+    0 0 0 1.5px #59428c,
+    0 0 60px color-mix(in srgb, var(--second) 55%, transparent),
+    0 0 150px color-mix(in srgb, var(--second) 30%, transparent),
+    inset 0 0 30px #fff8;
+}
+.boxRoof {
+  position: absolute;
+  top: -48px;
+  inset-inline: 22px;
+  height: 34px;
+  border: 3px solid var(--hot);
+  border-radius: 20px;
+  box-shadow:
+    0 0 16px var(--c),
+    inset 0 0 12px color-mix(in srgb, var(--c) 60%, transparent);
+  background: repeating-linear-gradient(90deg, transparent 0 14px, color-mix(in srgb, var(--c) 40%, transparent) 14px 20px);
+}
+.box ul {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.root .box a {
+  display: block;
+  padding: 11px 18px 13px;
+  background: #0a0714;
+  color: var(--ice);
+  border-radius: 6px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.root .box a:hover {
+  background: #2a1c4a;
+}
+.root .box a:focus-visible {
+  outline-color: #0a0714;
+}
+.box a :is(b, span) {
+  display: block;
+  text-align: match-parent;
+}
+.box a b {
+  font: 700 22px/1.25 var(--sign-face);
+}
+.handset {
+  align-self: center;
+}
+.root[data-live] .box:not([data-lit]) {
+  filter: brightness(0.3);
+}
+.ground {
+  height: clamp(230px, 38vh, 380px);
+}
+.ground[data-bare] {
+  margin-top: 150px;
+}
+.root:not([data-gl]) .ground {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(180deg, #1b2a4a, #0a0714 70%);
+}
+
+/* cables: the nearest layer, so they are drawn over the city and the wall but under the signs of their level */
+.cables {
+  position: absolute;
+  top: 120px;
+  inset-inline-start: calc(var(--edge) - 40px);
+  width: calc(100vw - var(--edge) + 40px);
+  height: 300px;
+  pointer-events: none;
+}
+[dir='rtl'] .cables {
+  transform: scaleX(-1);
+}
+.cable {
+  fill: none;
+  stroke: #05030b;
+  stroke-width: 5px;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 -1.5px 0 #7a62b4);
+}
+
+/* ---------- the signal breaks ---------- */
+.root[data-glitch] :is(.board, .window, .blade, .hung, .under, .counter, .painted, .shopSign) {
+  text-shadow:
+    5px 0 0 color-mix(in srgb, var(--first) 75%, transparent),
+    -5px 0 0 #36c9ff99;
+}
+
+/* ---------- tablet: the counter is a strip of storeys, the signs are a little narrower ---------- */
+@media (max-width: 1099px) {
+  .root {
+    --edge: 78vw;
+    --side: 92px;
+    --run: calc(100vw - 92px - 36px);
+  }
+  .counter {
+    inset-inline-start: 12px;
+    width: 62px;
+    padding: 12px 5px 6px;
+  }
+  .counter p {
+    padding: 0 0 8px;
+    text-align: center;
+  }
+  .counter p b {
+    font-size: 34px;
+  }
+  .counter li a {
+    height: 48px;
+    justify-content: center;
+    padding: 0;
+    font-size: 18px;
+  }
+  .counter li a b {
+    min-width: 0;
+  }
+  .counter li a span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .cab {
+    top: 13px;
+    translate: 0 calc(var(--at, 0) * 48px);
+  }
+  .brBroad {
+    display: none;
+  }
+  .brNarrow {
+    display: inline;
+  }
+  .name h1 {
+    font-size: min(156px, calc((100vw - 92px - 48px) / var(--narrow)));
+    line-height: 1.02;
+  }
+  .nameMirror {
+    display: none;
+  }
+  .rig {
+    padding-top: 14vh;
+  }
+  .ghost {
+    width: 130px;
+    height: 130px;
+    inset-inline-start: calc(89vw - 65px);
+    top: 200px;
+  }
+  .roofGhost {
+    width: 170px;
+    height: 170px;
+    top: calc(100vh - 470px);
+    inset-inline-start: calc(82vw - 85px);
+  }
+  .asides[data-n='3'] {
+    --n: 2;
+  }
+  .asides[data-n='3'] .board:first-child {
+    grid-column: 1 / -1;
+  }
+  .job {
+    width: calc(100% - 146px);
+  }
+  .job:nth-child(n) {
+    margin-inline-start: 0;
+  }
+  .shops {
+    gap: 54px 40px;
+  }
+  .shopSign h3 {
+    font-size: 32px;
+  }
+  .shopSign {
+    padding-inline: 30px;
+  }
+  .doors {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+  .root .visit a,
+  .where a,
+  .painted a {
+    display: inline-block;
+    padding-block: 10px;
+    margin-block: -10px;
+  }
+}
+
+/* ---------- phone: three layers, boards the full width, the counter along the bottom ---------- */
+@media (max-width: 639px) {
+  .root {
+    --edge: 80vw;
+    --side: 16px;
+    --run: calc(100vw - 32px);
+    padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+  }
+  .cables {
+    display: none;
+  }
+  .counter {
+    inset: auto 0 0;
+    top: auto;
+    translate: none;
+    width: auto;
+    display: flex;
+    align-items: center;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    border-width: 1px 0 0;
+    border-radius: 0;
+    background: #0c0818;
+  }
+  .counter p {
+    width: 88px;
+    flex: none;
+    padding: 0 6px;
+    margin: 0;
+    border: 0;
+    text-align: start;
+  }
+  .counter p b {
+    font-size: 32px;
+  }
+  .counter p span {
+    display: block;
+    font-size: 14px;
+    line-height: 1.2;
+    font-weight: 500;
+  }
+  .counter ol {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .counter li {
+    flex: 0 1 60px;
+    min-width: 44px;
+  }
+  .counter li a {
+    height: 50px;
+    font-size: 17px;
+    border-radius: 6px;
+  }
+  .counter li a[aria-current] {
+    box-shadow: inset 0 0 0 2px var(--second);
+    color: #fff;
+  }
+  .cab {
+    display: none;
+  }
+
+  .rig {
+    padding-top: 11vh;
+    padding-bottom: 60px;
+    margin-inline: 16px;
+    min-height: calc(100svh - 150px);
+  }
+  .name {
+    padding: 0;
+  }
+  .name h1 {
+    font-size: min(104px, calc((100vw - 44px) / var(--narrow)));
+  }
+  .scaffold {
+    inset-inline: 0;
+    width: 100%;
+  }
+  .under {
+    padding: 26px 28px 28px;
+    max-width: none;
+  }
+  .label {
+    font-size: 26px;
+  }
+  .label[data-long] {
+    font-size: 21px;
+  }
+  .sentence {
+    font-size: 18px;
+  }
+  .gear {
+    width: 190px;
+    inset-inline-start: calc(80vw - 180px);
+  }
+  .roofGhost {
+    display: none;
+  }
+  .ghost {
+    width: 84px;
+    height: 84px;
+    top: 96px;
+    inset-inline-start: calc(100vw - 92px);
+  }
+  .about {
+    padding-top: 90px;
+    gap: 34px;
+  }
+  .long {
+    padding: 32px 30px 34px;
+    font-size: 18px;
+  }
+  .asides[data-n] {
+    --n: 1;
+    gap: 34px;
+  }
+  .level {
+    margin-top: 120px;
+    padding-top: 92px;
+  }
+  .slab {
+    height: 24px;
+    width: calc(var(--edge) + 14px);
+  }
+  .storey {
+    font-size: 130px;
+    top: 40px;
+    inset-inline-end: 24vw;
+  }
+  .head {
+    margin-bottom: 52px;
+  }
+  .head h2,
+  .ledge .mirror {
+    font-size: 58px;
+  }
+  .ledge {
+    inset-inline: -16px -10px;
+  }
+  .ledge .mirror {
+    inset-inline-start: 16px;
+  }
+  .bridge {
+    height: 110px;
+  }
+  .jobs {
+    gap: 40px;
+  }
+  .jobs::before {
+    inset-inline-start: 34px;
+  }
+  .job,
+  .job:nth-child(n) {
+    width: 100%;
+    margin: 0;
+  }
+  .board {
+    padding: 28px 28px 30px;
+  }
+  .board h3 {
+    font-size: 25px;
+  }
+  /* the years sit on top of their board instead of beside it */
+  .blade {
+    position: relative;
+    inset: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 24px;
+    margin: 0 0 -8px 14px;
+    z-index: 1;
+  }
+  .blade > i {
+    width: 18px;
+    margin: 0;
+  }
+  .blade .arm {
+    display: none;
+  }
+  .lower {
+    margin-top: 40px;
+  }
+  .lower summary {
+    font-size: 21px;
+    padding: 24px 32px;
+  }
+  .shops,
+  .doors {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  .shops > li:nth-child(n) {
+    margin-top: 0;
+  }
+  .shopSign {
+    margin-inline: -4px;
+    min-height: 128px;
+  }
+  .stalls {
+    gap: 50px;
+  }
+  .awning {
+    width: calc(100% + 16px);
+    margin-inline: -8px;
+  }
+  .stall h3 {
+    font-size: 23px;
+    inset-inline-start: 14px;
+  }
+  .hung {
+    gap: 0 18px;
+    padding: 0 8px;
+  }
+  .hung li[data-drop] {
+    --drop: 40px;
+  }
+  .hung li[data-drop='1'] {
+    --drop: 54px;
+  }
+  .hung span {
+    font-size: 17px;
+    padding-inline: 15px;
+  }
+  .doors > li {
+    grid-template-columns: 116px 1fr;
+    gap: 22px 18px;
+  }
+  .door {
+    width: 116px;
+  }
+  .painted h3 {
+    font-size: 32px;
+  }
+  .box {
+    grid-template-columns: 1fr;
+    padding: 18px 16px 24px;
+  }
+  .handset {
+    display: none;
+  }
+  .ground {
+    height: 240px;
+  }
+}
+
+/* a wide screen shows more city, and more of the wall beside the signs */
+@media (min-width: 1700px) {
+  .root {
+    --run: 860px;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hung li {
+    transition: rotate 0.5s cubic-bezier(0.3, 1.9, 0.5, 1);
+  }
+  .hung li:hover {
+    rotate: 2.4deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  .stage,
+  .counter {
+    display: none;
+  }
+}
