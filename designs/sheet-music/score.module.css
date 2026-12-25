@@ -1,0 +1,362 @@
+/* The strip of manuscript paper. Everything on it is placed in the units of engrave.js and scaled as one. */
+.scale {
+  position: relative;
+  overflow: hidden;
+}
+.paper {
+  position: absolute;
+  inset-block-start: 0;
+  left: 0;
+  transform-origin: 0 0;
+  color: var(--ink);
+  /* foxing: a few brown stains that come round again after a long stretch of paper */
+  background-image:
+    radial-gradient(circle at 12% 16%, rgb(150 98 40 / 0.1) 0 3px, transparent 9px),
+    radial-gradient(circle at 13.4% 22%, rgb(150 98 40 / 0.08) 0 2px, transparent 6px),
+    radial-gradient(ellipse at 38% 97%, rgb(150 98 40 / 0.09) 0 14px, transparent 44px),
+    radial-gradient(circle at 47% 9%, rgb(150 98 40 / 0.1) 0 4px, transparent 13px),
+    radial-gradient(circle at 48.5% 13%, rgb(150 98 40 / 0.09) 0 1px, transparent 5px),
+    radial-gradient(ellipse at 71% 4%, rgb(150 98 40 / 0.08) 0 10px, transparent 36px),
+    radial-gradient(circle at 80% 90%, rgb(150 98 40 / 0.12) 0 3px, transparent 10px),
+    radial-gradient(circle at 82% 83%, rgb(150 98 40 / 0.08) 0 2px, transparent 7px),
+    radial-gradient(circle at 94% 30%, rgb(150 98 40 / 0.08) 0 5px, transparent 16px);
+  background-size: 1730px 100%;
+}
+
+.title {
+  position: absolute;
+  text-align: left;
+  z-index: 1;
+  pointer-events: none;
+}
+.title h1 {
+  font-family: var(--titling);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: 0.015em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  width: fit-content;
+  max-width: 100%;
+}
+.dedication {
+  margin-top: 10px;
+  max-width: 34em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  font-size: 20px;
+  line-height: 1.32;
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+.stave,
+.brace,
+.bar,
+.nib {
+  position: absolute;
+  overflow: visible;
+}
+.stave line {
+  stroke: var(--stave);
+  stroke-width: 0.95;
+}
+.brace {
+  width: 18px;
+  fill: var(--ink);
+}
+
+/* the instruments, before the first bar */
+.players {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  padding-right: 12px;
+  text-align: right;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.players li {
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.players:not([data-full]) {
+  gap: 3px;
+}
+.players:not([data-full]) li {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  flex-shrink: 0;
+}
+.players b {
+  display: block;
+  font-family: var(--titling);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.players span {
+  font-style: italic;
+}
+
+/* a movement's name and tempo: pencilled in until the pen has been there */
+.heading {
+  position: absolute;
+  color: var(--pencil);
+  transition: color 0.7s;
+  pointer-events: none;
+}
+.heading[data-inked] {
+  color: var(--ink);
+}
+.name {
+  width: fit-content;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.numeral {
+  font-family: var(--titling);
+  font-size: 40px;
+  line-height: 0.95;
+  flex: none;
+}
+.role {
+  font-family: var(--titling);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.at {
+  font-size: 17px;
+  line-height: 1.25;
+  font-style: italic;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.tempo {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 13px;
+  font-size: 18px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.tempo b {
+  font-weight: 700;
+}
+.level {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.metro {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.crotchet {
+  display: inline-block;
+  height: 1.05em;
+  width: 0.6em;
+  fill: currentcolor;
+  stroke: currentcolor;
+  stroke-width: 1.3;
+  overflow: visible;
+}
+.crotchet path:first-child {
+  stroke: none;
+}
+
+/* on a phone the page is smaller, so its lettering is larger on it */
+.paper[data-pocket] .dedication {
+  font-size: 24px;
+}
+.paper[data-pocket] .players {
+  font-size: 17px;
+}
+.paper[data-pocket] .players b,
+.paper[data-pocket] .number {
+  font-size: 16.5px;
+}
+.paper[data-pocket] .players b {
+  margin-bottom: 2px;
+  line-height: 1.1;
+}
+.paper[data-pocket] .role {
+  font-size: 24px;
+}
+.paper[data-pocket] .at,
+.paper[data-pocket] .tempo {
+  font-size: 22px;
+}
+.paper[data-pocket] .numeral {
+  font-size: 48px;
+}
+.paper[data-pocket] .end {
+  font-size: 23px;
+}
+
+.bar {
+  top: 0;
+  fill: var(--ink);
+  cursor: pointer;
+}
+.hit {
+  fill: transparent;
+}
+.guide {
+  stroke: var(--pencil);
+  stroke-width: 0.9;
+  stroke-dasharray: 3 4;
+  opacity: 0.55;
+}
+.number {
+  fill: var(--pencil);
+  font-family: var(--text);
+  font-size: 13.5px;
+  font-style: italic;
+  transition: translate 0.3s;
+}
+@media (hover: hover) {
+  .bar:hover .hit {
+    fill: color-mix(in srgb, var(--pencil) 11%, transparent);
+  }
+}
+.ink line {
+  stroke: var(--ink);
+}
+.ink text {
+  font-family: var(--text);
+  unicode-bidi: plaintext;
+}
+.lyric[data-now] {
+  fill: var(--red);
+}
+.phrase,
+.dynamic {
+  font-style: italic;
+}
+.dynamic {
+  font-weight: 800;
+}
+.letter rect {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 1.4;
+}
+.ink .letter text {
+  fill: var(--red);
+  font-family: var(--titling);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.cursor {
+  position: absolute;
+  left: -1px;
+  width: 2px;
+  background: var(--cursor);
+  pointer-events: none;
+}
+.cursor::before {
+  content: '';
+  position: absolute;
+  inset: 0 -9px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--cursor) 26%, transparent), transparent);
+}
+.cursor::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -5px;
+  border: 6px solid transparent;
+  border-top: 9px solid var(--cursor);
+}
+
+/* the pen: its point is the lower left corner */
+.nib {
+  left: 0;
+  top: -54px;
+  width: 54px;
+  height: 54px;
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.nib[data-on='yes'] {
+  opacity: 1;
+}
+.steel {
+  fill: var(--pencil);
+}
+.holder {
+  fill: var(--ink);
+}
+.slit {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 1.3;
+}
+
+/* after the final double bar */
+.end {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--pencil);
+  font-size: 18px;
+  line-height: 1.3;
+  transition: color 0.7s;
+}
+.end[data-inked] {
+  color: var(--ink);
+}
+.end a,
+.sign {
+  overflow-wrap: anywhere;
+}
+.sign {
+  font-style: italic;
+  font-size: 21px;
+  margin-bottom: 6px;
+}
+.end a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.end a:hover {
+  color: var(--red);
+}
+
+@media print {
+  .cursor,
+  .nib {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heading,
+  .end,
+  .number,
+  .nib {
+    transition: none;
+  }
+}

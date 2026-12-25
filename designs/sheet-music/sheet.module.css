@@ -1,0 +1,265 @@
+.root {
+  --paper: #f7f1e1;
+  --ink: #1c1a17;
+  --stave: #8d877a;
+  --red: #a8322a;
+  --pencil: #5b6c80;
+  --cursor: #d99a2b;
+  /* pencil for small reading text: the same grey-blue, a little firmer */
+  --pencil-ink: color-mix(in srgb, var(--pencil) 84%, var(--ink));
+  --scripts: var(--sm-noto), var(--sm-arabic), var(--sm-hebrew), var(--sm-devanagari), var(--sm-bengali);
+  --titling: var(--sm-cinzel), var(--sm-garamond), var(--scripts), serif;
+  --text: var(--sm-garamond), var(--scripts), serif;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto clamp(196px, 32dvh, 330px);
+  height: 100dvh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 18px;
+  line-height: 1.4;
+  font-variant-numeric: lining-nums;
+}
+
+.strip {
+  position: relative;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  outline: none;
+  overscroll-behavior-x: contain;
+}
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---- the transport: a ruled line between the score and the notes */
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 60px;
+  padding: 0 38px;
+  border-block: 1px solid var(--ink);
+  box-shadow: inset 0 3px 0 var(--paper), inset 0 4px 0 color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.transport button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 48px;
+  height: 48px;
+  cursor: pointer;
+}
+.transport svg {
+  width: 24px;
+  height: 24px;
+  fill: currentcolor;
+}
+.transport button:hover {
+  color: var(--red);
+}
+.transport .play {
+  width: 48px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  scale: 0.92;
+}
+.transport .play:hover {
+  background: var(--red);
+  color: var(--paper);
+}
+.place {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  margin-inline-start: 16px;
+  white-space: nowrap;
+}
+.place b {
+  font-family: var(--titling);
+  font-weight: 500;
+  font-size: 20px;
+}
+.place span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.place i {
+  color: var(--pencil-ink);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.keys {
+  margin-inline-start: auto;
+  padding-inline-end: 14px;
+  color: var(--pencil-ink);
+  font-size: 16px;
+  font-style: italic;
+  white-space: nowrap;
+}
+.keys kbd {
+  font: inherit;
+  font-style: normal;
+}
+.sound {
+  padding: 0 8px;
+}
+.sound span {
+  min-width: 4.4em;
+  text-align: start;
+}
+.sound[aria-pressed='true'] {
+  color: var(--red);
+}
+/* offered to those who come to it with the keyboard or a screen reader */
+.read:not(:focus-visible):not([aria-pressed='true']) {
+  position: absolute;
+  width: 1px;
+  min-width: 0 !important;
+  height: 1px !important;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.read[aria-pressed='true'] {
+  color: var(--red);
+}
+
+.panel {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 0.97em;
+  background: color-mix(in srgb, var(--paper) 94%, var(--stave));
+  text-align: start;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--stave) 60%, transparent) transparent;
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+/* everything keeps to the side the person's own script begins on */
+.panel[dir='rtl'] {
+  text-align: right;
+}
+.panel:focus-visible {
+  outline-offset: -3px;
+}
+.root ::selection {
+  background: color-mix(in srgb, var(--cursor) 40%, transparent);
+}
+.hear {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---- tablet, held upright: more of the page for reading */
+@media (max-width: 1100px) {
+  .keys {
+    display: none;
+  }
+  .sound {
+    margin-inline-start: auto;
+  }
+}
+@media (max-width: 900px) and (min-height: 800px) {
+  .root {
+    grid-template-rows: minmax(0, 1fr) auto 37dvh;
+    font-size: 19px;
+  }
+  .transport {
+    min-height: 66px;
+    padding: 0 26px;
+  }
+}
+
+/* ---- phone: the notes and the transport share the lower part, the keys under the thumb */
+@media (max-width: 599px) {
+  .root {
+    grid-template-rows: minmax(0, 1fr) auto 32dvh;
+    font-size: 17px;
+  }
+  .transport {
+    min-height: 58px;
+    padding: 0 10px;
+    gap: 2px;
+  }
+  .transport .play {
+    scale: 1;
+  }
+  .place {
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 0 7px;
+    margin-inline-start: 8px;
+    line-height: 1.15;
+  }
+  .place b {
+    font-size: 16px;
+  }
+  .place span {
+    line-height: 1.35;
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+  }
+  .place i {
+    flex-basis: 100%;
+    font-size: 15px;
+  }
+  .sound span {
+    display: none;
+  }
+}
+
+/* ---- before the scripts wake: only empty staves, so nothing is seen twice. Should they never come,
+   the ink appears by itself. */
+@media (scripting: enabled) {
+  .root[data-printed] [data-paper] :global(g) {
+    animation: appear 0s 6s both;
+  }
+}
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+
+/* ---- without scripts: the first system as a still, and all the notes below it */
+@media (scripting: none) {
+  .root {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  .strip {
+    height: 540px;
+  }
+  .strip > * {
+    max-width: var(--first);
+  }
+  .strip [data-cursor] {
+    display: none;
+  }
+  .transport,
+  .panel button {
+    display: none;
+  }
+  .panel {
+    border-top: 1px solid var(--ink);
+  }
+}

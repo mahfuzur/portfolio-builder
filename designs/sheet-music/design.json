@@ -1,0 +1,21 @@
+{
+  "slug": "sheet-music",
+  "name": "Sheet Music",
+  "brief": "briefs/118-sheet-music.md",
+  "summary": "A musical score for a career.",
+  "license": "MIT",
+  "settings": {
+    "loud": ["Saltmarsh Boardwalk"],
+    "key": "",
+    "pace": 1,
+    "sections": ["about", "education", "work", "projects", "skills", "coda", "contact"],
+    "colors": {
+      "paper": "#f7f1e1",
+      "ink": "#1c1a17",
+      "stave": "#8d877a",
+      "red": "#a8322a",
+      "pencil": "#5b6c80",
+      "cursor": "#d99a2b"
+    }
+  }
+}
