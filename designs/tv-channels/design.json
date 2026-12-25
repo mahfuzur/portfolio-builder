@@ -1,0 +1,23 @@
+{
+  "slug": "tv-channels",
+  "name": "TV Channels",
+  "brief": "briefs/120-tv-channels.md",
+  "summary": "A wood-cased television with a channel knob.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "skills", "education", "talk", "contact"],
+    "emblem": "initials",
+    "maker": "Marrowby",
+    "programmes": {},
+    "colors": {
+      "case": "#7a4a2a",
+      "dark": "#1d2422",
+      "white": "#e8efe6",
+      "yellow": "#d8b23a",
+      "teal": "#3aa0a8",
+      "red": "#c9483e",
+      "wall": "#2c6f73",
+      "floor": "#b98d3c"
+    }
+  }
+}

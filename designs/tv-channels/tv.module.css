@@ -1,0 +1,864 @@
+/* The room, the wooden set, its knob and the printed listings. --u is one drawing unit: the whole scene is
+   drawn at 1280 by 780 (820 by 1180 upright) and scales with the window. */
+.room {
+  --case: #7a4a2a;
+  --dark: #1d2422;
+  --white: #e8efe6;
+  --yellow: #d8b23a;
+  --teal: #3aa0a8;
+  --red: #c9483e;
+  --wall: #2c6f73;
+  --floor: #b98d3c;
+  --mid: color-mix(in srgb, var(--dark) 58%, var(--white));
+  --case-dark: color-mix(in srgb, var(--case) 62%, #150a04);
+  --case-light: color-mix(in srgb, var(--case) 86%, #f0b070);
+  --script: var(--tv-noto), var(--tv-arabic), var(--tv-hebrew), var(--tv-devanagari), var(--tv-bengali), sans-serif;
+  --title: var(--tv-righteous), var(--script);
+  --text: var(--tv-outfit), var(--script);
+  --digit: var(--tv-silkscreen), monospace;
+  --peek: 84px;
+  position: relative;
+  min-height: 100svh;
+  background: var(--wall);
+  color: var(--dark);
+  font-family: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+.room[data-live] {
+  height: 100svh;
+  overflow: hidden;
+}
+.room :focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.floor {
+  display: none;
+}
+
+/* ---------- the set, as a phone shows it: the screen and what is under it ---------- */
+.set {
+  height: 100svh;
+}
+.aerial,
+.legs,
+.grille {
+  display: none;
+}
+.cabinet {
+  position: relative;
+  height: 100%;
+  background: linear-gradient(180deg, var(--case-light), var(--case) 60%, var(--case-dark));
+  overflow: hidden;
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--case-dark);
+  opacity: 0.5;
+}
+.front {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--peek);
+}
+.well {
+  flex: none;
+  width: 100%;
+  padding-top: 5px;
+  background: color-mix(in srgb, var(--case-dark) 60%, #000);
+}
+.panel {
+  margin: auto 14px;
+  padding: 16px 14px 14px;
+  border-radius: 14px;
+  background: var(--dark);
+  color: var(--white);
+  box-shadow: 0 1px 0 rgb(255 220 180 / 0.28), inset 0 2px 5px #000;
+  position: relative;
+  display: grid;
+  row-gap: 10px;
+  grid-template: "now now now" auto "back knob next" auto ". maker sound" auto / 1fr 200px 1fr;
+  align-items: center;
+  justify-items: center;
+}
+.now {
+  grid-area: now;
+  text-align: center;
+  line-height: 1.25;
+  max-width: 100%;
+  min-height: 48px;
+}
+.now b {
+  display: block;
+  font: 400 22px/1.2 var(--title);
+}
+.now span {
+  font-size: 15px;
+  opacity: 0.85;
+}
+.maker {
+  grid-area: maker;
+  font: 400 14px/1 var(--title);
+  letter-spacing: 0.06em;
+  color: var(--yellow);
+  padding: 14px 0 8px;
+}
+.keys {
+  display: contents;
+}
+.keys button {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 10px;
+  touch-action: manipulation;
+}
+.keys button:nth-child(1) {
+  grid-area: back;
+}
+.keys button:nth-child(2) {
+  grid-area: next;
+}
+.keys button:nth-child(3) {
+  grid-area: sound;
+}
+.keycap {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 52px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--white), color-mix(in srgb, var(--white) 74%, var(--dark)));
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--white) 42%, var(--dark)), 0 7px 8px rgb(0 0 0 / 0.5);
+  color: var(--dark);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.keycap svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+.keys button:active .keycap,
+.keys button[aria-pressed="true"] .keycap {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--white) 42%, var(--dark)), 0 2px 3px rgb(0 0 0 / 0.5);
+}
+.keys button:disabled {
+  cursor: default;
+}
+.keys button:disabled .keycap svg {
+  opacity: 0.3;
+}
+.keys button:nth-child(3) .keycap {
+  width: 44px;
+  height: 30px;
+}
+.lamp {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--red) 45%, var(--dark));
+}
+[aria-pressed="true"] .lamp {
+  background: var(--red);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 40%, transparent);
+}
+
+/* ---------- the knob ---------- */
+.knob {
+  grid-area: knob;
+  width: 200px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.knob:active {
+  cursor: grabbing;
+}
+.knob svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.stop {
+  font: 500 17px var(--text);
+  fill: var(--white);
+}
+.tick {
+  stroke: var(--white);
+  stroke-width: 2;
+  opacity: 0.7;
+}
+.lit .stop {
+  fill: var(--yellow);
+  font-weight: 800;
+}
+.lit .tick {
+  stroke: var(--yellow);
+  stroke-width: 4;
+  opacity: 1;
+}
+.knobShadow {
+  fill: #000;
+  opacity: 0.45;
+}
+.cap {
+  transform-origin: 100px 100px;
+  transition: transform 0.16s cubic-bezier(0.3, 1.9, 0.6, 1);
+}
+.skirt {
+  fill: color-mix(in srgb, var(--white) 66%, var(--dark));
+}
+.flute {
+  fill: color-mix(in srgb, var(--white) 38%, var(--dark));
+}
+.face {
+  fill: var(--white);
+}
+.grip {
+  fill: color-mix(in srgb, var(--white) 84%, var(--dark));
+  stroke: color-mix(in srgb, var(--white) 52%, var(--dark));
+  stroke-width: 1.5;
+}
+.mark {
+  fill: var(--red);
+}
+
+/* ---------- the listings: on a phone, a sheet whose top edge shows ---------- */
+.listings {
+  position: relative;
+  z-index: 3;
+  background: var(--white);
+}
+.room[data-live] .listings {
+  position: absolute;
+  inset: auto 0 0;
+  height: min(92svh, 780px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 -6px 18px rgb(0 0 0 / 0.4);
+  transform: translateY(calc(100% - var(--peek)));
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.room[data-live][data-open] .listings {
+  transform: none;
+}
+.room:not([data-live]) .listings {
+  margin-top: calc(var(--peek) * -1);
+}
+.listings header {
+  flex: none;
+  min-height: var(--peek);
+  padding: 10px 16px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  align-items: center;
+  column-gap: 12px;
+}
+.listings h1 {
+  font: 400 22px/1.15 var(--title);
+  overflow-wrap: anywhere;
+}
+.listings h1[data-long] {
+  font-size: 18px;
+}
+.today {
+  grid-row: 2;
+  font-size: 14px;
+}
+.handle {
+  grid-area: 1 / 2 / 3 / 3;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 24px;
+  background: var(--dark);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+}
+.page {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 16px 16px;
+  visibility: hidden;
+  transition: visibility 0s 0.32s;
+}
+.room[data-open] .page {
+  visibility: visible;
+  transition: none;
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgb(0 0 0 / 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0s 0.3s;
+}
+.room[data-open] .scrim {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s;
+}
+.page ol {
+  border-top: 3px solid var(--dark);
+}
+.page ol a {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: center;
+  min-height: 52px;
+  padding: 5px 6px 6px 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--dark) 35%, var(--white));
+  line-height: 1.25;
+}
+.num {
+  font: 400 26px/1 var(--title);
+  color: color-mix(in srgb, var(--red) 82%, var(--dark));
+  text-align: center;
+  padding-right: 8px;
+}
+.what b {
+  display: block;
+  font-weight: 700;
+  font-size: 17px;
+}
+.what i {
+  font-style: normal;
+  font-weight: 400;
+}
+.what small {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.page ol a[aria-current] {
+  background: var(--yellow);
+}
+.page ol a[aria-current] .num {
+  color: var(--dark);
+}
+@media (hover: hover) {
+  .page ol a:not([aria-current]):hover {
+    background: color-mix(in srgb, var(--yellow) 32%, var(--white));
+  }
+  .turn:hover {
+    background: color-mix(in srgb, var(--yellow) 32%, var(--white));
+  }
+}
+.page a:focus-visible,
+.page button:focus-visible,
+.back:focus-visible,
+.handle:focus-visible {
+  outline-color: var(--red);
+  outline-offset: -3px;
+}
+.tips {
+  display: none;
+}
+.turn {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  border: 2px solid var(--dark);
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+.back,
+.printout {
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.back {
+  border-top: 3px solid var(--dark);
+  overflow: auto;
+}
+.back h3,
+.printout h3 {
+  margin: 18px 0 2px;
+  font: 400 21px/1.2 var(--title);
+}
+.back h4,
+.printout h4 {
+  margin-top: 10px;
+  font-weight: 700;
+}
+.when {
+  font-weight: 400;
+  white-space: nowrap;
+  margin-inline-start: 0.6em;
+}
+.back p + p,
+.printout p + p {
+  margin-top: 4px;
+}
+.back a,
+.printout a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.printout li {
+  padding: 8px 0;
+}
+
+/* Every caption in print. It is there from the start and taken away when the scripts take over. If they have
+   not come after six seconds it opens by itself, as it does at once with scripts switched off. */
+.printout {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  animation: give-up 1ms 6s forwards;
+}
+.room:not([data-live]) .page {
+  animation: give-up 1ms 6s forwards;
+}
+/* a long page hangs straight */
+.room:not([data-live]) .listings {
+  animation: straighten 1ms 6s forwards;
+}
+@keyframes straighten {
+  to {
+    transform: none;
+  }
+}
+@keyframes give-up {
+  to {
+    height: auto;
+    visibility: visible;
+  }
+}
+
+/* a short phone: the keys close up round the knob */
+@media (max-width: 599px) and (max-height: 760px) and (max-aspect-ratio: 1/1) {
+  .now,
+  .maker {
+    display: none;
+  }
+  .panel {
+    grid-template: "back knob next" 1fr "sound knob next" auto / 1fr minmax(0, 200px) 1fr;
+    padding: 12px;
+  }
+  .keycap {
+    width: 52px;
+    height: 46px;
+  }
+}
+
+/* ---------- a small window on its side: the set fills it ---------- */
+@media (max-width: 999px) and (min-aspect-ratio: 1/1) {
+  .room {
+    --peek: 68px;
+  }
+  .front {
+    flex-direction: row;
+    padding: 0;
+  }
+  .well {
+    width: min(133.33svh, 100vw - 290px);
+    align-self: center;
+    background: none;
+    padding: 0;
+  }
+  .panel {
+    flex: 1;
+    min-height: 0;
+    margin: 10px 10px calc(var(--peek) + 10px);
+    padding: 6px 10px;
+    grid-template: "back knob next" 1fr "sound knob next" auto / 1fr minmax(0, 200px) 1fr;
+  }
+  .now,
+  .maker {
+    display: none;
+  }
+  .keycap {
+    width: 48px;
+  }
+  .knob {
+    width: min(200px, 100%, 100svh - 130px);
+  }
+  .room[data-live] .listings {
+    left: auto;
+    width: calc(100vw - min(133.33svh, 100vw - 290px));
+    height: 100svh;
+  }
+  .today {
+    display: none;
+  }
+}
+
+/* ---------- a piece of furniture: tablet and desktop ---------- */
+@media (min-width: 1000px) and (min-aspect-ratio: 1/1), (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .floor {
+    display: block;
+    position: fixed;
+    inset: auto 0 0;
+    background: var(--floor);
+    border-top: calc(var(--u) * 16) solid color-mix(in srgb, var(--white) 88%, var(--wall));
+    box-shadow: inset 0 calc(var(--u) * 7) 0 color-mix(in srgb, var(--floor) 70%, var(--dark));
+  }
+  .set {
+    position: relative;
+    height: auto;
+    width: calc(var(--u) * var(--w));
+  }
+  .aerial {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    width: calc(var(--u) * 268);
+    margin-left: calc(var(--u) * -170);
+    margin-bottom: -1px;
+    fill: var(--white);
+    stroke: var(--white);
+    stroke-width: 3;
+  }
+  .puck {
+    fill: var(--dark);
+    stroke: none;
+  }
+  .legs {
+    display: block;
+    position: absolute;
+    top: calc(var(--u) * (var(--h) - 4));
+    width: 100%;
+    height: calc(var(--u) * var(--leg));
+  }
+  .legFront {
+    fill: var(--case);
+  }
+  .legBack {
+    fill: var(--case-dark);
+  }
+  .ferrule {
+    fill: var(--yellow);
+  }
+  .rail {
+    fill: color-mix(in srgb, var(--case-dark) 70%, #000);
+  }
+  .set::before {
+    /* the shadow on the floor */
+    content: "";
+    position: absolute;
+    left: 2%;
+    right: 2%;
+    top: calc(var(--u) * (var(--h) + var(--leg) - 26));
+    height: calc(var(--u) * 32);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--floor) 58%, var(--dark));
+  }
+  .cabinet {
+    height: calc(var(--u) * var(--h));
+    border-radius: calc(var(--u) * 26);
+    background: linear-gradient(180deg, var(--case-light), var(--case) 12%, var(--case) 88%, var(--case-dark));
+    box-shadow: calc(var(--u) * 16) calc(var(--u) * 12) 0 color-mix(in srgb, var(--wall) 74%, #06201f);
+  }
+  .front {
+    position: absolute;
+    inset: calc(var(--u) * var(--rim));
+    height: auto;
+    padding: 0;
+    flex-direction: row;
+    align-items: stretch;
+    border-radius: calc(var(--u) * 14);
+    background: color-mix(in srgb, var(--case-dark) 46%, transparent);
+    box-shadow: inset 0 calc(var(--u) * 5) calc(var(--u) * 9) rgb(0 0 0 / 0.55), inset 0 0 0 1px rgb(0 0 0 / 0.35), 0 1px 0 rgb(255 220 180 / 0.35);
+  }
+  .well {
+    background: none;
+    padding: 0;
+    width: calc(var(--u) * var(--tube));
+    align-self: center;
+    margin-left: calc(var(--u) * 16);
+  }
+  .panel {
+    flex: 1;
+    margin: calc(var(--u) * 14);
+    padding: calc(var(--u) * 12);
+    border-radius: calc(var(--u) * 9);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    box-shadow: inset 0 0 0 calc(var(--u) * 2) color-mix(in srgb, var(--white) 30%, var(--dark));
+  }
+  .now {
+    display: none;
+  }
+  .grille {
+    order: 0;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    height: calc(var(--u) * var(--grille));
+  }
+  .grille i {
+    width: 7.6%;
+    border-radius: calc(var(--u) * 3);
+    background: linear-gradient(90deg, var(--case-light), var(--case) 60%, var(--case-dark));
+  }
+  .maker {
+    order: 1;
+    padding: 0;
+    font-size: max(12px, var(--u) * 17);
+  }
+  .keys {
+    order: 2;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .keys button,
+  .keys button:nth-child(3) {
+    min-width: 44px;
+    font-size: max(12px, var(--u) * 13.5);
+  }
+  .keycap,
+  .keys button:nth-child(3) .keycap {
+    width: calc(var(--u) * 48);
+    height: calc(var(--u) * 36);
+    min-width: 40px;
+    min-height: 30px;
+  }
+  .knob {
+    order: 3;
+    width: calc(var(--u) * var(--dial));
+  }
+
+  .room .listings,
+  .room[data-live] .listings,
+  .room:not([data-live]) .listings {
+    position: relative;
+    inset: auto;
+    margin: 0;
+    height: auto;
+    transform: rotate(var(--lean));
+    transition: none;
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: calc(var(--u) * 9) calc(var(--u) * 7) 0 var(--cast);
+  }
+  .listings header {
+    min-height: 0;
+    display: block;
+    padding: calc(var(--u) * 18) calc(var(--u) * 18) calc(var(--u) * 10);
+  }
+  .listings h1 {
+    font-size: max(20px, var(--u) * 27);
+  }
+  .listings h1[data-long] {
+    font-size: max(17px, var(--u) * 21);
+  }
+  .today {
+    font-size: max(13px, var(--u) * 15);
+  }
+  .handle,
+  .scrim {
+    display: none;
+  }
+  .room .page {
+    visibility: visible;
+    animation: none;
+    padding: 0 calc(var(--u) * 18) calc(var(--u) * 14);
+  }
+  .tips {
+    display: block;
+    margin-top: calc(var(--u) * 10);
+    font-size: max(12.5px, var(--u) * 13.5);
+    line-height: 1.35;
+  }
+}
+
+@media (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  .room {
+    --u: min(100vw / 1280, 100svh / 780);
+    --spare: max(0px, (100svh - var(--u) * 780) * 0.4);
+    --w: 880;
+    --h: 540;
+    --rim: 20;
+    --leg: 100;
+    --tube: 612;
+    --grille: 116;
+    --dial: 172;
+    --lean: -1.4deg;
+    --cast: color-mix(in srgb, var(--wall) 74%, #06201f);
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: end;
+    column-gap: calc(var(--u) * 40);
+  }
+  .floor {
+    height: calc(var(--u) * 116 + var(--spare));
+  }
+  .set {
+    grid-area: 1 / 1;
+    position: sticky;
+    top: calc(100svh - var(--u) * 676 - var(--spare));
+    margin-bottom: calc(var(--u) * 136 + var(--spare));
+    align-self: start;
+    margin-top: calc(100svh - var(--u) * 676 - var(--spare));
+  }
+  .room .listings,
+  .room[data-live] .listings,
+  .room:not([data-live]) .listings {
+    grid-area: 1 / 2;
+    width: max(var(--u) * 288, 250px);
+    margin-bottom: calc(var(--u) * 52 + var(--spare));
+    max-height: calc(100svh - var(--u) * 52 - var(--spare) - 14px);
+  }
+  .room:not([data-live]) .listings {
+    max-height: none;
+    margin-top: calc(var(--u) * 30);
+  }
+  .page {
+    display: flex;
+    flex-direction: column;
+  }
+  .page nav {
+    overflow: auto;
+    min-height: 0;
+  }
+  .page ol a {
+    min-height: calc(var(--u) * 56);
+    grid-template-columns: calc(var(--u) * 40) 1fr;
+    padding: calc(var(--u) * 4) calc(var(--u) * 6) calc(var(--u) * 5) calc(var(--u) * 2);
+  }
+  .page ol a small {
+    -webkit-line-clamp: 2;
+  }
+  .page ol[data-many] a {
+    min-height: calc(var(--u) * 44);
+    padding-block: calc(var(--u) * 2) calc(var(--u) * 3);
+  }
+  .page ol[data-many] small {
+    -webkit-line-clamp: 1;
+  }
+  .page ol[data-many] b {
+    font-size: max(13px, var(--u) * 15.5);
+  }
+  .num {
+    font-size: calc(var(--u) * 27);
+  }
+  .what b {
+    font-size: max(13.5px, var(--u) * 16.5);
+  }
+  .what small {
+    font-size: max(12.5px, var(--u) * 13.5);
+  }
+  .back {
+    flex: 1;
+    min-height: calc(var(--u) * 380);
+  }
+  .turn {
+    flex: none;
+  }
+}
+
+/* a tablet held upright: the set above, the listings open on the carpet in front of it */
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .room {
+    --u: min(100vw / 820, 100svh / 1180);
+    --spare: max(0px, (100svh - var(--u) * 1180) * 0.5);
+    --w: 772;
+    --h: 462;
+    --rim: 15;
+    --leg: 86;
+    --tube: 534;
+    --grille: 84;
+    --dial: 164;
+    --lean: 0.6deg;
+    --cast: color-mix(in srgb, var(--floor) 62%, var(--dark));
+    padding-top: calc(var(--u) * 116 + var(--spare));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .floor {
+    height: calc(100svh - var(--u) * 606 - var(--spare));
+  }
+  .set {
+    flex: none;
+    height: calc(var(--u) * 582);
+  }
+  .panel {
+    padding: calc(var(--u) * 10) calc(var(--u) * 8);
+    margin-left: calc(var(--u) * 12);
+    flex: 1;
+  }
+  .room .listings,
+  .room[data-live] .listings,
+  .room:not([data-live]) .listings {
+    width: calc(var(--u) * 740);
+    margin-block: auto;
+    max-height: calc(var(--u) * 460);
+  }
+  .room:not([data-live]) .listings {
+    max-height: none;
+    margin-bottom: 24px;
+  }
+  .listings header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .today {
+    flex: none;
+  }
+  .page ol {
+    display: grid;
+    grid-template: repeat(var(--rows), auto) / 1fr 1fr;
+    grid-auto-flow: column;
+    column-gap: calc(var(--u) * 26);
+  }
+  .page ol a {
+    min-height: max(48px, var(--u) * 74);
+  }
+  .page ol[data-many] a {
+    min-height: max(44px, var(--u) * 50);
+  }
+  .back {
+    max-height: calc(var(--u) * 290);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cap,
+  .keycap,
+  .room[data-live] .listings,
+  .page,
+  .scrim {
+    transition: none;
+  }
+}
