@@ -84,6 +84,7 @@ Lists come newest first. Dates are `2024`, `2024-06` or `2024-06-30`; a job with
 npm install
 npm run dev                      # the gallery at localhost:3000; your design at /demo/<slug>
 npm run build                    # must pass
+ONLY=<slug> npm run build        # only your design: quick, for while you work (the plain build above must still pass)
 npm run shot <slug> -- --look    # pictures of the built page at all three widths into designs/<slug>/.look/ (not committed)
 npm run shot <slug>              # writes preview.webp, tablet.webp and phone.webp
 ```

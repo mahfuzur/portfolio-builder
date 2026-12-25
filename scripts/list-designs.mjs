@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Writes designs/index.js, the list of built designs, from the folders in designs/.
 // It runs before every dev and build command, so adding a design is adding a folder: nothing to register.
+// ONLY=slug (or ONLY=slug,other) lists just those designs. A build then skips every other design and its fonts,
+// which is much faster while working on one design. Leave ONLY out for the real build.
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -27,6 +29,14 @@ if (problems.length) {
   process.exit(1)
 }
 
+const all = slugs.length
+const only = (process.env.ONLY || '').split(',').map((s) => s.trim()).filter(Boolean)
+const unknown = only.filter((s) => !slugs.includes(s))
+if (unknown.length) {
+  console.error(`ONLY names ${unknown.map((s) => `"${s}"`).join(', ')}, but there is no such folder in designs/`)
+  process.exit(1)
+}
+if (only.length) slugs.splice(0, slugs.length, ...slugs.filter((s) => only.includes(s)))
 slugs.sort((a, b) => order.indexOf(a) - order.indexOf(b))
 const lines = ['// Written by scripts/list-designs.mjs from the folders in designs/. Do not edit: it is rewritten on every dev and build.', "import dynamic from 'next/dynamic'"]
 slugs.forEach((slug, i) => {
@@ -42,4 +52,4 @@ lines.push(']', '', 'export const findDesign = (slug) => DESIGNS.find((d) => d.s
 const out = path.join(dir, 'index.js')
 const text = lines.join('\n')
 if (!fs.existsSync(out) || fs.readFileSync(out, 'utf8') !== text) fs.writeFileSync(out, text)
-console.log(`designs: ${slugs.length} built (${slugs.join(', ')})`)
+console.log(only.length ? `designs: ${slugs.length} of ${all} listed because ONLY is set (${slugs.join(', ')})` : `designs: ${slugs.length} built (${slugs.join(', ')})`)
