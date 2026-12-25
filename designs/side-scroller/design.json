@@ -1,0 +1,20 @@
+{
+  "slug": "side-scroller",
+  "name": "Side-Scroller",
+  "brief": "briefs/098-side-scroller.md",
+  "summary": "A platform game.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "education", "experience", "projects", "skills", "extras", "contact"],
+    "day": true,
+    "pace": 1,
+    "colors": {
+      "coat": "#e8553d",
+      "sky": "#bfe3f2",
+      "hills": "#8fb7c9",
+      "grass": "#5c8a4e",
+      "earth": "#7a5a3c",
+      "ink": "#23303a"
+    }
+  }
+}
