@@ -1,0 +1,20 @@
+{
+  "slug": "ocean-depths",
+  "name": "Ocean Depths",
+  "brief": "briefs/135-ocean-depths.md",
+  "summary": "A descent from sunlit surface to the deep sea.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "life": 1,
+    "metres": true,
+    "colors": {
+      "surface": "#5ec4c9",
+      "sunlight": "#1f7fa8",
+      "twilight": "#123c63",
+      "midnight": "#07101f",
+      "light": "#7df2d0",
+      "pale": "#eef6f5"
+    }
+  }
+}
