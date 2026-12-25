@@ -91,9 +91,6 @@
   font-weight: 900;
   line-height: 1.25;
 }
-.root:not([data-live]) .title {
-  text-shadow: 0 0 6px var(--ground, var(--paper));
-}
 .title {
   font-size: var(--title);
   line-height: 1;
@@ -133,6 +130,9 @@
   outline-offset: 4px;
   border-radius: 12px;
 }
+.root .at .link:focus-visible {
+  outline-offset: -8px; /* the target is taller than the line, the mark is not */
+}
 .points li {
   margin-top: 6px;
   padding-inline-start: 20px;
@@ -164,7 +164,8 @@
 .more summary::-webkit-details-marker {
   display: none;
 }
-.more[open] summary {
+.more:not([open]) .unfolded,
+.more[open] .shut {
   display: none;
 }
 
@@ -771,15 +772,20 @@
 .root:not([data-live]) .still {
   animation: appear 0.3s 2.2s backwards;
 }
-.root:not([data-live]) :is(.intro, .slab, .loop, .strand, .row, .head) {
+.root:not([data-live]) :is(.intro, .slab, .open > .title, .loop, .strand, .row, .head) {
   background-color: var(--ground);
   animation: ground 0.3s 2.2s backwards;
 }
 .root:not([data-live]) :is(.slab, .loop) {
   border-radius: 56px;
 }
-.root:not([data-live]) :is(.intro, .head, .arch) {
+.root:not([data-live]) :is(.intro, .head, .arch, .open > .title) {
   --ground: var(--paper);
+}
+.root:not([data-live]) .open > .title {
+  width: fit-content;
+  padding-inline-end: 24px;
+  border-radius: 28px;
 }
 .root:not([data-live]) .strand {
   box-shadow: 0 0 0 12px var(--paper);

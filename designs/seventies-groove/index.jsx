@@ -39,7 +39,10 @@ const When = ({ children }) => (
 function More({ of, children }) {
   return (
     <details className={s.more}>
-      <summary aria-label={`More about ${of}`}>More</summary>
+      <summary aria-label={`More about ${of}`}>
+        <span className={s.shut}>More</span>
+        <span className={s.unfolded}>Less</span>
+      </summary>
       {children}
     </details>
   )
@@ -170,7 +173,7 @@ export default function SeventiesGroove({ resume, settings }) {
   return (
     <div ref={root} className={`${s.root} ${FONTS}`} style={vars} dir={rtl ? 'rtl' : undefined}>
       <noscript>
-        <style>{`.${s.still}, .${s.intro}, .${s.slab}, .${s.strand}, .${s.row} { animation-delay: 0s !important; }`}</style>
+        <style>{`.${s.still}, .${s.intro}, .${s.slab}, .${s.title}, .${s.loop}, .${s.head}, .${s.strand}, .${s.row} { animation-delay: 0s !important; }`}</style>
       </noscript>
       <StillRibbon colors={colors} />
       <div className={s.page}>
