@@ -1,0 +1,17 @@
+{
+  "slug": "neon-signs",
+  "name": "Neon Signs",
+  "brief": "briefs/178-neon-signs.md",
+  "summary": "A brick wall of bent-glass tube signs.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "after", "contact"],
+    "lit": [],
+    "flicker": true,
+    "colors": {
+      "pink": "#ff4f9a",
+      "cyan": "#3fe0e8",
+      "amber": "#ffb347"
+    }
+  }
+}
