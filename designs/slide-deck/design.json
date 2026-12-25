@@ -1,0 +1,21 @@
+{
+  "slug": "slide-deck",
+  "name": "Slide Deck",
+  "brief": "briefs/080-slide-deck.md",
+  "summary": "A presentation, one idea per slide: title, agenda, three points, a chart, thank-you.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "skills", "education", "contact"],
+    "builds": true,
+    "notes": "closed",
+    "labels": {},
+    "skillYears": {},
+    "colors": {
+      "surround": "#d9d6cf",
+      "slide": "#fbfaf6",
+      "ink": "#1c1d21",
+      "band": "#2747d8",
+      "marker": "#f2b632"
+    }
+  }
+}
