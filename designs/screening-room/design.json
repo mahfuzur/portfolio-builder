@@ -1,0 +1,16 @@
+{
+  "slug": "screening-room",
+  "name": "Screening Room",
+  "brief": "briefs/077-screening-room.md",
+  "summary": "A dark streaming-style catalogue.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["start", "seasons", "specials", "genres", "pilot", "credits"],
+    "banner": { "color": "indigo", "shape": "arc" },
+    "opening": true,
+    "colors": {
+      "focus": "#ffb547",
+      "tag": "#4fc4b8"
+    }
+  }
+}
