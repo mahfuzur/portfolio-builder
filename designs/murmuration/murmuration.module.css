@@ -1,0 +1,767 @@
+.root {
+  position: relative;
+  color: var(--ink);
+  background: var(--water);
+  font-family: var(--mu-text), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.root a {
+  text-decoration: underline;
+  text-decoration-color: var(--reed);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.24em;
+}
+.root a:hover {
+  background: color-mix(in srgb, var(--reed) 26%, transparent);
+}
+.root :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ---------- the sky and the marsh ---------- */
+
+.stage {
+  --strip: 124px; /* from the waterline up to the words on the horizon */
+  --lw: 300px; /* a landmark's label */
+  --low: 96px; /* the water at its lowest */
+  --h: 260px; /* the water when the words are out: set from the panel's height */
+  --ph: var(--low);
+  --rise: 1.15s cubic-bezier(0.3, 0.1, 0.2, 1);
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--highSky);
+}
+.stage[data-up] {
+  --ph: var(--h);
+}
+.sky {
+  position: absolute;
+  inset: 0 0 60px;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .1 0 0 0 .9 -.36'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+  background-image: var(--grain), linear-gradient(var(--highSky), 24%, var(--lowSky) 78%);
+}
+/* the same two stops, but half the way goes by rose instead of grey-brown */
+@supports (background: linear-gradient(in oklch, red, blue)) {
+  .sky {
+    background-image:
+      var(--grain),
+      linear-gradient(color-mix(in srgb, var(--highSky) 58%, transparent), 21%, color-mix(in srgb, var(--lowSky) 58%, transparent) 78%),
+      linear-gradient(in oklch, var(--highSky), 21%, var(--lowSky) 78%);
+  }
+}
+.land {
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 0;
+  transform: translateY(calc(var(--ph) * -1));
+  transition: transform var(--rise);
+}
+.stage[dir='rtl'] .land {
+  transform: translateY(calc(var(--ph) * -1)) scaleX(-1);
+}
+.flood {
+  position: absolute;
+  inset: -30px 0 auto;
+  height: 110vh;
+  background: linear-gradient(color-mix(in srgb, var(--lowSky) 62%, var(--water)), var(--water) 74px);
+}
+.flood::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: color-mix(in srgb, var(--water) 80%, white);
+}
+.shore {
+  position: absolute;
+  left: 0;
+  bottom: 29px;
+  width: 150%;
+  height: 52px;
+  transform: translateX(calc(var(--gone) * -2.2%));
+  transition: transform 2.8s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.reeds {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 110px;
+}
+.reeds:not(.front) {
+  height: 90px;
+  opacity: 0.72;
+}
+.stand {
+  position: absolute;
+  left: 0;
+  bottom: -18px;
+  width: calc(var(--lw) + 96px);
+  height: 330px;
+  transition: opacity 0.7s;
+}
+.punt {
+  position: absolute;
+  right: 40px;
+  bottom: -18px;
+  width: calc(var(--lw) + 24px);
+  height: 148px;
+  animation: bob 6s ease-in-out infinite alternate;
+  transition: opacity 0.7s;
+}
+.stand[data-off],
+.punt[data-off] {
+  opacity: 0;
+}
+.sway {
+  transform-origin: 50% 100%;
+  animation: sway 6.5s ease-in-out infinite alternate;
+}
+.front {
+  animation-duration: 5.2s;
+}
+.birds {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.corner {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 132px;
+  height: 250px;
+  pointer-events: none;
+  /* they stand in the water, so they go down with it and never cover a landmark */
+  translate: 0 max(0px, calc(258px - var(--ph)));
+  transition: translate var(--rise);
+}
+.corner.far {
+  left: auto;
+  right: 0;
+  scale: -1 1;
+}
+@keyframes sway {
+  from {
+    transform: skewX(-0.9deg);
+  }
+  to {
+    transform: skewX(1.3deg);
+  }
+}
+@keyframes bob {
+  from {
+    transform: translateY(-1.5px) rotate(-0.25deg);
+  }
+  to {
+    transform: translateY(1.5px) rotate(0.25deg);
+  }
+}
+
+/* ---------- the names round the ring ---------- */
+
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.stage[data-up] .ring {
+  opacity: 1;
+  transition: opacity 1.2s 0.7s;
+}
+.ring path {
+  fill: none;
+}
+.ring text {
+  fill: var(--ink);
+  font-weight: 500;
+  text-anchor: middle;
+  white-space: pre;
+}
+
+/* ---------- the trail ---------- */
+
+.top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 28px 0;
+  color: var(--water);
+}
+.top ol {
+  display: flex;
+  align-items: center;
+}
+.top li button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  cursor: pointer;
+}
+.top li svg {
+  fill: currentColor;
+  transition: transform 0.3s;
+}
+.top li button:hover svg {
+  transform: translateY(-3px);
+}
+.top li button[aria-current] {
+  color: var(--lowSky);
+  cursor: default;
+}
+.top li button span {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  inset-inline-start: 4px;
+  width: max-content;
+  max-width: 260px;
+  padding: 4px 12px;
+  background: var(--ink);
+  color: var(--water);
+  font-size: 15px;
+  text-align: start;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s;
+}
+.top li button:hover span,
+.top li button:focus-visible span {
+  opacity: 1;
+  visibility: visible;
+}
+.top button:focus-visible {
+  outline-color: var(--water);
+  outline-offset: -2px;
+}
+.gap {
+  width: 22px;
+  text-align: center;
+}
+.who {
+  min-width: 0;
+  overflow: hidden;
+  font: 600 18px/1.3 var(--mu-words), serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.calm {
+  flex: none;
+  min-height: 44px;
+  margin-inline-start: auto;
+  padding: 0 4px;
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.3em;
+}
+.calm:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- the words on the horizon ---------- */
+
+.caption {
+  position: absolute;
+  z-index: 1; /* over the light of the lamps */
+  bottom: calc(var(--h) + var(--strip) + 4px);
+  left: 50%;
+  width: min(100% - 48px, 660px);
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+  translate: -50% 14px;
+  transition: opacity 0.25s, translate 0.3s;
+}
+.stage[data-up] .caption {
+  opacity: 1;
+  translate: -50% 0;
+  transition: opacity 0.8s 0.35s, translate 0.9s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.caption h1 {
+  font: 600 clamp(26px, 2.7vw, 36px) / 1.14 var(--mu-words), serif;
+  letter-spacing: -0.01em;
+}
+.caption p {
+  margin-top: 6px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+/* the birds have said the name already: here it is quiet, and the sentence is what is read */
+.caption[data-whole] h1 {
+  font-size: 19px;
+  letter-spacing: 0;
+}
+.caption[data-whole] p {
+  margin-top: 4px;
+  font: 400 clamp(21px, 1.9vw, 25px) / 1.32 var(--mu-words), serif;
+}
+
+/* ---------- the two landmarks ---------- */
+
+.ways {
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 0;
+  transform: translateY(calc(var(--ph) * -1));
+  transition: transform var(--rise);
+}
+.landmark {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  width: var(--lw);
+  height: 60px;
+  color: var(--reed);
+  text-align: start;
+  cursor: pointer;
+  transition: opacity 0.5s;
+}
+.wooded {
+  inset-inline-start: 0;
+  padding-inline: 28px 0;
+}
+.landmark.punted {
+  inset-inline-end: 52px;
+  padding-inline: 38px 26px;
+  animation: bob 6s ease-in-out infinite alternate;
+}
+.landmark[data-off] {
+  opacity: 0;
+  pointer-events: none;
+}
+.landmark[data-taken] .say,
+.landmark[data-taken] .lamp {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.say {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  animation: lit 0.9s;
+}
+.say b {
+  display: block;
+  font: 600 19px/1.2 var(--mu-words), serif;
+  color: color-mix(in srgb, var(--reed) 74%, var(--lowSky));
+  text-decoration: underline transparent;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 2px;
+  transition: text-decoration-color 0.25s;
+}
+.say small {
+  display: block;
+  overflow: hidden;
+  font-size: 14.5px;
+  line-height: 1.35;
+  color: var(--water);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.landmark:hover b,
+.landmark:focus-visible b {
+  text-decoration-color: currentColor;
+}
+.landmark:focus-visible {
+  outline-color: var(--lowSky);
+  outline-offset: -7px;
+  border-radius: 10px;
+}
+.lamp {
+  position: absolute;
+  width: 9px;
+  height: 11px;
+  border-radius: 40% 40% 50% 50%;
+  background: color-mix(in srgb, var(--lowSky) 60%, white);
+  transition: opacity 0.4s;
+}
+.lamp::before {
+  content: '';
+  position: absolute;
+  inset: -62px;
+  border-radius: 50%;
+  background: radial-gradient(color-mix(in srgb, var(--lowSky) 55%, white), color-mix(in srgb, var(--lowSky) 50%, transparent) 14%, transparent 68%);
+  opacity: 0.8;
+  transition: opacity 0.35s, transform 0.5s;
+  pointer-events: none;
+}
+.landmark:hover .lamp::before,
+.landmark:focus-visible .lamp::before {
+  opacity: 1;
+  transform: scale(1.35);
+}
+.wooded .lamp {
+  top: -44px;
+  inset-inline-start: calc(95.5% - 3px);
+}
+.landmark.punted .lamp {
+  top: -58px;
+  inset-inline-start: -1px;
+}
+@keyframes lit {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- the panel on the water ---------- */
+
+.panel {
+  position: absolute;
+  inset: auto 0 0;
+  max-height: 44%;
+  padding: 44px 0 34px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink) 40%, transparent) transparent;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 26px;
+  transition: opacity 0.25s, translate 0.3s, visibility 0s 0.3s;
+}
+.stage[data-up] .panel {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition: opacity 0.8s 0.5s, translate 1s 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
+}
+.panel:focus-visible {
+  outline-offset: -4px;
+}
+.panel[data-more] {
+  mask-image: linear-gradient(transparent 18px, #000 44px, #000 calc(100% - 40px), transparent);
+}
+.sheet {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 28px 56px;
+  width: min(100% - 288px, 1000px);
+  margin: 0 auto;
+}
+.sheet > :only-child {
+  width: 100%;
+  max-width: 660px;
+  margin-inline: auto;
+}
+/* a list that is alone runs in columns */
+.sheet > :only-child:has(> .list) {
+  max-width: none;
+}
+.sheet p + p,
+.sheet .block + .block,
+.sheet .lead + .block,
+.sheet .points + .block,
+.sheet .kinds + .block,
+.sheet .block + .points {
+  margin-top: 12px;
+}
+.sheet [dir='auto'] {
+  text-align: match-parent;
+}
+.lead {
+  font: 600 19px/1.3 var(--mu-words), serif;
+}
+.head {
+  margin-bottom: 4px;
+  font: 600 19px/1.3 var(--mu-words), serif;
+}
+.name {
+  font-weight: 650;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 26px;
+}
+.points li + li {
+  margin-top: 8px;
+}
+/* a bird before each line */
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.55em;
+  width: 16px;
+  height: 8px;
+  background: var(--reed);
+  clip-path: path('M0 5.5C2 1 5 .6 8 5.5C11 .6 14 1 16 5.5C13.5 3.6 10.4 3.6 8 7.5C5.6 3.6 2.5 3.6 0 5.5Z');
+}
+.links li span,
+.big li span {
+  font-weight: 650;
+}
+.links a,
+.big a {
+  display: inline-block;
+}
+.block .links {
+  margin-top: 6px;
+}
+.big {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 18px 40px;
+}
+.big li span {
+  display: block;
+  font: 600 19px/1.3 var(--mu-words), serif;
+}
+.kinds {
+  display: grid;
+  gap: 10px;
+}
+.kinds dt {
+  font: 600 18px/1.35 var(--mu-words), serif;
+}
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px 40px;
+}
+.list > li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-content: start;
+  gap: 0 14px;
+}
+.list > li > :only-child {
+  grid-column: 1 / -1;
+}
+.list h2,
+.list h3 {
+  font-weight: 650;
+}
+.list .points {
+  margin-top: 6px;
+}
+
+/* ---------- tablet ---------- */
+
+@media (max-width: 1099px) {
+  .stage {
+    --strip: 172px;
+    --lw: 262px;
+  }
+  .corner {
+    display: none;
+  }
+  .stand {
+    width: calc(var(--lw) + 60px);
+    height: 212px;
+  }
+  .punt {
+    right: 16px;
+  }
+  .landmark.punted {
+    inset-inline-end: 24px;
+  }
+  .sheet {
+    width: calc(100% - 96px);
+    gap: 28px 44px;
+  }
+  .caption {
+    width: min(100% - 72px, 600px);
+  }
+  .top li button {
+    width: 44px;
+  }
+  .links a,
+  .big a,
+  .list a {
+    padding-block: 9px;
+  }
+}
+
+/* ---------- a low window ---------- */
+
+@media (min-width: 700px) and (max-height: 740px) {
+  .stage {
+    --strip: 100px;
+  }
+  .stand {
+    height: 236px;
+  }
+  .panel {
+    max-height: 40%;
+    padding-block: 36px 26px;
+  }
+}
+
+/* ---------- phone ---------- */
+
+@media (max-width: 699px) {
+  .root {
+    font-size: 16.5px;
+  }
+  .stage {
+    --strip: 102px;
+    --lw: calc(50% - 8px);
+    --low: 84px;
+    min-height: 620px;
+  }
+  .top {
+    padding: 6px 10px 0;
+    gap: 6px;
+  }
+  .who {
+    display: none;
+  }
+  .caption {
+    width: calc(100% - 36px);
+  }
+  .caption h1 {
+    font-size: 24px;
+  }
+  .caption p {
+    font-size: 16.5px;
+  }
+  .caption[data-whole] h1 {
+    font-size: 17px;
+  }
+  .caption[data-whole] p {
+    font-size: 19px;
+  }
+  .reeds {
+    height: 88px;
+  }
+  .reeds:not(.front) {
+    height: 74px;
+  }
+  /* the landmarks stand side by side here, so the reeds go behind them */
+  .stand,
+  .punt {
+    z-index: 1;
+  }
+  .stand {
+    width: calc(50% + 14px);
+    height: 122px;
+  }
+  .punt {
+    right: 4px;
+    width: calc(50% - 6px);
+    height: 118px;
+  }
+  .landmark,
+  .landmark.punted {
+    height: 52px;
+  }
+  .wooded {
+    padding-inline: 14px 0;
+  }
+  .landmark.punted {
+    inset-inline-end: 4px;
+    padding-inline: 20px 12px;
+  }
+  .say b {
+    font-size: 16.5px;
+  }
+  .say small {
+    font-size: 13.5px;
+  }
+  .wooded .lamp {
+    top: -30px;
+  }
+  .landmark.punted .lamp {
+    top: -40px;
+  }
+  .lamp::before {
+    inset: -40px;
+  }
+  .panel {
+    max-height: 50%;
+    padding: 38px 0 30px;
+  }
+  .sheet {
+    display: block;
+    width: calc(100% - 44px);
+  }
+  .sheet > * + * {
+    margin-top: 18px;
+  }
+  .list > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .big {
+    gap: 6px;
+  }
+}
+
+/* ---------- quiet ---------- */
+
+.stage[data-still] *,
+.stage[data-still] *::before {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sway,
+  .punt,
+  .landmark.punted {
+    animation: none;
+  }
+}
+
+/* ---------- without scripts: every formation, plainly ---------- */
+
+/* It waits five seconds before it shows, so it is seen only when the scripts never come. */
+.plain {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  overflow: auto;
+  padding: 40px 24px 60px;
+  background: linear-gradient(var(--lowSky), var(--water) 420px);
+  visibility: hidden;
+  animation: plain 0s 5s forwards;
+}
+@keyframes plain {
+  to {
+    visibility: visible;
+  }
+}
+.plain section {
+  max-width: 680px;
+  margin: 0 auto;
+}
+.plain section + section {
+  margin-top: 44px;
+}
+.plain h1 {
+  font: 700 clamp(36px, 7vw, 60px) / 1.05 var(--mu-words), serif;
+}
+.plain h2 {
+  font: 600 27px/1.2 var(--mu-words), serif;
+}
+.plain h3 {
+  margin-top: 12px;
+}
+.plain section > div {
+  margin-top: 12px;
+}
+.sub {
+  margin-top: 4px;
+  font-size: 18px;
+}

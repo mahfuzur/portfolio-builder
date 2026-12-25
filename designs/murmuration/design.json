@@ -1,0 +1,21 @@
+{
+  "slug": "murmuration",
+  "name": "Murmuration",
+  "brief": "briefs/107-murmuration.md",
+  "summary": "Thousands of small birds over a reed bed at dusk.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["experience", "projects", "skills", "education", "outside", "contact"],
+    "birds": 2400,
+    "hold": 4,
+    "madeAt": {},
+    "colors": {
+      "lowSky": "#f6b98a",
+      "highSky": "#3d4a63",
+      "ink": "#1a1c24",
+      "haze": "#8f93a3",
+      "reed": "#b98f3e",
+      "water": "#dfe6ea"
+    }
+  }
+}
