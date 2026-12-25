@@ -1,0 +1,30 @@
+{
+  "slug": "living-room-console",
+  "name": "Living-Room Console",
+  "brief": "briefs/079-living-room-console.md",
+  "summary": "A television console home screen: a few large tiles, a profile card and a quick menu, driven by a gamepad or arrow keys with a soft light sweep on focus.",
+  "license": "MIT",
+  "settings": {
+    "theme": "night",
+    "motion": true,
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "colors": {
+      "night": {
+        "ground": "#0e1726",
+        "tile": "#1b2a41",
+        "text": "#eef3f8",
+        "sweep": "#ffe9b0",
+        "accent": "#58c7a6",
+        "quiet": "#8796ab"
+      },
+      "day": {
+        "ground": "#dbe5ea",
+        "tile": "#f6f9fa",
+        "text": "#0e1726",
+        "sweep": "#ffd98a",
+        "accent": "#0f7a5e",
+        "quiet": "#4c5c70"
+      }
+    }
+  }
+}
