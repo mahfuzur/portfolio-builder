@@ -27,7 +27,7 @@ export function measure(score, { w, h }) {
   const H = Math.max(h / k, score.two ? 440 : 330)
   const W = w / k
   const gap = pocket ? 134 : 124 // between the staves
-  const below = score.two ? 150 + gap : 118 // from the top line of the upper stave to the foot of the page
+  const below = score.two ? 150 + gap : 130 // from the top line of the upper stave to the foot of the page
   const cue = pocket ? 0.78 : 1
   const lyric = pocket ? 18 : 16.5
 
@@ -126,17 +126,19 @@ export function engrave(score, v) {
       }
       const { notes, words } = bar[s]
       const found = phraseAt.get(`${s}${index}`)
-      if (found && s === 'lower') {
+      if (found) {
+        // above the lower stave; on a single stave there is room below the words instead
+        const line = s === 'lower' ? y - 76 : v.top + 109
         const lx = lead ? 4 : 6
-        ink.push({ k: 'letter', x: lx, y: y - 88, text: found.letter, len: 40 })
+        ink.push({ k: 'letter', x: lx, y: line - 12, text: found.letter, len: 40 })
         const nx = lx + 17 + found.letter.length * 9
-        if (found.dynamic) ink.push(word(nx, y - 76, found.dynamic, 19, 'dynamic'))
+        if (found.dynamic) ink.push(word(nx, line, found.dynamic, 19, 'dynamic'))
         const size = v.pocket ? 18 : 15.5
         const name = clip(found.name, size, Math.max(84, Math.min(2, found.to - found.from) * (v.pocket ? 112 : 128) - 34))
-        const from = nx + (found.dynamic ? 14 : 0)
-        ink.push(word(from, y - 76, name, size, 'phrase'))
-        names.push([x, x + from + widthOf(name, size)])
-      } else if (found) ink.push({ k: 'letter', x: lead ? 4 : 6, y: v.top - 62, text: found.letter, len: 40 })
+        const from = nx + (found.dynamic ? (found.dynamic.length > 1 ? 24 : 14) : 0)
+        ink.push(word(from, line, name, size, 'phrase'))
+        if (s === 'lower') names.push([x, x + from + widthOf(name, size)])
+      }
 
       const groups = beams(notes)
       const grouped = new Map(groups.flatMap((g) => g.map((n) => [n, g])))

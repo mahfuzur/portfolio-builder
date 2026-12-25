@@ -265,7 +265,7 @@ export function compose(resume, settings) {
   for (const p of parts) {
     if (p.kind === 'pause') continue
     p.dynamic = mark('upper', p.loud, 'mp')
-    for (const f of p.phrases) if (f.stave === 'lower') f.dynamic = mark('lower', f.loud, 'mp')
+    for (const f of p.phrases) if (f.stave === 'lower' || f.letter) f.dynamic = mark(f.stave, f.loud, 'mp')
   }
 
   const sentence = summary[0]?.match(/^.+?[.!?。！？؟](?=\s|$)/su)?.[0] || summary[0] || ''
