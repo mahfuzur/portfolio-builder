@@ -1,0 +1,1364 @@
+/* ---------- where the divide stands ----------
+   --d      the divide, measured from the work edge
+   --h      the same for the opening and the contact band (a phone keeps those even)
+   --wo/lo  how open the work and the life entries are: 1 a full entry, 0 a one-line chip
+   The rest follow from those two: fold height, visibility, long or cut title. */
+.root {
+  --slate: #18222d;
+  --slate-text: #eaf0f4;
+  --slate-soft: #b3c2cd;
+  --slate-line: rgba(234, 240, 244, 0.2);
+  --paper: #f4e9d8;
+  --paper-text: #2a211a;
+  --paper-soft: #4e4036;
+  --paper-line: rgba(42, 33, 26, 0.2);
+  --work: #5fb3c9;
+  --life: #d9603b;
+  --edge: clamp(24px, 3.6vw, 64px);
+  --near: 68px;
+
+  --d: 50%;
+  --h: var(--d);
+  --wo: 1;
+  --lo: 1;
+  --wr: 1fr;
+  --lr: 1fr;
+  --wv: visible;
+  --lv: visible;
+  --wc: none;
+  --lc: none;
+  --wf: inline;
+  --lf: inline;
+
+  position: relative;
+  container-type: inline-size;
+  min-height: 100vh;
+  overflow: clip;
+  overflow-anchor: none;
+  display: flex;
+  flex-direction: column;
+  background: var(--slate);
+  color: var(--slate-text);
+  font-family: var(--ts-work), var(--ts-noto), var(--ts-arabic), var(--ts-hebrew), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.root[data-view='work'] {
+  --d: 70%;
+}
+.root[data-view='allwork'] {
+  --d: 100%;
+}
+.root[data-view='marginwork'] {
+  --d: 74%;
+}
+.root[data-view='life'] {
+  --d: 30%;
+}
+.root[data-view='alllife'] {
+  --d: 0%;
+}
+.root[data-view='marginlife'] {
+  --d: 26%;
+}
+.root[data-view='work'],
+.root[data-view='allwork'] {
+  --lo: 0;
+  --lr: 0fr;
+  --lv: hidden;
+  --lc: block;
+  --lf: none;
+}
+.root[data-view='life'],
+.root[data-view='alllife'] {
+  --wo: 0;
+  --wr: 0fr;
+  --wv: hidden;
+  --wc: block;
+  --wf: none;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- the two grounds ---------- */
+.paper {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: var(--d) 0;
+  z-index: 1;
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .22 -.07'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.even {
+  inset-inline-start: var(--h);
+}
+/* the hairline at the divide */
+.paper {
+  box-shadow: inset 1px 0 rgba(42, 33, 26, 0.5);
+}
+.root[dir='rtl'] .paper {
+  box-shadow: inset -1px 0 rgba(42, 33, 26, 0.5);
+}
+/* the paper half opens from the centre line, once */
+.paper,
+.life {
+  animation: open 1.15s cubic-bezier(0.7, 0, 0.2, 1) 0.3s backwards;
+}
+.root[dir='rtl'] .paper,
+.root[dir='rtl'] .life {
+  animation-name: openRtl;
+}
+@keyframes open {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes openRtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* one text, two copies: the light one lies under the paper, the dark one is cut at the divide */
+.split {
+  display: block;
+  position: relative;
+}
+.split > span {
+  display: block;
+}
+.split > span > span {
+  display: block;
+}
+.light {
+  position: relative;
+  z-index: 0;
+  color: var(--slate-text);
+}
+.dark {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  color: var(--paper-text);
+  user-select: none;
+  clip-path: inset(-45% 0 -45% var(--h));
+  animation: openText 1.15s cubic-bezier(0.7, 0, 0.2, 1) 0.3s backwards;
+}
+.root[dir='rtl'] .dark {
+  clip-path: inset(-45% var(--h) -45% 0);
+  animation-name: openTextRtl;
+}
+@keyframes openText {
+  from {
+    clip-path: inset(-45% calc(100% - var(--h)) -45% var(--h));
+  }
+}
+@keyframes openTextRtl {
+  from {
+    clip-path: inset(-45% var(--h) -45% calc(100% - var(--h)));
+  }
+}
+
+/* ---------- the bar ---------- */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 72px;
+  padding-inline: var(--edge);
+  background: var(--slate);
+}
+.switch,
+.toggles {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+.switch {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: 1fr 76px 1fr;
+}
+.switch label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding-inline: 20px;
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.switch input,
+.toggles input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.switch .pick_work {
+  background: var(--slate);
+  color: var(--slate-text);
+  border: 1px solid rgba(234, 240, 244, 0.5);
+  border-inline-end: 0;
+}
+.switch .pick_life {
+  background: var(--paper);
+  color: var(--paper-text);
+  border: 1px solid rgba(42, 33, 26, 0.55);
+  border-inline-start: 0;
+  font-family: var(--ts-life), var(--ts-noto), Georgia, serif;
+  font-size: 16px;
+}
+.switch .pick_even {
+  padding: 0;
+}
+.halves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  height: 100%;
+  align-items: stretch;
+}
+.halves b {
+  display: grid;
+  align-items: center;
+  font-weight: 600;
+}
+.halves b:first-child {
+  justify-content: end;
+  background: var(--slate);
+  color: var(--slate-text);
+  border-block: 1px solid rgba(234, 240, 244, 0.5);
+}
+.halves b:last-child {
+  justify-content: start;
+  background: var(--paper);
+  color: var(--paper-text);
+  border-block: 1px solid rgba(42, 33, 26, 0.55);
+}
+/* right to left the paper half comes first, but the word still reads from the left */
+.root[dir='rtl'] .halves {
+  direction: ltr;
+}
+.root[dir='rtl'] .halves b:first-child {
+  background: var(--paper);
+  color: var(--paper-text);
+  border-color: rgba(42, 33, 26, 0.55);
+}
+.root[dir='rtl'] .halves b:last-child {
+  background: var(--slate);
+  color: var(--slate-text);
+  border-color: rgba(234, 240, 244, 0.5);
+}
+/* the side that leads is underlined in its own colour; when neither does, both are */
+.pick_work:has(:checked) {
+  box-shadow: inset 0 -5px var(--work);
+}
+.pick_life:has(:checked) {
+  box-shadow: inset 0 -5px var(--life);
+}
+.pick_even:has(:checked) b:first-child {
+  box-shadow: inset 0 -5px var(--work);
+}
+.pick_even:has(:checked) b:last-child {
+  box-shadow: inset 0 -5px var(--life);
+}
+
+.root[dir='rtl'] .pick_even:has(:checked) b:first-child {
+  box-shadow: inset 0 -5px var(--life);
+}
+.root[dir='rtl'] .pick_even:has(:checked) b:last-child {
+  box-shadow: inset 0 -5px var(--work);
+}
+
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.toggles_work {
+  grid-column: 1;
+}
+.toggles_life {
+  grid-column: 3;
+  justify-content: flex-end;
+}
+.toggles label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding-inline: 10px 12px;
+  font-size: 15px;
+  cursor: pointer;
+  background: var(--slate);
+  color: var(--slate-text);
+  --tick: var(--work);
+}
+.toggles_life label {
+  background: var(--paper);
+  color: var(--paper-text);
+  --tick: var(--life);
+  font-family: var(--ts-life), var(--ts-noto), Georgia, serif;
+  font-size: 16px;
+}
+.toggles i {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+}
+.toggles :checked + i {
+  background: var(--tick);
+  box-shadow: inset 0 0 0 2px var(--slate);
+}
+.toggles_life :checked + i {
+  box-shadow: inset 0 0 0 2px var(--paper);
+}
+
+/* one focus mark that shows on either ground */
+.switch label:has(:focus-visible),
+.toggles label:has(:focus-visible),
+.root :is(a, button):focus-visible {
+  outline: 3px solid var(--slate-text);
+  box-shadow: 0 0 0 5px var(--slate);
+  outline-offset: 0;
+  z-index: 3;
+}
+.life :is(a, button):focus-visible,
+.life label:has(:focus-visible) {
+  outline-color: var(--paper-text);
+  box-shadow: 0 0 0 5px var(--paper);
+}
+
+/* ---------- the opening ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(20px, 4vh, 44px);
+  min-height: clamp(400px, calc(100svh - 316px), 700px);
+  padding-block: 32px 48px;
+}
+.name {
+  font-family: var(--ts-life), var(--ts-noto), var(--ts-arabic), var(--ts-hebrew), Georgia, serif;
+  font-weight: 480;
+  font-variation-settings: 'SOFT' 0, 'WONK' 0;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+.onWide {
+  font-size: min(calc(93cqw / var(--em)), calc(64svh / var(--n)), 320px);
+}
+.onPhone {
+  display: none;
+}
+.root[dir='rtl'] .name {
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.root[data-view='marginwork'] :is(.light, .dark) {
+  text-align: end;
+  padding-inline: 4cqw;
+}
+.root[data-view='marginlife'] :is(.light, .dark) {
+  text-align: start;
+  padding-inline: 4cqw;
+}
+
+.grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: var(--d) minmax(0, 1fr);
+}
+.cell {
+  position: relative;
+  min-width: 0;
+  overflow: clip;
+}
+.under {
+  grid-template-columns: var(--h) minmax(0, 1fr);
+}
+.under .cell {
+  padding-block: 4px;
+}
+.label,
+.lead {
+  min-width: 200px;
+}
+.label {
+  margin-inline: var(--edge) var(--near);
+  font-size: clamp(17px, 1.6cqw, 22px);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.lead {
+  margin-inline: var(--near) var(--edge);
+  max-width: 24em;
+  font-size: clamp(20px, 2.1cqw, 30px);
+  line-height: 1.3;
+}
+.lead[data-long] {
+  font-size: clamp(18px, 1.6cqw, 22px);
+}
+
+/* ---------- the two voices ---------- */
+.work {
+  --o: var(--wo);
+  --r: var(--wr);
+  --v: var(--wv);
+  --c: var(--wc);
+  --f: var(--wf);
+  --soft: var(--slate-soft);
+  --line: var(--slate-line);
+  --mark: var(--work);
+  color: var(--slate-text);
+}
+.life {
+  --o: var(--lo);
+  --r: var(--lr);
+  --v: var(--lv);
+  --c: var(--lc);
+  --f: var(--lf);
+  --soft: var(--paper-soft);
+  --line: var(--paper-line);
+  --mark: var(--life);
+  color: var(--paper-text);
+  font-family: var(--ts-life), var(--ts-noto), var(--ts-arabic), var(--ts-hebrew), Georgia, serif;
+  font-variation-settings: 'SOFT' 0, 'WONK' 0;
+}
+
+/* each text runs its own way, but all of them hang from the edge the page starts at */
+.cell :is(p, li, h3, h4) {
+  unicode-bidi: plaintext;
+  text-align: left;
+}
+.root[dir='rtl'] .cell :is(p, li, h3, h4) {
+  text-align: right;
+}
+
+/* ---------- rows ---------- */
+.area {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+}
+.fold {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  transition: grid-template-rows 0.45s cubic-bezier(0.6, 0, 0.2, 1), visibility 0s;
+}
+.fold[data-off] {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.45s cubic-bezier(0.6, 0, 0.2, 1), visibility 0s 0.45s;
+}
+/* these set their own visibility, so a closed fold has to hide them itself, once it has closed */
+.fold[data-off] :is(.over, .detailIn, .margin) {
+  visibility: hidden;
+  transition: visibility 0s 0.45s;
+}
+.foldIn {
+  min-height: 0;
+  overflow: hidden;
+}
+.row > .cell {
+  border-top: 1px solid var(--line);
+}
+.year {
+  position: absolute;
+  top: 27px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+/* with one side alone there is no divide for the years to sit on */
+.root:is([data-view='allwork'], [data-view='alllife'], [data-view='marginwork'], [data-view='marginlife']) .year {
+  display: none;
+}
+.work .year {
+  inset-inline-end: 10px;
+}
+.life .year {
+  inset-inline-start: 10px;
+}
+.bodyIn {
+  min-width: 236px;
+  /* a title keeps its height on the page whether it is an entry or a chip */
+  padding-block: calc(27px + 26px * (1 - var(--o))) 20px;
+}
+.work .bodyIn {
+  padding-inline: var(--edge) var(--near);
+}
+.life .bodyIn {
+  padding-inline: var(--near) var(--edge);
+}
+.root[data-margin] .work .bodyIn {
+  display: grid;
+  grid-template-columns: calc(var(--wo) * 172px) minmax(0, 1fr);
+}
+.margin {
+  overflow: hidden;
+  visibility: var(--v);
+}
+.margin .group {
+  width: 148px;
+}
+/* one pixel of room at the side, for the border of a chip */
+.items {
+  grid-column: 2;
+  min-width: 0;
+  margin-inline-start: -1px;
+}
+.item {
+  padding-inline-start: 1px;
+  padding-bottom: calc(8px + 24px * var(--o));
+  max-width: 660px;
+}
+.over {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  max-height: calc(var(--o) * 3em);
+  overflow: hidden;
+  visibility: var(--v);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--soft);
+  font-variant-numeric: lining-nums;
+}
+.life .over {
+  font-size: 16px;
+}
+/* a thing without dates starts level with the title it faces */
+.items > .fold:first-child .item:not(:has(> .over)) {
+  padding-top: calc(24px * var(--o));
+}
+.row[data-undated] .items > .fold:first-child .item:not(:has(> .over)) {
+  padding-top: 0;
+}
+
+/* an entry's title, or the chip it narrows into */
+.title {
+  position: relative;
+  width: fit-content;
+  max-width: calc(100% + 1px);
+  margin-inline-start: -1px;
+  padding: calc((1 - var(--o)) * 5px) calc((1 - var(--o)) * 10px);
+  margin-top: calc(3px * var(--o));
+  border: 1px solid color-mix(in srgb, currentColor calc((1 - var(--o)) * 55%), transparent);
+  font-size: calc(15px + 11px * var(--o));
+  font-weight: 600;
+  line-height: calc(1.45 - 0.27 * var(--o));
+  letter-spacing: -0.01em;
+}
+.life .title {
+  font-size: calc(16px + 13px * var(--o));
+  font-weight: 500;
+}
+.title button {
+  display: block;
+  max-width: 100%;
+  text-align: start;
+  font-weight: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+.full {
+  display: var(--f);
+}
+.cut {
+  display: var(--c);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* the whole chip can be pressed, and a little around a title */
+.title button::after {
+  content: '';
+  position: absolute;
+  inset: calc(-7px * var(--o)) calc(-4px * var(--o));
+}
+.title button :is(.full, .cut) {
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.2s;
+}
+.title button:hover :is(.full, .cut),
+.item[data-lit] .title button :is(.full, .cut) {
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 3px;
+}
+.item[data-lit] .title {
+  border-color: color-mix(in srgb, var(--mark) calc((1 - var(--o)) * 100%), transparent);
+}
+
+.detail {
+  display: grid;
+  grid-template-rows: var(--r);
+  grid-template-columns: minmax(0, 1fr);
+}
+.detailIn {
+  min-height: 0;
+  overflow: hidden;
+  visibility: var(--v);
+}
+.sub {
+  padding-top: 4px;
+  font-size: 18px;
+  font-weight: 500;
+}
+.life .sub {
+  font-size: 19px;
+}
+.text {
+  padding-top: 10px;
+  max-width: 60ch;
+}
+.life .text {
+  font-size: 18px;
+}
+.voice .text {
+  font-size: 20px;
+  line-height: 1.45;
+}
+.points {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  max-width: 62ch;
+}
+.points li {
+  padding-inline-start: 18px;
+  background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 0.72em / 9px 2px;
+}
+.root[dir='rtl'] .points li {
+  background-position-x: 100%;
+}
+.tags,
+.link {
+  padding-top: 10px;
+  color: var(--soft);
+  font-size: 15px;
+}
+.link a {
+  display: inline-block;
+  padding-block: 12px;
+  margin-block: -10px -6px;
+  color: var(--soft);
+  text-decoration: underline 1px;
+  text-underline-offset: 0.25em;
+}
+.link a:hover {
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 3px;
+}
+.across {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.across span {
+  display: block;
+}
+
+.words {
+  padding-top: 8px;
+}
+.words li {
+  padding-block: 7px;
+  border-bottom: 1px solid var(--line);
+  font-size: 20px;
+  line-height: 1.35;
+}
+.words li:last-child {
+  border-bottom: 0;
+}
+.words span {
+  display: block;
+  font-size: 16px;
+  color: var(--soft);
+}
+.group h4 {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--soft);
+}
+.group li {
+  padding-top: 4px;
+  line-height: 1.35;
+}
+.margin .group + .group {
+  padding-top: 14px;
+}
+.margin .group {
+  font-size: 15px;
+}
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 22px 24px;
+  padding-top: 12px;
+}
+
+/* nothing given: a dotted blank as tall as the row it faces */
+.cell:has([data-gap]) :is(.body, .bodyIn, .items, .items > .fold, .items > .fold > .foldIn) {
+  height: 100%;
+}
+.gap {
+  display: grid;
+  align-items: start;
+  height: calc(100% - 20px);
+  min-height: calc(38px + 62px * var(--o));
+  max-width: 660px;
+  margin-bottom: 20px;
+  padding: calc(16px * var(--o)) calc(22px * var(--o));
+  border: 2px dotted color-mix(in srgb, currentColor 48%, transparent);
+  color: var(--soft);
+  font-size: 16px;
+  transition: border-color 0.2s;
+}
+.life .gap {
+  font-size: 17px;
+}
+.gap[data-lit] {
+  border-color: var(--mark);
+}
+
+/* a résumé of one or two lines fills the screen instead of the top of it */
+.root[data-short] .hero {
+  flex: 1;
+}
+.root[data-short] .area {
+  flex: 0 0 auto;
+}
+.root[data-short] .bodyIn {
+  padding-block: 40px 28px;
+}
+.root[data-short] .title {
+  font-size: clamp(34px, 5cqw, 64px);
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+.root[data-short] .sub {
+  padding-top: 10px;
+  font-size: clamp(21px, 2.2cqw, 28px);
+}
+
+/* ---------- lines between partners ---------- */
+.lines,
+.lines svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.lines {
+  z-index: 3;
+  direction: ltr;
+}
+.lines path,
+.lines circle {
+  fill: none;
+  stroke-width: 3;
+}
+.lineWork {
+  stroke: var(--work);
+}
+.lineLife {
+  stroke: var(--life);
+}
+.none path {
+  stroke-width: 3;
+  stroke-dasharray: 0 8;
+  stroke-linecap: round;
+}
+.none circle {
+  fill: var(--slate);
+}
+.none circle.lineLife {
+  fill: var(--paper);
+}
+.drawn path {
+  stroke-dasharray: 1 1;
+  animation: draw 0.22s ease-in backwards;
+}
+/* the half that starts at the pointer runs first; the other half is drawn from the divide */
+.drawn[data-from='work'] .lineLife,
+.drawn[data-from='life'] .lineWork {
+  animation: draw 0.26s ease-out 0.22s backwards;
+}
+.drawn[data-from='life'] .lineLife {
+  animation-name: drawBack;
+}
+.drawn[data-from='life'] .lineWork {
+  animation-name: drawBack;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes drawBack {
+  from {
+    stroke-dashoffset: -1;
+  }
+}
+.plate {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 1px 8px;
+  background: var(--slate);
+  color: var(--slate-text);
+  border: 1px solid var(--slate-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- odd ones ---------- */
+.opener,
+.nothing {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+}
+.nothing {
+  align-items: center;
+  gap: 16px;
+  padding-block: 20vh;
+}
+.nothing > span {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+/* the words carry their own ground: the divide may stand on either side of them */
+.nothing b {
+  padding: 11px 16px;
+  background: var(--slate);
+  font-weight: 500;
+}
+.nothing > .back {
+  justify-content: flex-start;
+}
+.opener button,
+.nothing button {
+  min-height: 48px;
+  padding: 10px 20px;
+  background: var(--slate);
+  color: var(--slate-text);
+  border: 1px solid var(--slate-text);
+  font-weight: 600;
+  cursor: pointer;
+}
+.nothing button {
+  background: var(--paper);
+  color: var(--paper-text);
+  border-color: var(--paper-text);
+}
+.strip,
+.mark,
+.phoneTools {
+  display: none;
+}
+
+/* ---------- contact ---------- */
+.foot {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(56px, 10vh, 104px);
+  border-top: 1px solid var(--slate-line);
+}
+.email {
+  display: block;
+  padding-block: 4px;
+  font-family: var(--ts-life), var(--ts-noto), Georgia, serif;
+  font-weight: 480;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  text-align: center;
+}
+.mail {
+  font-size: max(20px, min(calc(90cqw / var(--em)), 92px));
+}
+.mail > span {
+  padding-inline: 20px;
+}
+.email:hover .light,
+.email:hover .dark {
+  text-decoration: underline 0.05em;
+  text-underline-offset: 0.16em;
+}
+.email:hover .light {
+  text-decoration-color: var(--work);
+}
+.email:hover .dark {
+  text-decoration-color: var(--life);
+}
+.root .email:focus-visible {
+  outline-offset: -4px;
+  box-shadow: none;
+}
+.links {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 24px 0;
+}
+.links a {
+  display: grid;
+  align-content: center;
+  min-height: 56px;
+  padding: 8px 18px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.links b {
+  font-weight: 600;
+}
+.links [data-ground='work'] {
+  background: var(--slate);
+  color: var(--slate-text);
+  border: 1px solid rgba(234, 240, 244, 0.5);
+}
+.links [data-ground='life'] {
+  background: var(--paper);
+  color: var(--paper-text);
+  border: 1px solid rgba(42, 33, 26, 0.55);
+  font-family: var(--ts-life), var(--ts-noto), Georgia, serif;
+  font-size: 16px;
+}
+.links a:hover {
+  box-shadow: inset 0 -5px var(--work);
+}
+.links [data-ground='life']:hover {
+  box-shadow: inset 0 -5px var(--life);
+}
+
+/* ---------- tablet: the switch stands over the layers, skills under their rows ---------- */
+@media (max-width: 1079px) {
+  .root {
+    --near: 62px;
+  }
+  /* the side that follows is narrow here: its chips use the width beside the years as well */
+  .work,
+  .life {
+    --near: calc(16px + 46px * var(--o));
+    --edge: calc(16px + 14px * var(--o));
+  }
+  .root:is([data-view='marginwork'], [data-view='marginlife']) :is(.lead, .label) {
+    min-width: 0;
+    margin-inline: 16px;
+    font-size: 18px;
+  }
+  .root[data-view='marginwork'] .label,
+  .root[data-view='marginlife'] .lead {
+    margin-inline: 30px;
+  }
+  /* chips are a finger high */
+  .title {
+    padding-block: calc((1 - var(--o)) * 11px);
+  }
+  .life .title {
+    font-size: calc(15px + 14px * var(--o));
+  }
+  .bodyIn {
+    padding-top: calc(27px + 25px * (1 - var(--o)));
+  }
+  .bar {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+    padding-block: 10px;
+  }
+  .switch {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+  }
+  .bar[data-switch] .toggles {
+    grid-row: 2;
+  }
+  .toggles {
+    gap: 2px;
+  }
+  .toggles_life {
+    grid-column: 2;
+  }
+  .toggles label {
+    padding-inline: 8px;
+  }
+  .hero {
+    min-height: clamp(400px, 46svh, 640px);
+  }
+  .root[data-margin] .work .bodyIn {
+    display: flex;
+    flex-direction: column;
+  }
+  .margin {
+    order: 2;
+    display: grid;
+    grid-template-rows: var(--r);
+  }
+  .margin > .fold {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .margin .group {
+    width: auto;
+    padding-bottom: 20px;
+  }
+  .margin .group ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+  }
+}
+
+/* ---------- phone: one side at a time, the other a strip at the edge ---------- */
+@media (max-width: 640px) {
+  .root {
+    --edge: 20px;
+    --near: 18px;
+    --h: 50%;
+  }
+  .root[data-view] {
+    --d: calc(100% - 56px);
+    --lo: 0;
+    --lr: 0fr;
+    --lv: hidden;
+  }
+  .root:is([data-view='life'], [data-view='alllife'], [data-view='marginlife']) {
+    --d: 56px;
+    --wo: 0;
+    --wr: 0fr;
+    --wv: hidden;
+    --lo: 1;
+    --lr: 1fr;
+    --lv: visible;
+  }
+  /* a side with nothing on it needs no strip to reach it: the margin keeps its share of the page */
+  .root[data-view='marginwork']:not([data-said]) {
+    --d: 74%;
+    --h: 74%;
+  }
+  .root[data-view='marginwork']:not([data-said]) .bodyIn {
+    width: auto;
+  }
+  .work,
+  .life {
+    --o: 1;
+    --r: 1fr;
+    --c: none;
+    --f: inline;
+    --near: 18px;
+    --edge: 20px;
+  }
+  .work {
+    --v: var(--wv);
+  }
+  .life {
+    --v: var(--lv);
+  }
+
+  /* the switch is the top of the two halves */
+  .bar {
+    display: none;
+  }
+  .bar[data-switch] {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+  .bar .toggles,
+  .bar .paper,
+  .switch .pick_even,
+  .leads {
+    display: none;
+  }
+  .switch {
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+  }
+  .switch .pick_work,
+  .switch .pick_life {
+    height: 52px;
+    border: 0;
+    font-size: 18px;
+  }
+  .root:not([data-view='life'], [data-view='alllife']) .pick_work {
+    box-shadow: inset 0 -5px var(--work);
+  }
+
+  .hero {
+    min-height: clamp(400px, calc(100svh - 242px), 640px);
+    padding-block: 28px 32px;
+    gap: 28px;
+  }
+  .onWide {
+    display: none;
+  }
+  .onPhone {
+    display: block;
+    font-size: min(calc(92cqw / var(--emp)), 132px);
+  }
+  .label,
+  .lead {
+    min-width: 0;
+    margin-inline: 14px 10px;
+  }
+  .label {
+    margin-inline: 16px 14px;
+    font-size: 17px;
+  }
+  .lead {
+    font-size: 20px;
+  }
+  .lead[data-long] {
+    font-size: 17px;
+  }
+
+  .root:is([data-view='marginwork'], [data-view='marginlife']) :is(.lead, .label) {
+    margin-inline: 18px 12px;
+  }
+  .phoneTools {
+    display: grid;
+  }
+  .phoneTools .bodyIn {
+    padding-block: 14px;
+  }
+  .toggles {
+    flex-wrap: nowrap;
+    gap: 0;
+    margin-inline-start: -8px;
+  }
+  .toggles_life {
+    justify-content: flex-start;
+  }
+  .toggles label,
+  .toggles_life label {
+    height: 48px;
+    background: none;
+    padding-inline: 8px;
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work .body {
+    grid-template-rows: var(--wr);
+  }
+  .life .body {
+    grid-template-rows: var(--lr);
+  }
+  .bodyIn {
+    min-width: 0;
+    min-height: 0;
+    width: calc(100cqw - 56px);
+    overflow: hidden;
+  }
+  .work .bodyIn {
+    visibility: var(--wv);
+  }
+  .life .bodyIn {
+    visibility: var(--lv);
+  }
+  .row .bodyIn {
+    padding-top: 18px;
+  }
+  .row > .cell {
+    min-height: 104px;
+  }
+  .year {
+    top: 18px;
+    z-index: 1;
+  }
+  /* the first line of a row makes room for the year beside it */
+  .work .items > .fold:first-child .over {
+    padding-inline-end: 60px;
+  }
+  .life .items > .fold:first-child .over {
+    padding-inline-start: 44px;
+  }
+  .root:is([data-view='marginwork'], [data-view='marginlife']) .items > .fold:first-child .over {
+    padding-inline: 0;
+  }
+  .life .year {
+    inset-inline-start: 9px;
+  }
+  .title {
+    font-size: 25px;
+  }
+  .life .title {
+    font-size: 27px;
+  }
+  .title button {
+    min-height: 44px;
+  }
+  .voice .text {
+    font-size: 19px;
+  }
+  .items > .fold:first-child .item:not(:has(> .over)),
+  .row[data-undated] .items > .fold:first-child .item:not(:has(> .over)) {
+    padding-top: 28px;
+  }
+  .gap {
+    height: calc(100% - 52px);
+    margin-top: 32px;
+  }
+  .across {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    margin-top: 14px;
+    padding-inline-start: 12px;
+    border-inline-start: 3px solid var(--other);
+    font-size: 16px;
+    color: var(--soft);
+  }
+  .work {
+    --other: var(--life);
+  }
+  .life {
+    --other: var(--work);
+  }
+
+  .opener {
+    margin-inline: 0 56px;
+  }
+  .root:is([data-view='life'], [data-view='alllife'], [data-view='marginlife']) .opener {
+    margin-inline: 56px 0;
+  }
+  .strip {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: 4;
+    display: block;
+    width: 56px;
+    cursor: pointer;
+    color: var(--paper-text);
+    font-family: var(--ts-life), var(--ts-noto), Georgia, serif;
+  }
+  .strip[data-to='work'] {
+    inset-inline: 0 auto;
+    color: var(--slate-text);
+    font-family: inherit;
+  }
+  .strip[data-to='work'] span {
+    background: var(--slate);
+    border-color: var(--slate-line);
+  }
+  .root .strip:focus-visible {
+    outline-offset: -4px;
+    box-shadow: none;
+  }
+  .strip[data-to='life']:focus-visible {
+    outline-color: var(--paper-text);
+  }
+  .strip span {
+    position: sticky;
+    top: calc(100svh - 92px);
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 92px;
+    background: var(--paper);
+    border-top: 1px solid var(--paper-line);
+    font-size: 18px;
+    font-weight: 600;
+    writing-mode: vertical-rl;
+  }
+  .mark {
+    position: absolute;
+    top: 54px;
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    width: 56px;
+    pointer-events: none;
+  }
+  .work .mark {
+    inset-inline-start: 0;
+    opacity: calc(1 - var(--wo));
+  }
+  .life .mark {
+    inset-inline-end: 0;
+    opacity: calc(1 - var(--lo));
+  }
+  .mark i {
+    width: 22px;
+    height: 5px;
+    background: var(--mark);
+  }
+  .mark b {
+    width: 22px;
+    height: 22px;
+    border: 2px dotted currentColor;
+  }
+  .plate {
+    display: none;
+  }
+
+  .foot {
+    padding-block: 56px 40px;
+  }
+  .links {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

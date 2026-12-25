@@ -1,0 +1,16 @@
+{
+  "slug": "two-sides",
+  "name": "Two Sides",
+  "brief": "briefs/194-two-sides.md",
+  "summary": "The page is divided in two: work on one side and life on the other.",
+  "license": "MIT",
+  "settings": {
+    "lead": "even",
+    "layers": ["jobs", "projects", "skills", "learning", "interests", "places"],
+    "direction": "auto",
+    "colors": {
+      "work": "#5fb3c9",
+      "life": "#d9603b"
+    }
+  }
+}
