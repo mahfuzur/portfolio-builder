@@ -1,0 +1,19 @@
+{
+  "slug": "glass-gradient",
+  "name": "Glass Gradient",
+  "brief": "briefs/061-glass-gradient.md",
+  "summary": "Frosted translucent sheets over soft colour gradients with abstract rounded forms behind.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "drift": 1,
+    "colors": {
+      "peach": "#ffc9a8",
+      "lilac": "#c9b6ff",
+      "sky": "#a8d8ff",
+      "glass": "#ffffff",
+      "ink": "#1d1b2e",
+      "plum": "#4b3b8f"
+    }
+  }
+}
