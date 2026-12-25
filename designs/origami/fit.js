@@ -24,6 +24,13 @@ function shorten(el, region) {
   }
   el.textContent = lo ? `${bits.slice(0, lo).join('').replace(/[\s,;:.]+$/, '')}…` : ''
   el.hidden = !lo
+  if (!lo) return
+  // the rest stays on the page for a screen reader
+  const rest = document.createElement('span')
+  rest.textContent = ` ${bits.slice(lo).join('')}`
+  rest.dataset.off = ''
+  rest.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap'
+  el.append(rest)
 }
 
 export function fitSheet(sheet) {

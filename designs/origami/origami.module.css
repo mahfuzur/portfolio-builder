@@ -242,7 +242,7 @@
   overflow: visible;
 }
 .low {
-  justify-content: flex-end;
+  justify-content: safe flex-end;
 }
 .end {
   text-align: end;
@@ -252,7 +252,7 @@
   text-align: center;
 }
 .low.middle {
-  justify-content: flex-end;
+  justify-content: safe flex-end;
 }
 .name {
   font-weight: 600;
@@ -520,8 +520,13 @@
 }
 
 /* writing that runs from right to left: everything starts at the right, Latin lines too */
-.root[dir='rtl'] :is(.words, .region:not(.middle, .diamond, .floor, .end), .scroll) :is(h1, h2, h3, p, li) {
+.root[dir='rtl'] :is(.region:not(.middle, .diamond, .floor, .end), .scroll) :is(h3, p, li) {
   text-align: right;
+}
+@media (min-width: 600px) {
+  .root[dir='rtl'] .words > * {
+    text-align: right;
+  }
 }
 .root[dir='rtl'] .end :is(h3, p) {
   text-align: left;
@@ -567,7 +572,7 @@
     font-size: 50px;
   }
   .person[data-long] {
-    font-size: 34px;
+    font-size: 31px;
   }
   .title {
     font-size: 38px;
@@ -604,9 +609,6 @@
     margin-top: 22px;
     text-align: center;
   }
-  .root[dir='rtl'] .words :is(h1, h2, p) {
-    text-align: center;
-  }
   .words {
     flex: none;
     max-width: 100%;
@@ -629,6 +631,13 @@
   }
   .quiet {
     padding: 0 10px;
+  }
+  /* before the writing is fitted, or without scripts, a long text ends on a whole line */
+  .root:not([data-live]) .region .text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--lines);
+    overflow: hidden;
   }
   .reverse {
     padding: 20px 22px;

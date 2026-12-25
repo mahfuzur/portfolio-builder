@@ -51,7 +51,7 @@ Shippori Mincho for the name and titles, Klee One for what is printed, and Noto 
 
 ## Other ways of seeing it
 
-With reduced motion the model and the flat sheet swap with no steps between, and nothing folds by itself. Without scripts every sheet is shown flat, in order, with its full text under it. A name in a right-to-left script mirrors the models, their folding and the sheet's regions.
+With reduced motion the model and the flat sheet swap with no steps between, and nothing folds by itself. Without scripts every sheet is shown flat, in order, with its full text under it; there the print on a phone's sheet ends early where it does not fit. A name in a right-to-left script mirrors the models, their folding and the sheet's regions.
 
 ## How it is made
 
@@ -60,5 +60,6 @@ With reduced motion the model and the flat sheet swap with no steps between, and
 ## Not done yet
 
 - The crane has eleven folds but opens in six presses, neck and tail together for instance, to stay within the five to seven steps the brief asks for.
+- Text that is cut short on the sheet is still read out in full by a screen reader, except a line that found no room at all, which is only on the reverse.
 - Crease lines cross some regions, mostly on the crane and the chooser. They are interrupted under the writing there.
 - The titles, section names and buttons are in English whatever language the résumé is in.

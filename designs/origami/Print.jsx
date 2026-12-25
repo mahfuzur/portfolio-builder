@@ -5,6 +5,9 @@ import s from './origami.module.css'
 
 const pct = (v) => `${v * 10}%`
 
+// how many lines of plain text a region holds on a phone, less the ones a name and a date take
+const room = ({ box, lines }) => Math.max(1, Math.floor((box.h * 35.8) / 20.6) - 2 * (lines.length - 1))
+
 function Part({ part, id, more, extra, children }) {
   const { box } = part
   const kinds = [part.row && s.row, part.diamond && s.diamond, part.low && s.low, part.end && s.end, part.middle && s.middle, part.floor && s.floor, part.top && s.upper]
@@ -17,7 +20,7 @@ function Part({ part, id, more, extra, children }) {
       data-more={id ? (more ? 'yes' : 'no') : undefined}
       data-extra={extra ? 'yes' : undefined}
       className={[s.region, ...kinds].filter(Boolean).join(' ')}
-      style={{ insetInlineStart: pct(box.x), top: pct(box.y), width: pct(box.w), height: pct(box.h) }}
+      style={{ insetInlineStart: pct(box.x), top: pct(box.y), width: pct(box.w), height: pct(box.h), '--lines': room(part) }}
     >
       {children}
     </div>
