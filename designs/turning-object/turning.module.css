@@ -1,0 +1,573 @@
+/* An empty pale room. Without the object this is an ordinary page; with it, one screen that does not scroll. */
+
+.root {
+  --soft: color-mix(in srgb, var(--ink) 72%, var(--space));
+  --sans: var(--to-sans), system-ui, sans-serif;
+  --mono: var(--to-mono), ui-monospace, monospace;
+  min-height: 100vh;
+  background: var(--space);
+  color: var(--ink);
+  font: 400 15px/1.6 var(--sans);
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+/* until the browser has said whether it can draw the object; shown anyway if it never answers */
+.root[data-waiting] {
+  animation: appear 0s 1.4s backwards;
+}
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}
+
+.root a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.root a:hover {
+  text-decoration-thickness: 2px;
+}
+.root :focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+.said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- words ---- */
+.name {
+  font: 600 24px/1.25 var(--sans);
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+.column h2 {
+  font: 600 24px/1.25 var(--sans);
+  letter-spacing: -0.01em;
+  margin-bottom: 18px;
+}
+.column h3 {
+  font: 600 15px/1.45 var(--sans);
+}
+.column h3 button {
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  text-decoration: underline dotted 1px;
+  text-underline-offset: 4px;
+}
+.column h3 button:hover,
+.column h3 button[aria-pressed='true'] {
+  text-decoration-style: solid;
+}
+.column h3.small {
+  font: 500 12px/1.5 var(--mono);
+  color: var(--soft);
+  margin-bottom: 3px;
+}
+.facts {
+  font: 400 13px/1.6 var(--mono);
+  margin-bottom: 18px;
+}
+.facts span {
+  display: block;
+}
+.entries {
+  display: grid;
+  gap: 22px;
+}
+.entries p + p {
+  margin-top: 8px;
+}
+.entries > li {
+  position: relative;
+}
+/* the entry whose part of the object is lit: a small mark in clay */
+.entries > li::before {
+  content: '';
+  position: absolute;
+  inset-block: 4px;
+  inset-inline-start: -14px;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--clay);
+  opacity: 0;
+}
+.entries > li[data-picked]::before {
+  opacity: 1;
+}
+.entries .earlier {
+  font: 600 13px/1.5 var(--sans);
+  padding-top: 16px;
+  margin-bottom: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.dates {
+  display: flex;
+  gap: 12px;
+  font: 400 12px/1.6 var(--mono);
+  color: var(--soft);
+}
+.dates span:first-child:not(:only-child) {
+  color: var(--ink);
+  font-weight: 600;
+}
+.entries .under {
+  color: var(--soft);
+  margin-bottom: 4px;
+}
+.points {
+  margin-top: 8px;
+  display: grid;
+  gap: 6px;
+}
+.points li {
+  padding-inline-start: 16px;
+  position: relative;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 1px;
+  top: 0.68em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--clay);
+}
+.list {
+  margin-top: 2px;
+}
+.entries .words {
+  margin-top: 8px;
+  font: 400 12px/1.6 var(--mono);
+  color: var(--soft);
+}
+.entries .link {
+  margin-top: 6px;
+  font: 400 13px/1.6 var(--mono);
+}
+.links {
+  display: grid;
+  gap: 14px;
+}
+.links dt {
+  font: 400 12px/1.6 var(--mono);
+  color: var(--soft);
+}
+.links dd {
+  font-size: 15px;
+}
+
+/* ---- an ordinary page: no scripts, or no way to draw the object ---- */
+.flat {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 40px 24px 0;
+}
+.pebble {
+  width: 100%;
+  height: auto;
+}
+.under0 {
+  fill: var(--shade);
+  opacity: 0.28;
+}
+.clay {
+  fill: var(--clay);
+}
+.dusk {
+  fill: var(--shade);
+  opacity: 0.34;
+}
+.cut {
+  font: 700 56px var(--sans);
+  fill: var(--shade);
+}
+.root:not([data-mode='live']) .column {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 8px 28px 80px;
+}
+.root:not([data-mode='live']) .column section + section {
+  margin-top: 56px;
+}
+.line {
+  font: 400 21px/1.45 var(--sans);
+  text-wrap: balance;
+}
+.root:not([data-mode='live']) .line {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+/* ---- with the object: phone first ---- */
+.root[data-mode='live'] {
+  --reserve: 0px;
+  --below: 0px;
+  position: fixed;
+  inset: 0;
+  min-height: 0;
+  overflow: clip;
+  display: grid;
+  grid-template: 47% minmax(0, 1fr) / minmax(0, 1fr);
+}
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  touch-action: pinch-zoom;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.stage[data-shown] canvas {
+  opacity: 1;
+}
+.stage[data-over='beside'] {
+  cursor: default;
+}
+.stage[data-over='part'] {
+  cursor: pointer;
+}
+.stage[data-held] {
+  cursor: grabbing;
+}
+.root .stage:focus-visible {
+  outline-offset: -4px;
+}
+
+.root[data-mode='live'] .column {
+  position: relative;
+  min-height: 0;
+}
+.root[data-mode='live'] section {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0 0;
+  pointer-events: none;
+}
+.root[data-mode='live'] section .line {
+  padding: 0 24px 14px;
+  font-size: 19px;
+  text-align: center;
+}
+.root[data-mode='live'] section .line[data-long] {
+  font-size: 16px;
+}
+.root[data-mode='live'] .scroll {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink) 35%, transparent) transparent;
+  padding: 4px 24px 28px;
+}
+.root[data-mode='live'] section[data-facing] .scroll,
+.root[data-mode='live'] section[data-facing] .framed {
+  pointer-events: auto;
+}
+.root .scroll:focus-visible {
+  outline-offset: -3px;
+}
+/* a long column fades where it goes on */
+.scroll[data-below='true'] {
+  mask-image: linear-gradient(to top, transparent, #000 44px);
+}
+.scroll[data-above='true'] {
+  mask-image: linear-gradient(to bottom, transparent, #000 36px);
+}
+.scroll[data-above='true'][data-below='true'] {
+  mask-image: linear-gradient(to bottom, transparent, #000 36px, #000 calc(100% - 44px), transparent);
+}
+
+/* the main link, in the hole of the ring */
+.framed {
+  position: fixed;
+  left: var(--ox, 50%);
+  top: var(--oy, 50%);
+  width: calc(var(--u, 100px) * 0.9);
+  height: calc(var(--u, 100px) * 0.9);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font: 400 12px/1.45 var(--mono);
+}
+.framed b {
+  font: 600 18px/1.3 var(--sans);
+}
+.framed > span {
+  display: none;
+}
+
+.hint {
+  position: absolute;
+  z-index: 1;
+  top: calc(47% - 26px);
+  inset-inline: 0;
+  text-align: center;
+  font: 400 12px/1.4 var(--mono);
+  color: var(--soft);
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.hint[data-done] {
+  opacity: 0;
+}
+
+/* the plain way round, for the Tab key */
+.sides {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  inset-inline: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  opacity: 0;
+  pointer-events: none;
+}
+.sides:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+.sides button {
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--highlight);
+  border-radius: 6px;
+  font: 500 14px/1 var(--sans);
+  cursor: pointer;
+}
+.sides button[aria-current] {
+  background: var(--ink);
+  color: var(--highlight);
+}
+
+/* targets for fingers */
+@media (max-width: 1023px) {
+  .links a,
+  .entries .link a {
+    display: inline-block;
+    padding-block: 11px;
+  }
+  .links {
+    gap: 2px;
+  }
+  .links dt {
+    margin-bottom: -8px;
+  }
+  .entries .link {
+    margin-top: -4px;
+    margin-bottom: -10px;
+  }
+  .column h3 button {
+    padding-block: 11px;
+    margin-block: -11px;
+    min-width: 44px;
+  }
+}
+
+/* ---- tablet, held upright ---- */
+@media (min-width: 600px) {
+  .root[data-mode='live'] {
+    grid-template-rows: 55% minmax(0, 1fr);
+  }
+  .hint {
+    top: calc(55% - 24px);
+  }
+  .root[data-mode='live'] section {
+    padding-top: 12px;
+  }
+  .root[data-mode='live'] section .line {
+    padding: 0 48px 26px;
+    font-size: 25px;
+    max-width: 660px;
+    align-self: center;
+  }
+  .root[data-mode='live'] section .line[data-long] {
+    font-size: 19px;
+  }
+  .root[data-mode='live'] .scroll {
+    padding: 4px 48px 56px;
+  }
+  .root[data-mode='live'] .entries,
+  .root[data-mode='live'] .links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 44px;
+  }
+  .root[data-mode='live'] .links {
+    row-gap: 6px;
+  }
+  .root[data-mode='live'] .entries > li:only-child,
+  .root[data-mode='live'] .entries > div:only-child {
+    grid-column: 1 / -1;
+    max-width: 520px;
+  }
+  .framed b {
+    font-size: 24px;
+  }
+  .framed > span {
+    display: block;
+  }
+}
+
+/* ---- desktop: the object in the middle, the column at the lower left ---- */
+@media (min-width: 1024px) and (min-height: 561px) {
+  .root[data-mode='live'] {
+    --reserve: 384px;
+    --below: 104px;
+    display: block;
+  }
+  .stage {
+    position: absolute;
+    inset: 0;
+  }
+  .root[data-mode='live'] .column {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .root[data-mode='live'] section {
+    position: static;
+    display: block;
+    padding: 0;
+  }
+  .root[data-mode='live'] section .line,
+  .root[data-mode='live'] section .line[data-long] {
+    position: absolute;
+    left: var(--ox, 50%);
+    bottom: 40px;
+    transform: translateX(-50%);
+    width: 500px;
+    padding: 0;
+    font-size: 20px;
+    line-height: 1.5;
+  }
+  .root[data-mode='live'] section .line[data-long] {
+    font-size: 16px;
+  }
+  .root[data-mode='live'] .scroll {
+    position: absolute;
+    inset-inline-start: 26px;
+    bottom: 24px;
+    width: 350px;
+    max-height: 66%;
+    padding: 12px 20px 16px 24px;
+    font-size: 14px;
+  }
+  .root[data-mode='live'] .entries,
+  .root[data-mode='live'] .links {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .root[data-mode='live'] .links {
+    gap: 12px;
+  }
+  .hint {
+    top: auto;
+    bottom: 40px;
+    inset-inline: auto 40px;
+  }
+}
+@media (min-width: 1500px) and (min-height: 800px) {
+  .root[data-mode='live'] .scroll {
+    inset-inline-start: 48px;
+    bottom: 48px;
+    width: 390px;
+    font-size: 15px;
+  }
+  .root[data-mode='live'] {
+    --reserve: 450px;
+  }
+}
+
+/* ---- low and wide, such as a phone on its side ---- */
+@media (min-width: 560px) and (max-height: 560px) {
+  .root[data-mode='live'] {
+    grid-template: minmax(0, 1fr) / 1fr 1fr;
+  }
+  .stage {
+    order: 2;
+  }
+  .root[data-mode='live'] section .line,
+  .root[data-mode='live'] section .line[data-long] {
+    padding: 20px 24px 10px;
+    font-size: 17px;
+    text-align: start;
+  }
+  .root[data-mode='live'] section:not([data-side='about']) .scroll {
+    padding-top: 20px;
+  }
+  .root[data-mode='live'] .scroll {
+    padding-inline: 24px;
+  }
+  .root[data-mode='live'] .entries,
+  .root[data-mode='live'] .links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hint {
+    top: auto;
+    bottom: 12px;
+    inset-inline: 50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage canvas,
+  .hint {
+    transition: none;
+  }
+}
+
+@media print {
+  .root[data-mode='live'] {
+    position: static;
+    display: block;
+  }
+  .stage,
+  .sides,
+  .hint,
+  .framed {
+    display: none;
+  }
+  .root[data-mode='live'] .column,
+  .root[data-mode='live'] section,
+  .root[data-mode='live'] section .line,
+  .root[data-mode='live'] section .line[data-long],
+  .root[data-mode='live'] .scroll {
+    position: static;
+    display: block;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    opacity: 1 !important;
+    mask-image: none;
+    transform: none;
+    text-align: start;
+    padding: 0 0 12px;
+  }
+}

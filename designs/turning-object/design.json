@@ -1,0 +1,20 @@
+{
+  "slug": "turning-object",
+  "name": "Turning Object",
+  "brief": "briefs/189-turning-object.md",
+  "summary": "One sculptural object floating in empty space.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "opening": true,
+    "direction": "auto",
+    "colors": {
+      "space": "#e9e6e1",
+      "clay": "#c96f4a",
+      "shade": "#7d3f2a",
+      "ink": "#1e1c1a",
+      "highlight": "#f7f3ee",
+      "link": "#2c4bd8"
+    }
+  }
+}
