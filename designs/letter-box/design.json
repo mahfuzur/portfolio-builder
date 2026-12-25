@@ -1,0 +1,20 @@
+{
+  "slug": "letter-box",
+  "name": "Letter Box",
+  "brief": "briefs/036-letter-box.md",
+  "summary": "A stack of post sorted like an inbox: sender, subject, date.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "skills", "education", "story", "contact"],
+    "remember": true,
+    "tableObjects": true,
+    "colors": {
+      "table": "#efe9dc",
+      "cream": "#f8f3e6",
+      "manila": "#d8b57a",
+      "ink": "#1f2a44",
+      "red": "#c8413b",
+      "blue": "#2f5fa8"
+    }
+  }
+}
