@@ -1,0 +1,18 @@
+.root {
+  --press: var(--font-press), system-ui, sans-serif;
+  --pix: var(--font-pix), system-ui, sans-serif;
+  min-height: 100vh;
+  color: var(--w);
+  background: var(--k);
+}
+/* While the game is on (or about to be), the text stays for screen readers only. */
+.root[data-wait]:not([data-view='read']) .text,
+.root[data-view='game'] .text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

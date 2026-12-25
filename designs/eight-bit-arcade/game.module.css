@@ -1,0 +1,685 @@
+/* --px is one game pixel; Press Start 2P is drawn on a grid of eight, so its size is always eight of them. */
+.cabinet {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: var(--w);
+  background: var(--k);
+  -webkit-tap-highlight-color: transparent;
+  --t8: max(10px, calc(var(--px, 2px) * 8));
+  --gap: calc(var(--px) * 8);
+}
+.cabinet button {
+  cursor: pointer;
+}
+.back,
+.picture,
+.veil {
+  position: absolute;
+  image-rendering: pixelated;
+}
+.picture,
+.veil {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.veil {
+  z-index: 5;
+  pointer-events: none;
+}
+.glass {
+  position: absolute;
+  overflow: hidden;
+  outline: none;
+  background: var(--k);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---- in a room ---- */
+.head {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  height: calc(var(--px) * 24);
+  padding: calc(var(--px) * 2) calc(var(--px) * 4) calc(var(--px) * 1);
+  font: 400 var(--t8) / 1 var(--press);
+}
+.count {
+  color: var(--c);
+  text-transform: uppercase;
+}
+.pips {
+  display: flex;
+  gap: calc(var(--px) * 3);
+}
+.head b {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--y);
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bar {
+  position: absolute;
+  inset: calc(var(--px) * 176) 0 0;
+  font: 400 var(--body) / 1.25 var(--pix);
+}
+.words {
+  position: absolute;
+  inset: calc(var(--px) * 3) calc(var(--px) * 6) calc(var(--px) * 3);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.words b {
+  margin-inline-end: 0.3em;
+  font-weight: 400;
+  color: var(--c);
+}
+.unsaid {
+  visibility: hidden;
+}
+.turn {
+  position: absolute;
+  right: calc(var(--px) * 4);
+  bottom: calc(var(--px) * 3);
+  padding: 0 calc(var(--px) * 2);
+  color: var(--k);
+  background: var(--y);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  70% {
+    opacity: 0;
+  }
+}
+
+/* ---- attract mode ---- */
+.title {
+  position: absolute;
+  inset: calc(var(--px) * (var(--top) + 4)) var(--gap) calc(var(--px) * 54);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--px) * 5);
+  overflow: hidden;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.role {
+  display: -webkit-box;
+  flex: none;
+  overflow: hidden;
+  font: 400 var(--t8) / 1.5 var(--press);
+  color: var(--c);
+  text-transform: uppercase;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.pitch {
+  display: -webkit-box;
+  overflow: hidden;
+  font: 400 var(--body) / 1.25 var(--pix);
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines);
+}
+.start {
+  position: absolute;
+  inset: auto 0 calc(var(--px) * 28);
+  min-height: max(44px, calc(var(--px) * 20));
+  font: 400 var(--t8) / 1 var(--press);
+  color: var(--w);
+  text-transform: uppercase;
+  background: var(--k);
+}
+.start span {
+  display: inline-block;
+  padding: calc(var(--px) * 4) calc(var(--px) * 6);
+  animation: blink 1.2s steps(1) infinite;
+}
+.start:hover span,
+.start:focus-visible span {
+  color: var(--k);
+  background: var(--y);
+  animation: none;
+}
+.start:focus-visible {
+  outline: none;
+}
+.board {
+  position: absolute;
+  inset: 0 0 calc(var(--px) * 50);
+  padding: calc(var(--px) * 6) var(--gap) 0;
+  overflow: hidden;
+}
+.board h2 {
+  margin-bottom: calc(var(--px) * 8);
+  font: 400 var(--t8) / 1.25 var(--press);
+  color: var(--r);
+  text-align: center;
+  text-transform: uppercase;
+}
+.table {
+  width: 100%;
+  font: 400 var(--t8) / 1.25 var(--press);
+}
+.table tr {
+  color: var(--y);
+}
+.table tr[data-n='1'] {
+  color: var(--c);
+}
+.table tr[data-n='2'] {
+  color: var(--g);
+}
+.table tr[data-n='3'] {
+  color: var(--w);
+}
+.table th,
+.table td {
+  padding-bottom: calc(var(--px) * 6);
+  font-weight: 400;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.table th {
+  width: calc(var(--t8) * 10);
+  white-space: nowrap;
+}
+
+/* ---- screens over the playfield ---- */
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  background: var(--k);
+  font: 400 var(--body) / 1.3 var(--pix);
+  --tone: var(--y);
+}
+.screen[data-tone='r'] {
+  --tone: var(--r);
+}
+.screen[data-tone='g'] {
+  --tone: var(--g);
+}
+.screen[data-tone='c'] {
+  --tone: var(--c);
+}
+.screen > header {
+  flex: none;
+  padding: calc(var(--px) * 8) var(--gap) calc(var(--px) * 6);
+  border-bottom: calc(var(--px) * 2) solid var(--tone);
+}
+.screen > header:has(canvas) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--gap);
+  align-items: center;
+}
+.screen > header canvas {
+  grid-area: 1 / 2 / span 2;
+}
+.screen > header h2 {
+  display: -webkit-box;
+  overflow: hidden;
+  font: 400 var(--t8) / 1.5 var(--press);
+  color: var(--tone);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.screen > header p {
+  margin-top: calc(var(--px) * 2);
+}
+.screen > footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: calc(var(--px) * 4);
+  padding: calc(var(--px) * 5) var(--gap);
+  border-top: calc(var(--px) * 2) solid var(--tone);
+}
+.screen footer button,
+.ask button {
+  min-height: 44px;
+  padding: calc(var(--px) * 3) calc(var(--px) * 5);
+  font: 400 var(--body) / 1.1 var(--pix);
+  color: var(--w);
+  box-shadow: inset 0 0 0 calc(var(--px) * 1) var(--w);
+}
+.screen button:focus,
+.screen footer button:hover,
+.ask button:hover {
+  color: var(--k);
+  background: var(--y);
+  outline: none;
+}
+.screen footer button:focus,
+.ask button:focus {
+  box-shadow: inset 0 0 0 calc(var(--px) * 1) var(--y);
+}
+.list,
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tone) var(--k);
+}
+.list h3 {
+  padding: calc(var(--px) * 8) var(--gap) calc(var(--px) * 3);
+  font: 400 var(--t8) / 1.25 var(--press);
+  color: var(--r);
+  text-transform: uppercase;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--px) * 6);
+  width: 100%;
+  min-height: 48px;
+  padding: calc(var(--px) * 3) var(--gap);
+  text-align: start;
+}
+.rowText {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rowText b {
+  display: block;
+  font: 400 var(--t8) / 1.4 var(--press);
+  text-transform: uppercase;
+}
+.rowText i {
+  margin-inline-end: 0.7em;
+  font-style: normal;
+  color: var(--y);
+}
+.rowText span {
+  display: block;
+  line-height: 1.15;
+  color: var(--c);
+}
+.row:hover {
+  background: color-mix(in srgb, var(--y) 16%, var(--k));
+}
+.row:focus {
+  background: var(--y);
+}
+.row:focus * {
+  color: var(--k);
+}
+.row:focus canvas {
+  outline: calc(var(--px) * 1) solid var(--k);
+  background: var(--k);
+}
+.scroll {
+  padding: calc(var(--px) * 6) var(--gap);
+  outline: none;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.scroll:focus-visible {
+  box-shadow: inset calc(var(--px) * 2) 0 0 var(--y);
+}
+.scroll p + p {
+  margin-top: 0.6em;
+}
+.scroll p b {
+  display: block;
+  font-weight: 400;
+  color: var(--c);
+}
+.scroll a {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--w);
+  text-decoration: underline;
+  text-decoration-color: var(--c);
+  text-decoration-thickness: calc(var(--px) * 1);
+  text-underline-offset: 0.25em;
+}
+.scroll a:focus {
+  color: var(--k);
+  background: var(--y);
+  outline: none;
+}
+.dim {
+  color: var(--c);
+}
+.told + .told {
+  margin-top: calc(var(--px) * 12);
+}
+.told h3,
+.shelf h3 {
+  margin-bottom: calc(var(--px) * 4);
+  font: 400 var(--t8) / 1.5 var(--press);
+  color: var(--y);
+  text-transform: uppercase;
+}
+.shelf + .shelf {
+  margin-top: calc(var(--px) * 9);
+}
+.shelf ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5em), 1fr));
+  gap: calc(var(--px) * 3) calc(var(--px) * 8);
+}
+.shelf li {
+  display: flex;
+  gap: calc(var(--px) * 4);
+  align-items: baseline;
+}
+.shelf li[data-on] {
+  color: var(--y);
+}
+.shelf li span {
+  min-width: 0;
+}
+
+/* ---- the last screens ---- */
+.continue {
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--gap) calc(var(--px) * 40);
+  gap: calc(var(--px) * 12);
+  text-align: center;
+  background: none;
+}
+.continue h2 {
+  font: 400 calc(var(--t8) * 2) / 1.25 var(--press);
+  color: var(--r);
+  text-transform: uppercase;
+}
+.ask {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--px) * 8);
+  justify-content: center;
+  margin: auto;
+}
+.continue .ask {
+  margin: 0;
+}
+.ask button {
+  min-width: calc(var(--px) * 56);
+  font: 400 var(--t8) / 1.25 var(--press);
+  text-transform: uppercase;
+}
+.links {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.links a {
+  display: block;
+  padding: calc(var(--px) * 7) var(--gap);
+  overflow-wrap: anywhere;
+}
+.links b {
+  display: block;
+  font: 400 var(--t8) / 1.5 var(--press);
+  color: var(--y);
+  text-transform: uppercase;
+}
+.links span {
+  text-decoration: underline;
+  text-decoration-color: var(--c);
+  text-decoration-thickness: calc(var(--px) * 1);
+  text-underline-offset: 0.25em;
+}
+.links a:hover {
+  background: color-mix(in srgb, var(--y) 16%, var(--k));
+}
+.links a:focus {
+  background: var(--y);
+  outline: none;
+}
+.links a:focus * {
+  color: var(--k);
+}
+
+/* ---- the printed cards beside the screen ---- */
+.side {
+  position: absolute;
+  top: calc(var(--marquee) + 16px);
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  width: var(--side);
+}
+.left {
+  left: 0;
+  padding: 0 calc(var(--px) * 9) 0 calc(var(--px) * 21);
+}
+.right {
+  right: 0;
+  padding: 0 calc(var(--px) * 21) 0 calc(var(--px) * 9);
+}
+.card {
+  padding: calc(var(--px) * 6);
+  font: 400 18px/1.3 var(--pix);
+  background: var(--k);
+  box-shadow: inset 0 0 0 calc(var(--px) * 1) var(--w);
+}
+.card h2 {
+  margin-bottom: 14px;
+  font: 400 16px/1.4 var(--press);
+  color: var(--y);
+}
+.card dt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  color: var(--c);
+}
+.card dd {
+  margin: 4px 0 14px;
+}
+.card kbd {
+  min-width: 25px;
+  padding: 1px 4px 3px;
+  font: inherit;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--k);
+  background: var(--w);
+}
+.quick button {
+  min-height: 44px;
+  font: 400 18px/1 var(--pix);
+  color: var(--w);
+  background: var(--k);
+  box-shadow: inset 0 0 0 2px var(--w);
+}
+.quick button:hover:not(:disabled) {
+  color: var(--k);
+  background: var(--y);
+  box-shadow: none;
+}
+.quick button:focus-visible {
+  outline: 3px solid var(--c);
+  outline-offset: 2px;
+}
+.quick button:disabled {
+  cursor: default;
+  color: color-mix(in srgb, var(--w) 55%, var(--k));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--w) 30%, var(--k));
+}
+.card .quick {
+  display: grid;
+  gap: 10px;
+}
+
+/* on the deck of a big cabinet, between the stick and the buttons */
+.plate {
+  position: absolute;
+  left: 50%;
+  bottom: calc((var(--under) - var(--px) * 1) / 2);
+  padding: calc(var(--px) * 3) calc(var(--px) * 5);
+  font: 400 16px/1.4 var(--press);
+  text-align: center;
+  color: var(--k);
+  background: var(--w);
+  transform: translate(-50%, 50%);
+}
+
+/* ---- the drawn control panel ---- */
+.deck {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: var(--under);
+  padding: max(10px, calc(var(--px) * 5)) max(12px, calc(var(--px) * 8)) 8px;
+}
+.deck .quick {
+  display: flex;
+  gap: 8px;
+}
+.deck .quick button {
+  flex: 1;
+}
+.sticks {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+.cross {
+  --arm: 56px;
+  display: grid;
+  grid-template: 'a up b' var(--arm) 'left c right' var(--arm) 'd down e' var(--arm) / var(--arm) var(--arm) var(--arm);
+  background: linear-gradient(var(--w), var(--w)) center / var(--arm) var(--arm) no-repeat;
+}
+.arm {
+  display: grid;
+  place-items: center;
+  color: var(--k);
+  background: var(--w);
+  touch-action: none;
+}
+.arm svg {
+  width: 50%;
+  fill: currentColor;
+}
+.arm[data-dir='up'] {
+  grid-area: up;
+}
+.arm[data-dir='down'] {
+  grid-area: down;
+}
+.arm[data-dir='left'] {
+  grid-area: left;
+}
+.arm[data-dir='right'] {
+  grid-area: right;
+}
+.arm[data-down] {
+  background: var(--y);
+}
+.round {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  margin-inline-end: 8px;
+  font: 400 14px/1 var(--press);
+  text-transform: uppercase;
+}
+.round span {
+  width: 6em;
+  padding: 4px 0;
+  text-align: center;
+  background: var(--k);
+}
+.round button {
+  --size: 56px;
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  background: var(--r);
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px var(--k), 0 0 0 10px var(--w);
+  touch-action: manipulation;
+}
+/* room for a thumb that misses by a little */
+.round button::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+}
+.round button[data-down] {
+  background: var(--y);
+}
+.arm:focus-visible,
+.round button:focus-visible {
+  outline: 3px solid var(--c);
+  outline-offset: 2px;
+}
+@media (min-width: 700px) {
+  .cabinet[data-mode='tall'] .cross {
+    --arm: 80px;
+  }
+  .cabinet[data-mode='tall'] .round button {
+    --size: 96px;
+  }
+  .cabinet[data-mode='tall'] .round {
+    gap: 22px;
+    margin-inline-end: 24px;
+    font-size: 24px;
+  }
+  .cabinet[data-mode='tall'] .sticks {
+    padding: 0 32px;
+  }
+  .cabinet[data-mode='tall'] .quick button {
+    min-height: 56px;
+    font-size: 24px;
+  }
+}
+.thumb {
+  right: 0;
+}
+/* a touch screen lying on its side: pad on the left, button on the right */
+.side > .cross {
+  margin: auto;
+}
+.side > .quick {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 160px;
+  margin: 0 auto;
+}
+.side > .round {
+  margin: auto;
+}
+
+.cabinet[data-still] .turn,
+.cabinet[data-still] .start span {
+  animation: none;
+}

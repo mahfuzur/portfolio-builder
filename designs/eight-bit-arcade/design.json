@@ -1,0 +1,20 @@
+{
+  "slug": "eight-bit-arcade",
+  "name": "Eight-Bit Arcade",
+  "brief": "briefs/088-eight-bit-arcade.md",
+  "summary": "A coin-op cabinet screen in chunky pixels: attract mode, a high-score table of achievements, and short levels that each teach one fact about the person.",
+  "license": "MIT",
+  "settings": {
+    "start": "attract",
+    "attract": true,
+    "sections": ["about", "education", "experience", "extras", "projects", "skills", "achievements", "contact"],
+    "colors": {
+      "black": "#0b0b12",
+      "white": "#f4f4e8",
+      "red": "#e4453a",
+      "cyan": "#3ac7e0",
+      "yellow": "#f7d038",
+      "green": "#4cc45a"
+    }
+  }
+}
