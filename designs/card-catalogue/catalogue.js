@@ -359,7 +359,8 @@ export function catalogue(resume, settings) {
     }
     if (k === 'skills' && parts[k] > 1) {
       const guides = cards.filter((c) => c.guide)
-      return range(guides[0].heading, guides.at(-1).heading)
+      // a drawer part can hold only the tail of one long skill group, with no guide card of its own
+      if (guides.length) return range(guides[0].heading, guides.at(-1).heading)
     }
     return k === 'enquiries' ? count(cards.length, 'slip', 'slips') : count(cards.length, 'card', 'cards')
   }
