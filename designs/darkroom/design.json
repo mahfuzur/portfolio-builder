@@ -1,0 +1,20 @@
+{
+  "slug": "darkroom",
+  "name": "Darkroom",
+  "brief": "briefs/122-darkroom.md",
+  "summary": "A photographic darkroom under red light.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "skills", "education", "contact"],
+    "opening": true,
+    "hold": 2.5,
+    "light": "red",
+    "pictures": {},
+    "colors": {
+      "room": "#1a0606",
+      "safelight": "#c4201c",
+      "liquid": "#5a0f0d",
+      "paper": "#f4f0e8"
+    }
+  }
+}
