@@ -1,0 +1,22 @@
+{
+  "slug": "code-editor",
+  "name": "Code Editor",
+  "brief": "briefs/072-code-editor.md",
+  "summary": "An editor window with a file tree.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "view": "both",
+    "typing": true,
+    "foldOver": 8,
+    "colors": {
+      "editor": "#1e2230",
+      "sidebar": "#171a25",
+      "text": "#d6dbe8",
+      "field": "#7fb4ff",
+      "value": "#f2c37b",
+      "heading": "#8fdcc0",
+      "note": "#7c869c"
+    }
+  }
+}
