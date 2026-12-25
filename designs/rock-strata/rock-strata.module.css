@@ -1,0 +1,1117 @@
+.page {
+  --paper: #f0ead8;
+  --ink: #24211d;
+  --sandstone: #d6b074;
+  --shale: #8792a0;
+  --clay: #a8553a;
+  --bedrock: #3c3a44;
+  --faint: color-mix(in srgb, var(--ink) 72%, var(--paper));
+  --hair: color-mix(in srgb, var(--ink) 30%, var(--paper));
+  --rail: 68px;
+  --chart: calc(var(--bars) * var(--bar) + 14px);
+  --bar: 24px;
+  --column: 760px;
+  --edge: max(20px, (100% - var(--column)) / 2);
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-strata-text), 'Noto Serif', Georgia, 'Times New Roman', serif;
+  font-size: 17px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.noChart {
+  --chart: 0px;
+}
+.noScale {
+  --rail: 26px;
+}
+/* right-to-left pages: the column mirrors by itself; the design's own English lines keep their word order */
+.page[dir='rtl'] .ours {
+  direction: ltr;
+  text-align: right;
+}
+.page[dir='rtl'] .at {
+  font-style: normal;
+}
+.page[dir='rtl'] h1 {
+  line-height: 1.12;
+  letter-spacing: 0;
+  margin-bottom: -0.3em;
+}
+.defs {
+  position: absolute;
+}
+.page a {
+  text-decoration: underline;
+  text-decoration-color: var(--clay);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.page a:hover {
+  background: color-mix(in srgb, var(--sandstone) 45%, transparent);
+}
+.page :focus {
+  outline: none;
+}
+.page :focus-visible {
+  outline: 3px solid var(--clay);
+  outline-offset: 2px;
+}
+
+/* ---- the marks every drawing is made of */
+.mark,
+.markLight {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.62;
+}
+.markLight {
+  stroke: var(--paper);
+  opacity: 0.42;
+}
+.sandstone {
+  --rock: var(--sandstone);
+}
+.shale {
+  --rock: var(--shale);
+}
+.mudstone {
+  --rock: color-mix(in srgb, var(--clay) 88%, var(--paper));
+}
+.limestone {
+  --rock: color-mix(in srgb, var(--sandstone) 26%, var(--paper));
+}
+.conglomerate {
+  --rock: color-mix(in srgb, var(--clay) 42%, var(--sandstone));
+}
+.siltstone {
+  --rock: color-mix(in srgb, var(--shale) 48%, var(--paper));
+}
+.basement {
+  --rock: var(--bedrock);
+}
+.face {
+  fill: var(--rock);
+}
+
+/* ---------------------------------------------------------------- the surface */
+.surface {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(360px, 53vh, 640px);
+  padding: 40px var(--edge) 0;
+  scroll-margin-top: 0;
+}
+/* the far view is cut off at the turf, so as it falls behind it sinks into the ground */
+.view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  transform: translateY(var(--sink, 0));
+}
+.sun {
+  position: absolute;
+  top: 13%;
+  inset-inline-end: calc(var(--edge) * 0.5);
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--sandstone) 45%, var(--paper));
+  border: 1.5px solid var(--ink);
+}
+.hills {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 170px;
+}
+.hillFar,
+.hillNear {
+  stroke: color-mix(in srgb, var(--shale) 70%, var(--ink));
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+  fill: color-mix(in srgb, var(--shale) 14%, var(--paper));
+}
+.hillNear {
+  fill: color-mix(in srgb, var(--shale) 6%, var(--paper));
+}
+.cliff {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: clamp(300px, 35vw, 620px);
+}
+.page[dir='rtl'] .cliff {
+  right: auto;
+  left: 0;
+  transform: scaleX(-1);
+}
+.bedding {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.wall {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.scree {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.standing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+  --room: 580px;
+  max-width: var(--room);
+}
+.standing h1 {
+  order: 2;
+  /* as large as the width allows, but never so large that its longest word has to be cut */
+  font-size: max(26px, min(118px, var(--room) / (var(--word) * 0.56)));
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.025em;
+  margin-bottom: -0.115em; /* the feet of the letters stand on the turf */
+}
+.said {
+  order: 1;
+  margin-bottom: 26px;
+}
+.role {
+  font: 500 18px/1.3 var(--font-strata-scale), 'Arial Narrow', sans-serif;
+  letter-spacing: 0.02em;
+}
+.role span + span::before {
+  content: ' · ';
+}
+.lead {
+  font-size: clamp(19px, 1.9vw, 23px);
+  line-height: 1.36;
+  margin-top: 6px;
+  max-width: 30em;
+}
+
+/* ---------------------------------------------------------------- the topsoil */
+.topsoil {
+  position: relative;
+  z-index: 1;
+  color: var(--paper);
+  padding: 32px var(--edge) 42px;
+  margin-bottom: -28px; /* the ragged foot of the soil lies over the head of the first bed */
+}
+.topsoil.thin {
+  min-height: 86px;
+}
+.turf {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(100% - 6px);
+  z-index: 3;
+}
+.blades {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.ground {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.soil {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.humus {
+  fill: color-mix(in srgb, var(--ink) 86%, var(--shale));
+}
+.roots,
+.stones {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.34;
+}
+.stones {
+  fill: var(--paper);
+  fill-opacity: 0.14;
+}
+.earth {
+  position: relative;
+  display: grid;
+  gap: 22px;
+}
+
+/* paper plates carry all the reading */
+.plate {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  padding: 16px 20px 18px;
+}
+.plate p + p,
+.plate .points {
+  margin-top: 0.55em;
+}
+.own {
+  font-size: 19px;
+  max-width: 600px;
+}
+.jumps {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font: 500 17px/1.3 var(--font-strata-scale), 'Arial Narrow', sans-serif;
+}
+.jumps > span {
+  flex: none;
+  opacity: 0.8;
+}
+.jumps ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+}
+.jumps a {
+  display: inline-block;
+  padding: 4px 0;
+  text-decoration-color: var(--sandstone);
+}
+.page .topsoil a:focus-visible {
+  outline-color: var(--sandstone);
+}
+
+/* ---------------------------------------------------------------- the column */
+.column {
+  position: relative;
+  z-index: 0;
+  max-width: calc(var(--column) + 40px);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.bed {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr) var(--chart);
+  position: relative;
+  scroll-margin-top: 40px;
+}
+.noChart .bed {
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+}
+.body {
+  position: relative;
+  border-inline: 2px solid var(--ink);
+}
+.rock {
+  position: absolute;
+  inset: -14px 0 -14px;
+  background: var(--rock);
+  overflow: hidden;
+}
+.grain {
+  position: absolute;
+  inset: -40px 0;
+  transform: translateY(var(--lag, 0));
+}
+.contact {
+  position: absolute;
+  top: -14px;
+  left: 0;
+  width: 100%;
+  height: 28px;
+  overflow: visible;
+}
+.contact path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.strong path {
+  stroke-width: 3;
+}
+.bed:nth-last-child(2) .rock {
+  bottom: 0;
+}
+.bed:first-child .contact {
+  display: none;
+}
+/* each meeting of two beds is carried a little way into the margins, as a surveyor would sketch it */
+.body::before,
+.ranges::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 170px;
+  border-top: 1.5px dashed var(--ink);
+  opacity: 0.55;
+}
+.body::before {
+  inset-inline-end: calc(100% + var(--rail) + 8px);
+  mask-image: linear-gradient(to left, #000, transparent);
+}
+.ranges::before {
+  inset-inline-start: calc(100% + 8px);
+  mask-image: linear-gradient(to right, #000, transparent);
+}
+.bed:first-child .body::before,
+.bed:first-child .ranges::before {
+  content: none;
+}
+.page[dir='rtl'] .body::before {
+  mask-image: linear-gradient(to right, #000, transparent);
+}
+.page[dir='rtl'] .ranges::before {
+  mask-image: linear-gradient(to left, #000, transparent);
+}
+.inside {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: 40px 24px 38px;
+}
+.bed .plate {
+  width: min(430px, 100%);
+}
+.range {
+  font: 500 16px/1.35 var(--font-strata-scale), 'Arial Narrow', sans-serif;
+  color: var(--faint);
+}
+.range b {
+  font-weight: 700;
+  color: var(--ink);
+}
+.plate h2 {
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  margin-top: 2px;
+}
+.plate .at {
+  margin-top: 1px;
+  font-style: italic;
+  font-size: 18px;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 18px;
+}
+.points li + li {
+  margin-top: 0.3em;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.72em;
+  width: 9px;
+  height: 2px;
+  background: var(--clay);
+}
+/* what kind of line this is, written on the line */
+.gap {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  inset-inline-end: 24px;
+  transform: translateY(-50%);
+  max-width: 70%;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  padding: 2px 10px 3px;
+  font: 500 15px/1.35 var(--font-strata-scale), 'Arial Narrow', sans-serif;
+}
+
+/* ---- the year scale */
+.scale {
+  position: relative;
+}
+.ladder {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 14px;
+  height: 100%;
+}
+.ladder rect {
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+.odd {
+  fill: var(--ink);
+}
+.even {
+  fill: var(--paper);
+}
+.loosely .odd {
+  fill: color-mix(in srgb, var(--ink) 16%, var(--paper));
+}
+.ladder path {
+  stroke: var(--shale);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+.unmeasured::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 14px;
+  border: 1.5px solid var(--ink);
+  border-block: 0;
+  background: repeating-linear-gradient(135deg, var(--hair) 0 1.5px, transparent 1.5px 9px);
+}
+.page .tick {
+  position: absolute;
+  inset-inline: 0 0;
+  transform: translateY(-100%);
+  font: 500 17px/1 var(--font-strata-scale), 'Arial Narrow', sans-serif;
+  padding-block: 10px 4px;
+  padding-inline-end: 22px;
+  text-align: end;
+  text-decoration: none;
+  border-bottom: 1.8px solid var(--ink);
+  scroll-margin-top: 45vh;
+}
+.page .tick.under {
+  transform: none;
+  border-bottom: 0;
+  border-top: 1.8px solid var(--ink);
+  padding-block: 5px 10px;
+}
+.page .tick:hover {
+  background: none;
+  color: var(--clay);
+}
+
+/* ---- the range chart */
+.ranges {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--bars), var(--bar));
+  padding-inline-start: 14px;
+}
+.ranges > span {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  transition: opacity 0.35s;
+}
+.ranges > span[data-lit='false'] {
+  opacity: 0.2;
+}
+.bar::before {
+  content: '';
+  position: absolute;
+  inset: 0 2px;
+  background: var(--ink);
+}
+.bar.top::before {
+  top: 12px;
+}
+.bar.foot::before {
+  bottom: 12px;
+}
+.through::before,
+.unknown::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(50% - 1px);
+  border-inline-start: 2px solid var(--ink);
+}
+.unknown::before {
+  border-inline-start: 2px dashed var(--faint);
+}
+.ranges b {
+  position: sticky;
+  top: 40px;
+  flex: none;
+  width: 20px;
+  align-self: flex-start;
+  margin-top: 30px; /* physical sides: the name itself is set vertically */
+  margin-bottom: 22px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: end;
+  font: 500 15px/20px var(--font-strata-scale), 'Arial Narrow', sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  max-height: calc(100% - 48px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bed:first-child .ranges b {
+  margin-top: 48px;
+}
+.unknown b {
+  color: var(--ink);
+  background: var(--paper);
+  padding: 6px 0;
+}
+
+/* ---- fossils */
+.fossils {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 22px;
+}
+.fossil {
+  display: grid;
+  grid-template-columns: 142px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+}
+.fossil:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) 142px;
+}
+.fossil:nth-child(even) .glyph {
+  order: 2;
+}
+.glyph {
+  width: 142px;
+  height: 142px;
+  overflow: visible;
+}
+.hollow {
+  fill: color-mix(in srgb, var(--rock, var(--sandstone)) 82%, var(--paper));
+}
+.ahead {
+  transform: translateY(calc(var(--run, 0) * 1px));
+}
+.bone {
+  fill: color-mix(in srgb, var(--paper) 88%, var(--sandstone));
+}
+.line,
+.fine {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.fine {
+  stroke-width: 1.15;
+}
+.label {
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  padding: 11px 15px 13px;
+  font-size: 16px;
+  line-height: 1.42;
+}
+.label h3 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.label p + p,
+.label .points {
+  margin-top: 0.45em;
+}
+.others {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1.5px solid var(--hair);
+  font-size: 16px;
+}
+.others h3 {
+  font: 700 16px/1.35 var(--font-strata-scale), 'Arial Narrow', sans-serif;
+}
+.others li {
+  margin-top: 6px;
+}
+
+/* ---- chips: the range chart of a narrow screen */
+.chips {
+  display: none;
+}
+
+/* ---- loose finds */
+.finds {
+  max-width: calc(var(--column) + 40px);
+  margin: 0 auto;
+  padding: 64px 20px 0;
+}
+.findsHead {
+  margin-bottom: 22px;
+}
+.finds h2,
+.notes h2,
+.key > h2 {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.finds .fossils {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 26px;
+}
+.finds .fossil,
+.finds .fossil:nth-child(even) {
+  grid-template-columns: 104px minmax(0, 1fr);
+}
+.finds .fossil:nth-child(even) .glyph {
+  order: 0;
+}
+.finds .glyph {
+  width: 104px;
+  height: 104px;
+}
+.finds .hollow {
+  fill: color-mix(in srgb, var(--sandstone) 55%, var(--paper));
+}
+.finds .label {
+  border-width: 0 0 1.5px;
+  padding: 6px 4px 10px;
+}
+.finds .others ul {
+  columns: 2;
+  column-gap: 26px;
+}
+.finds .others li {
+  break-inside: avoid;
+}
+
+/* ---- the basement and the end of the column */
+.base {
+  min-height: 260px;
+}
+.base .inside {
+  justify-content: center;
+  gap: 18px;
+}
+.closing {
+  height: 9px;
+  border-block: 2px solid var(--ink);
+  margin-inline: var(--rail) var(--chart);
+  position: relative;
+  background: var(--paper);
+}
+
+/* ---------------------------------------------------------------- field notes and the key */
+.notes,
+.key {
+  max-width: calc(var(--column) + 40px);
+  margin: 0 auto;
+  padding: 72px 20px 0;
+}
+.notes dl {
+  margin-top: 18px;
+}
+.notes dl > div {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 4px 20px;
+  padding: 14px 0 16px;
+  border-top: 1.5px solid var(--hair);
+}
+.notes dt,
+.key h3 {
+  font: 700 18px/1.5 var(--font-strata-scale), 'Arial Narrow', sans-serif;
+}
+.notes dd p + p {
+  margin-top: 0.5em;
+}
+.key {
+  padding-bottom: 80px;
+  scroll-margin-top: 0;
+}
+.key > section {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 10px 20px;
+  padding: 18px 0 22px;
+  border-top: 1.5px solid var(--ink);
+}
+.key > h2 {
+  margin-bottom: 18px;
+}
+.key h4 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.links li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: baseline;
+}
+.links li + li {
+  margin-top: 6px;
+}
+.links span {
+  font: 500 16px/1.4 var(--font-strata-scale), 'Arial Narrow', sans-serif;
+  color: var(--faint);
+}
+.links a {
+  font-size: 22px;
+  font-weight: 600;
+  justify-self: start;
+}
+.skills ul,
+.rocks ul,
+.marks ul {
+  display: grid;
+  gap: 16px 24px;
+}
+.rocks ul,
+.marks ul {
+  grid-template-columns: 1fr 1fr;
+}
+.skills li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 14px;
+  scroll-margin-top: 30vh;
+}
+.skills li > div:only-child {
+  grid-column: 1 / -1;
+}
+.swBar {
+  background: var(--ink);
+}
+.swUnknown {
+  justify-self: center;
+  border-inline-start: 2px dashed var(--faint);
+}
+.rocks li,
+.marks li {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.marks li {
+  align-items: center;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.rocks p {
+  font-size: 16px;
+  line-height: 1.4;
+}
+.marks li:only-child {
+  grid-column: 1 / -1;
+}
+.swatch {
+  outline: 1.5px solid var(--ink);
+}
+.swScale {
+  justify-self: center;
+  width: 14px;
+  height: 48px;
+  border: 1.5px solid var(--ink);
+  background: linear-gradient(var(--ink) 50%, var(--paper) 50%);
+}
+.swOpen {
+  background: linear-gradient(color-mix(in srgb, var(--ink) 16%, var(--paper)) 50%, var(--paper) 50%);
+}
+.swNone {
+  background: repeating-linear-gradient(135deg, var(--hair) 0 1.5px, transparent 1.5px 9px);
+}
+.swLine {
+  position: static;
+  width: 72px;
+}
+.swFossil {
+  width: 60px;
+  justify-self: center;
+}
+.up {
+  border-top: 1.5px solid var(--ink);
+  padding-top: 18px;
+}
+
+/* ---------------------------------------------------------------- tablet */
+@media (max-width: 1024px) {
+  .page {
+    --rail: 72px;
+    font-size: 18px;
+  }
+  .sun {
+    inset-inline-end: 16%;
+  }
+  .cliff {
+    width: 40vw;
+  }
+  .standing {
+    --room: min(580px, 57vw);
+  }
+  .standing h1 {
+    font-size: max(26px, min(13.4vw, 118px, var(--room) / (var(--word) * 0.56)));
+  }
+  .jumps a,
+  .up a,
+  .rocks a,
+  .links a {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .page .tick {
+    padding-top: 23px;
+  }
+  .page .tick.under {
+    padding-top: 6px;
+    padding-bottom: 21px;
+  }
+  .plate a,
+  .label a,
+  .notes a,
+  .others a {
+    padding-block: 11px;
+  }
+}
+
+/* ---------------------------------------------------------------- phone
+   The rock runs to the right edge of the glass, the scale is a thin rail on the left edge, and the range chart
+   becomes a row of names inside each bed. */
+@media (max-width: 600px) {
+  .page {
+    --rail: 28px;
+    --chart: 0px;
+    --edge: 16px;
+    font-size: 17px;
+  }
+  .page.noScale {
+    --rail: 14px;
+  }
+  /* the far view gets a strip of its own above the words, and sinks behind the field they stand in */
+  .surface {
+    padding-top: 0;
+  }
+  .view {
+    position: relative;
+    inset: auto;
+    flex: 1 0 196px;
+    margin: 0 -16px 18px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .hills {
+    height: 96px;
+  }
+  .cliff {
+    width: 236px;
+  }
+  .sun {
+    top: 24%;
+    width: 52px;
+    height: 52px;
+    inset-inline-end: 72%;
+  }
+  .standing {
+    --room: calc(100vw - 32px);
+  }
+  .standing h1 {
+    font-size: max(26px, min(17.5vw, var(--room) / (var(--word) * 0.56)));
+  }
+  .said {
+    margin-bottom: 20px;
+  }
+  .own {
+    font-size: 18px;
+  }
+  .jumps {
+    display: block;
+  }
+
+  .column {
+    padding: 0;
+  }
+  .bed,
+  .noChart .bed {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+  }
+  .body {
+    border-inline-end: 0;
+  }
+  .body::before,
+  .ranges {
+    display: none;
+  }
+  .inside {
+    padding: 40px 14px 38px 18px;
+    gap: 24px;
+  }
+  .bed .plate {
+    width: 100%;
+  }
+  .plate {
+    padding: 14px 16px 16px;
+  }
+  .closing {
+    margin-inline-end: 0;
+  }
+  .gap {
+    inset-inline-end: 14px;
+    max-width: 84%;
+  }
+
+  .ladder,
+  .unmeasured::after {
+    width: 6px;
+  }
+  /* the year is written in the rail; what can be tapped reaches past it, to 44px */
+  .page .tick {
+    inset-inline: 0 -16px;
+    z-index: 1;
+    font-size: 12.5px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    padding-block: 28px 3px;
+    padding-inline-end: 23px;
+    border: 0;
+  }
+  .page .tick.under {
+    padding-block: 5px 26px;
+    border: 0;
+  }
+  .tick::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    inset-inline: 0 16px;
+    border-top: 1.8px solid var(--ink);
+  }
+  .tick.under::after {
+    bottom: auto;
+    top: 0;
+  }
+
+  .chips {
+    display: block;
+  }
+  .chips p {
+    display: inline-block;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-bottom: 0;
+    padding: 2px 10px;
+    font: 500 15px/1.4 var(--font-strata-scale), 'Arial Narrow', sans-serif;
+  }
+  .chips ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chips a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 14px;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    font: 500 17px/1.2 var(--font-strata-scale), 'Arial Narrow', sans-serif;
+  }
+  .page .chips a:hover {
+    background: var(--ink);
+  }
+
+  .fossil,
+  .fossil:nth-child(even) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .fossil .glyph,
+  .fossil:nth-child(even) .glyph {
+    order: 0;
+    width: 136px;
+    height: 136px;
+    margin-bottom: -10px;
+    align-self: flex-start;
+  }
+  .fossil:nth-child(even) .glyph {
+    align-self: flex-end;
+  }
+  .label {
+    position: relative;
+  }
+  .finds {
+    padding: 52px 16px 0;
+  }
+  .finds .fossils,
+  .rocks ul,
+  .marks ul {
+    grid-template-columns: 1fr;
+  }
+  .finds .fossil,
+  .finds .fossil:nth-child(even) {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .finds .fossil .glyph,
+  .finds .fossil:nth-child(even) .glyph {
+    width: 92px;
+    height: 92px;
+    margin: 0;
+  }
+  .finds .others ul {
+    columns: 1;
+  }
+
+  .notes,
+  .key {
+    padding: 56px 16px 0;
+  }
+  .key {
+    padding-bottom: 56px;
+  }
+  .notes dl > div,
+  .key > section {
+    grid-template-columns: 1fr;
+  }
+  .links li {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+  .links li + li {
+    margin-top: 0;
+  }
+  .links a {
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    transition: none !important;
+  }
+}

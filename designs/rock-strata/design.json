@@ -1,0 +1,20 @@
+{
+  "slug": "rock-strata",
+  "name": "Rock Strata",
+  "brief": "briefs/131-rock-strata.md",
+  "summary": "A geological cross-section.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "notes", "contact"],
+    "ranges": {},
+    "yearHeight": 120,
+    "colors": {
+      "paper": "#f0ead8",
+      "ink": "#24211d",
+      "sandstone": "#d6b074",
+      "shale": "#8792a0",
+      "clay": "#a8553a",
+      "bedrock": "#3c3a44"
+    }
+  }
+}
