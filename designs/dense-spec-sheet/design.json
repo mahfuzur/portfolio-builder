@@ -1,0 +1,21 @@
+{
+  "slug": "dense-spec-sheet",
+  "name": "Dense Spec Sheet",
+  "brief": "briefs/064-dense-spec-sheet.md",
+  "summary": "Information first: tight type, numbered headings, tables and measured results with no decoration.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["summary", "experience", "projects", "capabilities", "education", "contact"],
+    "filters": ["kind", "years", "tags"],
+    "figure": true,
+    "direction": "auto",
+    "colors": {
+      "paper": "#ffffff",
+      "ink": "#111111",
+      "rule": "#c8c8c8",
+      "shade": "#f2f2f2",
+      "link": "#0b4fb3",
+      "match": "#ffe566"
+    }
+  }
+}

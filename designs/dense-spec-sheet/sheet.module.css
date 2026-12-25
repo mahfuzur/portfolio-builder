@@ -1,0 +1,891 @@
+/* Dense Spec Sheet. Nothing here moves: there is not one transition in this file. */
+
+.root {
+  --paper: #ffffff;
+  --ink: #111111;
+  --rule: #c8c8c8;
+  --shade: #f2f2f2;
+  --link: #0b4fb3;
+  --match: #ffe566;
+  --soft: color-mix(in srgb, var(--ink) 66%, var(--paper));
+  --bar: 40px;
+  --refcol: 44px;
+  --pad: 32px;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: start;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sheet), var(--font-sheet-cg), var(--font-sheet-ar), var(--font-sheet-he), 'Arial Narrow', 'Avenir Next Condensed', 'Roboto Condensed', Arial, sans-serif;
+  font-size: 14px;
+  font-stretch: 75%;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  overflow-anchor: none;
+}
+.root :is(a, .act) {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.root :is(a, .act):hover {
+  text-decoration-thickness: 2px;
+}
+.root :focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 1px;
+}
+.sheet:focus-visible {
+  outline: none;
+}
+.root b {
+  font-weight: 600;
+}
+.root mark {
+  background: var(--match);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.root button {
+  cursor: pointer;
+}
+.act {
+  white-space: nowrap;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 5;
+  padding: 8px 12px;
+  background: var(--paper);
+}
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
+.no,
+.n,
+.ref,
+.code,
+.left,
+.revision > :nth-child(2) bdi,
+.mark,
+.root td:is([data-type='date'], [data-type='code'], [data-type='refs']) {
+  font-family: var(--font-sheet-mono), ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-stretch: normal;
+  font-weight: 400;
+}
+.root .mark {
+  font-size: 10px;
+  line-height: 0;
+  vertical-align: 4px;
+  margin-inline-start: 1px;
+  white-space: nowrap;
+}
+
+/* ---------- sidebar ---------- */
+
+.side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 20px 24px;
+  border-inline-end: 1px solid var(--rule);
+}
+.filters fieldset {
+  min-width: 0;
+  margin-bottom: 14px;
+}
+.filters legend,
+.contents h2 {
+  display: block;
+  width: 100%;
+  padding-bottom: 3px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--ink);
+  font-weight: 600;
+}
+.tick {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: baseline;
+  padding-block: 2px;
+  cursor: pointer;
+}
+.tick input {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  align-self: center;
+  accent-color: var(--ink);
+  cursor: inherit;
+}
+.tick:hover:not([data-none]) .tickLabel {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.tick[data-on] .tickLabel bdi {
+  background: var(--match);
+}
+.tick[data-none] {
+  color: color-mix(in srgb, var(--ink) 56%, var(--paper));
+  cursor: default;
+}
+.n {
+  color: var(--soft);
+  text-align: end;
+}
+.years {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.year span {
+  display: block;
+  color: var(--soft);
+}
+.year select {
+  width: 100%;
+  height: 26px;
+  padding-inline: 2px;
+  border: 1px solid var(--soft);
+  background: var(--paper);
+}
+.hint {
+  margin-top: 4px;
+  color: var(--soft);
+}
+.contents a {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: baseline;
+  padding-block: 2px;
+}
+.root .contents a {
+  text-decoration: none;
+}
+.root .contents a:hover {
+  text-decoration: underline;
+}
+.root .contents a[data-here] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- head of the sheet ---------- */
+
+.sheet {
+  width: 100%;
+  max-width: 1240px;
+  padding: 14px var(--pad) 64px;
+}
+.revision {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 24px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--rule);
+}
+.revision > :first-child {
+  margin-inline-end: auto;
+}
+.head h1 {
+  margin-top: 16px;
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.label {
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 500;
+}
+.sentence {
+  max-width: 62ch;
+  margin-top: 14px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+/* ---------- the result ---------- */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: baseline;
+  gap: 4px 20px;
+  margin-top: 16px;
+  padding-block: 8px;
+  border-block: 2px solid var(--ink);
+  border-bottom-width: 1px;
+  background: var(--paper);
+}
+/* nothing to count: only the rule under the head is left */
+.root .bar[data-bare] {
+  position: static;
+  min-height: 0;
+  padding-block: 0;
+  border-bottom: 0;
+}
+.bar p {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+}
+.bar .acts {
+  display: flex;
+  gap: 16px;
+}
+.root .openForm {
+  display: none;
+}
+
+/* ---------- sections and tables ---------- */
+
+.section {
+  scroll-margin-top: var(--bar);
+}
+.section + .section {
+  margin-top: 18px;
+}
+.section + .section[data-none] {
+  margin-top: 10px;
+}
+.section h2 {
+  display: grid;
+  grid-template-columns: var(--refcol) minmax(0, 1fr) auto;
+  align-items: baseline;
+  padding-top: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.section h2 .no {
+  font-size: 15px;
+}
+.section[data-none] h2 {
+  color: var(--soft);
+  border-bottom: 1px solid var(--rule);
+}
+.sheet table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.sheet caption {
+  padding-block: 0 4px;
+  color: var(--soft);
+  text-align: start;
+}
+.sheet caption {
+  padding-inline-start: var(--refcol);
+}
+.sheet :is(th, td) {
+  padding-block: 3px;
+  padding-inline: 0 12px;
+  text-align: start;
+  vertical-align: top;
+  font-weight: 400;
+}
+.sheet tbody :is(th, td) {
+  border-bottom: 1px solid var(--rule);
+}
+.rows {
+  table-layout: fixed;
+}
+.colRef {
+  width: var(--refcol);
+}
+.colDate {
+  width: 148px;
+}
+.rows thead th {
+  position: sticky;
+  top: var(--bar);
+  z-index: 1;
+  border-block: 1px solid var(--ink);
+  background: var(--shade);
+  font-weight: 500;
+}
+.rows thead th:first-child {
+  padding-inline-start: 4px;
+}
+.rows tbody th {
+  padding-inline-start: 4px;
+}
+.rows tr {
+  scroll-margin-top: calc(var(--bar) + 30px);
+}
+.rows tr:target :is(th, td),
+.notes li:target {
+  background: var(--shade);
+}
+.rows td[data-lead] {
+  font-weight: 500;
+}
+.root td[data-type='date'],
+.ref {
+  line-height: 19px;
+}
+.ref {
+  white-space: nowrap;
+}
+.root li + li {
+  margin-top: 2px;
+}
+.contents li + li,
+.root .chart li + li {
+  margin-top: 0;
+}
+.sub {
+  display: block;
+  color: var(--soft);
+  font-weight: 400;
+}
+.dash {
+  color: var(--soft);
+}
+.pairs th {
+  width: 128px;
+  font-weight: 500;
+}
+.pairs tbody tr:first-child :is(th, td) {
+  border-top: 1px solid var(--ink);
+}
+.pairs td {
+  max-width: 0;
+}
+.section[data-section='contact'] .pairs {
+  max-width: 560px;
+}
+
+/* ---------- figure 1: its boxes start where the Role column does ---------- */
+
+.figure {
+  --who: calc(var(--refcol) + 148px);
+  padding-top: 14px;
+}
+.axis,
+.cells {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+}
+.axis {
+  height: 18px;
+  margin-inline-start: var(--who);
+  border-bottom: 1px solid var(--ink);
+}
+.axis span {
+  position: relative;
+}
+.axis i {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 0;
+  font: 11px/16px var(--font-sheet-mono), ui-monospace, Menlo, monospace;
+  white-space: nowrap;
+}
+.axis i[data-wide] {
+  display: block;
+}
+.chart li {
+  display: grid;
+  grid-template-columns: var(--who) minmax(0, 1fr);
+}
+.who {
+  display: flex;
+  min-width: 0;
+  padding-inline-end: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.who > :first-child {
+  flex: none;
+  width: var(--refcol);
+  padding-inline-start: 4px;
+  font: 12px/20px var(--font-sheet-mono), ui-monospace, Menlo, monospace;
+}
+.who bdi {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cells {
+  border-inline-end: 1px solid var(--rule);
+}
+.cells i {
+  padding-block: 4px;
+  border-inline-start: 1px solid var(--rule);
+}
+.axis span[data-in],
+.cells i[data-in] {
+  background: var(--shade);
+}
+.cells i[data-held]::before {
+  content: '';
+  display: block;
+  height: 100%;
+  background: var(--ink);
+}
+.chart li[data-off] .cells i[data-held]::before {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--soft);
+}
+.chart li[data-off] .who {
+  color: var(--soft);
+}
+.figure figcaption {
+  margin-top: 6px;
+  padding-inline-start: var(--refcol);
+  color: var(--soft);
+}
+
+/* ---------- notes ---------- */
+
+.notes ol {
+  border-top: 1px solid var(--ink);
+  margin-top: 6px;
+}
+.notes li {
+  display: grid;
+  grid-template-columns: var(--refcol) minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: 4px;
+  scroll-margin-top: calc(var(--bar) + 8px);
+}
+.notes p {
+  max-width: 110ch;
+}
+
+/* ---------- the full-screen form ---------- */
+
+.dialog {
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  color: var(--ink);
+  background: var(--paper);
+}
+.dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.dialog::backdrop {
+  background: none;
+}
+.dialogHead,
+.dialogFoot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 16px;
+}
+.dialogHead {
+  border-bottom: 1px solid var(--ink);
+}
+.dialogHead p {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+.dialogBody {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 16px 32px;
+}
+.dialogFoot {
+  gap: 12px;
+  border-top: 1px solid var(--ink);
+  padding-block: 10px;
+}
+.clear,
+.done {
+  height: 48px;
+  border: 1px solid var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+}
+.clear {
+  padding-inline: 20px;
+}
+.clear:disabled {
+  border-color: var(--rule);
+  color: var(--soft);
+}
+.root .done {
+  flex: 1;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- tablet: the sidebar stays, and every row is set on two lines ---------- */
+
+@media screen and (max-width: 1023px) {
+  .root {
+    --pad: 20px;
+    grid-template-columns: 216px minmax(0, 1fr);
+  }
+  .side {
+    padding-inline: 16px;
+  }
+  .tick,
+  .contents a {
+    min-height: 44px;
+    align-items: center;
+    padding-block: 0;
+    font-size: 15px;
+  }
+  .tick,
+  .contents a {
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+  }
+  .tick input {
+    width: 18px;
+    height: 18px;
+  }
+  .year select {
+    height: 44px;
+    font-size: 15px;
+  }
+  .act {
+    min-height: 44px;
+  }
+  .revision {
+    align-items: center;
+    padding-bottom: 0;
+  }
+  .sheet {
+    padding-top: 2px;
+  }
+  .bar {
+    align-items: center;
+    padding-block: 0;
+    min-height: 46px;
+  }
+  .bar p {
+    padding-block: 8px;
+  }
+  .colDate {
+    width: 100px;
+  }
+  .rows:is([data-kind='experience'], [data-kind='projects']),
+  .rows:is([data-kind='experience'], [data-kind='projects']) :is(thead, tbody, caption) {
+    display: block;
+  }
+  .rows:is([data-kind='experience'], [data-kind='projects']) colgroup {
+    display: none;
+  }
+  .rows:is([data-kind='experience'], [data-kind='projects']) tr {
+    display: grid;
+    grid-template-columns: var(--refcol) repeat(2, minmax(0, 1fr));
+    scroll-margin-top: calc(var(--bar) + 52px);
+  }
+  .rows:is([data-kind='experience'], [data-kind='projects'])[data-dated] tr {
+    grid-template-columns: var(--refcol) 100px repeat(2, minmax(0, 1fr));
+  }
+  .rows:is([data-kind='experience'], [data-kind='projects']) :is(th, td) {
+    grid-row: 1 / span 3;
+  }
+  .rows:is([data-kind='experience'], [data-kind='projects']) :is(th, td)[style] {
+    grid-area: var(--line) / var(--col);
+  }
+  .rows:is([data-kind='experience'], [data-kind='projects']) tbody tr {
+    border-bottom: 1px solid var(--rule);
+    padding-block: 3px;
+  }
+  .rows:is([data-kind='experience'], [data-kind='projects']) tbody :is(th, td) {
+    border-bottom: 0;
+    padding-block: 2px;
+  }
+  .rows:is([data-kind='experience'], [data-kind='projects']) thead {
+    position: sticky;
+    top: var(--bar);
+    z-index: 1;
+    border-block: 1px solid var(--ink);
+    background: var(--shade);
+  }
+  .rows:is([data-kind='experience'], [data-kind='projects']) thead th {
+    position: static;
+    border: 0;
+    padding-block: 1px;
+  }
+  .rows tr:target {
+    background: var(--shade);
+  }
+  .figure {
+    --who: calc(var(--refcol) + 150px);
+  }
+  .axis i[data-wide] {
+    display: none;
+  }
+  .axis i[data-mid] {
+    display: block;
+  }
+  .chart li,
+  .who {
+    min-height: 24px;
+    line-height: 24px;
+  }
+  .who > :first-child {
+    line-height: 24px;
+  }
+  /* a finger gets 44px without the lines moving apart */
+  .rows a,
+  .mark a,
+  .notes a {
+    position: relative;
+  }
+  .rows a::after,
+  .mark a::after,
+  .notes a::after {
+    content: '';
+    position: absolute;
+    inset: -13px -7px;
+  }
+  .section[data-section='contact'] .pairs a {
+    display: inline-block;
+    padding-block: 11px;
+  }
+  .section[data-section='contact'] .pairs th {
+    padding-block: 15px;
+  }
+}
+
+/* ---------- phone: the sidebar becomes a form, and a row becomes a block of labels and values ---------- */
+
+@media screen and (max-width: 699px) {
+  .root {
+    --pad: 16px;
+    --refcol: 40px;
+    display: block;
+    font-size: 15px;
+  }
+  .side {
+    display: none;
+  }
+  .head h1 {
+    margin-top: 10px;
+    font-size: 38px;
+  }
+  .sentence {
+    font-size: 19px;
+  }
+  .bar {
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+    gap: 12px;
+  }
+  .bar p {
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .bar .acts {
+    display: none;
+  }
+  .root .openForm {
+    display: block;
+    flex: none;
+    height: 44px;
+    margin-block: 4px;
+    padding-inline: 14px;
+    border: 1px solid var(--ink);
+    font-weight: 500;
+  }
+  .rows.rows.rows,
+  .rows.rows.rows :is(tbody, caption) {
+    display: block;
+  }
+  .rows.rows.rows thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
+  }
+  .rows.rows.rows tbody {
+    border-top: 1px solid var(--ink);
+  }
+  .rows.rows.rows tr {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    padding-block: 0 8px;
+    scroll-margin-top: calc(var(--bar) + 4px);
+  }
+  .rows.rows.rows tbody tr {
+    border-bottom: 0;
+  }
+  .rows.rows.rows tbody th,
+  .rows.rows.rows td[data-lead] {
+    grid-area: 1 / 1;
+    margin-bottom: 4px;
+    padding: 7px 6px;
+    background: var(--shade);
+    border-bottom: 1px solid var(--rule);
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .rows.rows.rows tbody th {
+    font-size: 13px;
+  }
+  .rows.rows.rows td[data-lead] {
+    grid-column: 2;
+  }
+  .rows.rows.rows td:not([data-lead]) {
+    display: grid;
+    grid-area: auto / 1 / auto / -1;
+    grid-template-columns: 90px minmax(0, 1fr);
+    column-gap: 6px;
+    padding: 2px 6px;
+    border-bottom: 0;
+  }
+  .rows td:not([data-lead])::before {
+    content: attr(data-label);
+    font: 400 15px/20px var(--font-sheet), 'Arial Narrow', sans-serif;
+    color: var(--soft);
+  }
+  .rows td:not([data-lead]) > div {
+    line-height: 20px;
+  }
+  .root td:is([data-type='date'], [data-type='code'], [data-type='refs']) {
+    font-size: 13px;
+  }
+  .rows.rows.rows[data-kind='capabilities'] td[data-empty] {
+    display: none;
+  }
+  .pairs th {
+    width: 102px;
+  }
+  .figure {
+    --who: 164px;
+  }
+  .axis i[data-mid] {
+    display: none;
+  }
+  .axis i[data-narrow] {
+    display: block;
+  }
+  .dialog .tick,
+  .dialog .contents a {
+    font-size: 17px;
+  }
+  .dialog .year select {
+    font-size: 16px;
+  }
+  .dialog legend,
+  .dialog .contents h2 {
+    font-size: 16px;
+  }
+  .dialog .n {
+    font-size: 14px;
+  }
+}
+
+/* ---------- paper ---------- */
+
+@media print {
+  .root {
+    display: block;
+    font-size: 8.5pt;
+    line-height: 1.25;
+  }
+  .side,
+  .acts,
+  .skip,
+  .root .openForm,
+  .dialog {
+    display: none !important;
+  }
+  .root :is(.ref, .code, .notes .no, .revision > :nth-child(2) bdi, td[data-type]:not([data-type='text']), .who > :first-child) {
+    font-size: 7.5pt;
+    line-height: 1.4;
+  }
+  .sheet {
+    max-width: none;
+    padding: 0;
+  }
+  .head h1 {
+    margin-top: 6pt;
+    font-size: 26pt;
+  }
+  .label {
+    font-size: 11pt;
+  }
+  .sentence {
+    margin-top: 6pt;
+    font-size: 12pt;
+  }
+  .bar {
+    position: static;
+    margin-top: 8pt;
+    padding-block: 3pt;
+  }
+  .bar p {
+    font-size: 9.5pt;
+    line-height: 1.3;
+  }
+  .section + .section {
+    margin-top: 8pt;
+  }
+  .section h2 {
+    padding-top: 4pt;
+    font-size: 11.5pt;
+    break-after: avoid;
+  }
+  .sheet caption {
+    padding-block: 0 2pt;
+  }
+  .sheet :is(th, td) {
+    padding-block: 1.5pt 2pt;
+  }
+  .rows thead th {
+    position: static;
+  }
+  .rows tr,
+  .figure,
+  .notes li {
+    break-inside: avoid;
+  }
+  .colDate {
+    width: 84pt;
+  }
+  .figure {
+    --who: calc(var(--refcol) + 84pt);
+    padding-top: 6pt;
+  }
+  .axis i[data-wide] {
+    display: none;
+  }
+  .axis i[data-mid] {
+    display: block;
+  }
+  .root :is(mark, .rows thead th, .cells i, .cells i::before) {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
