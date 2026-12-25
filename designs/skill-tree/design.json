@@ -1,0 +1,36 @@
+{
+  "slug": "skill-tree",
+  "name": "Skill Tree",
+  "brief": "briefs/103-skill-tree.md",
+  "summary": "A branching talent tree.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "education", "side", "contact"],
+    "ties": {
+      "Planting design": ["Halden School of Design", "Tidewater Parks Trust", "Fernbank Studio", "Saltmarsh Boardwalk"],
+      "Grading and drainage": ["Tidewater Parks Trust", "Schoolyard Rain Gardens"],
+      "Play spaces": ["Tidewater Parks Trust", "Schoolyard Rain Gardens"],
+      "Waterfronts": ["Fernbank Studio", "Saltmarsh Boardwalk"],
+      "Hand sketching": ["Halden School of Design", "Tidewater Parks Trust", "The Puddle Atlas"],
+      "CAD": ["Halden School of Design", "Greyfield & Moss"],
+      "Physical models": ["Halden School of Design", "Greyfield & Moss", "Kiln Yard Pocket Park"],
+      "Community workshops": ["Tidewater Parks Trust", "Schoolyard Rain Gardens"],
+      "Planning hearings": ["Fernbank Studio", "Saltmarsh Boardwalk"],
+      "Site supervision": ["Fernbank Studio", "Kiln Yard Pocket Park", "Saltmarsh Boardwalk"]
+    },
+    "glyphs": {
+      "Planning hearings": "scales",
+      "Site supervision": "hammer"
+    },
+    "pour": true,
+    "direction": "auto",
+    "colors": {
+      "slate": "#14181d",
+      "channel": "#2c343d",
+      "glow": "#ffb347",
+      "core": "#fff1d0",
+      "text": "#d9dee3",
+      "study": "#6fb7c9"
+    }
+  }
+}

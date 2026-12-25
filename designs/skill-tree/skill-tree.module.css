@@ -1,0 +1,1358 @@
+/* A slab of dark slate, larger than the screen, with a tree of grooves cut in it and light poured through them. */
+.frame {
+  --slate: #14181d;
+  --channel: #2c343d;
+  --glow: #ffb347;
+  --core: #fff1d0;
+  --text: #d9dee3;
+  --study: #6fb7c9;
+  --names: var(--st-names), 'Noto Serif', Georgia, serif;
+  --body: var(--st-text), 'Noto Sans', system-ui, sans-serif;
+  --mono: var(--st-years), ui-monospace, monospace;
+  --raised: color-mix(in srgb, var(--slate), #8ea2b5 9%);
+  --line: color-mix(in srgb, var(--channel), #9fb2c4 22%);
+  --quiet: color-mix(in srgb, var(--text), var(--slate) 32%);
+  --deep: color-mix(in srgb, var(--slate), #000 45%);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 340px;
+  overflow: hidden;
+  overflow: clip;
+  background: var(--deep);
+  color: var(--text);
+  font: 400 15px/1.5 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+.frame button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.frame :focus-visible {
+  outline: 2px solid var(--core);
+  outline-offset: 3px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------ the panel */
+.stage {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  overflow: clip;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage[data-dragging],
+.stage[data-dragging] * {
+  cursor: grabbing;
+}
+.world {
+  --k: 1;
+  --ls: 1;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  background-color: var(--slate);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .8' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .75 0 0 0 0 .82 0 0 0 0 .9 .5 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23a)' opacity='.16'/%3E%3C/svg%3E"),
+    radial-gradient(75% 62% at 50% 88%, color-mix(in srgb, var(--glow) 9%, transparent), transparent 70%),
+    linear-gradient(color-mix(in srgb, var(--slate), #000 14%), color-mix(in srgb, var(--slate), #7e93a8 7%));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--line) 60%, transparent),
+    inset 0 0 0 10px color-mix(in srgb, var(--slate), #000 22%),
+    inset 0 0 0 11px color-mix(in srgb, var(--line) 45%, transparent),
+    0 24px 60px #000a;
+}
+.channels {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+/* the engraver's setting-out: one upright and an arc for each tier */
+.setting {
+  stroke: color-mix(in srgb, var(--channel) 42%, transparent);
+  stroke-width: 1;
+}
+.cut {
+  stroke: color-mix(in srgb, var(--slate), #000 62%);
+  stroke-width: 5.4;
+}
+.edge {
+  stroke: color-mix(in srgb, var(--channel), #b6c7d6 24%);
+  stroke-width: 3;
+  transform: translate(0.7px, 1.1px);
+}
+.groove {
+  stroke: var(--channel);
+  stroke-width: 3;
+}
+.dots,
+.litDots {
+  stroke: var(--channel);
+  stroke-width: 3.4;
+  stroke-dasharray: 0.1 8;
+}
+.litDots {
+  stroke: var(--glow);
+}
+.wash,
+.warm,
+.core,
+.head {
+  stroke-dasharray: var(--l) calc(var(--l) + 40);
+}
+.wash {
+  stroke: color-mix(in srgb, var(--glow) 6%, transparent);
+  stroke-width: 9;
+}
+.wash:first-child {
+  stroke: color-mix(in srgb, var(--glow) 4%, transparent);
+  stroke-width: 18;
+}
+.warm {
+  stroke: var(--glow);
+  stroke-width: 3;
+}
+.core {
+  stroke: color-mix(in srgb, var(--core) 85%, transparent);
+  stroke-width: 1.3;
+}
+.all {
+  transition: opacity 0.35s;
+}
+.all[data-dim] {
+  opacity: 0.13;
+}
+.head {
+  stroke: #fff;
+  stroke-width: 3.4;
+  stroke-dasharray: 34 calc(var(--l) + 40);
+  stroke-dashoffset: 40;
+  animation: run var(--dur) linear var(--t) both;
+}
+@keyframes run {
+  from {
+    stroke-dashoffset: 34;
+  }
+  to {
+    stroke-dashoffset: calc(var(--l) * -1);
+  }
+}
+@keyframes pour {
+  from {
+    stroke-dashoffset: var(--l);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+.trace .light path {
+  animation: pour var(--dur) linear var(--t) backwards;
+}
+.trace .litDots {
+  animation: appear 0.4s var(--t) backwards;
+}
+.world[data-phase='dark'] .all {
+  opacity: 0;
+}
+.world[data-phase='pour'] .all .light path {
+  animation: pour var(--dur) linear var(--t) backwards;
+}
+.world[data-phase='pour'] .all .litDots {
+  animation: appear 0.4s var(--t) backwards;
+}
+
+/* ------------------------------------------------------------- the nodes */
+.root,
+.limb,
+.node,
+.gem {
+  position: absolute;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1);
+  border-radius: 50%;
+  color: var(--text);
+  text-align: center;
+}
+.stage[data-dragging] button {
+  pointer-events: none;
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.ring > svg:first-of-type {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.disc {
+  fill: color-mix(in srgb, var(--slate), #000 28%);
+  stroke: color-mix(in srgb, var(--slate), #000 62%);
+  stroke-width: 3;
+}
+.reed {
+  fill: none;
+  stroke: color-mix(in srgb, var(--channel), #b6c7d6 20%);
+  stroke-width: 4.6;
+  stroke-dasharray: 0.55 0.45;
+}
+.band {
+  fill: color-mix(in srgb, var(--glow) 7%, transparent);
+  stroke: var(--glow);
+  stroke-width: 3.6;
+}
+.fine {
+  fill: none;
+  stroke: color-mix(in srgb, var(--glow) 38%, transparent);
+  stroke-width: 1;
+}
+.halo {
+  position: absolute;
+  inset: -62%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 40%, transparent) 34%, color-mix(in srgb, var(--glow) 11%, transparent) 62%, transparent);
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+.glyph {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ring .glyph {
+  position: relative;
+  width: calc(var(--r) * 0.86);
+  height: calc(var(--r) * 0.86);
+  color: var(--core);
+}
+.ring[data-kind='limb'] .glyph {
+  width: calc(var(--r) * 0.8);
+  height: calc(var(--r) * 0.8);
+}
+.node[data-study] .band {
+  stroke: var(--study);
+  stroke-width: 5;
+}
+.node[data-study] .fine {
+  stroke: color-mix(in srgb, var(--study) 50%, transparent);
+}
+
+/* names are cut into the slate beside their node, on the side no channel comes from */
+.name {
+  position: absolute;
+  top: 50%;
+  display: block;
+  font: 400 calc(17px * var(--ls)) / 1.24 var(--names);
+  white-space: nowrap;
+  text-shadow: 0 -1px 0 #000;
+  transform: translateY(-50%);
+}
+.name > span:not(.sr) {
+  display: block;
+}
+.node[data-side='1'] .name {
+  left: calc(100% + 13px);
+  text-align: left;
+}
+.node[data-side='-1'] .name {
+  right: calc(100% + 13px);
+  text-align: right;
+}
+.node[data-label='top'] .name {
+  top: auto;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  right: auto;
+  text-align: center;
+  transform: translateX(-50%);
+}
+.tag {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 7px);
+  min-width: 92px;
+  padding: 5px 15px 6px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: linear-gradient(color-mix(in srgb, var(--raised), #fff 5%), var(--raised));
+  box-shadow: 0 3px 8px #0009, inset 0 1px 0 #ffffff14;
+  transform: translateX(-50%);
+}
+.tag .name {
+  position: static;
+  font-size: calc(18px * var(--ls));
+  transform: none;
+}
+
+/* the root and its name plate */
+.initials {
+  position: relative;
+  font: 400 calc(var(--r) * 0.62) / 1 var(--names);
+  letter-spacing: 0.02em;
+  color: var(--core);
+}
+.nameplate {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  margin-top: var(--r);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: linear-gradient(170deg, color-mix(in srgb, var(--raised), #fff 9%), var(--raised) 45%, color-mix(in srgb, var(--raised), #000 14%));
+  box-shadow: 0 8px 22px #000a, inset 0 1px 0 #ffffff1f, inset 0 0 0 5px color-mix(in srgb, var(--raised), #000 6%), inset 0 0 0 6px color-mix(in srgb, var(--line) 70%, transparent);
+  font-family: var(--names);
+  line-height: 1.16;
+  color: var(--core);
+  text-shadow: 0 -1px 0 #000;
+  transform: translateX(-50%);
+}
+.nameplate span span,
+.nameplate small span {
+  display: block;
+  white-space: nowrap;
+}
+.nameplate small {
+  margin-top: 4px;
+  font: 400 15px/21px var(--body);
+  color: var(--text);
+}
+.rivet {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #aab7c3, #4b5763 60%, #20262d);
+  box-shadow: 0 1px 1px #000c;
+}
+.rivet:nth-of-type(1),
+.rivet:nth-of-type(3) {
+  left: 12px;
+}
+.rivet:nth-of-type(2),
+.rivet:nth-of-type(4) {
+  right: 12px;
+}
+.rivet:nth-of-type(1),
+.rivet:nth-of-type(2) {
+  top: 12px;
+}
+.rivet:nth-of-type(3),
+.rivet:nth-of-type(4) {
+  bottom: 12px;
+}
+.words,
+.where {
+  position: absolute;
+  font: 400 19px/1.36 var(--names);
+  color: var(--quiet);
+  text-shadow: 0 -1px 0 #000;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  pointer-events: none;
+}
+.words:not([data-under]),
+.where {
+  transform: translateY(-50%);
+}
+.words[data-under] {
+  font-size: 16px;
+  line-height: 23px;
+  text-align: center;
+}
+.where {
+  max-width: 240px;
+  text-align: right;
+}
+
+/* projects are small diamonds hung on dots */
+.gem {
+  --half: 22px;
+  width: calc(var(--half) * 2);
+  height: calc(var(--half) * 2);
+  margin: calc(var(--half) * -1) 0 0 calc(var(--half) * -1);
+}
+.diamond {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.diamond i {
+  width: 14px;
+  height: 14px;
+  background: color-mix(in srgb, var(--glow) 32%, var(--slate));
+  border: 2px solid var(--glow);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--slate), #000 45%), 0 0 16px 3px color-mix(in srgb, var(--glow) 34%, transparent);
+  transform: rotate(45deg);
+  transition: opacity 0.3s, box-shadow 0.3s;
+}
+.gem[data-own] .diamond i {
+  background: color-mix(in srgb, var(--slate), #000 30%);
+  border-style: dashed;
+}
+.gem .name {
+  font: 400 calc(14.5px * var(--ls)) / 1.24 var(--body);
+  color: var(--text);
+}
+.gem[data-side='1'] .name {
+  left: calc(100% - 3px);
+  text-align: left;
+}
+.gem[data-side='-1'] .name {
+  right: calc(100% - 3px);
+  text-align: right;
+}
+.gem[data-side='0'] .name {
+  top: calc(100% - 2px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* what is not part of the shape in question goes dim, and stays legible */
+[data-state='dim'] .halo {
+  opacity: 0;
+}
+[data-state='dim'] .band {
+  fill: transparent;
+  stroke: color-mix(in srgb, var(--glow) 24%, var(--channel));
+}
+.node[data-study][data-state='dim'] .band {
+  stroke: color-mix(in srgb, var(--study) 28%, var(--channel));
+}
+[data-state='dim'] .fine {
+  stroke: transparent;
+}
+[data-state='dim'] .glyph,
+[data-state='dim'] .initials {
+  color: color-mix(in srgb, var(--core) 32%, var(--slate));
+}
+[data-state='dim'] .name {
+  color: color-mix(in srgb, var(--text) 40%, var(--slate));
+}
+[data-state='dim'] .diamond i {
+  opacity: 0.34;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--slate), #000 45%);
+}
+[data-state='hot'] .name {
+  color: var(--core);
+}
+.node:hover .name,
+.gem:hover .name,
+.limb:hover .name {
+  color: #fff;
+}
+.node:hover .band,
+.limb:hover .band,
+.root:hover .band {
+  fill: color-mix(in srgb, var(--glow) 18%, transparent);
+}
+.node:focus-visible,
+.limb:focus-visible,
+.root:focus-visible {
+  outline-offset: 6px;
+}
+/* seen from far off, only what is lit keeps its name */
+.world[data-far] .node:not([data-state='hot']) .name,
+.world[data-far] .gem:not([data-state='hot']) .name {
+  opacity: 0;
+}
+.world[data-far] .name {
+  text-shadow: 0 0 3px var(--slate), 0 0 3px var(--slate), 0 0 6px var(--slate);
+}
+.world[data-far][data-traced] :is(.words, .where, .limb[data-state='dim'] .tag) {
+  opacity: 0;
+}
+/* an open plate says the name in full, over the place where it was cut */
+.node[aria-expanded='true'][data-label='side']:not([data-under]) .name {
+  opacity: 0;
+}
+
+/* light arriving: a node is struck as its channel fills */
+@keyframes strikeName {
+  from {
+    opacity: 0.35;
+  }
+}
+.world[data-phase='pour'] .band,
+.world[data-phase='pour'] .fine {
+  animation: appear 0.4s var(--t) backwards;
+}
+.world[data-phase='pour'] .ring .glyph,
+.world[data-phase='pour'] .initials {
+  animation: strikeName 0.4s var(--t) backwards;
+}
+.world[data-phase='pour'] .name {
+  animation: strikeName 0.5s var(--t) backwards;
+}
+.world[data-phase='pour'] .halo,
+.world[data-phase='pour'] .diamond i {
+  animation: appear 0.7s var(--t) backwards;
+}
+.world[data-phase='dark'] .halo {
+  opacity: 0;
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.72;
+  }
+}
+.world[data-phase='lit'] button:not([data-state='dim']) .halo {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+/* ------------------------------------------------------- plates and drawer */
+.plate {
+  position: absolute;
+  z-index: 5;
+  width: var(--wide);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: linear-gradient(172deg, color-mix(in srgb, var(--raised), #fff 6%), var(--raised) 40%);
+  box-shadow: 0 18px 50px #000c, inset 0 1px 0 #ffffff1f;
+  cursor: auto;
+  user-select: text;
+  -webkit-user-select: text;
+  text-align: start;
+  animation: appear 0.22s backwards;
+}
+.plate[data-at='right'] {
+  transform: scale(calc(1 / var(--k)));
+  transform-origin: 0 44px;
+}
+.plate[data-at='left'] {
+  transform: translateX(-100%) scale(calc(1 / var(--k)));
+  transform-origin: 100% 44px;
+}
+.plate[data-at='under'] {
+  transform: translateX(-50%) scale(calc(1 / var(--k)));
+  transform-origin: 50% 0;
+}
+.plate[data-at='right'][data-foot] {
+  transform: translateY(-100%) scale(calc(1 / var(--k)));
+  transform-origin: 0 calc(100% - 70px);
+}
+.plate[data-at='left'][data-foot] {
+  transform: translate(-100%, -100%) scale(calc(1 / var(--k)));
+  transform-origin: 100% calc(100% - 70px);
+}
+/* the pin that holds a plate to its node */
+.plate::before {
+  content: '';
+  position: absolute;
+  background: var(--glow);
+}
+.plate[data-at='right']::before,
+.plate[data-at='left']::before {
+  top: 43px;
+  width: 17px;
+  height: 2px;
+}
+.plate[data-far]::before {
+  width: 39px;
+}
+.plate[data-foot]::before {
+  top: auto;
+  bottom: 69px;
+}
+.plate[data-at='right']::before {
+  right: 100%;
+}
+.plate[data-at='left']::before {
+  left: 100%;
+}
+.plate[data-at='under']::before {
+  left: calc(50% + var(--pin) - 1px);
+  bottom: 100%;
+  width: 2px;
+  height: 13px;
+}
+.scroll {
+  max-height: var(--most);
+  padding: 17px 20px 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.scroll h3 {
+  padding-inline-end: 34px;
+  font: 400 23px/1.22 var(--names);
+  color: var(--core);
+  overflow-wrap: anywhere;
+}
+[dir='rtl'] .scroll :is(h3, b, .standing, header > *) {
+  text-align: right;
+}
+.frame [dir='rtl'] .scroll h3 {
+  padding-inline: 0;
+  padding-left: 40px;
+}
+.scroll h3:focus {
+  outline: none;
+}
+.scroll h4 {
+  margin-top: 15px;
+  font: 600 14px/1.4 var(--body);
+  color: var(--glow);
+}
+.standing {
+  margin-top: 5px;
+  color: var(--quiet);
+  text-wrap: pretty;
+}
+.prose {
+  overflow-wrap: anywhere;
+}
+.prose p {
+  margin-top: 8px;
+  text-wrap: pretty;
+}
+.prose h4 + p {
+  margin-top: 1px;
+}
+.points {
+  margin-top: 8px;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 17px;
+  margin-top: 5px;
+  text-wrap: pretty;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.68em;
+  width: 9px;
+  height: 2px;
+  background: var(--glow);
+}
+.more {
+  margin-top: 6px;
+  min-height: 32px;
+  color: var(--glow);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.uses[data-kind='study'] h4 {
+  color: var(--study);
+}
+.uses li {
+  margin-top: 3px;
+}
+.uses li b,
+.rest li b {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.uses li button {
+  position: relative;
+  display: block;
+  width: calc(100% + 20px);
+  margin-inline: -10px;
+  padding: 6px 30px 7px 10px;
+  border-radius: 3px;
+  text-align: start;
+  background: color-mix(in srgb, var(--slate) 55%, transparent);
+  transition: background 0.2s;
+}
+[dir='rtl'] .uses li button {
+  padding: 6px 10px 7px 30px;
+}
+.uses li button::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 13px;
+  top: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--glow);
+}
+.uses[data-kind='study'] li button::after {
+  border-color: var(--study);
+}
+.uses[data-kind='project'] li button::after {
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+.uses li button:hover {
+  background: color-mix(in srgb, var(--glow) 13%, transparent);
+}
+.sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  font-size: 14px;
+  color: var(--quiet);
+  overflow-wrap: anywhere;
+}
+.years {
+  font: 400 13px/1.5 var(--mono);
+  color: var(--quiet);
+  white-space: nowrap;
+  unicode-bidi: isolate;
+}
+.quote {
+  margin: 5px 0 9px;
+  padding-inline-start: 11px;
+  border-inline-start: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--quiet);
+  text-wrap: pretty;
+}
+.rest li {
+  padding: 7px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+}
+.rest {
+  margin-top: 8px;
+}
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+.picks li {
+  max-width: 100%;
+}
+.picks button {
+  max-width: 100%;
+  min-height: 34px;
+  padding: 4px 12px 5px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--slate) 60%, transparent);
+  font: 400 15px/1.3 var(--names);
+  color: var(--core);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.picks button:hover {
+  border-color: var(--glow);
+}
+.close {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--quiet);
+}
+.close:hover {
+  color: var(--core);
+}
+.close svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* --------------------------------------------------------- rail of jobs */
+.foot {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  background: linear-gradient(color-mix(in srgb, var(--raised), #fff 3%), color-mix(in srgb, var(--slate), #000 12%));
+  box-shadow: 0 -1px 0 var(--line), 0 -10px 26px #0007;
+}
+.foot[data-empty] {
+  box-shadow: none;
+}
+.rail ul {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.rail ul::-webkit-scrollbar {
+  display: none;
+}
+.rail li {
+  flex: none;
+}
+.chip {
+  position: relative;
+  display: block;
+  max-width: 236px;
+  min-height: 48px;
+  padding: 5px 16px 5px 30px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--slate), #000 18%);
+  text-align: left;
+  line-height: 1.32;
+  transition: border-color 0.25s, background 0.25s;
+}
+.chip b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.chip::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 13px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--glow) 45%, var(--channel));
+  transition: background 0.25s, box-shadow 0.25s;
+}
+.chip:hover {
+  border-color: var(--glow);
+}
+.chip[data-on],
+.chip[aria-expanded='true'] {
+  border-color: var(--glow);
+}
+.chip[aria-expanded='true'] {
+  background: color-mix(in srgb, var(--glow) 15%, var(--slate));
+}
+.chip[data-on]::before,
+.chip[aria-expanded='true']::before {
+  background: var(--core);
+  box-shadow: 0 0 8px 2px var(--glow);
+}
+.drawer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  border-top: 2px solid var(--glow);
+  background: linear-gradient(color-mix(in srgb, var(--raised), #fff 4%), var(--raised));
+  box-shadow: 0 -18px 46px #000b;
+  animation: appear 0.22s backwards;
+}
+.drawer[data-kind='study'] {
+  border-color: var(--study);
+}
+.drawer .scroll {
+  --most: min(44vh, 330px);
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(0, 1.7fr) minmax(0, 1.4fr);
+  gap: 0 32px;
+  padding: 20px 52px 22px 28px;
+}
+.drawer h3 {
+  padding: 0;
+}
+.drawer header .years {
+  display: block;
+  margin-top: 3px;
+}
+.drawer header a {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--glow);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.drawer .prose p:first-child,
+.drawer .prose .points:first-child,
+.drawer .scroll > div > h4:first-child {
+  margin-top: 1px;
+}
+.tags {
+  margin-top: 9px;
+  font-size: 14px;
+  color: var(--quiet);
+}
+
+/* ---------------------------------------------------------------- legend */
+.legend {
+  position: absolute;
+  z-index: 2;
+  left: 16px;
+  top: 16px;
+  width: 168px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--raised);
+  box-shadow: 0 8px 22px #0008, inset 0 1px 0 #ffffff14;
+}
+.frame[data-size='desktop'] .legend:not([data-up]) {
+  top: auto;
+  bottom: var(--up);
+}
+.legend button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  text-align: start;
+  line-height: 1.22;
+  font-size: 14.5px;
+  color: var(--quiet);
+}
+.legend button > span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+.legend .glyph {
+  flex: none;
+  width: 21px;
+  height: 21px;
+}
+.legend b {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  font: 400 14px/1 var(--names);
+}
+.legend button:hover {
+  color: var(--core);
+}
+.legend button[aria-current] {
+  color: var(--core);
+  background: color-mix(in srgb, var(--glow) 14%, transparent);
+}
+.legend button[aria-current] .glyph,
+.legend button[aria-current] b {
+  color: var(--glow);
+}
+.key {
+  position: absolute;
+  z-index: 1;
+  left: 20px;
+  width: 176px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--quiet);
+  text-shadow: 0 -1px 0 #000;
+  pointer-events: none;
+}
+.key p {
+  margin-top: 7px;
+  text-wrap: pretty;
+}
+.key dl div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 3px;
+}
+.key dt {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin: 0 4px;
+  border: 2px solid var(--glow);
+}
+.key dt[data-key='project'] {
+  width: 10px;
+  height: 10px;
+  margin: 0 5px;
+  transform: rotate(45deg);
+}
+.key dt[data-key='study'] {
+  border-color: var(--study);
+  border-radius: 50%;
+}
+
+/* --------------------------------------------------------- maker's plate */
+.maker {
+  position: absolute;
+  z-index: 4;
+  right: 14px;
+  bottom: 12px;
+  width: 284px;
+  padding: 11px 24px 12px;
+  border: 1px solid color-mix(in srgb, var(--glow) 34%, var(--line));
+  border-radius: 4px;
+  background: linear-gradient(168deg, color-mix(in srgb, var(--raised), var(--glow) 16%), color-mix(in srgb, var(--raised), var(--glow) 5%) 55%);
+  box-shadow: 0 6px 18px #000a, inset 0 1px 0 #ffffff24;
+  font-style: normal;
+}
+.maker .rivet {
+  width: 5px;
+  height: 5px;
+}
+.maker .rivet:nth-of-type(odd) {
+  left: 8px;
+}
+.maker .rivet:nth-of-type(even) {
+  right: 8px;
+}
+.maker .rivet:nth-of-type(-n + 2) {
+  top: 8px;
+}
+.maker .rivet:nth-of-type(n + 3) {
+  bottom: 8px;
+}
+.maker ul {
+  max-height: 150px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.maker a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 27px;
+  line-height: 27px;
+}
+.maker b {
+  flex: none;
+  min-width: 66px;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 400 16px/27px var(--names);
+  color: var(--core);
+}
+.maker a span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--text);
+}
+.maker a:hover b,
+.maker a:hover span {
+  color: var(--glow);
+}
+.frame:has(.maker) .rail {
+  margin-right: 298px;
+}
+.frame:has(.maker) .drawer {
+  right: 298px;
+  border-inline-end: 1px solid var(--line);
+  border-top-right-radius: 4px;
+}
+
+/* ---------------------------------------------------------------- tablet */
+.frame[data-size='tablet'] .name {
+  font-size: calc(16.5px * var(--ls));
+}
+.frame[data-size='tablet'] .tag .name {
+  font-size: calc(17.5px * var(--ls));
+}
+.frame[data-size='tablet'] .gem .name {
+  font-size: calc(14px * var(--ls));
+}
+.frame[data-size='tablet'] :is(.legend button, .picks button, .more, .uses li button) {
+  min-height: 44px;
+}
+.frame[data-size='tablet'] .maker {
+  width: 236px;
+  padding: 6px 20px;
+}
+.frame[data-size='tablet'] .maker ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+  max-height: 136px;
+}
+.frame[data-size='tablet'] .maker li {
+  min-width: 0;
+}
+.frame[data-size='tablet'] .maker :is(a, b) {
+  max-width: 100%;
+  line-height: 44px;
+}
+.frame[data-size='tablet'] .maker a span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.frame[data-size='tablet']:has(.maker) .rail {
+  margin-right: 250px;
+}
+.frame[data-size='tablet']:has(.maker) .drawer {
+  right: 250px;
+}
+.frame[data-size='tablet'] .close {
+  width: 44px;
+  height: 44px;
+}
+.frame[data-size='tablet'] .drawer .scroll {
+  --most: min(48vh, 480px);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  row-gap: 14px;
+}
+.frame[data-size='tablet'] .drawer header {
+  grid-column: 1 / -1;
+}
+
+/* ----------------------------------------------------------------- phone */
+.frame[data-size='phone'] .name {
+  font-size: calc(14.5px * var(--ls));
+}
+.frame[data-size='phone'] .node[data-side='1'] .name {
+  left: calc(100% + 8px);
+}
+.frame[data-size='phone'] .node[data-side='-1'] .name {
+  right: calc(100% + 8px);
+}
+.frame[data-size='phone'] .node[data-label='top'] .name {
+  left: 50%;
+  right: auto;
+}
+.frame[data-size='phone'] .tag {
+  min-width: 76px;
+  padding: 4px 10px 5px;
+}
+.frame[data-size='phone'] .tag .name {
+  font-size: calc(15.5px * var(--ls));
+}
+.frame[data-size='phone'] .gem {
+  --half: 24px;
+}
+.frame[data-size='phone'] .gem .name {
+  font-size: calc(13px * var(--ls));
+}
+.frame[data-size='phone'] .gem[data-side='1'] .name {
+  left: calc(100% - 7px);
+}
+.frame[data-size='phone'] .gem[data-side='-1'] .name {
+  right: calc(100% - 7px);
+}
+.frame[data-size='phone'] .legend {
+  left: 8px;
+  top: 8px;
+  width: 50px;
+  padding: 2px;
+  transition: opacity 0.2s;
+}
+.frame[data-size='phone'] .legend button {
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
+}
+.frame[data-size='phone'] .legend button > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.frame[data-size='phone'] .legend[data-away] {
+  opacity: 0;
+  visibility: hidden;
+}
+.frame[data-size='phone']:has(.maker) .rail {
+  margin-right: 0;
+}
+.frame[data-size='phone']:has(.maker) .drawer {
+  right: 0;
+  border-inline-end: 0;
+  border-radius: 0;
+}
+.frame[data-size='phone'] .rail ul {
+  padding: 8px 10px;
+}
+.frame[data-size='phone'] .maker {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  flex: none;
+  width: 100%;
+  padding: 0 18px;
+  border-width: 1px 0 0;
+  border-radius: 0;
+  box-shadow: inset 0 1px 0 #ffffff1a;
+}
+.frame[data-size='phone'] .maker .rivet:nth-of-type(n + 3) {
+  display: none;
+}
+.frame[data-size='phone'] .maker .rivet {
+  top: calc(50% - 2px);
+}
+.frame[data-size='phone'] .maker .rivet:nth-of-type(odd) {
+  left: 7px;
+}
+.frame[data-size='phone'] .maker .rivet:nth-of-type(even) {
+  right: 7px;
+}
+.frame[data-size='phone'] .maker ul {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.frame[data-size='phone'] .maker li {
+  flex: none;
+}
+.frame[data-size='phone'] .maker li:first-child {
+  margin-inline-start: auto;
+}
+.frame[data-size='phone'] .maker li:last-child {
+  margin-inline-end: auto;
+}
+.frame[data-size='phone'] .maker a {
+  min-height: 46px;
+  padding: 0 9px;
+  line-height: 46px;
+}
+.frame[data-size='phone'] .maker b {
+  min-width: 0;
+  line-height: 46px;
+}
+.frame[data-size='phone'] .maker a span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.frame[data-size='phone'] :is(.picks button, .more, .uses li button) {
+  min-height: 44px;
+}
+.frame[data-size='phone'] .close {
+  top: 4px;
+  inset-inline-end: 4px;
+  width: 44px;
+  height: 44px;
+}
+.frame[data-size='phone'] .drawer .scroll {
+  --most: min(38vh, 330px);
+  display: block;
+  padding: 16px 18px 20px;
+}
+.frame[data-size='phone'] .drawer h3 {
+  padding-inline-end: 40px;
+}
+.frame[data-size='phone'] .drawer .scroll > div {
+  margin-top: 10px;
+}
+
+/* ------------------------------------------- the outline: no scripts, print */
+@keyframes unveil {
+  to {
+    visibility: visible;
+  }
+}
+.outline {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  overflow: auto;
+  padding: 32px max(20px, calc(50vw - 380px)) 60px;
+  background: var(--slate);
+  /* shown by itself only if the tree has not come up after a while */
+  visibility: hidden;
+  animation: unveil 0s 6s forwards;
+  overflow-wrap: anywhere;
+}
+.frame[data-ready] .outline {
+  display: none;
+}
+.outline h1 {
+  font: 400 38px/1.2 var(--names);
+  color: var(--core);
+}
+.outline h2 {
+  margin-top: 28px;
+  font: 400 25px/1.25 var(--names);
+  color: var(--glow);
+}
+.outline h3 {
+  margin-top: 14px;
+  font: 400 19px/1.3 var(--names);
+  color: var(--core);
+}
+.outline h4 {
+  margin-top: 8px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+.outline a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.outline li > ul {
+  padding-inline-start: 18px;
+  border-inline-start: 2px solid color-mix(in srgb, var(--glow) 55%, var(--channel));
+}
+@media print {
+  .frame,
+  .frame[data-ready] {
+    display: block;
+    height: auto;
+    overflow: visible;
+    background: none;
+  }
+  .frame[data-ready] .outline {
+    display: block;
+    position: static;
+    visibility: visible;
+    padding: 0;
+    background: none;
+  }
+  .frame[data-ready] :is(.outline, .outline *) {
+    color: #000;
+  }
+  .stage,
+  .legend,
+  .foot,
+  .maker {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame *,
+  .frame *::before {
+    transition: none !important;
+  }
+  .frame *:not(.outline) {
+    animation: none !important;
+  }
+  .head {
+    display: none;
+  }
+}
