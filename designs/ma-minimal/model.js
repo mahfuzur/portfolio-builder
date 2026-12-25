@@ -106,15 +106,16 @@ const education = (list) =>
     return { head: setTitle(title), lines: then.flatMap(setTitle), folded: [], url: course.length ? '' : e.url, label, fact: [year(e.startDate)], name: title }
   })
 
-// Beyond ten, the oldest become single lines in one verse (never a verse for one alone); anything more they had to say waits behind its dot.
+// Beyond ten, the oldest become single lines in one verse (two at least); anything more they had to say waits behind its dot.
 function gather(stones, title) {
-  if (stones.length <= GATHER + 1) return stones
-  const old = stones.slice(GATHER)
+  if (stones.length <= GATHER) return stones
+  const kept = Math.min(GATHER, stones.length - 2)
+  const old = stones.slice(kept)
   const folded = old.flatMap((o) => {
     const said = [o.lines.join(' '), ...o.folded.map((f) => f.text || f.keys.join(', '))].filter(Boolean)
     return said.length ? [{ name: o.single.text, text: said.join(' ') }] : []
   })
-  return [...stones.slice(0, GATHER), { head: [title], lines: [], folded, label: [], singles: old.map((o) => o.single), name: title }]
+  return [...stones.slice(0, kept), { head: [title], lines: [], folded, label: [], singles: old.map((o) => o.single), name: title }]
 }
 
 const STROKES = { why: 'dash', how: 'dash', work: 'upright', projects: 'sweep', skills: 'dot', education: 'hook', outside: 'dash', next: 'dash', contact: 'circle' }

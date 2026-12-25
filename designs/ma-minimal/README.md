@@ -69,14 +69,16 @@ Edit `design.json` in this folder.
 
 ## Fonts
 
-Shippori Mincho for the name and the verses, Murecho Light for labels, dates and long text, both under the SIL Open Font License, loaded at build time and served from your own site. Both cover Japanese, so together they add about 240 small files to the build; a browser loads only the few it needs.
+Shippori Mincho for the name and the verses, Murecho Light for labels, dates and long text, both under the SIL Open Font License, loaded at build time and served from your own site. Both cover Japanese, so each comes as about 120 small files in the build; a browser loads only the few it needs.
 
 ## Choices worth knowing
 
-- The wash grey `#a7a39a` is too pale on this paper for small letters, so labels and interval lines use it mixed with ink until they pass 4.5 to 1. The grey itself is used for thin ink and underlines.
+- Departure from the brief: the wash grey `#a7a39a` is too pale on this paper for small letters, so labels and interval lines use it mixed with ink until they pass 4.5 to 1. The grey itself is used for thin ink and underlines.
+- Departure from the brief: where the years belonging to a verse run out, an interval line pairs a year with the name of a project, an employer or a school, so that it still says something true.
+- Why, How, Outside work and Next are verses the brief does not list. They stand in the page but have no dot of their own, which keeps the dots to six.
 - A job with nothing but a title shows its employer as the second line instead of at the side.
 - The invitation at the end is the design's own wording, not the person's. Change it with `words`.
-- A long area of study can take the education verse past two lines, and a very long project name past three: names are never folded.
+- Departure from the brief: a long area of study can take the education verse past two lines, and a very long project name past three: names are never folded.
 
 ## Not done yet
 
