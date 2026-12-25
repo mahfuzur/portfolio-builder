@@ -1,0 +1,21 @@
+{
+  "slug": "account-book",
+  "name": "Account Book",
+  "brief": "briefs/038-account-book.md",
+  "summary": "A cloth-bound ledger on cream paper.",
+  "license": "MIT",
+  "settings": {
+    "columns": ["years", "places", "works", "stock", "study"],
+    "opens": "years",
+    "since": {},
+    "numerals": "",
+    "colors": {
+      "page": "#f3ecd6",
+      "feint": "#7fa3c7",
+      "rule": "#c0453d",
+      "ink": "#1d2740",
+      "cloth": "#2e4636",
+      "ochre": "#b88a3a"
+    }
+  }
+}
