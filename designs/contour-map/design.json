@@ -1,0 +1,19 @@
+{
+  "slug": "contour-map",
+  "name": "Contour Map",
+  "brief": "briefs/139-contour-map.md",
+  "summary": "A topographic map in brown contour lines that shift like slow water.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["education", "skills", "work", "projects", "about", "contact"],
+    "drift": true,
+    "colors": {
+      "paper": "#f4efe1",
+      "contour": "#a9713d",
+      "index": "#6b4423",
+      "water": "#6fa3bf",
+      "wood": "#cfdcb8",
+      "ink": "#26231f"
+    }
+  }
+}
