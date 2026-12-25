@@ -1,0 +1,20 @@
+{
+  "slug": "vinyl-sleeve",
+  "name": "Vinyl Sleeve",
+  "brief": "briefs/115-vinyl-sleeve.md",
+  "summary": "A record and its sleeve.",
+  "license": "MIT",
+  "settings": {
+    "catalogue": "",
+    "opening": true,
+    "sections": ["about", "work", "projects", "more", "skills", "education", "contact"],
+    "colors": {
+      "sleeve": "#f0e6d2",
+      "teal": "#1f6f78",
+      "tomato": "#e2552f",
+      "vinyl": "#111113",
+      "plinth": "#6b4428",
+      "text": "#2a2623"
+    }
+  }
+}
