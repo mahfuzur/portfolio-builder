@@ -1,0 +1,1719 @@
+/* One unit, --u, sizes everything on a ticket. A ticket lying down is about 600 units wide and
+   one standing up on a phone is 358, so a stub can be drawn again, smaller, by changing --u alone. */
+
+.root {
+  --table: #20262b;
+  --cream: #f5efe0;
+  --blue: #2a6fb0;
+  --orange: #e8622c;
+  --green: #3c8d5a;
+  --ink: #1c1c1c;
+  --head: var(--font-head), 'Noto Sans Condensed', var(--font-noto), 'Noto Sans', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Arabic', 'Noto Sans Hebrew', 'Arial Narrow', sans-serif;
+  --data: var(--font-data), 'Noto Sans Mono', ui-monospace, Menlo, monospace;
+  --snap: 160ms;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .16 0 0 0 0 .1 0 0 0 .9 -.42'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
+  --wood: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='400'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .16' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 -.62'/%3E%3C/filter%3E%3Crect width='900' height='400' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 100vh;
+  color: var(--cream);
+  font-family: var(--data);
+  font-size: 14px;
+  line-height: 1.4;
+  background: var(--table);
+  -webkit-font-smoothing: antialiased;
+}
+/* the table: long dark boards, a lamp somewhere above */
+.root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 70% 62% at 50% 40%, rgb(255 244 220 / 0.09), transparent 70%),
+    radial-gradient(ellipse 100% 90% at 50% 42%, transparent 50%, rgb(0 0 0 / 0.42)),
+    repeating-linear-gradient(180deg, rgb(0 0 0 / 0.42) 0 2px, rgb(255 255 255 / 0.045) 2px 3px, transparent 3px 232px),
+    var(--wood);
+}
+.root[data-live] {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  min-height: 560px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- colours, by kind of ticket ---- */
+
+.root [data-kind] {
+  --bg: var(--cream);
+  --fg: var(--ink);
+  --mark: var(--orange);
+  --back: var(--cream);
+}
+.root [data-kind='boarding'],
+.root [data-kind='bundle'] {
+  --mark: var(--blue);
+  --back: color-mix(in srgb, var(--cream) 90%, var(--blue));
+}
+.root [data-kind='boarding'][data-variant='1'] {
+  --bg: var(--blue);
+  --fg: #fff;
+  --mark: color-mix(in srgb, var(--blue) 62%, var(--cream));
+}
+.root [data-kind='boarding'][data-variant='2'] {
+  --bg: color-mix(in srgb, var(--cream) 74%, var(--blue));
+  --mark: var(--ink);
+}
+.root [data-kind='concert'] {
+  --bg: var(--orange);
+  --mark: color-mix(in srgb, var(--orange) 80%, var(--ink));
+  --back: color-mix(in srgb, var(--cream) 90%, var(--orange));
+}
+.root [data-kind='concert'][data-variant='1'] {
+  --bg: var(--ink);
+  --fg: var(--orange);
+  --mark: color-mix(in srgb, var(--ink) 74%, var(--orange));
+}
+.root [data-kind='concert'][data-variant='2'] {
+  --bg: var(--cream);
+  --mark: var(--orange);
+}
+.root [data-kind='pass'] {
+  --bg: var(--green);
+  --mark: color-mix(in srgb, var(--green) 72%, var(--cream));
+  --back: color-mix(in srgb, var(--cream) 88%, var(--green));
+}
+
+/* ---- sizes ---- */
+
+.table {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+.root[data-live] .table {
+  container-type: size;
+}
+.ticket {
+  --W: min(600px, 92vw);
+  --u: calc(var(--W) / 600);
+  --tw: 600;
+  --th: 324;
+  --sw: 132;
+  --cut: calc(var(--sw) * var(--u)); /* how much of the ticket is stub */
+  --high: calc(var(--th) * var(--u));
+  position: relative;
+  width: calc(var(--tw) * var(--u));
+}
+.ticket[data-kind='boarding'] {
+  --th: 274;
+  --sw: 150;
+}
+.ticket[data-kind='concert'] {
+  --tw: 594;
+  --th: 296;
+  --sw: 142;
+}
+.ticket[data-kind='skills'] {
+  --th: 270;
+  --sw: 112;
+}
+.ticket[data-kind='pass'] {
+  --tw: 578;
+  --th: 306;
+  --sw: 142;
+}
+.ticket[data-kind='return'] {
+  --tw: 610;
+  --th: 304;
+  --sw: 118;
+}
+.ticket[data-kind='bundle'] {
+  --th: 290;
+  --sw: 130;
+}
+.card {
+  display: flex;
+  align-items: flex-start;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.45)) drop-shadow(0 5px 9px rgb(0 0 0 / 0.38));
+}
+.body {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.stub {
+  position: relative;
+  flex: none;
+  width: var(--cut);
+  height: var(--high);
+  transform-origin: 0 0;
+}
+.root[data-rtl] .stub {
+  transform-origin: 100% 0;
+}
+
+/* ---- the list: what there is before scripts run, and all there is without them ---- */
+
+.pile {
+  display: grid;
+  gap: 44px;
+  justify-content: center;
+  padding: 40px 16px;
+}
+.root:not([data-live]) .pile {
+  animation: show 0s 1.2s both;
+}
+@keyframes show {
+  from {
+    visibility: hidden;
+  }
+}
+.root:not([data-live]) .body {
+  display: grid;
+  gap: 10px;
+}
+.root:not([data-live]) .face {
+  min-height: var(--high);
+  display: grid;
+}
+
+/* ---- the pile ---- */
+
+.root[data-live] .pile {
+  display: block;
+  padding: 0;
+}
+.root[data-live] .ticket {
+  --W: min(clamp(520px, 46cqw, 660px), (100cqh - 70px) * 1.75);
+  --spread: 1.1;
+  --spread-y: 2;
+  /* two piles share the table once there are two; one alone lies in the middle */
+  --ux: min(100cqw - var(--W) / 2 - 24px, max(50cqw, var(--W) * 1.5 + 60px));
+  --uy: 50cqh;
+  --sx: max(var(--W) / 2 + 30px, var(--ux) - var(--W) - 32px);
+  --sy: 50cqh;
+  --lift: 0px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: var(--z);
+  height: var(--high);
+  transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%)) translate(calc(var(--ox) * var(--spread) * 1px), calc(var(--oy) * var(--spread-y, var(--spread)) * 1px)) translateX(var(--drag, 0px)) rotate(var(--a));
+  --x: var(--ux);
+  --y: var(--uy);
+  --ox: var(--udx);
+  --oy: var(--udy);
+  --a: var(--ua);
+  transition: transform var(--snap) linear;
+  touch-action: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.root[data-live][data-first] .ticket {
+  --ux: 50cqw;
+  --spread: 4.2;
+  --spread-y: 3.7;
+}
+.root[data-live] .ticket[data-seen] {
+  --x: var(--sx);
+  --y: var(--sy);
+  --ox: var(--sdx);
+  --oy: var(--sdy);
+  --a: var(--sa);
+}
+.root[data-rtl][data-live] .ticket {
+  --x: calc(100cqw - var(--ux));
+}
+.root[data-rtl][data-live] .ticket[data-seen] {
+  --x: calc(100cqw - var(--sx));
+}
+.root[data-live] .ticket[data-top] {
+  --a: calc(var(--ua) * 0.3);
+  --ox: 0;
+  --oy: 0;
+}
+.root[data-live] .ticket[data-drag] {
+  transition: none;
+  cursor: grabbing;
+}
+.root[data-live] .ticket[data-deep] {
+  visibility: visible;
+  opacity: 0;
+  pointer-events: none;
+}
+.root[data-live] .card,
+.root[data-live] .body,
+.root[data-live] .stub {
+  height: 100%;
+}
+.root[data-live] .body {
+  transform: perspective(1500px) rotateY(0deg);
+  transform-style: preserve-3d;
+  transition: transform 190ms linear;
+}
+.root[data-live] .face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.root[data-live] .reverse {
+  transform: rotateY(180deg);
+}
+.root[data-live] .ticket[data-turned] .body {
+  transform: perspective(1500px) rotateY(180deg);
+}
+.root[data-live] .ticket:not([data-turned]) .reverse,
+.root[data-live] .ticket[data-turned] .front {
+  pointer-events: none;
+}
+.ticket[data-torn]:not([data-flying]) .stub {
+  display: none;
+}
+/* a torn ticket keeps the width it is left with */
+.root[data-live] .ticket[data-torn] .card {
+  width: 100%;
+}
+.root[data-live] .ticket[data-torn] .body {
+  flex: none;
+  width: calc(100% - var(--cut));
+}
+.root[data-live] [data-scroll] {
+  touch-action: pan-y;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(28 28 28 / 0.45) transparent;
+}
+
+/* four tickets slapped down, the Admit One last */
+.root[data-slap] .ticket:nth-child(-n + 4) .card {
+  animation: slap 150ms linear both;
+  animation-delay: calc((3 - var(--i)) * 190ms + 140ms);
+}
+@keyframes slap {
+  0% {
+    opacity: 0;
+    transform: translateY(-190px) scale(1.65) rotate(11deg);
+  }
+  1% {
+    opacity: 1;
+  }
+  66% {
+    transform: scale(0.982);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* ---- paper ---- */
+
+/* Holes are cut with masks, so the table shows through them. --p is the torn side, --q the outer one. */
+.paper {
+  --r: calc(3.1 * var(--u));
+  --gap: calc(11 * var(--u));
+  --solid: linear-gradient(#000 0 0);
+  --edge: radial-gradient(circle at var(--p) 50%, #0000 calc(var(--r) - 0.4px), #000 calc(var(--r) + 0.4px)) 0 0 / 100% var(--gap) no-repeat round;
+  --hole: var(--solid);
+  --shape: var(--solid);
+  --shape2: var(--solid);
+  position: relative;
+  height: 100%;
+  color: var(--fg);
+  background: var(--grain), var(--bg);
+  mask: var(--edge), var(--hole), var(--shape), var(--shape2);
+  mask-composite: intersect;
+}
+.front > .paper {
+  --p: 100%;
+  --q: 0%;
+}
+.reverse > .paper {
+  --p: 0%;
+  --q: 100%;
+  color: var(--ink);
+  background: var(--grain), var(--back);
+}
+.stub > .paper {
+  --p: 0%;
+  --q: 100%;
+}
+.root[data-rtl] .front > .paper {
+  --p: 0%;
+  --q: 100%;
+}
+.root[data-rtl] .reverse > .paper,
+.root[data-rtl] .stub > .paper {
+  --p: 100%;
+  --q: 0%;
+}
+/* bites out of the corners of the Admit One */
+.ticket[data-kind='admit'] .paper {
+  --bite: calc(17 * var(--u));
+  --shape: radial-gradient(circle at var(--q) 0%, #0000 calc(var(--bite) - 0.4px), #000 calc(var(--bite) + 0.4px));
+  --shape2: radial-gradient(circle at var(--q) 100%, #0000 calc(var(--bite) - 0.4px), #000 calc(var(--bite) + 0.4px));
+}
+/* a half round at each end of the holes on a concert ticket */
+.ticket[data-kind='concert'] .paper {
+  --bite: calc(11 * var(--u));
+  --shape: radial-gradient(circle at var(--p) 0%, #0000 calc(var(--bite) - 0.4px), #000 calc(var(--bite) + 0.4px));
+  --shape2: radial-gradient(circle at var(--p) 100%, #0000 calc(var(--bite) - 0.4px), #000 calc(var(--bite) + 0.4px));
+}
+/* a scalloped outer end on the open return */
+.ticket[data-kind='return'] .paper {
+  --shape: radial-gradient(circle at var(--q) 50%, #0000 calc(5 * var(--u) - 0.4px), #000 calc(5 * var(--u) + 0.4px)) 0 0 / 100% calc(15 * var(--u)) no-repeat round;
+}
+.ticket[data-kind='boarding'] .front > .paper,
+.ticket[data-kind='boarding'] .stub > .paper,
+.ticket[data-kind='boarding'] .reverse > .paper {
+  --round: calc(14 * var(--u));
+}
+.ticket[data-kind='pass'] .paper {
+  --round: calc(24 * var(--u));
+}
+.front > .paper {
+  border-start-start-radius: var(--round, 0);
+  border-end-start-radius: var(--round, 0);
+}
+.reverse > .paper,
+.stub > .paper {
+  border-start-end-radius: var(--round, 0);
+  border-end-end-radius: var(--round, 0);
+}
+
+/* one sign of use on each */
+.wear {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ticket[data-wear='fade'] .front .wear {
+  background: radial-gradient(ellipse 34% 46% at 0% 100%, rgb(255 252 240 / 0.42), rgb(255 252 240 / 0.2) 45%, transparent 75%);
+}
+.ticket[data-wear='fade'] .reverse .wear {
+  background: radial-gradient(ellipse 34% 46% at 100% 100%, rgb(255 252 240 / 0.42), transparent 75%);
+}
+.ticket[data-wear='crease'] .front .wear {
+  background: linear-gradient(101deg, transparent 0 57.6%, rgb(255 255 255 / 0.5) 57.9%, rgb(0 0 0 / 0.26) 58.2%, rgb(0 0 0 / 0.07) 58.8%, transparent 68%);
+}
+.ticket[data-wear='crease'] .reverse .wear {
+  background: linear-gradient(-101deg, transparent 0 57.7%, rgb(0 0 0 / 0.13) 58%, rgb(255 255 255 / 0.4) 58.3%, transparent 60%);
+}
+.ticket[data-wear='punch'] .front > .paper {
+  --hole: radial-gradient(circle at var(--punch, calc(100% - 15 * var(--u))) calc(100% - 34 * var(--u)), #0000 calc(7.2 * var(--u) - 0.4px), #000 calc(7.2 * var(--u) + 0.4px));
+}
+.ticket[data-wear='punch'] .reverse > .paper {
+  --hole: radial-gradient(circle at var(--punch, calc(15 * var(--u))) calc(100% - 34 * var(--u)), #0000 calc(7.2 * var(--u) - 0.4px), #000 calc(7.2 * var(--u) + 0.4px));
+}
+
+.root[data-rtl] .front > .paper {
+  --punch: calc(15 * var(--u));
+}
+.root[data-rtl] .reverse > .paper {
+  --punch: calc(100% - 15 * var(--u));
+}
+
+/* ---- type ---- */
+
+.head {
+  font-family: var(--head);
+  font-size: calc(var(--fw) * var(--u));
+  font-weight: 900;
+  font-stretch: 62.5%;
+  font-variation-settings: 'opsz' 72;
+  line-height: 0.92;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.head[data-tall] {
+  line-height: 1.22;
+}
+.small,
+.fields dt,
+.origin dt {
+  font-size: calc(10.5 * var(--u));
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(6 * var(--u)) calc(22 * var(--u));
+}
+.fields > div {
+  max-width: 100%;
+}
+.fields dd {
+  font-size: calc(15 * var(--u));
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  font-family: var(--head);
+  font-size: calc(19 * var(--u));
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.top b {
+  margin-inline-start: auto;
+  font-family: var(--data);
+  font-size: calc(12 * var(--u));
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.emblem {
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+  flex: none;
+}
+
+/* ---- Admit One ---- */
+
+.admit {
+  height: 100%;
+  padding: calc(15 * var(--u)) calc(17 * var(--u));
+}
+.frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: calc(12 * var(--u)) calc(14 * var(--u));
+  text-align: center;
+  border: calc(2.5 * var(--u)) solid var(--ink);
+  outline: calc(1 * var(--u)) solid var(--ink);
+  outline-offset: calc(-7 * var(--u));
+}
+.admitOne {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  width: 100%;
+  font-family: var(--head);
+  font-size: calc(25 * var(--u));
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--orange) 84%, var(--ink));
+}
+.admitOne i {
+  flex: 1;
+  height: calc(7 * var(--u));
+  border-block: calc(1.5 * var(--u)) solid currentColor;
+}
+.admit .head {
+  margin-top: calc(9 * var(--u));
+}
+.role {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 calc(16 * var(--u));
+  margin-top: calc(6 * var(--u));
+  font-size: calc(12 * var(--u));
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.sentence {
+  margin-top: calc(10 * var(--u));
+  font-family: var(--head);
+  font-size: calc(20 * var(--u));
+  font-weight: 600;
+  line-height: 1.16;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.sentence[data-long] {
+  font-size: calc(17 * var(--u));
+}
+
+/* ---- boarding pass ---- */
+
+.boarding {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+.boarding .top {
+  padding: calc(9 * var(--u)) calc(20 * var(--u));
+  color: var(--cream);
+  background: var(--blue);
+}
+.ticket[data-variant='1'] .boarding .top {
+  color: var(--ink);
+  background: var(--cream);
+}
+.ticket[data-variant='2'] .boarding .top {
+  background: var(--ink);
+}
+.route {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  min-height: 0;
+  padding: calc(6 * var(--u)) calc(20 * var(--u)) 0;
+}
+.origin {
+  flex: none;
+  width: calc(118 * var(--u));
+}
+.origin strong {
+  display: block;
+  font-family: var(--head);
+  font-size: calc(20 * var(--u));
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.origin span {
+  display: block;
+  margin-top: calc(4 * var(--u));
+  font-size: calc(11.5 * var(--u));
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.arrow {
+  flex: none;
+  width: calc(44 * var(--u));
+  height: calc(17 * var(--u));
+}
+.root[data-rtl] .arrow {
+  transform: scaleX(-1);
+}
+.goal {
+  flex: 1;
+  min-width: 0;
+}
+.by {
+  margin-top: calc(5 * var(--u));
+  font-size: calc(14 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.boarding .fields {
+  position: relative;
+  z-index: 1;
+  padding: calc(4 * var(--u)) calc(20 * var(--u)) 0;
+}
+.waves {
+  flex: none;
+  width: 100%;
+  height: calc(46 * var(--u));
+  color: var(--mark);
+}
+
+/* ---- concert ticket ---- */
+
+.concert {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: calc(16 * var(--u)) calc(22 * var(--u)) calc(15 * var(--u));
+  overflow: hidden;
+}
+.concert > :not(.poster) {
+  position: relative;
+}
+.poster {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 78%;
+  height: 100%;
+  color: var(--mark);
+}
+.poster[data-from='top'] {
+  bottom: auto;
+  top: 0;
+}
+.root[data-rtl] .poster {
+  right: auto;
+  left: 0;
+  transform: scaleX(-1);
+}
+.concert .head {
+  margin-block: auto;
+}
+.concert .top b {
+  padding: calc(2 * var(--u)) calc(5 * var(--u));
+  background: var(--bg);
+}
+.concert .fields dd {
+  font-family: var(--head);
+  font-size: calc(21 * var(--u));
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+/* ---- skills ---- */
+
+.ticket[data-kind='skills'] .paper {
+  --edge: var(--solid);
+}
+.ticket[data-kind='skills'] .front > .paper {
+  background: none;
+}
+.strip {
+  height: 100%;
+}
+.strip ul {
+  display: flex;
+  flex-wrap: wrap;
+  height: 100%;
+}
+.strip li,
+.ticket[data-kind='skills'] .stub > .paper {
+  --hx: radial-gradient(circle at 0% 50%, #0000 calc(2.6 * var(--u) - 0.4px), #000 calc(2.6 * var(--u) + 0.4px)) 0 0 / 100% calc(9 * var(--u)) no-repeat round;
+  --hx2: radial-gradient(circle at 100% 50%, #0000 calc(2.6 * var(--u) - 0.4px), #000 calc(2.6 * var(--u) + 0.4px)) 0 0 / 100% calc(9 * var(--u)) no-repeat round;
+  mask: var(--hx), var(--hx2);
+  mask-composite: intersect;
+}
+.strip li {
+  --roll: var(--orange);
+  --on: var(--ink);
+  flex: 1 1 23%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(2 * var(--u));
+  min-width: 0;
+  padding: calc(5 * var(--u)) calc(10 * var(--u));
+  color: var(--on);
+  text-align: center;
+  background: var(--grain), var(--roll);
+  box-shadow: inset 0 0 0 calc(5 * var(--u)) var(--roll), inset 0 0 0 calc(6.2 * var(--u)) color-mix(in srgb, var(--on) 60%, transparent);
+}
+.strip li[data-color='1'] {
+  --roll: var(--blue);
+  --on: #fff;
+}
+.strip li[data-color='2'] {
+  --roll: var(--cream);
+}
+.strip li[data-color='3'] {
+  --roll: color-mix(in srgb, var(--green) 82%, var(--cream));
+}
+.strip li[data-color='4'] {
+  --roll: var(--ink);
+  --on: var(--cream);
+}
+.strip li span,
+.strip li i {
+  max-width: 100%;
+  font-size: calc(9.5 * var(--u));
+  font-style: normal;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.strip li strong {
+  max-width: 100%;
+  font-family: var(--head);
+  font-size: calc(var(--fw) * var(--u));
+  font-weight: 900;
+  font-variation-settings: 'opsz' 72;
+  line-height: 0.95;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+/* ---- term pass ---- */
+
+.pass {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: calc(18 * var(--u)) calc(22 * var(--u)) calc(18 * var(--u));
+  overflow: hidden;
+}
+.pass > :not(.rosette) {
+  position: relative;
+}
+.rosette {
+  position: absolute;
+  right: -12%;
+  top: -34%;
+  width: 78%;
+  color: var(--mark);
+}
+.pass .head {
+  margin-block: auto;
+}
+.panel > div:first-child:not(:last-child) {
+  flex-basis: 100%;
+}
+.panel {
+  padding: calc(11 * var(--u)) calc(15 * var(--u));
+  color: var(--ink);
+  background: var(--cream);
+  border-radius: calc(8 * var(--u));
+}
+
+/* ---- open return ---- */
+
+.return {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.black {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(14 * var(--u));
+  padding: calc(12 * var(--u)) calc(20 * var(--u)) calc(11 * var(--u)) calc(24 * var(--u));
+  color: var(--cream);
+  background: var(--ink);
+  border-bottom: calc(6 * var(--u)) solid var(--green);
+}
+.black p {
+  flex: none;
+  max-width: calc(150 * var(--u));
+  font-size: calc(12.5 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
+}
+.black .head {
+  min-width: 0;
+}
+.week {
+  display: flex;
+  gap: calc(5 * var(--u));
+  margin-top: calc(6 * var(--u));
+}
+.week i {
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  border-radius: 50%;
+  background: var(--cream);
+}
+.places {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: calc(10 * var(--u)) calc(20 * var(--u)) calc(8 * var(--u)) calc(24 * var(--u));
+}
+.places .fields {
+  margin-bottom: calc(7 * var(--u));
+}
+.places .fields > div {
+  display: flex;
+  align-items: baseline;
+  gap: calc(10 * var(--u));
+}
+.places ul {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: minmax(auto, calc(84 * var(--u)));
+  gap: 0 calc(18 * var(--u));
+}
+.places li {
+  min-width: 0;
+  border-top: calc(1.5 * var(--u)) solid var(--ink);
+}
+.places a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  min-height: max(44px, 54 * var(--u));
+  padding-block: calc(5 * var(--u));
+}
+.places a span {
+  font-family: var(--head);
+  font-size: calc(23 * var(--u));
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.places a strong {
+  font-size: calc(12 * var(--u));
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.places a:hover span,
+.link a:hover {
+  color: var(--blue);
+}
+
+/* ---- bundle ---- */
+
+.ticket[data-kind='bundle'] .card {
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.45)) drop-shadow(3px 4px 0 #d9d1bd) drop-shadow(0 1px 0 rgb(0 0 0 / 0.5)) drop-shadow(0 6px 9px rgb(0 0 0 / 0.4));
+}
+.bundle {
+  position: relative;
+  height: 100%;
+  padding: calc(16 * var(--u)) calc(22 * var(--u));
+  padding-inline-end: calc(84 * var(--u));
+  overflow: hidden;
+  border-top: calc(9 * var(--u)) solid var(--blue);
+}
+.bundle ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(5 * var(--u));
+  margin-top: calc(10 * var(--u));
+}
+.bundle li {
+  display: flex;
+  gap: calc(12 * var(--u));
+  font-size: calc(12.5 * var(--u));
+  line-height: 1.25;
+}
+.bundle li span {
+  flex: none;
+  min-width: calc(84 * var(--u));
+  white-space: nowrap;
+}
+.bundle li strong {
+  min-width: 0;
+  font-family: var(--head);
+  font-size: 1.25em;
+  font-weight: 700;
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.band {
+  position: absolute;
+  top: calc(-9 * var(--u));
+  bottom: 0;
+  inset-inline-end: calc(40 * var(--u));
+  width: calc(26 * var(--u));
+  height: calc(100% + 9 * var(--u));
+}
+
+/* ---- backs ---- */
+
+.back {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.water {
+  position: absolute;
+  inset-inline-end: calc(20 * var(--u));
+  bottom: calc(18 * var(--u));
+  width: calc(112 * var(--u));
+  height: calc(112 * var(--u));
+  color: rgb(28 28 28 / 0.09);
+}
+.magnet {
+  display: none;
+}
+.ticket[data-kind='boarding'] .magnet {
+  display: block;
+  flex: none;
+  height: calc(20 * var(--u));
+  margin-top: calc(10 * var(--u));
+  background: linear-gradient(#0000 0 12%, rgb(255 255 255 / 0.14) 12% 16%, #0000 16%), var(--ink);
+}
+.story {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: calc(13 * var(--u)) calc(8 * var(--u)) calc(10 * var(--u)) calc(24 * var(--u));
+  padding-inline-end: calc(12 * var(--u));
+  font-family: var(--head);
+  font-size: calc(16 * var(--k, 1) * var(--u));
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.006em;
+  overflow-wrap: anywhere;
+}
+.story > * + * {
+  margin-top: calc(6 * var(--u));
+}
+.story b {
+  font-weight: 800;
+}
+.story > p > b:first-child {
+  margin-inline-end: 0.25em;
+}
+.backHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 calc(12 * var(--u));
+  padding-bottom: calc(5 * var(--u));
+  border-bottom: calc(1.5 * var(--u)) solid var(--ink);
+}
+.backHead strong {
+  font-size: calc(23 * (0.55 + 0.45 * var(--k, 1)) * var(--u));
+  font-weight: 900;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+.backHead span {
+  font-family: var(--data);
+  font-size: calc(12 * var(--u));
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.clauses {
+  counter-reset: n;
+  display: grid;
+  gap: calc(4 * var(--u));
+}
+.clauses li {
+  counter-increment: n;
+  position: relative;
+  padding-inline-start: calc(22 * var(--u));
+}
+.clauses li::before {
+  content: counter(n) '.';
+  position: absolute;
+  inset-inline-start: 0;
+  font-weight: 800;
+}
+.group {
+  padding-inline-start: calc(16 * var(--u));
+  border-inline-start: calc(7 * var(--u)) solid var(--orange);
+}
+.group[data-color='1'] {
+  border-color: var(--blue);
+}
+.group[data-color='2'] {
+  border-color: color-mix(in srgb, var(--cream) 70%, var(--ink));
+}
+.group[data-color='3'] {
+  border-color: var(--green);
+}
+.group[data-color='4'] {
+  border-color: var(--ink);
+}
+.link a {
+  display: inline-block;
+  padding-block: calc(4 * var(--u));
+  font-family: var(--data);
+  font-size: calc(13 * var(--u));
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.index {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 calc(14 * var(--u));
+  margin: 0 calc(24 * var(--u)) calc(6 * var(--u));
+  border-top: calc(1 * var(--u)) solid var(--ink);
+}
+.back:has(.index) .story {
+  margin-top: calc(10 * var(--u));
+  margin-bottom: calc(3 * var(--u));
+}
+.back:has(.index) .story > * + * {
+  margin-top: calc(4.6 * var(--u));
+}
+.index b {
+  font-family: var(--head);
+  font-size: calc(16 * var(--u));
+  font-weight: 800;
+}
+.index button {
+  min-height: calc(32 * var(--u));
+  font-family: var(--data);
+  font-size: calc(13 * var(--u));
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.index button:hover {
+  color: var(--blue);
+}
+
+/* ---- stubs ---- */
+
+.stubFace {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--u));
+  height: 100%;
+  padding: calc(16 * var(--u)) calc(12 * var(--u)) calc(14 * var(--u)) calc(18 * var(--u));
+  padding-inline-end: calc(48 * var(--u));
+  color: var(--fg);
+  overflow: hidden;
+}
+.stubNo {
+  font-size: calc(12 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
+}
+.stubName {
+  margin-top: auto;
+  font-family: var(--head);
+  font-size: calc(var(--fw) * var(--u));
+  font-weight: 800;
+  font-variation-settings: 'opsz' 72;
+  line-height: 1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.stubYears {
+  font-size: calc(12 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.upright {
+  flex: 1;
+  min-height: 0;
+  writing-mode: vertical-rl;
+  font-family: var(--head);
+  font-size: calc(var(--fw) * var(--u));
+  font-weight: 900;
+  font-variation-settings: 'opsz' 72;
+  line-height: 0.9;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.codes,
+.year,
+.count {
+  display: grid;
+  font-family: var(--head);
+  font-size: calc(46 * var(--u));
+  font-weight: 900;
+  font-stretch: 62.5%;
+  font-variation-settings: 'opsz' 72;
+  line-height: 0.9;
+}
+.codes {
+  font-size: calc(var(--fw) * var(--u));
+}
+.year {
+  font-size: calc(35 * var(--u));
+}
+.count {
+  font-size: calc(66 * var(--u));
+}
+.codes span + span::before {
+  content: '';
+  display: block;
+  width: calc(30 * var(--u));
+  height: calc(4 * var(--u));
+  margin-block: calc(5 * var(--u));
+  background: currentColor;
+}
+.bigEmblem {
+  width: calc(56 * var(--u));
+  height: calc(56 * var(--u));
+}
+.bars {
+  position: absolute;
+  right: calc(9 * var(--u));
+  top: calc(14 * var(--u));
+  bottom: calc(14 * var(--u));
+  writing-mode: vertical-rl;
+  font-family: var(--font-bars);
+  font-size: calc(50 * var(--u));
+  line-height: 0.72;
+  white-space: nowrap;
+}
+.root[data-rtl] .bars {
+  right: auto;
+  left: calc(9 * var(--u));
+}
+.tearHere {
+  display: none;
+}
+.root[data-live] .ticket[data-top] .tearHere {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: calc(7 * var(--u));
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+  font-size: calc(8.5 * var(--u));
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.root[data-rtl][data-live] .ticket[data-top] .tearHere {
+  left: auto;
+  right: calc(7 * var(--u));
+}
+.root[data-live] .ticket[data-top] .stub {
+  cursor: grab;
+}
+
+/* ---- controls ---- */
+
+.controls {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px 20px;
+}
+.controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--cream);
+  background: color-mix(in srgb, var(--table) 82%, #000);
+  border: 1px solid color-mix(in srgb, var(--table) 62%, var(--cream));
+  border-radius: 3px;
+  cursor: pointer;
+}
+.controls button:hover:not(:disabled) {
+  border-color: var(--cream);
+}
+.controls button:disabled {
+  color: color-mix(in srgb, var(--table) 45%, var(--cream));
+  border-color: color-mix(in srgb, var(--table) 84%, var(--cream));
+  cursor: default;
+}
+.controls .main {
+  color: var(--ink);
+  background: var(--cream);
+  border-color: var(--cream);
+}
+.controls kbd {
+  font: inherit;
+  font-weight: 700;
+}
+.count2 {
+  direction: ltr;
+  min-width: 7ch;
+  text-align: center;
+  font-size: 13.5px;
+}
+
+/* ---- the row of torn stubs ---- */
+
+.rail {
+  position: relative;
+  z-index: 1;
+  height: 160px;
+}
+.rail > p {
+  position: absolute;
+  inset: 0 16px 14px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--table) 34%, var(--cream));
+}
+.row {
+  display: flex;
+  height: 100%;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.row::-webkit-scrollbar {
+  display: none;
+}
+.row li {
+  flex: none;
+  padding: 14px 5px 0;
+}
+.row li:first-child {
+  margin-inline-start: auto;
+  padding-inline-start: 24px;
+}
+.row li:last-child {
+  margin-inline-end: auto;
+  padding-inline-end: 24px;
+}
+.row li[data-coming] button {
+  visibility: hidden;
+}
+.row button {
+  display: block;
+  transform: rotate(var(--lean));
+  cursor: pointer;
+}
+.row button:hover {
+  transform: translateY(-6px);
+}
+.mini {
+  --u: 0.47px;
+  display: block;
+  width: calc(132 * var(--u));
+  height: calc(280 * var(--u));
+  background: var(--grain), var(--bg);
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.5));
+}
+.lip {
+  position: absolute;
+  inset: auto 0 0;
+  height: 14px;
+  background: linear-gradient(#5b656c, #39424a 18%, #2a3238 80%, #171b1f);
+  box-shadow: 0 -3px 6px rgb(0 0 0 / 0.45);
+}
+
+/* ---- focus ---- */
+
+.root :focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+.ticket :focus-visible {
+  outline-color: var(--blue);
+  outline-offset: 1px;
+}
+
+/* ---- tablet held upright: the piles lie one above the other, seen to the upper left ---- */
+
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .root[data-live] .ticket {
+    --W: min(720px, 86cqw, (100cqh - 60px) * 0.98);
+    --spread: 1.4;
+    --spread-y: 1.9;
+    --ux: calc(100cqw - var(--W) / 2 - 24px);
+    --uy: 72cqh;
+    --sx: calc(var(--W) / 2 + 20px);
+    --sy: 26cqh;
+  }
+  .root[data-live][data-first] .ticket {
+    --ux: 50cqw;
+    --uy: 52cqh;
+    --spread: 1.7;
+    --spread-y: 5;
+  }
+  .rail {
+    height: 176px;
+  }
+  .mini {
+    --u: 0.53px;
+  }
+}
+
+/* ---- phone: tickets stand up, stub at the bottom ---- */
+
+@media (max-width: 599px) {
+  .root .ticket,
+  .root[data-live] .ticket {
+    --W: min(100vw - 32px, 430px);
+    --u: calc(var(--W) / 358);
+    --tw: 358;
+    --cut: calc(var(--sw) * var(--u));
+    --high: calc(560 * var(--u));
+    --spread: 0.45;
+    --spread-y: 0.45;
+    --ux: 50cqw;
+    --uy: 50cqh;
+    --sx: calc(var(--W) / -2 + 9px);
+    --sy: 50cqh;
+  }
+  .root[data-live] .ticket {
+    /* on a short screen the whole ticket is drawn a little smaller */
+    --W: min(100cqw - 32px, 430px, (100cqh - 40px) * 0.64);
+    --high: min(620 * var(--u) + (var(--th) - 324) * 1px, 100cqh - 40px);
+    --a: calc(var(--ua) * 0.5);
+  }
+  .root[data-live][data-first] .ticket {
+    --spread: 0.6;
+    --spread-y: 0.6;
+  }
+  .root .ticket {
+    --sw: 122;
+  }
+  .root[data-live] .ticket[data-seen] {
+    --a: calc(var(--sa) * 0.4);
+    --ox: 0;
+  }
+  .card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .root[data-live] .body,
+  .root[data-live] .ticket[data-torn] .body {
+    flex: none;
+    width: 100%;
+    height: calc(100% - var(--cut));
+  }
+  .stub,
+  .root[data-live] .stub {
+    width: 100%;
+    height: var(--cut);
+  }
+
+  .paper {
+    --edge: radial-gradient(circle at 50% var(--p), #0000 calc(var(--r) - 0.4px), #000 calc(var(--r) + 0.4px)) 0 0 / var(--gap) 100% round no-repeat;
+  }
+  .root .front > .paper,
+  .root .reverse > .paper,
+  .root[data-rtl] .front > .paper,
+  .root[data-rtl] .reverse > .paper {
+    --p: 100%;
+    --q: 0%;
+  }
+  .root .stub > .paper,
+  .root[data-rtl] .stub > .paper {
+    --p: 0%;
+    --q: 100%;
+  }
+  .ticket[data-kind='admit'] .paper {
+    --shape: radial-gradient(circle at 0% var(--q), #0000 calc(var(--bite) - 0.4px), #000 calc(var(--bite) + 0.4px));
+    --shape2: radial-gradient(circle at 100% var(--q), #0000 calc(var(--bite) - 0.4px), #000 calc(var(--bite) + 0.4px));
+  }
+  .ticket[data-kind='concert'] .paper {
+    --shape: radial-gradient(circle at 0% var(--p), #0000 calc(var(--bite) - 0.4px), #000 calc(var(--bite) + 0.4px));
+    --shape2: radial-gradient(circle at 100% var(--p), #0000 calc(var(--bite) - 0.4px), #000 calc(var(--bite) + 0.4px));
+  }
+  .ticket[data-kind='return'] .paper {
+    --shape: radial-gradient(circle at 50% var(--q), #0000 calc(5 * var(--u) - 0.4px), #000 calc(5 * var(--u) + 0.4px)) 0 0 / calc(15 * var(--u)) 100% round no-repeat;
+  }
+  .front > .paper,
+  .reverse > .paper {
+    border-radius: var(--round, 0) var(--round, 0) 0 0;
+  }
+  .stub > .paper {
+    border-radius: 0 0 var(--round, 0) var(--round, 0);
+  }
+
+  .head {
+    font-size: calc(var(--ft) * var(--u));
+  }
+  .small,
+  .fields dt,
+  .origin dt {
+    font-size: calc(12 * var(--u));
+  }
+  .fields dd {
+    font-size: calc(17 * var(--u));
+  }
+
+  .admit {
+    padding: calc(18 * var(--u));
+  }
+  .frame {
+    justify-content: space-evenly;
+    padding: calc(18 * var(--u)) calc(16 * var(--u));
+  }
+  .admitOne {
+    font-size: calc(34 * var(--u));
+  }
+  .role {
+    flex-direction: column;
+    font-size: calc(14 * var(--u));
+  }
+  .sentence {
+    font-size: calc(25 * var(--u));
+  }
+  .sentence[data-long] {
+    font-size: calc(20 * var(--u));
+  }
+
+  .route {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: calc(12 * var(--u));
+  }
+  .origin {
+    width: 100%;
+  }
+  .origin strong {
+    font-size: calc(28 * var(--u));
+  }
+  .origin span {
+    font-size: calc(14 * var(--u));
+  }
+  .arrow {
+    width: calc(56 * var(--u));
+    height: calc(21 * var(--u));
+    margin-block: calc(18 * var(--u));
+    transform: rotate(90deg);
+    margin-inline-start: calc(-17 * var(--u));
+  }
+  .root[data-rtl] .arrow {
+    transform: rotate(90deg);
+  }
+  .goal {
+    flex: none;
+    width: 100%;
+  }
+  .by {
+    font-size: calc(17 * var(--u));
+  }
+  .waves {
+    height: calc(64 * var(--u));
+  }
+
+  .poster {
+    width: 100%;
+    height: 66%;
+  }
+  .concert .fields dd {
+    font-size: calc(25 * var(--u));
+  }
+  .top {
+    font-size: calc(21 * var(--u));
+  }
+
+  .strip li {
+    flex-basis: 45%;
+  }
+  .strip li strong {
+    font-size: calc(var(--ft) * var(--u));
+  }
+  .strip li span,
+  .strip li i {
+    font-size: calc(11 * var(--u));
+  }
+
+  .rosette {
+    width: 130%;
+    right: -40%;
+    top: -12%;
+  }
+
+  .black {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(8 * var(--u));
+    padding-top: calc(20 * var(--u));
+  }
+  .black p {
+    display: flex;
+    align-items: center;
+    gap: calc(12 * var(--u));
+    max-width: none;
+    font-size: calc(14 * var(--u));
+  }
+  .week {
+    margin: 0;
+  }
+  .places ul {
+    grid-template-columns: 1fr;
+  }
+  .places a {
+    min-height: 48px;
+  }
+  .places a strong {
+    font-size: calc(14 * var(--u));
+  }
+
+  .story {
+    margin: calc(18 * var(--u)) calc(10 * var(--u)) calc(14 * var(--u)) calc(22 * var(--u));
+    font-size: calc(18 * var(--k, 1) * var(--u));
+    line-height: 1.22;
+  }
+  .story > * + * {
+    margin-top: calc(8 * var(--u));
+  }
+  .backHead strong {
+    font-size: calc(28 * (0.55 + 0.45 * var(--k, 1)) * var(--u));
+  }
+  .water {
+    width: calc(170 * var(--u));
+    height: calc(170 * var(--u));
+  }
+  .backHead span {
+    font-size: calc(13 * var(--u));
+  }
+  .link a {
+    font-size: calc(14 * var(--u));
+  }
+  .index {
+    justify-content: space-between;
+    gap: 0 calc(6 * var(--u));
+    margin-inline: calc(22 * var(--u));
+  }
+  .index b {
+    display: none;
+  }
+  .bundle li {
+    font-size: calc(13 * var(--u));
+  }
+
+  .stubFace {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr auto;
+    align-items: end;
+    gap: calc(2 * var(--u)) calc(14 * var(--u));
+    padding: calc(16 * var(--u)) calc(16 * var(--u)) calc(14 * var(--u));
+  }
+  .stubNo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .upright,
+  .codes,
+  .year,
+  .count,
+  .bigEmblem {
+    grid-column: 1;
+    grid-row: 2 / 4;
+    writing-mode: horizontal-tb;
+    align-self: end;
+    flex: none;
+  }
+  .upright {
+    font-size: calc(var(--ft) * var(--u));
+  }
+  .codes,
+  .year {
+    display: flex;
+    align-items: center;
+    gap: calc(6 * var(--u));
+  }
+  .year {
+    display: grid;
+    gap: 0;
+    font-size: calc(38 * var(--u));
+  }
+  .codes span {
+    display: flex;
+    align-items: center;
+    gap: calc(6 * var(--u));
+  }
+  .codes span + span::before {
+    width: calc(14 * var(--u));
+    margin: 0;
+  }
+  .stubName {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: start;
+    margin: 0;
+    font-size: calc(19 * var(--u));
+    text-align: end;
+    -webkit-line-clamp: 2;
+  }
+  .stubYears {
+    display: none;
+  }
+  .bars {
+    position: static;
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: end;
+    writing-mode: horizontal-tb;
+    font-size: calc(24 * var(--u));
+    line-height: 0.72;
+    transform: scaleY(1.9);
+    transform-origin: 50% 100%;
+  }
+  .root[data-live] .ticket[data-top] .tearHere,
+  .root[data-rtl][data-live] .ticket[data-top] .tearHere {
+    writing-mode: horizontal-tb;
+    top: calc(8 * var(--u));
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1fr;
+    gap: 8px;
+    padding: 0 12px 10px;
+  }
+  .controls button {
+    gap: 6px;
+    padding: 0 6px;
+    font-size: 13px;
+  }
+  .controls kbd,
+  .count2 {
+    display: none;
+  }
+  .rail {
+    height: 74px;
+  }
+  .row li {
+    padding-top: 8px;
+  }
+  .mini {
+    --u: 0.45px;
+    width: calc(320 * var(--u));
+    height: calc(122 * var(--u));
+  }
+  .lip {
+    height: 10px;
+  }
+}
+/* anything a finger may land on is 44px high */
+@media (pointer: coarse), (max-aspect-ratio: 1/1) {
+  .link a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .index button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+/* a phone on its side: the page scrolls, so a finger on a ticket may scroll it too */
+@media (max-height: 559px) {
+  .root[data-live] .ticket {
+    touch-action: pan-y;
+  }
+  .root[data-live][data-first] .ticket {
+    --spread-y: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root[data-live] .ticket,
+  .root[data-live] .body {
+    transition: none;
+  }
+}

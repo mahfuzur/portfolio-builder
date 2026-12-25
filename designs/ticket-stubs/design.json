@@ -1,0 +1,21 @@
+{
+  "slug": "ticket-stubs",
+  "name": "Ticket Stubs",
+  "brief": "briefs/037-ticket-stubs.md",
+  "summary": "A handful of kept tickets: boarding passes, concert stubs, admit-ones with perforated edges.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["work", "projects", "skills", "education", "contact"],
+    "bundleOver": 30,
+    "opening": true,
+    "colors": {
+      "table": "#20262b",
+      "cream": "#f5efe0",
+      "blue": "#2a6fb0",
+      "orange": "#e8622c",
+      "green": "#3c8d5a",
+      "ink": "#1c1c1c"
+    },
+    "labels": {}
+  }
+}
