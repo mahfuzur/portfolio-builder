@@ -1,0 +1,20 @@
+{
+  "slug": "till-receipt",
+  "name": "Till Receipt",
+  "brief": "briefs/032-till-receipt.md",
+  "summary": "One very long shop receipt on thermal paper.",
+  "license": "MIT",
+  "settings": {
+    "receipt": "itemised",
+    "sections": ["education", "message", "work", "projects", "side", "skills", "how", "outside", "next", "contact"],
+    "words": {},
+    "colors": {
+      "counter": "#23262b",
+      "paper": "#f7f5ef",
+      "ink": "#2b2a33",
+      "faded": "#77758a",
+      "stripe": "#e8789a",
+      "housing": "#3a3f47"
+    }
+  }
+}
