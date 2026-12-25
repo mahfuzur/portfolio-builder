@@ -1,0 +1,661 @@
+/* Without scripts this is a dawn-coloured page with the chapters one under another and the land standing still at the
+   foot of the window. With them ([data-live]) it is one screen, and the chapters lie on top of each other. */
+.stage {
+  --serif: var(--sh-text), Georgia, 'Times New Roman', serif;
+  --sans: var(--sh-small), system-ui, sans-serif;
+  --pad: clamp(22px, 6vw, 56px);
+  --top: clamp(18px, 4.5svh, 56px);
+  --strip: clamp(74px, 10svh, 112px);
+  --r: 24px;
+  --measure: 34rem;
+  position: relative;
+  min-height: 100svh;
+  color: var(--land);
+  background: var(--s1) linear-gradient(to bottom, var(--s0), var(--s1) 42%, var(--s2) 74%, var(--s3)) fixed;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.46;
+  -webkit-font-smoothing: antialiased;
+}
+.stage[data-live] {
+  height: 100svh;
+  overflow: hidden;
+  overflow: clip;
+  background: linear-gradient(to bottom, var(--s0), var(--s1) calc((100% - var(--strip)) * 0.42), var(--s2) calc((100% - var(--strip)) * 0.74), var(--s3) calc(100% - var(--strip)));
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- sky */
+.air,
+.arc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.stage:not([data-live]) .air {
+  display: none;
+}
+.arc path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 0 10;
+  opacity: 0.5;
+}
+.arc circle {
+  fill: var(--line);
+  transition: r 0.3s;
+}
+.mark {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  translate: -50% -50%;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.stage[dir='rtl'] .mark {
+  translate: 50% -50%;
+}
+
+/* the handle is a point on the arc; its disc and the room for a finger are drawn round it */
+.sun {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.sun::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--r) * -1 - 12px);
+  border-radius: 50%;
+}
+.sun i {
+  position: absolute;
+  inset: calc(var(--r) * -1);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--sun), #fff 42%), var(--sun) 72%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sun), transparent 55%);
+}
+/* the same dots as the arc, so that it reads as something on a track and stands out from a pale sky */
+.sun i::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 2px dotted var(--line);
+  opacity: 0.6;
+}
+.sun:hover i::after,
+.stage[data-held] .sun i::after {
+  opacity: 1;
+}
+.sun[data-moon='1'] i {
+  background: color-mix(in srgb, var(--s1), var(--cloud) 9%);
+  box-shadow: inset calc(var(--r) * -0.42) calc(var(--r) * 0.16) 0 calc(var(--r) * -0.06) var(--cloud);
+}
+.stage[data-held] .sun {
+  cursor: grabbing;
+}
+.sun:focus-visible i {
+  outline: 3px solid var(--line);
+  outline-offset: 10px;
+}
+.stage:not([data-live]) .sun {
+  position: fixed;
+  left: var(--pad);
+  top: calc(100svh - var(--strip));
+  pointer-events: none;
+}
+
+/* ---- land */
+.land {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--strip);
+  pointer-events: none;
+}
+.stage:not([data-live]) .land {
+  position: fixed;
+}
+.ground {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--ground);
+}
+.standing {
+  position: absolute;
+  inset: 4px 0 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.stage[dir='rtl'] .land {
+  scale: -1 1;
+}
+.stage[dir='rtl']:not([data-live]) .sun {
+  left: calc(100% - var(--pad));
+}
+.shape {
+  fill: var(--land);
+}
+.shadow {
+  fill: var(--land);
+  opacity: var(--dark, 0.42);
+}
+.shadow path {
+  transform: matrix(1, 0, calc(var(--lean, -2.6)), calc(var(--drop, 0.2) * -1), 0, 0);
+}
+.stage[data-small] .spot {
+  scale: 0.74;
+}
+
+/* ---- words */
+.chapters {
+  position: relative;
+  padding-bottom: calc(var(--strip) + 32px);
+}
+/* the land lies over the words that go by */
+.stage:not([data-live]) .chapters {
+  position: static;
+}
+.text {
+  max-width: var(--measure);
+}
+.chapter {
+  padding: var(--top) var(--pad) 40px;
+}
+.chapter:first-child {
+  min-height: 100svh;
+}
+.stage[data-live] .chapters {
+  position: static;
+  padding: 0;
+}
+.stage[data-live] .chapter {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  padding: 0;
+  pointer-events: none;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.stage[data-live] .chapter[data-on] {
+  opacity: 1;
+  transition-duration: 0.6s;
+}
+.chapter[data-on] .text > *,
+.chapter[data-on] .links a {
+  pointer-events: auto;
+}
+.stage[data-live] .text {
+  position: absolute;
+  top: var(--top);
+  inset-inline-start: var(--pad);
+  width: var(--measure);
+  height: var(--room);
+  display: flex;
+  flex-direction: column;
+}
+.stage[data-live] .chapter[data-kind='about'] .text {
+  height: var(--open);
+}
+.stage[data-live] .chapter[data-kind='contact'] .text {
+  height: var(--contact);
+}
+.text h1 {
+  font-weight: 300;
+  font-size: var(--narrow);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  margin-inline-start: -0.04em;
+  padding-bottom: 0.14em;
+}
+.text h2 {
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  padding-bottom: 14px;
+}
+.text h3 {
+  font-weight: 500;
+  font-size: 23px;
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+}
+.text h3 a,
+.links b {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor, transparent 45%);
+}
+.text h3 a:hover,
+.links a:hover b {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+.text a:focus-visible,
+.text button:focus-visible,
+.links a:focus-visible,
+.scroll:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.text p,
+.text li {
+  overflow-wrap: anywhere;
+}
+.scroll p + p {
+  margin-top: 8px;
+}
+.hour,
+.meta,
+.line,
+.hint,
+.pager,
+.names,
+.hours,
+.links span {
+  font-family: var(--sans);
+}
+.hour {
+  font-size: 14px;
+  font-weight: 500;
+  padding-bottom: 2px;
+}
+.line {
+  font-size: 15px;
+  font-weight: 500;
+}
+.line span + span::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  margin: 0 9px;
+  vertical-align: 0.24em;
+}
+.lede {
+  font-size: 24px;
+  line-height: 1.32;
+  padding: 4px 0 3px;
+}
+.meta {
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  padding: 3px 0 7px;
+}
+.meta .when {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.points {
+  padding-top: 8px;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 20px;
+}
+.points li + li {
+  margin-top: 5px;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 0.62em;
+  width: 8px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.75;
+}
+.entry + .entry {
+  margin-top: 20px;
+}
+.hint {
+  display: none;
+  font-size: 14px;
+  padding-top: 12px;
+}
+.stage[data-live] .hint {
+  display: block;
+}
+
+.stage[data-live] .scroll {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, currentColor, transparent 55%) transparent;
+  padding-inline-end: 6px;
+}
+.stage[data-live] .scroll[data-below] {
+  mask-image: linear-gradient(to top, transparent, #000 54px);
+}
+.stage[data-live] .scroll[data-above] {
+  mask-image: linear-gradient(to bottom, transparent, #000 34px);
+}
+.stage[data-live] .scroll[data-above][data-below] {
+  mask-image: linear-gradient(to bottom, transparent, #000 34px, #000 calc(100% - 54px), transparent);
+}
+/* an entry that is not chosen is still there for a screen reader */
+.stage[data-live] .one {
+  margin-top: 0;
+}
+.stage[data-live] .one[data-out] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.pager {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  padding-top: 6px;
+  margin-inline-start: -11px;
+}
+.stage[data-live] .pager {
+  display: flex;
+  visibility: hidden;
+}
+.stage[data-live] .chapter[data-on] .pager {
+  visibility: visible;
+}
+.pager button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.pager button:hover {
+  background: color-mix(in srgb, currentColor, transparent 86%);
+}
+.pager [data-back] {
+  rotate: 180deg;
+}
+.stage[dir='rtl'] .pager svg {
+  scale: -1 1;
+}
+.pager > span:not(.sr) {
+  padding-inline-start: 8px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  padding-top: 20px;
+}
+.stage[data-live] .links {
+  padding-top: 0;
+  position: absolute;
+  inset-inline-start: var(--linksx);
+  width: var(--linksw);
+  bottom: var(--linksb);
+  max-height: var(--linksh);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.links a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 62px;
+  max-width: 270px;
+  font-size: 18px;
+  line-height: 1.22;
+}
+.links span {
+  font-size: 13px;
+  font-weight: 500;
+}
+.links b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+/* ---- names under the clouds */
+.names {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.names[data-on] {
+  opacity: 1;
+  transition-duration: 0.6s;
+}
+.name {
+  position: absolute;
+  display: block;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.names[data-on] button.name {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.name span {
+  position: absolute;
+  top: calc(var(--foot) + 8px);
+  inset-inline: 2px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.name[data-cloud='row'] span,
+.name[data-cloud='streak'] span {
+  -webkit-line-clamp: 1;
+  text-align: start;
+  inset-inline: var(--from) 0;
+  top: calc(var(--foot) + 4px);
+}
+.name[data-cloud='streak'] span {
+  text-align: center;
+}
+.name[data-picked] span {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.28em;
+}
+.stage[data-small] .name {
+  font-size: 12px;
+}
+
+/* ---- hours, written on the land */
+.hours {
+  position: fixed;
+  inset: auto 0 0;
+  height: var(--strip);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 14px;
+  color: var(--cloud);
+}
+.stage[data-live] .hours {
+  position: absolute;
+  display: block;
+  padding: 0;
+  pointer-events: none;
+}
+.hours a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 48px;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: center;
+  border-radius: 6px;
+}
+.stage[data-live] .hours a {
+  position: absolute;
+  top: calc(50% + 5px);
+  width: min(var(--gap), 120px);
+  translate: -50% -50%;
+  pointer-events: auto;
+}
+.stage[data-live][dir='rtl'] .hours a {
+  translate: 50% -50%;
+}
+.hours b {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.hours span {
+  display: none;
+}
+.hours a[aria-current] b {
+  font-weight: 700;
+}
+.hours a[aria-current]::after {
+  content: '';
+  width: 22px;
+  height: 2px;
+  margin-top: 4px;
+  border-radius: 2px;
+  background: var(--cloud);
+}
+.hours a::after {
+  content: '';
+  height: 2px;
+  margin-top: 4px;
+}
+.hours a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.hours a:focus-visible {
+  outline: 2px solid var(--cloud);
+  outline-offset: -2px;
+}
+
+@media (min-width: 700px) {
+  .text h1 {
+    font-size: var(--wide);
+  }
+  .hours a {
+    font-size: 14px;
+  }
+  .hours span {
+    display: block;
+    font-size: 13px;
+  }
+  .stage {
+    --r: 33px;
+  }
+}
+@media (max-width: 699px) {
+  .stage {
+    font-size: 17px;
+    line-height: 1.46;
+  }
+  .text h2 {
+    font-size: 34px;
+    padding-bottom: 8px;
+  }
+  .text h3 {
+    font-size: 21px;
+  }
+  .lede {
+    font-size: 21px;
+  }
+  .links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px;
+  }
+  .links a {
+    font-size: 16px;
+  }
+}
+/* the same measures as in layout.js */
+@media (min-width: 960px) and (min-aspect-ratio: 105/100), (min-width: 640px) and (max-height: 559px) {
+  .stage {
+    --pad: clamp(32px, 5.5vw, 104px);
+    --top: clamp(20px, 7svh, 88px);
+  }
+}
+/* a low window, such as a phone on its side */
+@media (max-height: 559px) {
+  .stage {
+    font-size: 16px;
+  }
+  .text h1 {
+    font-size: calc(var(--wide) * 0.6);
+  }
+  .text h2 {
+    font-size: 26px;
+    padding-bottom: 4px;
+  }
+  .text h3 {
+    font-size: 18px;
+  }
+  .lede {
+    font-size: 18px;
+  }
+  .stage[data-live] .hint {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arc circle {
+    transition: none;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "sky-hours",
+  "name": "Sky Hours",
+  "brief": "briefs/185-sky-hours.md",
+  "summary": "A full sky over a low horizon.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "education", "experience", "projects", "skills", "contact"],
+    "opening": true,
+    "drift": 1,
+    "colors": {
+      "dawn": "#f6c9a8",
+      "noon": "#5fa8dc",
+      "dusk": "#6b4c8a",
+      "night": "#101a33",
+      "cloud": "#fbf7f0",
+      "land": "#1d2430"
+    }
+  }
+}
