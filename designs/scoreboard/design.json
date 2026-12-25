@@ -1,0 +1,12 @@
+{
+  "slug": "scoreboard",
+  "name": "Scoreboard",
+  "brief": "briefs/155-scoreboard.md",
+  "summary": "A stadium scoreboard and a season record.",
+  "license": "MIT",
+  "settings": {
+    "opensOn": "latest",
+    "sections": ["seasons", "squad", "academy", "cup-runs", "ticket-office"],
+    "colors": { "dot": "#ffb000", "paint": "#2e6b45" }
+  }
+}
