@@ -1,0 +1,19 @@
+{
+  "slug": "agent-select",
+  "name": "Agent Select",
+  "brief": "briefs/092-agent-select.md",
+  "summary": "A tactical team-select screen: sharp angular type, a red accent, a roster on one side and a full profile with abilities on the other.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "training", "skills", "contact"],
+    "opening": true,
+    "colors": {
+      "ground": "#12142a",
+      "panel": "#1d2140",
+      "text": "#e4e6f2",
+      "red": "#e23d2e",
+      "slate": "#7f86a8",
+      "teal": "#9fd8cf"
+    }
+  }
+}
