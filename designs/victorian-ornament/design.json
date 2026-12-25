@@ -1,0 +1,20 @@
+{
+  "slug": "victorian-ornament",
+  "name": "Victorian Ornament",
+  "brief": "briefs/046-victorian-ornament.md",
+  "summary": "Engraved frames, drop capitals and decorated rules.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["reader", "work", "projects", "skills", "education", "sundry", "contact"],
+    "open": [],
+    "ornament": "",
+    "colors": {
+      "paper": "#f1e6cf",
+      "ink": "#1f1a17",
+      "oxblood": "#7b1e22",
+      "green": "#23493a",
+      "gilt": "#b08d3c",
+      "shade": "#dcccaa"
+    }
+  }
+}

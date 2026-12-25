@@ -1,0 +1,331 @@
+/* Engraved ornament: ink line, a light down the middle of each stem, a tint in the leaves, and how all of it grows. */
+
+.stem,
+.hair,
+.core,
+.rule,
+.line,
+.beads,
+.hatch,
+.unit,
+.box {
+  fill: none;
+  stroke: var(--ink);
+}
+.stem {
+  stroke-linecap: butt;
+}
+.core {
+  stroke: var(--paper);
+}
+.hair {
+  stroke-width: 1.1;
+}
+.hatch {
+  stroke-width: 0.6;
+}
+.leaf,
+.bloom,
+.boss {
+  fill: var(--shade);
+  stroke: var(--ink);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+.bloom {
+  fill: var(--paper);
+}
+.boss {
+  fill: color-mix(in srgb, var(--gilt) 62%, var(--paper));
+}
+.unit {
+  stroke-width: 1.1;
+}
+.solid {
+  fill: var(--ink);
+}
+.band {
+  display: block;
+  overflow: hidden;
+}
+.line,
+.box {
+  stroke-linejoin: miter;
+}
+.beads {
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 0 5.2;
+}
+
+/* ---- the border of a plate ---- */
+
+.frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.half {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: calc(50% + 0.6px);
+  overflow: hidden;
+}
+.foot {
+  top: auto;
+  bottom: 0;
+}
+.half > svg {
+  overflow: visible;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.foot > svg {
+  top: auto;
+  bottom: 0;
+}
+
+/* Not grown yet, or shrinking back: this is the closing, a third as long and in the opposite order. */
+.half .stem,
+.half .core,
+.half .hair,
+.half .rule {
+  stroke-dasharray: 1 1.02;
+  stroke-dashoffset: 1.01;
+}
+.half .stem,
+.half .core,
+.half .hair {
+  transition: stroke-dashoffset calc(var(--l) * 0.36ms) linear calc(max(0, 1250 - var(--d) - var(--l)) * 0.36ms);
+}
+.half .rule {
+  transition: stroke-dashoffset 240ms ease-in;
+}
+.half .leaf,
+.half .bloom,
+.half .boss {
+  transform: scale(0) rotate(-50deg);
+  transition: transform 150ms ease-in calc(max(0, 1150 - var(--d)) * 0.3ms);
+}
+.half .ground {
+  opacity: 0;
+  transition: opacity 160ms linear;
+}
+
+/* Growing: stems first, leaves as the stem passes them, the sides ruled last. */
+.half[data-grown] .stem,
+.half[data-grown] .core,
+.half[data-grown] .hair {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset calc(var(--l) * 1ms) linear calc(var(--d) * 1ms);
+}
+.half[data-grown] .leaf,
+.half[data-grown] .bloom,
+.half[data-grown] .boss {
+  transform: none;
+  transition: transform 340ms cubic-bezier(0.25, 1.35, 0.5, 1) calc(var(--d) * 1ms);
+}
+.half[data-grown] .rule {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 560ms ease-out 860ms;
+}
+.half[data-grown] .ground {
+  opacity: 1;
+  transition: opacity 420ms linear 1080ms;
+}
+
+/* ---- the tailpiece of the title page, grown from a dot as the page loads ---- */
+
+.tailpiece {
+  overflow: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tailpiece .stem,
+  .tailpiece .core,
+  .tailpiece .hair,
+  .frontispiece .stem,
+  .frontispiece .core {
+    stroke-dasharray: 1 1.02;
+    animation: draw calc(var(--l) * 1ms) linear calc(var(--d) * 1ms) backwards;
+  }
+  .tailpiece .leaf,
+  .tailpiece .bloom,
+  .tailpiece .boss,
+  .frontispiece .leaf,
+  .frontispiece .bloom {
+    animation: unfold 420ms cubic-bezier(0.25, 1.35, 0.5, 1) calc(var(--d) * 1ms) backwards;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1.01;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes unfold {
+  from {
+    transform: scale(0) rotate(-50deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .half .stem,
+  .half .core,
+  .half .hair,
+  .half .rule,
+  .half .leaf,
+  .half .bloom,
+  .half .boss,
+  .half .ground,
+  .bud path {
+    transition: none !important;
+  }
+}
+
+/* ---- decorated initials ---- */
+
+.opening[data-tall='7'] {
+  --tall: 7;
+}
+.opening[data-tall='5'] {
+  --tall: 5;
+}
+.initial {
+  float: inline-start;
+  width: calc(var(--tall) * var(--lead) - 7px);
+  margin: 5px 0 2px;
+  margin-inline-end: 16px;
+}
+.initial svg {
+  width: 100%;
+  height: auto;
+}
+.letter {
+  fill: var(--oxblood);
+  stroke: var(--paper);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-family: var(--f-fat);
+}
+.first {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  user-select: none;
+}
+.lead {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+.lead .initial {
+  float: none;
+}
+.leadText {
+  min-width: 0;
+  font-style: italic;
+  font-size: 1.5em;
+  line-height: 1.24;
+  text-wrap: balance;
+}
+.lead .first {
+  letter-spacing: 0.02em;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 591px) {
+  .opening[data-tall='7'] {
+    --tall: 4;
+  }
+  .opening[data-tall='5'] {
+    --tall: 3;
+  }
+  .initial {
+    margin-inline-end: 12px;
+  }
+  .lead .initial {
+    width: calc(3.4 * var(--lead));
+  }
+  .leadText {
+    font-size: 1.24em;
+  }
+}
+
+/* ---- small pieces ---- */
+
+.hand {
+  width: 46px;
+  height: auto;
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.hand .fine {
+  fill: none;
+  stroke-width: 0.9;
+}
+[dir='rtl'] .hand {
+  transform: scaleX(-1);
+}
+.lozenge {
+  width: 120px;
+  height: 12px;
+}
+.bud {
+  overflow: visible;
+}
+.bud path {
+  transition: transform 320ms cubic-bezier(0.25, 1.35, 0.5, 1);
+}
+button:hover > span > .bud .leaf,
+button:focus-visible > span > .bud .leaf {
+  transform: scale(1.35) rotate(var(--stir, 0deg));
+}
+.bud g:nth-of-type(1) {
+  --stir: -24deg;
+}
+.bud g:nth-of-type(2) {
+  --stir: 24deg;
+}
+.frontispiece {
+  overflow: visible;
+}
+.oval0 {
+  fill: var(--paper);
+}
+.photo {
+  filter: grayscale(1) contrast(1.15);
+}
+.oval {
+  position: relative;
+  display: grid;
+}
+.oval > svg {
+  width: 100%;
+  height: auto;
+}
+.oval > * {
+  grid-area: 1 / 1;
+}
+.inside {
+  align-self: center;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 58%;
+  text-align: center;
+}
