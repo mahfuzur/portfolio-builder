@@ -1,0 +1,779 @@
+/* Everything on the sheet is measured in --u, one millimetre of film: a frame is 36 by 24, a strip 35 high.
+   The copy under the loupe is the same sheet with a larger --u, so it is truly enlarged, not stretched. */
+.root {
+  --table: #e9eef0;
+  --sheet: #0f0f10;
+  --red: #e0352b;
+  --yellow: #f2c230;
+  --grey: #8c8c8a;
+  --white: #f2f2ee;
+  /* small writing needs a little more light than the pencil itself has */
+  --red-ink: color-mix(in srgb, var(--red) 84%, #fff);
+  --u1: clamp(2.85px, min((100svh - 44px) / (var(--rows) * 41 + 77), (100vw - 72px) / 338), 4.2px);
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  overflow: hidden;
+  overflow: clip;
+  color: var(--white);
+  font-family: var(--font-edge), ui-monospace, Menlo, monospace;
+  background:
+    radial-gradient(120% 90% at 50% 42%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 62%),
+    linear-gradient(90deg, rgb(120 140 148 / 0.28), transparent 7%, transparent 93%, rgb(120 140 148 / 0.28)),
+    var(--table);
+}
+.root[data-many] {
+  --u1: clamp(2.85px, min((100svh - 104px) / (6 * 41 + 77), (100vw - 72px) / 338), 4.2px);
+}
+.root :focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.keep {
+  white-space: nowrap;
+}
+
+.bench {
+  margin: auto;
+  padding: 20px 0;
+  min-width: 0;
+}
+.pile {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto;
+}
+.desk {
+  position: relative;
+  z-index: 1;
+}
+.under {
+  position: absolute;
+  inset: 0;
+  background: #19191b;
+  box-shadow: 0 2px 10px rgb(30 42 48 / 0.4);
+  transform: rotate(0.7deg) translate(5px, 4px);
+}
+.under:nth-child(2) {
+  transform: rotate(-0.6deg) translate(-6px, 5px);
+  background: #222224;
+}
+.under:nth-child(3) {
+  transform: rotate(1.2deg) translate(3px, 7px);
+  background: #1d1d1f;
+}
+
+/* ---------- the sheet ---------- */
+.sheet {
+  --u: var(--u1);
+  position: relative;
+  width: calc(var(--u) * 338);
+  padding: calc(var(--u) * 6) calc(var(--u) * 8) calc(var(--u) * 7);
+  background:
+    linear-gradient(112deg, transparent 22%, rgb(255 255 255 / 0.045) 34%, rgb(255 255 255 / 0.015) 47%, transparent 48%, transparent 71%, rgb(255 255 255 / 0.03) 84%, transparent 90%),
+    var(--sheet);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.14) inset,
+    0 1px 2px rgb(30 42 48 / 0.5),
+    0 14px 34px rgb(30 42 48 / 0.35);
+}
+.sheet[data-lens] {
+  --u: calc(var(--u1) * var(--mag));
+  box-shadow: none;
+}
+
+/* grease pencil: Rock Salt, rubbed over the tooth of the paper */
+.name,
+.line,
+.role,
+.at,
+.roll,
+.note,
+.words,
+.which {
+  font-family: var(--font-pencil), cursive;
+  overflow-wrap: anywhere;
+  mask:
+    url(./wax.png) 0 0 / calc(var(--u) * 64) calc(var(--u) * 64),
+    linear-gradient(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.3));
+}
+/* small writing keeps most of its body where the wax is thin, or it could not be read */
+.line,
+.role,
+.at,
+.roll,
+.note,
+.words,
+.which {
+  mask:
+    url(./wax.png) 0 0 / calc(var(--u) * 64) calc(var(--u) * 64),
+    linear-gradient(rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.62));
+}
+/* the pencil face is Latin only; other scripts get a heavy hand of their own */
+.other {
+  font-family: var(--font-edge), system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+  min-height: calc(var(--u) * 27);
+  padding-bottom: calc(var(--u) * 5);
+}
+.name {
+  flex: 0 1 auto;
+  max-width: calc(var(--u) * 190);
+  font-size: calc(var(--u) * 11);
+  line-height: 1.5;
+  color: var(--red);
+  transform: rotate(-1.2deg);
+  transform-origin: 0 100%;
+}
+.nameLong {
+  max-width: calc(var(--u) * 160);
+  font-size: calc(var(--u) * 7.6);
+  line-height: 1.45;
+}
+.name.other {
+  line-height: 1.25;
+}
+.typed {
+  flex: 0 1 auto;
+  max-width: calc(var(--u) * 170);
+  padding: calc(var(--u) * 2.4) calc(var(--u) * 5);
+  font-size: calc(var(--u) * 5.4);
+  line-height: 1.3;
+  color: #1b1b1c;
+  background: #f4f1e6;
+  box-shadow: 0 0 0 calc(var(--u) * 0.4) #c9c3b0 inset;
+  overflow-wrap: anywhere;
+}
+.line {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: calc(var(--u) * 176);
+  font-size: calc(var(--u) * 4.7);
+  line-height: 1.75;
+  color: var(--red-ink);
+}
+.which {
+  margin-inline-start: auto;
+  align-self: flex-start;
+  white-space: nowrap;
+  font-size: calc(var(--u) * 4.2);
+  color: var(--yellow);
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 65) repeat(5, calc(var(--u) * 38)) calc(var(--u) * 57);
+  column-gap: 0;
+  height: calc(var(--u) * 41);
+}
+.film {
+  display: contents;
+}
+.label {
+  grid-column: 1;
+  padding-inline-end: calc(var(--u) * 5);
+  height: calc(var(--u) * 37);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  transform: rotate(-0.8deg);
+}
+.roll {
+  font-size: calc(var(--u) * 3.1);
+  line-height: 1.7;
+  color: var(--red-ink);
+  opacity: 0.85;
+}
+.role {
+  font-size: calc(var(--u) * 4.5);
+  line-height: 1.55;
+  color: var(--red-ink);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.roleLong {
+  font-size: calc(var(--u) * 3.8);
+}
+.at {
+  font-size: calc(var(--u) * 3.6);
+  line-height: 1.6;
+  color: var(--red-ink);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.words {
+  align-self: start;
+  max-height: calc(var(--u) * 39);
+  overflow: hidden;
+  padding-inline-start: calc(var(--u) * 6);
+  padding-top: calc(var(--u) * 1);
+  font-size: calc(var(--u) * 3.7);
+  line-height: 1.72;
+  color: var(--yellow);
+  transform: rotate(0.7deg);
+}
+
+.cell {
+  position: relative;
+  height: calc(var(--u) * 41);
+}
+/* the clear film round the pictures, printed a shade lighter than the paper; its holes print black */
+.stock {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--u) * 35);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 47.5 30'%3E%3Crect x='13.800' y='1' width='20' height='27.900' rx='5' fill='%23050506' stroke='%23525254' stroke-width='1.600'/%3E%3C/svg%3E") 0 calc(var(--u) * 2.05) / calc(var(--u) * 4.75) calc(var(--u) * 3) repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 47.5 30'%3E%3Crect x='13.800' y='1' width='20' height='27.900' rx='5' fill='%23050506' stroke='%23525254' stroke-width='1.600'/%3E%3C/svg%3E") 0 calc(var(--u) * 29.95) / calc(var(--u) * 4.75) calc(var(--u) * 3) repeat-x,
+    #262628;
+}
+.stock span {
+  position: absolute;
+  font-size: calc(var(--u) * 1.75);
+  line-height: 1;
+  color: #d8d4c4;
+  white-space: nowrap;
+}
+.print {
+  top: calc(var(--u) * 0.15);
+  inset-inline-start: calc(var(--u) * 5);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.number {
+  bottom: calc(var(--u) * 0.1);
+  inset-inline-start: calc(var(--u) * 3);
+}
+.stock .half {
+  bottom: calc(var(--u) * 0.1);
+  inset-inline-start: calc(var(--u) * 21);
+  font-size: calc(var(--u) * 1.4);
+}
+.frame {
+  position: absolute;
+  top: calc(var(--u) * 5.5);
+  left: calc(var(--u) * 1);
+  width: calc(var(--u) * 36);
+  height: calc(var(--u) * 24);
+  overflow: hidden;
+  background: #1a1a1b;
+  display: block;
+}
+button.frame {
+  cursor: pointer;
+}
+.frame img,
+.frame > svg:first-child {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo {
+  filter: grayscale(1) contrast(1.12);
+}
+.cell[data-filler] .frame > :first-child {
+  opacity: 0.42;
+}
+.root .frame:focus-visible,
+.frame[data-focused] {
+  outline: calc(var(--u) * 0.9) solid var(--yellow);
+  outline-offset: calc(var(--u) * 0.5);
+}
+.frame:focus:not(:focus-visible) {
+  outline: none;
+}
+.marks {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: calc(var(--u) * 38);
+  height: calc(var(--u) * 35);
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--red);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.marks path {
+  mask: none;
+}
+.note {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--u) * 35.7);
+  inset-inline: calc(var(--u) * 1);
+  max-height: calc(var(--u) * 5.2);
+  overflow: hidden;
+  font-size: calc(var(--u) * 1.5);
+  line-height: 1.7;
+  text-align: center;
+  color: var(--red-ink);
+}
+.cell[data-filler] .note {
+  color: #d9d6cc;
+}
+
+/* ---------- the foot of the sheet: what the marks mean, and the stamp ---------- */
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: calc(var(--u) * 8);
+  padding-top: calc(var(--u) * 4);
+}
+.legend {
+  max-width: calc(var(--u) * 118);
+  font-size: calc(var(--u) * 3.8);
+  line-height: 1.55;
+  color: #a3a3a0;
+}
+.legend button {
+  margin-top: calc(var(--u) * 1.5);
+  min-height: 26px;
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.touch {
+  display: none;
+}
+.stamp {
+  margin-inline-start: auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: calc(var(--u) * 186);
+  padding: calc(var(--u) * 2) calc(var(--u) * 5) calc(var(--u) * 1.5);
+  border: calc(var(--u) * 0.7) solid currentColor;
+  border-radius: calc(var(--u) * 1.6);
+  color: #dfe4e6;
+  transform: rotate(-1.3deg);
+  mask:
+    url(./wax.png) 0 0 / calc(var(--u) * 90) calc(var(--u) * 90),
+    linear-gradient(rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.6));
+}
+.stampName {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 calc(var(--u) * 8);
+  padding-bottom: calc(var(--u) * 1);
+  border-bottom: calc(var(--u) * 0.4) solid currentColor;
+  font-size: calc(var(--u) * 4);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.stamp ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: calc(var(--u) * 6);
+}
+.stamp[data-two] ul {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+.link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  column-gap: calc(var(--u) * 2);
+  min-height: calc(var(--u) * 8.2);
+  font-size: calc(var(--u) * 4);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.link span {
+  opacity: 0.72;
+}
+.link b {
+  font-weight: 400;
+  min-width: 0;
+}
+a.link:hover b,
+a.link:focus-visible b {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* ---------- the loupe ---------- */
+.loupe {
+  --lens: clamp(230px, calc(var(--u1) * 124), 430px);
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: var(--lens);
+  height: var(--lens);
+  border-radius: 50%;
+  visibility: hidden;
+  pointer-events: none;
+  background: conic-gradient(from 210deg, #19191b, #57595c 12%, #1d1d1f 24%, #0c0c0d 45%, #3f4144 60%, #161617 74%, #0c0c0d 88%, #19191b);
+  box-shadow:
+    0 0 0 1px #060607,
+    0 0 0 5px rgb(18 18 19 / 0.9),
+    0 0 0 6px rgb(255 255 255 / 0.28),
+    0 18px 34px 4px rgb(0 0 0 / 0.55),
+    0 4px 10px rgb(0 0 0 / 0.5);
+}
+.loupe[data-ready] {
+  visibility: visible;
+}
+.glass {
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f4f7f8;
+  contain: strict;
+}
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(60% 34% at 34% 12%, rgb(255 255 255 / 0.2), transparent 70%),
+    radial-gradient(closest-side, transparent 80%, rgb(0 0 0 / 0.55) 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgb(0 0 0 / 0.8),
+    inset 0 0 0 3px rgb(170 200 255 / 0.16);
+}
+.inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  transform-origin: 0 0;
+}
+
+.crayon {
+  position: absolute;
+  z-index: 0;
+  bottom: 6%;
+  inset-inline-end: -66px;
+  width: 24px;
+  transform: rotate(6deg);
+  filter: drop-shadow(-2px 5px 4px rgb(30 42 48 / 0.45));
+}
+
+/* a sheet of one or two strips is wide, and leaves the pencil no room beside it */
+@media (max-width: 1400px) {
+  .root[data-few] .crayon {
+    display: none;
+  }
+}
+
+/* ---------- more than one sheet ---------- */
+.root[data-many] .bench {
+  margin-block: 0; /* a short last sheet must not move the tabs */
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: calc(var(--u1) * 338);
+  margin: 0 auto;
+  padding: 0 calc(var(--u1) * 8);
+}
+.tabs button {
+  min-height: 38px;
+  padding: 0 18px;
+  font-size: 14px;
+  color: #26292b;
+  background: #fbfaf4;
+  border-radius: 5px 5px 0 0;
+  box-shadow: 0 1px 4px rgb(30 42 48 / 0.35);
+  cursor: pointer;
+}
+.tabs button:hover {
+  background: #fff;
+}
+.tabs button[aria-current] {
+  color: var(--white);
+  background: var(--sheet);
+}
+.tabs button:focus-visible {
+  outline-color: #1b1b1c;
+}
+
+/* ---------- without scripts: the prints, plainly ---------- */
+.plain {
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 0 20px;
+  color: #1b1b1c;
+}
+.plain article {
+  margin-bottom: 24px;
+  padding: 28px;
+  background: #fbfbf8;
+  box-shadow: 0 2px 10px rgb(30 42 48 / 0.25);
+}
+
+/* ---------- touch ---------- */
+@media (pointer: coarse) {
+  .desk {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .touch {
+    display: block;
+  }
+  .legend button {
+    min-height: 44px;
+    margin-top: 0;
+  }
+  .tabs button {
+    min-height: 44px;
+  }
+}
+
+/* ---------- tablet: labels ride above their strips, the yellow pencil keeps its margin ---------- */
+@media (max-width: 1023px) {
+  .root,
+  .root[data-many] {
+    --u1: calc((100vw - 28px) / 246);
+  }
+  .bench {
+    padding: 14px 0;
+  }
+  .sheet {
+    width: calc(var(--u) * 246);
+    padding-inline: calc(var(--u) * 7);
+  }
+  .tabs {
+    width: calc(var(--u1) * 246);
+    padding: 0 calc(var(--u1) * 7);
+  }
+  .top {
+    min-height: calc(var(--u) * 24);
+    padding-bottom: calc(var(--u) * 2);
+    gap: calc(var(--u) * 7);
+  }
+  .name {
+    max-width: calc(var(--u) * 130);
+    font-size: calc(var(--u) * 9.4);
+  }
+  .nameLong {
+    max-width: calc(var(--u) * 116);
+    font-size: calc(var(--u) * 6.8);
+  }
+  .typed {
+    max-width: calc(var(--u) * 126);
+  }
+  .line {
+    font-size: calc(var(--u) * 4.1);
+    line-height: 1.65;
+  }
+  .strip {
+    grid-template-columns: repeat(5, calc(var(--u) * 38)) calc(var(--u) * 42);
+    grid-template-rows: calc(var(--u) * 10) auto;
+    height: auto;
+  }
+  .label {
+    grid-column: 1 / -1;
+    height: auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: baseline;
+    gap: calc(var(--u) * 4);
+    padding: 0 calc(var(--u) * 2);
+    transform: rotate(-0.25deg);
+  }
+  .label > * {
+    flex: 0 1 auto;
+    min-width: 0;
+    display: block;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .role {
+    font-size: calc(var(--u) * 4.4);
+    line-height: 2;
+  }
+  .label .roll {
+    order: 3;
+    flex: none;
+    margin-inline-start: auto;
+    margin-inline-end: calc(var(--u) * 44);
+  }
+  .words {
+    font-size: calc(var(--u) * 3.5);
+    line-height: 1.68;
+    padding-inline-start: calc(var(--u) * 5);
+    padding-top: 0;
+  }
+  .foot {
+    align-items: center;
+  }
+  .legend {
+    max-width: calc(var(--u) * 88);
+    font-size: calc(var(--u) * 3.9);
+  }
+  .stamp {
+    max-width: calc(var(--u) * 134);
+  }
+  .stamp ul {
+    column-gap: calc(var(--u) * 4);
+  }
+  .link {
+    min-height: calc(var(--u) * 14);
+    flex-flow: column nowrap;
+    align-items: flex-start;
+    justify-content: center;
+    font-size: calc(var(--u) * 3.9);
+  }
+  .crayon {
+    display: none;
+  }
+}
+
+/* ---------- phone: each strip is cut in two, three frames and two, and the yellow pencil fills the gap ---------- */
+@media (max-width: 599px) {
+  .root,
+  .root[data-many] {
+    --u1: calc((100vw - 16px) / 122);
+  }
+  .bench {
+    padding: 8px 0;
+  }
+  .sheet {
+    width: calc(var(--u) * 122);
+    padding: calc(var(--u) * 5) calc(var(--u) * 4) calc(var(--u) * 6);
+  }
+  .tabs {
+    width: calc(var(--u1) * 122);
+    padding: 0 calc(var(--u1) * 3);
+  }
+  .tabs button {
+    flex: 1 1 auto;
+    padding: 0 8px;
+  }
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--u) * 2);
+    padding-bottom: calc(var(--u) * 6);
+  }
+  .name {
+    max-width: 100%;
+    font-size: calc(var(--u) * 9.6);
+  }
+  .nameLong {
+    font-size: calc(var(--u) * 7.2);
+  }
+  .typed {
+    max-width: 100%;
+    font-size: calc(var(--u) * 5.6);
+  }
+  .line {
+    flex: none;
+    max-width: 100%;
+    font-size: calc(var(--u) * 4.5);
+    line-height: 1.7;
+  }
+  .which {
+    align-self: flex-end;
+    order: -1;
+    margin-bottom: calc(var(--u) * -6);
+  }
+  .strip {
+    grid-template-columns: repeat(3, calc(var(--u) * 38));
+    grid-template-rows: auto;
+    margin-bottom: calc(var(--u) * 7);
+  }
+  .label {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 0 calc(var(--u) * 4);
+    padding: 0 calc(var(--u) * 1) calc(var(--u) * 2);
+  }
+  .label > * {
+    white-space: normal;
+  }
+  .role {
+    grid-column: 1;
+    font-size: calc(var(--u) * 5);
+    line-height: 1.6;
+  }
+  .label .roll {
+    order: 0;
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    font-size: calc(var(--u) * 3.8);
+  }
+  .at {
+    grid-column: 1 / -1;
+    font-size: calc(var(--u) * 4.2);
+  }
+  .cell {
+    height: calc(var(--u) * 43.5);
+  }
+  .words {
+    grid-column: 3;
+    font-size: calc(var(--u) * 3.6);
+    line-height: 1.6;
+    max-height: calc(var(--u) * 41);
+    padding-inline-start: calc(var(--u) * 4);
+  }
+  .foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: calc(var(--u) * 7);
+    padding-top: 0;
+  }
+  .legend {
+    max-width: none;
+    font-size: calc(var(--u) * 4.3);
+  }
+  .stamp {
+    margin: 0;
+    max-width: none;
+    padding: calc(var(--u) * 3) calc(var(--u) * 5);
+  }
+  .stampName {
+    font-size: calc(var(--u) * 4.6);
+  }
+  .stamp[data-two] ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .link {
+    min-height: calc(var(--u) * 15);
+    font-size: calc(var(--u) * 4.6);
+  }
+  .loupe {
+    --lens: 256px;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "contact-sheet",
+  "name": "Contact Sheet",
+  "brief": "briefs/124-contact-sheet.md",
+  "summary": "A photographer's contact sheet: rows of small frames with grease-pencil circles and crosses.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "skills", "education", "outside", "contact"],
+    "notes": {},
+    "crossed": [],
+    "edge": "Milkglass 250",
+    "magnify": 3,
+    "colors": {
+      "table": "#e9eef0",
+      "sheet": "#0f0f10",
+      "red": "#e0352b",
+      "yellow": "#f2c230"
+    }
+  }
+}
