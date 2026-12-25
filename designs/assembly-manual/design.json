@@ -1,0 +1,24 @@
+{
+  "slug": "assembly-manual",
+  "name": "Assembly Manual",
+  "brief": "briefs/041-assembly-manual.md",
+  "summary": "A flat-pack instruction booklet.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["before", "parts", "education", "work", "projects", "finished", "rest", "contact"],
+    "direction": "auto",
+    "projects": {},
+    "uses": {},
+    "objects": {},
+    "pictures": [],
+    "words": {},
+    "colors": {
+      "paper": "#fbfbf8",
+      "line": "#161616",
+      "tint": "#e9e8e3",
+      "active": "#e4572e",
+      "grey": "#8a8a85",
+      "tick": "#2e8b57"
+    }
+  }
+}
