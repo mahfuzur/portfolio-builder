@@ -1,0 +1,19 @@
+{
+  "slug": "voxel-world",
+  "name": "Voxel World",
+  "brief": "briefs/089-voxel-world.md",
+  "summary": "A blocky world made of cubes.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "buried": true,
+    "colors": {
+      "sky": "#cfe8ef",
+      "grass": "#8cc084",
+      "earth": "#b08968",
+      "stone": "#8d99a6",
+      "water": "#4f9bd9",
+      "signal": "#f25f4c"
+    }
+  }
+}
