@@ -1,0 +1,24 @@
+{
+  "slug": "trading-cards",
+  "name": "Trading Cards",
+  "brief": "briefs/097-trading-cards.md",
+  "summary": "A set of collectible cards with foil borders and stat bars.",
+  "license": "MIT",
+  "settings": {
+    "start": "sealed",
+    "perDeal": 5,
+    "highlights": ["title", "Saltmarsh Boardwalk", "Fernbank Studio"],
+    "sections": ["education", "experience", "projects", "skills", "contact"],
+    "labels": {},
+    "colors": {
+      "table": "#18203a",
+      "stock": "#faf7ef",
+      "ink": "#1d1d24",
+      "role": "#d8453e",
+      "work": "#2f7dd1",
+      "skill": "#e3a92b",
+      "study": "#8d919c",
+      "pack": "#d8453e"
+    }
+  }
+}

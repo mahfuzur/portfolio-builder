@@ -1,0 +1,629 @@
+/* One card. Everything on it is sized in em, and 1em is 1/22.4 of the card's width,
+   so the same card is right on the table, in a pocket and lifted up to read. */
+@property --tc-turn {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 24deg;
+}
+
+.card {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 5 / 7;
+  width: 100%;
+  z-index: 2;
+  text-align: start;
+  --k: var(--role);
+  --t0: color-mix(in oklab, var(--k) 50%, #10132b);
+  --t1: var(--k);
+  --t2: color-mix(in oklab, var(--k) 42%, var(--stock));
+  --t3: var(--stock);
+  --t4: var(--ink);
+}
+.card[data-kind='work'] {
+  --k: var(--work);
+}
+.card[data-kind='skill'] {
+  --k: var(--skill);
+  --t0: color-mix(in oklab, var(--k) 62%, #4a1d12);
+}
+.card[data-kind='study'] {
+  --k: var(--study);
+  --t0: color-mix(in oklab, var(--k) 45%, var(--ink));
+}
+.card[data-kind='title'],
+.card[data-kind='contact'] {
+  --k: var(--ink);
+  --t0: var(--work);
+  --t1: var(--role);
+  --t2: var(--skill);
+}
+.card[data-turned] {
+  z-index: 90 !important;
+}
+
+.flight,
+.turn,
+.front,
+.back,
+.shade {
+  position: absolute;
+  inset: 0;
+}
+.flight {
+  font-size: calc(100cqi / 22.4);
+}
+.card[data-turned] .flight {
+  inset: auto;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: calc(var(--w) * 1.4);
+  font-size: calc(var(--w) / 22.4);
+}
+.shade {
+  border-radius: 1.1em;
+  transform: rotate(var(--lean, 0deg));
+  box-shadow:
+    0 0.15em 0.3em rgb(4 6 20 / 0.55),
+    0 0.9em 1.6em -0.3em rgb(4 6 20 / 0.6);
+  transition: box-shadow 0.4s;
+}
+.card[data-turned] .shade {
+  transform: none;
+  box-shadow: 0 2.4em 4.4em 0.4em rgb(4 6 20 / 0.72);
+}
+.turn {
+  --flip: 0deg;
+  transform-style: preserve-3d;
+  transform: perspective(70em) rotateZ(var(--lean, 0deg)) rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--flip)));
+  transition:
+    transform 0.4s cubic-bezier(0.35, 0.1, 0.25, 1),
+    --tc-turn 0.4s linear;
+  --tc-turn: calc(24deg + var(--ry, 0deg) * 7 + var(--rx, 0deg) * 4);
+}
+.card[data-tilt]:not([data-turned]) .turn {
+  transition-duration: 0.12s;
+}
+.card[data-turned] .turn {
+  --flip: 180deg;
+  --tc-turn: 264deg;
+  transform: perspective(70em) rotateZ(0deg) rotateX(0deg) rotateY(var(--flip));
+}
+
+.front,
+.back {
+  backface-visibility: hidden;
+  border-radius: 1.1em;
+  padding: 0.72em;
+  background: var(--k);
+  color: var(--ink);
+  box-shadow:
+    inset 0 0 0 0.09em rgb(255 255 255 / 0.28),
+    inset 0 -0.18em 0 rgb(0 0 0 / 0.16);
+}
+.front {
+  user-select: none;
+}
+.back {
+  transform: rotateY(180deg);
+}
+.panel {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.6em;
+  overflow: hidden;
+  background: var(--stock);
+}
+
+/* foil: a conic gradient that turns with the card */
+.card[data-foil] .front {
+  padding: 1em;
+  background: conic-gradient(from var(--tc-turn) at 50% 46%, #f8e7b0, #f3a6a0, #d8a6e8, #93b9f4, #9ce7dc, #f6f3c4, #f7bd8f, #f0a3c4, #a8b8f6, #a5efdf, #f8e7b0);
+}
+.card[data-foil] .front .panel {
+  box-shadow: 0 0 0 0.3em var(--k);
+}
+.glare {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(calc(var(--tc-turn) + 90deg), transparent 24%, rgb(255 255 255 / 0.5) 44%, rgb(255 226 180 / 0.18) 54%, transparent 68%);
+}
+.card[data-foil] .glare {
+  display: block;
+}
+
+/* ── front ── */
+.window {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 7em;
+  background: var(--t0);
+  /* each kind has its own cut, so colour is never the only sign */
+  clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%);
+}
+.card[data-kind='title'] .window {
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 86% 100%, 14% 100%, 0 88%);
+}
+.card[data-kind='study'] .window {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
+}
+.card[data-kind='work'] .window {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 58% 100%, 50% 89%, 0 89%);
+}
+.card[data-kind='skill'] .window {
+  clip-path: polygon(0 0, 100% 0, 100% 87%, 50% 100%, 0 87%);
+}
+.card[data-kind='contact'] .window {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 66% 90%, 34% 90%, 0 100%);
+}
+.emblem {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.t0 {
+  fill: var(--t0);
+}
+.t1 {
+  fill: var(--t1);
+}
+.t2 {
+  fill: var(--t2);
+}
+.t3 {
+  fill: var(--t3);
+}
+.t4 {
+  fill: var(--t4);
+}
+.ga {
+  fill: color-mix(in oklab, var(--t0) 80%, var(--k));
+}
+.gb {
+  fill: var(--t0);
+}
+.card[data-kind='title'] .ga,
+.card[data-kind='contact'] .ga {
+  fill: color-mix(in oklab, var(--table) 74%, var(--work));
+}
+.card[data-kind='title'] .gb,
+.card[data-kind='contact'] .gb {
+  fill: color-mix(in oklab, var(--table) 90%, var(--work));
+}
+.card[data-kind='title'] .window,
+.card[data-kind='contact'] .window {
+  background: color-mix(in oklab, var(--table) 90%, var(--work));
+}
+
+.kind,
+.no {
+  position: absolute;
+  top: 0;
+  font-family: var(--face);
+  font-size: 1.15em;
+  line-height: 1;
+  background: var(--stock);
+  padding: 0.42em 0.7em 0.5em;
+  font-weight: 700;
+}
+.kind {
+  inset-inline-start: 0;
+  border-end-end-radius: 0.6em;
+}
+.no {
+  inset-inline-end: 0;
+  border-end-start-radius: 0.6em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.no b {
+  font-weight: 800;
+}
+
+.words {
+  padding: 0.7em 0.95em 0.85em;
+  font-family: var(--face);
+}
+.title {
+  font-size: var(--size);
+  line-height: 1.04;
+  font-weight: 800;
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.sub {
+  font-size: 1.25em;
+  line-height: 1.25;
+  font-weight: 500;
+  margin-top: 0.2em;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.blurb {
+  font-family: var(--serif);
+  font-size: 1.08em;
+  line-height: 1.32;
+  margin-top: 0.3em;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.time {
+  margin-top: 0.6em;
+}
+.time p {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6em;
+  font-size: 1.2em;
+  line-height: 1.3;
+}
+.time b,
+.facts dd {
+  font-weight: 700;
+}
+.track {
+  position: relative;
+  height: 0.95em;
+  margin: 0.25em 0 0.35em;
+  background: color-mix(in oklab, var(--ink) 13%, var(--stock));
+}
+.track i {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  background: var(--k);
+}
+.track u {
+  position: absolute;
+  inset-block: 0;
+  width: 0.12em;
+  background: var(--stock);
+}
+/* the length of the card being pointed at, laid over every other bar */
+.track em {
+  position: absolute;
+  inset-block: -0.35em;
+  width: 0.22em;
+  margin-inline-start: -0.11em;
+  inset-inline-start: calc(var(--mark, 0) * 100%);
+  background: var(--ink);
+  opacity: var(--marked, 0);
+  transition:
+    inset-inline-start 0.25s,
+    opacity 0.2s;
+}
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8em;
+  font-size: 1.2em;
+  line-height: 1.3;
+  padding: 0.22em 0 0.18em;
+  border-top: 0.08em solid color-mix(in oklab, var(--ink) 22%, var(--stock));
+}
+.sub + .facts,
+.blurb + .facts,
+.title + .facts {
+  margin-top: 0.6em;
+}
+.facts dt {
+  flex: none;
+}
+.facts dd {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* small, in a pocket: the emblem, the title and the bar */
+@container (max-width: 178px) {
+  .window {
+    min-height: 0;
+  }
+  .words {
+    padding: 0.8em 0.9em 0.9em;
+  }
+  .title {
+    font-size: var(--mini);
+    -webkit-line-clamp: 3;
+  }
+  .kind,
+  .sub,
+  .blurb,
+  .facts,
+  .time p {
+    display: none;
+  }
+  .no {
+    font-size: 1.9em;
+  }
+  .track {
+    height: 1.2em;
+    margin: 0.5em 0 0;
+  }
+}
+
+/* ── back ── */
+.back {
+  background: var(--k);
+  padding: 0.55em;
+}
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8em;
+  padding: 0.85em 3.4em 0.7em 1em;
+  border-bottom: 0.14em solid var(--k);
+  font-family: var(--face);
+}
+.card:dir(rtl) .head {
+  padding: 0.85em 1em 0.7em 3.4em;
+}
+.head > div {
+  min-width: 0;
+}
+.headNo {
+  font-size: 1.5em;
+  line-height: 1.15;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.headTitle {
+  font-size: 1.3em;
+  line-height: 1.12;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.headSub {
+  font-size: 0.95em;
+  line-height: 1.3;
+  margin-top: 0.15em;
+  overflow-wrap: anywhere;
+}
+.years {
+  white-space: nowrap;
+}
+.story {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--ink) 40%, var(--stock)) transparent;
+  padding: 0.9em 1em 1.4em;
+  font-family: var(--serif);
+  font-size: 1em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.card[data-turned] .story {
+  overflow-y: auto;
+}
+/* more to read below */
+.card[data-turned][data-long] .story {
+  padding-bottom: 3.4em;
+  mask-image: linear-gradient(#000 calc(100% - 3.2em), transparent);
+}
+/* what the words leave free, the emblem fills */
+.rest {
+  flex: 1 1 0;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  margin: 1.2em -1em -1.4em;
+  background: var(--t0);
+  clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%);
+}
+.part {
+  flex: none;
+}
+.part + .part {
+  margin-top: 0.8em;
+}
+.part p + p {
+  margin-top: 0.6em;
+}
+.part h4 {
+  font-family: var(--face);
+  font-weight: 800;
+  font-size: 1.05em;
+  line-height: 1.3;
+  margin-bottom: 0.15em;
+}
+.part ul:not(.links) li {
+  position: relative;
+  padding-inline-start: 1.1em;
+}
+.part ul:not(.links) li + li {
+  margin-top: 0.3em;
+}
+.part ul:not(.links) li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.52em;
+  width: 0.55em;
+  height: 0.55em;
+  background: var(--k);
+  clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%);
+}
+.links li + li {
+  border-top: 0.08em solid color-mix(in oklab, var(--ink) 25%, var(--stock));
+}
+.links a {
+  display: block;
+  padding: 0.5em 0;
+  min-height: 2.95em;
+}
+.links span {
+  display: block;
+  font-family: var(--face);
+  font-size: 0.95em;
+  line-height: 1.25;
+}
+.links b {
+  display: block;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+.url {
+  display: inline-block;
+  padding: 0.6em 0;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.links a:hover b,
+.url:hover {
+  text-decoration-thickness: 0.16em;
+}
+.links a:focus-visible,
+.url:focus-visible {
+  outline: 0.2em solid var(--work);
+  outline-offset: 0.1em;
+}
+
+/* ── the button over the card: all of the front, one corner of the back ── */
+.turner {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.1em;
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.card[data-turned] .turner {
+  inset: 0.7em 0.7em auto auto;
+  width: 3.3em;
+  height: 3.3em;
+}
+.card[data-turned]:dir(rtl) .turner {
+  inset: 0.7em auto auto 0.7em;
+}
+.again {
+  display: none;
+}
+.card[data-turned] .again {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  animation: appear 0.15s 0.28s backwards;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+.again svg {
+  width: 1.7em;
+  height: 1.7em;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+}
+.turner:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.card[data-turned] .turner:focus-visible {
+  outline: 0.2em solid var(--work);
+  outline-offset: -0.2em;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── laid open, for the plain list ── */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.flat {
+  font-size: calc(100cqi / 22.4);
+}
+.card[data-open] {
+  aspect-ratio: auto;
+}
+.card[data-open] .back {
+  position: relative;
+  transform: none;
+}
+.card[data-open] .panel {
+  height: auto;
+  min-height: 30.2em;
+}
+.card[data-open] .story {
+  flex: 1 0 auto;
+  overflow: visible;
+}
+.card[data-open] .head {
+  padding-inline: 1em;
+}
+@media (max-width: 599px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shade,
+  .track em {
+    transition: none;
+  }
+  .turn,
+  .card[data-turned] .turn,
+  .card[data-tilt]:not([data-turned]) .turn {
+    transition: none;
+    transform: rotateZ(var(--lean, 0deg));
+    transform-style: flat;
+  }
+  .card[data-turned] .turn {
+    transform: none;
+  }
+  .front,
+  .back {
+    transition: opacity 0.25s;
+  }
+  .back {
+    transform: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .card[data-turned] .back {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .card[data-turned] .front {
+    opacity: 0;
+  }
+}
