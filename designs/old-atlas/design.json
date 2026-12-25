@@ -1,0 +1,19 @@
+{
+  "slug": "old-atlas",
+  "name": "Old Atlas",
+  "brief": "briefs/042-old-atlas.md",
+  "summary": "A hand-coloured antique map with compass rose and decorated borders.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["reader", "ports", "lights", "explanation", "directions", "weather", "islet", "beyond", "imprint"],
+    "rhumbs": true,
+    "colors": {
+      "paper": "#ead9b5",
+      "ink": "#4a3423",
+      "sea": "#a9c4bd",
+      "land": "#d9c48a",
+      "route": "#a3392b",
+      "border": "#6f8a5b"
+    }
+  }
+}

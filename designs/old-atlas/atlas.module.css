@@ -1,0 +1,1050 @@
+/* Old Atlas. First the plain itinerary, which is what the page is until the chart can be drawn;
+   then, under [data-live], the chart itself at three sizes. */
+
+.atlas {
+  --paper: #ead9b5;
+  --ink: #4a3423;
+  --sea: #a9c4bd;
+  --land: #d9c48a;
+  --route: #a3392b;
+  --border: #6f8a5b;
+  --slip: color-mix(in srgb, var(--paper) 62%, #fffdf4);
+  --fell: var(--oa-fell), var(--oa-noto), var(--oa-arabic), var(--oa-hebrew), var(--oa-devanagari), var(--oa-bengali), serif;
+  --caps: var(--oa-caps), var(--oa-noto), var(--oa-arabic), var(--oa-hebrew), var(--oa-devanagari), var(--oa-bengali), serif;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .24 0 0 0 0 .1 .75 .4 0 0 -.5'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  --blot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .008' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .33 0 0 0 0 .13 1 0 0 0 -.48'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--fell);
+  font-size: 18px;
+  line-height: 1.38;
+  overflow-wrap: anywhere;
+}
+.atlas a {
+  color: var(--route);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.atlas button {
+  cursor: pointer;
+  text-align: inherit;
+}
+.atlas :focus-visible {
+  outline: 2px solid var(--route);
+  outline-offset: 3px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- the plain itinerary ---------- */
+
+.atlas:not([data-live]) {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  max-width: 760px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 40px 22px 60px;
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax);
+  /* shown only if the chart has not taken over by then */
+  animation: appear 0.3s 1.4s both;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+.atlas:not([data-live]) :is(.win, .layer) {
+  display: contents;
+}
+.atlas:not([data-live]) .cart {
+  order: 1;
+  border: 5px double var(--ink);
+}
+.atlas:not([data-live]) .reader {
+  order: 2;
+}
+.atlas:not([data-live]) .panel {
+  order: 3;
+  display: grid;
+  gap: 26px;
+}
+.atlas:not([data-live]) .key {
+  order: 4;
+}
+.atlas:not([data-live]) .imprint {
+  order: 5;
+  border-top: 1px solid var(--ink);
+  padding-top: 18px;
+}
+.atlas:not([data-live]) .onlyLive,
+.atlas:not([data-live]) .hand {
+  display: none;
+}
+.atlas:not([data-live]) .note {
+  padding: 16px 0 16px 20px;
+  border-inline-start: 3px dotted var(--route);
+}
+
+/* ---------- words shared by both ---------- */
+
+.plate {
+  position: relative;
+  padding: 26px 30px 28px;
+  text-align: center;
+}
+.kicker {
+  font-style: italic;
+  font-size: 17px;
+}
+.cart h1 {
+  margin: 6px 0 8px;
+  font-family: var(--caps);
+  font-size: calc(var(--cap, 54px) * var(--big, 1));
+  line-height: 1.02;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  text-shadow:
+    1.5px 1.5px 0 var(--slip),
+    2.6px 2.6px 0 color-mix(in srgb, var(--ink) 55%, var(--paper));
+}
+.cart h1[data-foreign],
+.cart h1[dir] {
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--caps);
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--route);
+}
+.dedication {
+  margin-top: 10px;
+  padding-top: 11px;
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.32;
+  background: linear-gradient(var(--ink), var(--ink)) 50% 0 / 84px 1px no-repeat;
+  text-wrap: balance;
+}
+.reader h2,
+.key h2 {
+  margin-bottom: 8px;
+  font-family: var(--caps);
+  font-size: 23px;
+  line-height: 1.15;
+  text-align: center;
+}
+.reader p + p {
+  margin-top: 9px;
+}
+.reader p:first-of-type::first-letter {
+  float: left;
+  margin: 5px 7px 0 0;
+  font-family: var(--caps);
+  font-size: 52px;
+  line-height: 0.78;
+  color: var(--route);
+}
+.reader p[dir='rtl']:first-of-type::first-letter {
+  float: none;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+.key {
+  font-size: 17px;
+  line-height: 1.28;
+}
+.signs li,
+.skills li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 11px;
+  align-items: center;
+  padding: 3px 0;
+}
+.key svg {
+  width: 30px;
+  height: 30px;
+}
+.signs svg path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.signs svg .signRed {
+  fill: var(--route);
+}
+.signs svg .signDots {
+  stroke: var(--route);
+  stroke-width: 3;
+}
+.skills {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ink);
+}
+.skills li {
+  align-items: start;
+  padding: 5px 0;
+}
+.skills b {
+  display: block;
+  font-family: var(--caps);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+.skills span {
+  font-style: italic;
+}
+.small {
+  margin-top: 8px;
+  font-size: 16px;
+  font-style: italic;
+}
+.imprint h2 {
+  font-style: italic;
+}
+.imprint li span {
+  font-family: var(--caps);
+}
+.imprint li span::after {
+  content: ':';
+}
+
+.over {
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.25;
+}
+.noteHead h3 {
+  font-family: var(--caps);
+  font-size: 25px;
+  line-height: 1.08;
+}
+.sub {
+  margin-top: 2px;
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--route);
+}
+.words {
+  margin-top: 9px;
+}
+.words p + p,
+.words p + ul,
+.words ul + p {
+  margin-top: 7px;
+}
+.words li {
+  position: relative;
+  padding-inline-start: 19px;
+}
+.words li + li {
+  margin-top: 5px;
+}
+.words li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 0.52em;
+  width: 7px;
+  height: 7px;
+  rotate: 45deg;
+  background: var(--route);
+}
+.schools {
+  margin-top: 8px;
+}
+.schools li + li {
+  margin-top: 9px;
+}
+.schools b {
+  display: block;
+  font-weight: 400;
+}
+.schools span {
+  font-style: italic;
+}
+.foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.used {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: 16px;
+  font-style: italic;
+}
+.used li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.used svg {
+  flex: none;
+  width: 23px;
+  height: 23px;
+}
+.words2 {
+  font-size: 16px;
+  font-style: italic;
+}
+.see {
+  margin-top: 4px;
+}
+.see a {
+  display: inline-block;
+  padding: 2px 0;
+}
+
+/* ---------- the chart ---------- */
+
+.atlas[data-live] {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) 272px;
+  grid-template-areas: 'win panel' 'win bar';
+  overflow: hidden;
+}
+.atlas[data-live][data-rtl] {
+  grid-template: minmax(0, 1fr) auto / 272px minmax(0, 1fr);
+  grid-template-areas: 'panel win' 'bar win';
+}
+.atlas[data-live]:not([data-ready]) :is(.layer, .panel, .bar) {
+  visibility: hidden;
+}
+.atlas[data-live] .win {
+  grid-area: win;
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: color-mix(in srgb, var(--paper) 78%, var(--ink));
+}
+.atlas[data-live] .win:focus-visible {
+  outline-offset: -5px;
+}
+.atlas[data-live] .layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+  background: var(--blot), color-mix(in srgb, var(--paper) 74%, var(--sea));
+}
+/* the paper's own grain and stains lie over everything drawn on it, with the folds */
+.atlas[data-ready] .layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 7px), rgb(74 45 15 / 0.13) 50%, rgb(255 250 230 / 0.2) calc(50% + 1px), transparent calc(50% + 8px)),
+    linear-gradient(transparent calc(50% - 7px), rgb(74 45 15 / 0.12) 50%, rgb(255 250 230 / 0.18) calc(50% + 1px), transparent calc(50% + 8px)),
+    linear-gradient(90deg, rgb(90 55 20 / 0.24), transparent 90px, transparent calc(100% - 90px), rgb(90 55 20 / 0.24)),
+    linear-gradient(rgb(90 55 20 / 0.24), transparent 90px, transparent calc(100% - 90px), rgb(90 55 20 / 0.24)),
+    var(--grain);
+}
+.svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+/* the ink is a sheet of its own, so a new dot does not redraw the engraving under it */
+.ink {
+  will-change: transform;
+}
+
+.atlas[data-live] :is(.cart, .reader, .key, .imprint) {
+  position: absolute;
+}
+.cart {
+  --cap: 54px;
+}
+.atlas[data-live] .cart {
+  width: 440px;
+}
+.scrolls {
+  position: absolute;
+  overflow: visible;
+}
+.atlas[data-live] :is(.reader, .key) {
+  padding: 20px 24px 22px;
+  background: var(--slip);
+  border: 1.5px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: -7px;
+  box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px var(--ink);
+}
+.atlas[data-live] .reader {
+  width: 396px;
+}
+.atlas[data-live] .key {
+  width: 396px;
+}
+.atlas[data-live] .imprint {
+  width: max-content;
+  max-width: 860px;
+  display: flex;
+  align-items: baseline;
+  gap: 4px 18px;
+}
+.atlas[data-live] .imprint h2 {
+  flex: none;
+}
+.atlas[data-live] .imprint ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+}
+.atlas[data-live] .imprint a {
+  display: inline-block;
+  padding: 4px 0;
+}
+
+.ship {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.ship svg {
+  position: absolute;
+  width: 124px;
+  height: 111px;
+  left: -62px;
+  top: -92px;
+  overflow: visible;
+  transform-origin: 50% 84%;
+}
+
+/* lettering on the sheet */
+.svg text {
+  fill: var(--ink);
+  font-family: var(--fell);
+}
+.name text {
+  font-family: var(--caps);
+  letter-spacing: 0.03em;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.name[data-foreign] text {
+  letter-spacing: 0;
+}
+.reveal {
+  fill: none;
+  stroke: #fff;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset calc(620ms / var(--rows)) linear calc(var(--row) * 620ms / var(--rows));
+}
+.name[data-on] .reveal {
+  stroke-dashoffset: 0;
+}
+.waters text {
+  font-style: italic;
+  letter-spacing: 0.16em;
+  fill: color-mix(in srgb, var(--ink) 72%, var(--sea));
+}
+.waters text[data-foreign] {
+  letter-spacing: 0;
+}
+.years {
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+.years[data-on] {
+  opacity: 1;
+}
+.years text {
+  font-style: italic;
+  letter-spacing: 0.05em;
+  fill: var(--route);
+  paint-order: stroke;
+  stroke: color-mix(in srgb, var(--paper) 80%, var(--sea));
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.lamp {
+  font-style: italic;
+  opacity: 0;
+  paint-order: stroke;
+  stroke: color-mix(in srgb, var(--paper) 86%, var(--sea));
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  transition: opacity 0.8s 0.5s;
+}
+.lamp[data-on] {
+  opacity: 1;
+}
+.marks {
+  opacity: 0;
+  transition: opacity 0.8s 0.4s;
+}
+.marks[data-on] {
+  opacity: 1;
+}
+.marks circle {
+  fill: var(--slip);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.marks path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.unknown {
+  font-style: italic;
+  font-size: 24px;
+  letter-spacing: 0.12em;
+}
+.svg .scaleTitle {
+  font-style: italic;
+  font-size: 16px;
+}
+.svg .scaleText {
+  font-size: 15px;
+}
+.spout {
+  transform-origin: 56px 40px;
+  animation: spout 5s steps(9) infinite paused;
+}
+/* it blows only while it can be seen */
+[data-whale] .spout {
+  animation-play-state: running;
+}
+@keyframes spout {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.72);
+  }
+}
+
+/* ---------- the margin: Voyages, and the buttons under it ---------- */
+
+.atlas[data-live] :is(.panel, .bar) {
+  background: var(--grain), var(--paper);
+}
+.atlas[data-live] .panel {
+  grid-area: panel;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink) 50%, var(--paper)) transparent;
+  padding: 22px 16px 18px 20px;
+  border-inline-start: 1.5px solid var(--ink);
+}
+.panelHead h2 {
+  font-family: var(--caps);
+  font-size: 30px;
+  line-height: 1.05;
+}
+.panelHead h2:focus {
+  outline: none;
+}
+.panelHead p {
+  margin-top: 3px;
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.25;
+}
+.atlas[data-live] .panelHead {
+  margin-bottom: 10px;
+}
+.closeList {
+  display: none;
+}
+.head2 {
+  font-family: var(--caps);
+  font-size: 21px;
+  line-height: 1.1;
+}
+.atlas[data-live] .head2 {
+  margin: 18px 0 4px;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 60%, transparent);
+}
+.go {
+  display: block;
+  width: 100%;
+  padding: 6px 6px 7px 24px;
+  line-height: 1.18;
+}
+.goName {
+  display: block;
+  text-align: left;
+  font-size: 18px;
+}
+.goMore {
+  display: block;
+  font-size: 15.5px;
+  font-style: italic;
+  color: color-mix(in srgb, var(--ink) 88%, var(--paper));
+}
+.go:hover .goName {
+  color: var(--route);
+}
+.go[aria-current] {
+  background: color-mix(in srgb, var(--land) 55%, transparent);
+}
+/* the list is a course too: dots between the ports, inked as far as the ship has been */
+.atlas[data-live] .ports > li {
+  background: radial-gradient(circle, color-mix(in srgb, var(--ink) 32%, transparent) 1.5px, transparent 2px) 8px 22px / 6px 7px repeat-y;
+}
+.atlas[data-live] .ports > li[data-been] {
+  background-image: radial-gradient(circle, var(--route) 1.6px, transparent 2.2px);
+}
+.atlas[data-live] .ports > li:last-child {
+  background-image: none;
+}
+.ports .go {
+  position: relative;
+}
+.ports .go::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 11px;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.ports li[data-been] .go::before {
+  border-color: var(--route);
+  background: var(--route);
+}
+
+.bar {
+  grid-area: bar;
+  display: grid;
+  gap: 8px;
+  padding: 12px 16px 16px 20px;
+  border-top: 1px solid var(--ink);
+  border-inline-start: 1.5px solid var(--ink);
+}
+.listButton {
+  display: none;
+}
+.bar button {
+  min-height: 46px;
+  padding: 6px 14px;
+  line-height: 1.12;
+  border: 1.5px solid var(--ink);
+  background: var(--slip);
+}
+.bar button:hover {
+  background: color-mix(in srgb, var(--land) 60%, var(--slip));
+}
+.bar .next {
+  color: var(--slip);
+  background: var(--route);
+  box-shadow: inset 0 0 0 2px var(--route), inset 0 0 0 3px color-mix(in srgb, var(--slip) 65%, transparent);
+}
+.bar .next:hover {
+  background: color-mix(in srgb, var(--route) 86%, #000);
+}
+.next span {
+  display: block;
+  font-size: 15.5px;
+  font-style: italic;
+}
+.next b {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-family: var(--caps);
+  font-size: 19px;
+  font-weight: 400;
+}
+.whole {
+  font-family: var(--caps);
+  text-align: center !important;
+}
+
+/* ---------- notes on the chart ---------- */
+
+.atlas[data-live] .note {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  top: 0;
+  width: 336px;
+  visibility: hidden;
+  animation: open 0.28s ease-out;
+}
+.atlas[data-live][data-rtl] .note {
+  left: 272px;
+}
+@keyframes open {
+  from {
+    opacity: 0;
+  }
+}
+.atlas[data-live] .slip {
+  max-height: min(640px, calc(100vh - 24px));
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 18px 22px 18px;
+  background: var(--grain), var(--slip);
+  border: 1.5px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: -6px;
+  box-shadow: 3px 4px 0 rgb(74 45 15 / 0.22);
+}
+.atlas[data-live] .noteHead {
+  padding-inline-end: 26px;
+}
+.hand {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--hand, 40px) - 14px);
+  width: 58px;
+  height: 28px;
+}
+.note[data-side='right'] .hand {
+  left: -46px;
+  transform: scaleX(-1);
+}
+.note[data-side='left'] .hand {
+  right: -46px;
+}
+.close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.atlas[data-live][data-rtl] .noteHead {
+  padding: 0 0 0 26px;
+  text-align: right;
+}
+[data-rtl] .close {
+  right: auto;
+  left: 6px;
+}
+.close svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.close:hover svg {
+  stroke: var(--route);
+}
+.toLights {
+  margin-top: 4px;
+}
+.toLights button {
+  position: relative;
+  padding: 4px 0 4px 21px;
+  line-height: 1.2;
+  color: var(--route);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.toLights button::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 7px;
+  width: 9px;
+  height: 15px;
+  background: var(--route);
+  clip-path: polygon(50% 0, 85% 25%, 70% 32%, 100% 100%, 0 100%, 30% 32%, 15% 25%);
+}
+.turn {
+  display: block;
+  margin-top: 8px;
+  padding: 5px 0;
+  color: var(--route);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.turn span {
+  display: inline-block;
+  margin-inline-start: 6px;
+  color: var(--ink);
+  font-style: italic;
+}
+
+/* ---------- tablet: the margin runs along the foot of the sheet ---------- */
+
+.atlas[data-live][data-kind='tablet'],
+.atlas[data-live][data-rtl][data-kind='tablet'] {
+  grid-template: minmax(0, 1fr) auto 216px / minmax(0, 1fr);
+  grid-template-areas: 'win' 'bar' 'panel';
+}
+[data-kind='tablet'] .cart {
+  --cap: 45px;
+}
+.atlas[data-live][data-kind='tablet'] .cart {
+  width: 366px;
+}
+.atlas[data-live][data-kind='tablet'] :is(.reader, .key) {
+  width: 350px;
+}
+.atlas[data-live][data-kind='tablet'] .imprint {
+  max-width: 720px;
+}
+.atlas[data-live][data-kind='tablet'] .panel {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 14px 24px 18px;
+  border: 0;
+}
+[data-kind='tablet'] .panelHead p {
+  display: none;
+}
+.atlas[data-live][data-kind='tablet'] .panelHead {
+  margin-bottom: 4px;
+}
+[data-kind='tablet'] .panelHead h2 {
+  font-size: 21px;
+  line-height: 1.1;
+}
+[data-kind='tablet'] .group {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.atlas[data-live][data-kind='tablet'] .head2 {
+  margin: 0 0 4px;
+  padding: 0;
+  border: 0;
+}
+[data-kind='tablet'] .go {
+  min-height: 48px;
+}
+.atlas[data-live][data-kind='tablet'] .bar {
+  grid-template-columns: 1fr auto;
+  padding: 12px 24px;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  border-inline-start: 0;
+}
+[data-kind='tablet'] .whole {
+  min-width: 170px;
+}
+.atlas[data-live][data-rtl][data-kind='tablet'] .note {
+  left: 0;
+}
+.atlas[data-live][data-kind='tablet'] .note {
+  width: 320px;
+}
+[data-kind='tablet'] :is(.toLights button, .turn, .see a) {
+  min-height: 44px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+[data-kind='tablet'] .toLights button::before {
+  top: 14px;
+}
+[data-kind='tablet'] .imprint a {
+  padding: 11px 0;
+}
+
+/* ---------- phone: the chart fills the screen, notes rise from below ---------- */
+
+.atlas[data-live][data-kind='phone'],
+.atlas[data-live][data-rtl][data-kind='phone'] {
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  grid-template-areas: 'win' 'bar';
+}
+[data-kind='phone'] .cart {
+  --cap: 40px;
+}
+.atlas[data-live][data-kind='phone'] .cart {
+  width: 316px;
+}
+[data-kind='phone'] .plate {
+  padding: 20px 20px 22px;
+}
+[data-kind='phone'] .kicker {
+  font-size: 16px;
+}
+[data-kind='phone'] .label {
+  font-size: 18px;
+}
+[data-kind='phone'] .dedication {
+  margin-top: 8px;
+  padding-top: 9px;
+  font-size: 17.5px;
+}
+.atlas[data-live][data-kind='phone'] :is(.reader, .key) {
+  width: 318px;
+  padding: 18px 20px 20px;
+}
+.atlas[data-live][data-kind='phone'] .imprint {
+  display: block;
+  width: 318px;
+}
+.atlas[data-live][data-kind='phone'] .imprint ul {
+  display: block;
+}
+[data-kind='phone'] .imprint a {
+  padding: 10px 0;
+}
+[data-kind='phone'] .ship svg {
+  width: 92px;
+  height: 82px;
+  left: -46px;
+  top: -68px;
+}
+[data-kind='phone'] .unknown {
+  font-size: 21px;
+}
+.atlas[data-live][data-kind='phone'] .bar {
+  z-index: 8;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+  border-top: 1.5px solid var(--ink);
+  border-inline-start: 0;
+}
+[data-kind='phone'] .bar button {
+  min-height: 54px;
+  padding: 5px 11px;
+}
+[data-kind='phone'] .listButton {
+  display: block;
+  font-family: var(--caps);
+}
+[data-kind='phone'] .bar .whole {
+  width: 72px;
+  padding: 5px;
+  overflow-wrap: normal;
+}
+[data-kind='phone'] .next b {
+  font-size: 18px;
+  -webkit-line-clamp: 1;
+}
+/* closed, the list leaves only the open note standing */
+.atlas[data-live][data-kind='phone']:not([data-list]) :is(.panel, .group, .ports, .others, .ports > li, .others > li) {
+  display: contents;
+}
+.atlas[data-live][data-kind='phone']:not([data-list]) :is(.panelHead, .head2, .go) {
+  display: none;
+}
+.atlas[data-live][data-kind='phone'][data-list] .panel {
+  grid-area: win;
+  z-index: 7;
+  padding: 18px 18px 30px;
+  border: 0;
+}
+.atlas[data-live][data-kind='phone'][data-list] .note {
+  display: none;
+}
+[data-kind='phone'] .panelHead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+[data-kind='phone'] .panelHead p {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+[data-kind='phone'] .closeList {
+  display: block;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--ink);
+  font-family: var(--caps);
+}
+[data-kind='phone'] .go {
+  min-height: 50px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.atlas[data-live][data-kind='phone'] .note {
+  z-index: 6;
+  grid-area: win;
+  left: 0;
+  right: 0;
+  top: auto;
+  bottom: 0;
+  width: auto;
+  max-width: 480px;
+  margin: 0 auto;
+  visibility: visible;
+  animation: rise 0.34s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+@keyframes rise {
+  from {
+    transform: translateY(60%);
+    opacity: 0;
+  }
+}
+.atlas[data-live][data-kind='phone'] .slip {
+  max-height: min(56vh, 480px);
+  padding: 20px 22px 16px;
+  border-width: 1.5px 0 0;
+  box-shadow: 0 -4px 0 rgb(74 45 15 / 0.14);
+}
+.atlas[data-live][data-kind='phone'] .hand {
+  left: 50%;
+  top: -34px;
+  transform: translateX(-50%) rotate(-90deg);
+}
+[data-kind='phone'] .close {
+  top: 8px;
+  right: 8px;
+}
+[data-kind='phone'] :is(.toLights button, .turn, .see a) {
+  min-height: 44px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+[data-kind='phone'] .toLights button::before {
+  top: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas *,
+  .atlas *::before,
+  .atlas:not([data-live]) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
