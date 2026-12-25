@@ -1,0 +1,26 @@
+{
+  "slug": "insect-cabinet",
+  "name": "Insect Cabinet",
+  "brief": "briefs/137-insect-cabinet.md",
+  "summary": "A collector's cabinet of shallow glass-topped drawers.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "labels": {
+      "experience": "Experience",
+      "projects": "Projects",
+      "skills": "Skills",
+      "education": "Education",
+      "contact": "Contact"
+    },
+    "wallpaper": true,
+    "colors": {
+      "wood": "#5a2f1c",
+      "shadow": "#2e1a12",
+      "lining": "#efe8d6",
+      "brass": "#b9975b",
+      "ink": "#231f1c",
+      "green": "#2f7d6b"
+    }
+  }
+}
