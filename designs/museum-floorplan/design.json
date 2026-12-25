@@ -1,0 +1,20 @@
+{
+  "slug": "museum-floorplan",
+  "name": "Museum Floorplan",
+  "brief": "briefs/144-museum-floorplan.md",
+  "summary": "A museum plan with numbered galleries.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "outside", "next", "contact"],
+    "wordsPerMinute": 180,
+    "voice": true,
+    "colors": {
+      "paper": "#f7f5ef",
+      "ink": "#22252b",
+      "galleries": "#f1d7b4",
+      "exhibitions": "#cfe0dc",
+      "stop": "#d23c2a",
+      "here": "#2a62c9"
+    }
+  }
+}

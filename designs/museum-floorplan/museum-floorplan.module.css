@@ -1,0 +1,1122 @@
+.root {
+  --paper: #f7f5ef;
+  --ink: #22252b;
+  --gallery: #f1d7b4;
+  --exhibition: #cfe0dc;
+  --stop: #d23c2a;
+  --here: #2a62c9;
+  --card: #fffefb;
+  --soft: color-mix(in srgb, var(--ink) 74%, var(--paper));
+  --hair: color-mix(in srgb, var(--ink) 22%, transparent);
+  --display: var(--font-forum), Georgia, serif;
+  --text: var(--font-spectral), Georgia, serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.root *:focus-visible {
+  outline: 3px solid var(--here);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- the page: the plan, and beside it the label and the handset ---------- */
+
+.app {
+  display: grid;
+  height: 100vh;
+  height: 100dvh;
+  grid-template-columns: minmax(0, 1fr) 392px;
+  grid-template-rows: minmax(0, 1fr);
+}
+.root[data-live] {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overflow: clip;
+}
+.root[data-rtl] .app {
+  grid-template-columns: 392px minmax(0, 1fr);
+}
+.root[data-rtl] .stage {
+  order: 2;
+}
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  overflow: clip;
+}
+.guide {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  min-height: 0;
+  padding: 18px;
+  background: color-mix(in srgb, var(--paper) 94%, var(--ink));
+  border-left: 7px solid var(--ink);
+}
+.root[data-rtl] .guide {
+  border-left: 0;
+  border-right: 7px solid var(--ink);
+}
+
+/* ---------- the drawing ---------- */
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.svg:active {
+  cursor: grabbing;
+}
+/* until the guide runs the plan is held back a moment, so it does not jump as it takes its place */
+.root:not([data-live]) .svg {
+  touch-action: auto;
+  animation: appear 0.3s 1.2s both;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+.svg text {
+  font-family: var(--display);
+  fill: var(--ink);
+}
+.paper {
+  fill: var(--paper);
+}
+.svg .role,
+.svg .say,
+.key text,
+.svg .hereText,
+.stair text {
+  font-family: var(--text);
+}
+.role {
+  font-size: 17px;
+}
+.say {
+  font-size: 19px;
+}
+.key text {
+  font-size: 14px;
+}
+
+.room,
+.names > g,
+.swatch {
+  --c: var(--card);
+}
+.room[data-wing='gallery'],
+.names [data-wing='gallery'],
+.swatch[data-wing='gallery'] {
+  --c: var(--gallery);
+}
+.room[data-wing='exhibition'],
+.names [data-wing='exhibition'],
+.swatch[data-wing='exhibition'] {
+  --c: var(--exhibition);
+}
+.room[data-wing='study'],
+.names [data-wing='study'],
+.swatch[data-wing='study'] {
+  --c: color-mix(in srgb, var(--ink) 13%, var(--paper));
+}
+.room[data-wing='passage'],
+.room[data-wing='shut'],
+.names [data-wing='shut'],
+.swatch[data-wing='shut'] {
+  --c: var(--paper);
+}
+.room {
+  fill: var(--c);
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+.room[data-room],
+.yard[data-room] {
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .room[data-room]:hover {
+    fill: color-mix(in srgb, var(--c) 92%, var(--ink));
+  }
+}
+.outer rect {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 12;
+}
+.court,
+.openCourt {
+  fill: color-mix(in srgb, var(--exhibition) 26%, var(--paper));
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+.openCourt {
+  stroke: none;
+  fill: none;
+}
+.void {
+  fill: none;
+  stroke: var(--hair);
+  stroke-width: 1;
+}
+.hatch {
+  pointer-events: none;
+}
+.hatchLine {
+  stroke: var(--hair);
+  stroke-width: 1.4;
+}
+.doors rect {
+  fill: var(--card);
+}
+.yard rect {
+  fill: transparent;
+}
+.steps {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+.tree circle {
+  fill: color-mix(in srgb, var(--exhibition) 60%, var(--paper));
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.tree path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+}
+.bench rect,
+.case rect,
+.frame rect,
+.stair rect {
+  fill: var(--card);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.frame rect {
+  stroke-width: 1.5;
+}
+.frame rect + rect {
+  stroke-width: 0.7;
+}
+.bench path {
+  stroke: var(--ink);
+  stroke-width: 0.6;
+}
+.case .glass {
+  stroke-width: 0.6;
+}
+.case .held {
+  fill: var(--ink);
+  stroke: none;
+}
+.stair path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.stair .stairWay {
+  stroke-width: 1.6;
+}
+.stair text {
+  font-size: 12px;
+  text-anchor: middle;
+}
+.desk {
+  fill: var(--card);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+.names {
+  pointer-events: none;
+}
+.names text {
+  font-size: 16px;
+  paint-order: stroke;
+  stroke: var(--c);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  text-anchor: middle;
+}
+
+/* a press on anything standing in a room is a press on the room */
+.frame,
+.case,
+.bench,
+.stair,
+.desk,
+.tree {
+  pointer-events: none;
+}
+
+/* the route last walked, and where the visitor stands */
+.trail {
+  fill: none;
+  stroke: var(--here);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 0.1 9;
+  pointer-events: none;
+}
+.here {
+  pointer-events: none;
+}
+.halo {
+  fill: var(--here);
+  opacity: 0.22;
+}
+.dot {
+  fill: var(--here);
+  stroke: var(--card);
+  stroke-width: 1.8;
+}
+.svg .hereText {
+  font-size: 13.5px;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: var(--here);
+}
+
+/* numbered stops */
+.pin {
+  cursor: pointer;
+}
+.root .pin:focus-visible {
+  outline: none;
+}
+.hit {
+  fill: transparent;
+}
+.disc {
+  fill: var(--stop);
+}
+.deskDisc {
+  fill: var(--ink);
+}
+.svg .pin text {
+  fill: #fff;
+  text-anchor: middle;
+}
+.infoMark {
+  fill: #fff;
+}
+.ring {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 2.4;
+}
+.pin[aria-current] .ring {
+  stroke: var(--ink);
+}
+.pin:focus-visible .ring {
+  stroke: var(--here);
+  stroke-width: 3.4;
+}
+@media (hover: hover) {
+  .pin:hover .disc {
+    fill: color-mix(in srgb, var(--stop) 84%, var(--ink));
+  }
+}
+.swatch {
+  fill: var(--c);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+
+/* buttons laid over the plan */
+.corner {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  pointer-events: none;
+}
+.root[data-rtl] .corner {
+  justify-content: flex-end;
+}
+.levels {
+  display: flex;
+}
+.levels .tab + .tab {
+  border-left: 0;
+}
+.tab {
+  pointer-events: auto;
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  font-family: var(--display);
+  font-size: 18px;
+  cursor: pointer;
+}
+.tab[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+@media (hover: hover) {
+  .tab:not([aria-pressed='true']):hover {
+    background: var(--gallery);
+  }
+}
+
+/* ---------- the wall label ---------- */
+
+.card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--card);
+  border: 1px solid var(--hair);
+  border-bottom: 3px solid var(--hair);
+}
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px 24px 20px;
+}
+.root .scroll:focus,
+.root .scroll:focus-visible {
+  outline: none;
+}
+.no {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 4px;
+  border-radius: 14px;
+  background: var(--stop);
+  color: #fff;
+  font-family: var(--display);
+  font-size: 17px;
+  line-height: 1;
+}
+.no[data-desk] {
+  border-radius: 6px;
+  background: var(--ink);
+}
+
+.h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.lead,
+.introText {
+  display: none;
+}
+.begin {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: 21px;
+}
+@media (hover: hover) {
+  .begin:hover {
+    background: color-mix(in srgb, var(--ink) 86%, var(--paper));
+  }
+}
+.how {
+  margin: 14px 0 10px;
+  font-size: 15px;
+  color: var(--soft);
+}
+.rooms > li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--hair);
+}
+.rooms .swatch {
+  width: 14px;
+  height: 14px;
+  background: var(--c);
+  border: 1.5px solid var(--ink);
+}
+.rooms .swatch[data-wing='desk'] {
+  background: var(--ink);
+}
+.rooms .swatch[data-wing='outdoors'] {
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--exhibition) 60%, var(--paper));
+}
+.roomName {
+  font-family: var(--display);
+  font-size: 18px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.numbers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 100px;
+}
+.numbers a {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+}
+@media (hover: hover) {
+  .numbers a:hover .no {
+    background: var(--ink);
+  }
+}
+
+.where {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  color: var(--soft);
+}
+.where .no {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 22px;
+  font-size: 27px;
+}
+.where .no[data-desk] {
+  border-radius: 9px;
+}
+.label h2,
+.book h2 {
+  font-family: var(--display);
+  font-size: 32px;
+  line-height: 1.1;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.sub {
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.text {
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+.text > * + * {
+  margin-top: 10px;
+}
+.work {
+  font-size: 20px;
+  line-height: 1.42;
+}
+.list > li {
+  position: relative;
+  padding-inline-start: 18px;
+}
+.list > li + li {
+  margin-top: 6px;
+}
+.list > li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.62em;
+  width: 8px;
+  height: 5px;
+  border: 1.4px solid var(--ink);
+}
+.label .line,
+.label .list > li::before {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.label .line[data-on],
+.label .list > li[data-on]::before {
+  opacity: 1;
+}
+.tags,
+.note {
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--soft);
+}
+.note {
+  margin-top: 4px;
+}
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+p > .link {
+  display: inline-block;
+  margin-top: 10px;
+}
+@media (hover: hover) {
+  .link:hover {
+    color: var(--here);
+  }
+}
+.links {
+  margin-top: 18px;
+}
+.links > div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid var(--hair);
+}
+.links dt {
+  font-size: 15px;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.links .link {
+  display: block;
+  padding: 9px 0;
+}
+.more {
+  margin-top: 14px;
+}
+.quiet {
+  min-height: 44px;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.onward {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 6px 24px;
+  border-top: 1px solid var(--hair);
+  text-align: start;
+  cursor: pointer;
+}
+.onward > span:first-child {
+  font-size: 15px;
+  color: var(--soft);
+}
+.onwardName {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--display);
+  font-size: 18px;
+}
+@media (hover: hover) {
+  .onward:hover {
+    background: var(--gallery);
+  }
+}
+.root .onward:focus-visible {
+  outline-offset: -3px;
+}
+
+/* ---------- the handset ---------- */
+
+.handset {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 156px;
+  grid-template-rows: 1fr auto;
+  gap: 10px 14px;
+  padding: 16px;
+  border-radius: 26px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.handset button {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ink) 82%, #fff);
+  cursor: pointer;
+}
+.handset svg {
+  fill: currentColor;
+}
+.handset button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.root .handset button:focus-visible {
+  outline-color: var(--exhibition);
+}
+@media (hover: hover) {
+  .handset button:not(:disabled):hover {
+    background: color-mix(in srgb, var(--ink) 70%, #fff);
+  }
+}
+.screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 78px;
+  padding: 4px 14px 6px;
+  border-radius: 8px;
+  background: var(--exhibition);
+  color: var(--ink);
+}
+.screen b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 0.95;
+}
+.screen span {
+  font-size: 14px;
+  line-height: 1.2;
+}
+.transport {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.transport .voice {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+.voice[aria-pressed='true'] {
+  color: var(--ink);
+}
+.root .handset .voice[aria-pressed='true'] {
+  background: var(--exhibition);
+}
+.keysButton {
+  display: none !important;
+}
+.keypad {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.keypad button {
+  font-family: var(--display);
+  font-size: 23px;
+  line-height: 1;
+}
+.root .handset .clear {
+  background: transparent;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 60%, #fff);
+}
+.root .handset .goKey {
+  background: var(--stop);
+  color: #fff;
+}
+@media (hover: hover) {
+  .root .handset .goKey:hover {
+    background: color-mix(in srgb, var(--stop) 84%, #fff);
+  }
+}
+
+/* ---------- tablet: the plan above, the label and the handset below ---------- */
+
+@media (max-width: 999px) {
+  .app,
+  .root[data-rtl] .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 424px;
+  }
+  .root[data-rtl] .stage {
+    order: 0;
+  }
+  .guide,
+  .root[data-rtl] .guide {
+    flex-direction: row;
+    border: 0;
+    border-top: 7px solid var(--ink);
+  }
+  .root[data-rtl] .guide {
+    flex-direction: row-reverse;
+  }
+  .handset {
+    width: 358px;
+    grid-template-rows: 1fr auto;
+  }
+  .keypad button {
+    font-size: 27px;
+  }
+  .screen b {
+    font-size: 72px;
+  }
+  .handset .transport button {
+    min-height: 58px;
+  }
+  .numbers {
+    max-width: 134px;
+  }
+}
+@media (max-width: 999px), (pointer: coarse) {
+  .how span {
+    display: none;
+  }
+  .numbers a {
+    min-width: 44px;
+    height: 44px;
+  }
+  .numbers .no {
+    min-width: 32px;
+    height: 32px;
+    border-radius: 16px;
+    font-size: 19px;
+  }
+  .numbers .no[data-desk] {
+    border-radius: 7px;
+  }
+  .rooms > li {
+    padding: 2px 0;
+  }
+  .link {
+    padding: 10px 0;
+  }
+  p > .link {
+    margin-top: 2px;
+  }
+}
+
+/* ---------- phone: plan in the top half, label in the bottom half, keypad behind a button ---------- */
+
+@media (max-width: 699px) {
+  .app,
+  .root[data-rtl] .app {
+    grid-template-rows: minmax(0, 47fr) minmax(0, 53fr);
+  }
+  .title,
+  .level,
+  .key {
+    display: none;
+  }
+  .guide,
+  .root[data-rtl] .guide {
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    border-top-width: 5px;
+  }
+  .corner {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+  }
+  .tab {
+    padding: 0 13px;
+    font-size: 17px;
+  }
+  .card {
+    border: 0;
+  }
+  .scroll {
+    padding: 18px 20px 14px;
+  }
+  .root[data-at='plan'] .h1 {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    font-family: var(--display);
+    font-size: clamp(27px, 10vw, 42px);
+    line-height: 1.02;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .lead,
+  .introText {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  .lead {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--soft);
+  }
+  .introText {
+    margin-top: 10px;
+    line-height: 1.4;
+  }
+  .begin {
+    margin-top: 16px;
+  }
+  .where {
+    margin-bottom: 10px;
+  }
+  .where .no {
+    min-width: 36px;
+    height: 36px;
+    font-size: 23px;
+  }
+  .label h2 {
+    font-size: 28px;
+  }
+  .text {
+    margin-top: 10px;
+  }
+  .work {
+    font-size: 19px;
+  }
+  .onward {
+    min-height: 46px;
+    padding: 4px 20px;
+  }
+  .handset {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    border-radius: 0;
+  }
+  .screen {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 2px 9px 3px;
+  }
+  .screen b {
+    font-size: 25px;
+    line-height: 1;
+  }
+  .screen span {
+    font-size: 12px;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .transport {
+    display: flex;
+    gap: 5px;
+  }
+  .handset .transport button {
+    width: 48px;
+    min-height: 48px;
+  }
+  .transport .voice span {
+    display: none;
+  }
+  .root .handset .keysButton {
+    display: grid !important;
+  }
+  .handset .keysButton[aria-expanded='true'] {
+    background: var(--exhibition);
+    color: var(--ink);
+  }
+  .keypad {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    padding: 12px 10px 4px;
+    background: var(--ink);
+    border-radius: 22px 22px 0 0;
+  }
+  .keypad[data-open] {
+    display: grid;
+  }
+  .keypad button {
+    min-height: 54px;
+    font-size: 28px;
+  }
+}
+
+/* a phone on its side */
+@media (min-width: 560px) and (max-height: 600px) {
+  .app,
+  .root[data-rtl] .app {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 42%);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .guide,
+  .root[data-rtl] .guide {
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    border: 0;
+    border-left: 5px solid var(--ink);
+  }
+  .root[data-rtl] .app {
+    grid-template-columns: minmax(300px, 42%) minmax(0, 1fr);
+  }
+  .root[data-rtl] .stage {
+    order: 2;
+  }
+  .root[data-rtl] .guide {
+    border-left: 0;
+    border-right: 5px solid var(--ink);
+  }
+  .card {
+    border: 0;
+  }
+  .scroll {
+    padding: 14px 16px;
+  }
+  .handset {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    padding: 6px 8px;
+    border-radius: 0;
+  }
+  .screen {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 2px 8px;
+  }
+  .screen b {
+    font-size: 22px;
+    line-height: 1;
+  }
+  .screen span {
+    font-size: 12px;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .transport {
+    display: flex;
+    gap: 4px;
+  }
+  .handset .transport button {
+    width: 44px;
+    min-height: 44px;
+  }
+  .transport .voice span {
+    display: none;
+  }
+  .root .handset .keysButton {
+    display: grid !important;
+  }
+  .keypad {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    grid-template-columns: repeat(6, 1fr);
+    padding: 10px 8px 4px;
+    background: var(--ink);
+  }
+  .keypad[data-open] {
+    display: grid;
+  }
+}
+
+/* ---------- every label, printed as a list ---------- */
+
+.book {
+  border-top: 7px solid var(--ink);
+  background: var(--card);
+}
+.root[data-live] .book {
+  display: none;
+}
+.book > ol {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+.book > ol > li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 14px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.book .no {
+  justify-self: start;
+  margin-top: 1px;
+}
+.book h2 {
+  font-size: 26px;
+}
+.book .work {
+  font-size: inherit;
+}
+
+@media print {
+  .root[data-live] {
+    height: auto;
+    overflow: visible;
+  }
+  .root .app {
+    display: block;
+    height: auto;
+  }
+  .stage {
+    height: 60vh;
+  }
+  .guide,
+  .corner {
+    display: none;
+  }
+  .root[data-live] .book {
+    display: block;
+  }
+  .book > ol > li {
+    break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
