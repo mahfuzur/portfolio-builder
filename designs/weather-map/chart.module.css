@@ -1,0 +1,272 @@
+.chart {
+  position: absolute;
+  inset: 0;
+}
+.chart > svg {
+  width: 100%;
+  height: 100%;
+}
+.land {
+  fill: var(--land);
+  stroke: color-mix(in srgb, var(--ink) 62%, var(--land));
+  stroke-width: 1;
+}
+.net {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.17;
+  stroke-width: 1;
+  stroke-dasharray: 1 5;
+}
+.air {
+  animation: gather 0.5s 0.15s both;
+}
+@keyframes gather {
+  from {
+    opacity: 0;
+  }
+}
+.iso {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.15;
+}
+.barbs {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.town {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+.town[data-state='on'],
+.dot {
+  fill: var(--ink);
+}
+.letter {
+  fill: var(--ink);
+  stroke: var(--land);
+  stroke-width: 7;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-family: var(--chart);
+  font-size: 33px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+.chart[data-small] .letter {
+  font-size: 25px;
+  stroke-width: 5;
+}
+.ring {
+  fill: var(--ink);
+  stroke: var(--land);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-anchor: middle;
+}
+.cold,
+.warm {
+  fill: none;
+  stroke: var(--cold);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+.warm {
+  stroke: var(--warm);
+}
+.coldFill {
+  fill: var(--cold);
+}
+.warmFill {
+  fill: var(--warm);
+}
+g[data-open] .cold,
+g[data-open] .warm {
+  stroke-width: 4.2;
+}
+
+.letter[data-sea],
+.ring[data-sea] {
+  stroke: var(--sea);
+}
+
+/* ---------- names over the drawing, each a button ---------- */
+
+.over {
+  position: absolute;
+  inset: 0;
+}
+.over button {
+  position: absolute;
+  font-family: var(--chart);
+  line-height: 1.16;
+  color: var(--ink);
+  text-shadow:
+    0 0 3px var(--paper),
+    1.5px 0 2px var(--paper),
+    -1.5px 0 2px var(--paper),
+    0 1.5px 2px var(--paper),
+    0 -1.5px 2px var(--paper),
+    0 0 6px var(--paper);
+}
+.station {
+  width: 44px;
+  height: 66px;
+  margin: -46px 0 0 -22px;
+}
+.station[data-state='on'] {
+  z-index: 2;
+}
+.town:is(span) {
+  position: absolute;
+  width: max-content;
+  max-width: 150px;
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: clip;
+  overflow-clip-margin: 2px;
+}
+.chart[data-small] .town:is(span) {
+  max-width: 104px;
+  font-size: 13px;
+}
+.station[data-side='right'] .town {
+  left: 34px;
+  top: 46px;
+  transform: translateY(-50%);
+  text-align: left;
+}
+.station[data-side='left'] .town {
+  right: 34px;
+  top: 46px;
+  transform: translateY(-50%);
+  text-align: right;
+}
+.station[data-side='below'] .town {
+  top: 57px;
+  left: 22px;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.station:is([data-state='past'], [data-state='next']) .town {
+  font-weight: 500;
+}
+/* the rest keep their circle, and show a name only when looked at */
+.station:is([data-state='gone'], [data-state='later'], [data-quiet]) .town {
+  opacity: 0;
+}
+.station:is(:hover, :focus-visible) .town {
+  opacity: 1;
+}
+.station:hover {
+  z-index: 3;
+}
+.over button:hover span,
+.over button[data-open] span {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.high {
+  width: 96px;
+  height: 64px;
+  margin: -22px 0 0 -48px;
+  padding-top: 42px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.front {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  font-weight: 500;
+  font-style: italic;
+}
+.front span {
+  width: max-content;
+  max-width: 140px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: clip;
+  overflow-clip-margin: 2px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.chart[data-small] .front {
+  font-size: 13px;
+}
+.chart[data-small] .front span {
+  max-width: 100px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- the wind rose ---------- */
+
+.rose {
+  flex: none;
+  width: 118px;
+  height: 118px;
+}
+.dial {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.4;
+  stroke-width: 0.8;
+}
+.hub {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.hollow {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.solid {
+  fill: var(--ink);
+}
+.rose text {
+  fill: var(--ink);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  text-anchor: middle;
+}
+@media (max-width: 640px) {
+  .rose {
+    width: 92px;
+    height: 92px;
+  }
+  .rose text {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .air {
+    animation: none;
+  }
+}

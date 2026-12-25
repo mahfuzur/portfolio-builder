@@ -1,0 +1,19 @@
+{
+  "slug": "weather-map",
+  "name": "Weather Map",
+  "brief": "briefs/132-weather-map.md",
+  "summary": "A synoptic chart of pressure lines and fronts.",
+  "license": "MIT",
+  "settings": {
+    "opening": true,
+    "sections": ["education", "work", "projects", "skills", "outside", "contact"],
+    "colors": {
+      "paper": "#f3f1e8",
+      "sea": "#dbe6ea",
+      "land": "#e6dfc4",
+      "ink": "#2c3440",
+      "cold": "#2f5fb3",
+      "warm": "#c8432f"
+    }
+  }
+}

@@ -1,0 +1,240 @@
+.part,
+.entry {
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.part + .part,
+.part + .entry,
+.entry + .entry,
+.entry + .part,
+.shared + .entry,
+.onlySmall > .part,
+.onlySmall + .part {
+  margin-top: 24px;
+}
+h3.head,
+.head h3 {
+  font-family: var(--chart);
+  font-size: 18px;
+  line-height: 1.22;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.head a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.head p {
+  margin-top: 3px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.head .dates {
+  font-size: 13px;
+  color: var(--soft);
+}
+.body {
+  margin-top: 8px;
+}
+.body:empty {
+  display: none;
+}
+.body p,
+.body li {
+  overflow-wrap: anywhere;
+}
+.body p + p,
+.body p + ul,
+.body ul + p,
+.body p + ol {
+  margin-top: 10px;
+}
+.entry .body li {
+  padding-inline-start: 18px;
+  position: relative;
+}
+.entry .body li + li {
+  margin-top: 6px;
+}
+.entry .body li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.8em;
+  width: 9px;
+  border-top: 1px solid currentColor;
+}
+.tags {
+  font-size: 13px;
+  color: var(--soft);
+}
+.shared {
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.skills {
+  counter-reset: spoke;
+}
+.skills li {
+  counter-increment: spoke;
+  position: relative;
+  padding-inline-start: 26px;
+}
+.skills li + li {
+  margin-top: 10px;
+}
+.skills li::before {
+  content: counter(spoke);
+  position: absolute;
+  inset-inline-start: 0;
+}
+.skills b,
+.body b {
+  font-family: var(--chart);
+  font-weight: 700;
+  font-size: 15px;
+}
+.skills p {
+  line-height: 1.5;
+}
+
+.links a {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 10px;
+  padding: 3px 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.links span {
+  min-width: 66px;
+  color: var(--soft);
+}
+.links b {
+  font-family: var(--chart);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.index button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 0;
+  text-align: start;
+  line-height: 1.35;
+}
+.index li + li {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.index b {
+  overflow-wrap: anywhere;
+}
+.index button:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.index span {
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.key li {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: baseline;
+  line-height: 1.45;
+}
+.key li + li {
+  margin-top: 6px;
+}
+.key[data-narrow] li {
+  grid-template-columns: 30px minmax(0, 1fr);
+}
+.key b {
+  font-size: 19px;
+  font-weight: 800;
+}
+.key i {
+  display: flex;
+  gap: 6px;
+}
+.key svg {
+  width: 34px;
+  height: 16px;
+}
+.cold,
+.warm {
+  fill: none;
+  stroke: var(--cold);
+  stroke-width: 2;
+}
+.warm {
+  stroke: var(--warm);
+}
+.coldFill {
+  fill: var(--cold);
+}
+.warmFill {
+  fill: var(--warm);
+}
+.onlySmall {
+  display: none;
+}
+
+/* on a tablet the headings hang to the side of the text */
+@media (min-width: 641px) and (max-width: 1000px) {
+  .part,
+  .entry {
+    display: grid;
+    grid-template-columns: 218px minmax(0, 1fr);
+    column-gap: 32px;
+    font-size: 15px;
+  }
+  .body {
+    margin-top: 1px;
+  }
+  .part + .part,
+  .part + .entry,
+  .entry + .entry,
+  .entry + .part,
+  .shared + .entry {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  }
+}
+@media (max-width: 1000px) {
+  /* links in the text take a finger */
+  .head a,
+  .body p a {
+    display: inline-block;
+    padding: 11px 0;
+    margin: -11px 0;
+  }
+  .index button,
+  .links a {
+    min-height: 44px;
+    align-items: center;
+    align-content: center;
+  }
+}
+@media (max-width: 640px) {
+  .onlySmall {
+    display: block;
+  }
+}
+
+[dir='rtl'] .own {
+  display: inline-block;
+  text-align: right;
+}
