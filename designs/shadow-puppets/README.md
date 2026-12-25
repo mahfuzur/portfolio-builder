@@ -48,6 +48,8 @@ Fonts: Stardos Stencil for the name, Gentium Book Plus for the captions, and Not
 - **Tablet (820px):** taller paper and larger puppets, the wings only looking in from the edges, the caption stacked under it. Here and on a phone only the puppets of the scene have handles.
 - **Phone (390px):** an upright frame. The cards are pictures alone, in one row up to eight and two rows beyond that; the caption's title says which scene it is. Pages of the caption are shorter.
 
+A phone held on its side is too low for the whole frame, so there the page scrolls.
+
 ## Other ways of seeing it
 
 With reduced motion puppets and shapes change at once, and there is no walk and no flicker. Without scripts the first tableau is a still, already lit, and every caption follows as a page. When the name is in a right-to-left script the figure enters from the right, the scenes are mirrored and the cards run the other way. Names in scripts the stencil is not cut for are glowing letters on the card.

@@ -14,7 +14,7 @@ const MARKS = {
   about: { figure: [0, 1.12] },
   education: { figure: [-6, 0.56], house: [0, 1] },
   work: { figure: [-150, 0.9], house: [42, 0.93] },
-  projects: { figure: [-44, 0.74], boat: [18, 0.96] },
+  projects: { figure: [-44, 0.74], boat: [18, 0.92] },
   skills: { figure: [-80, 0.6], tree: [0, 1] },
   contact: { figure: [-104, 0.92], bird: [88, 1.06] },
 }

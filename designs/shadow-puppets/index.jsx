@@ -401,10 +401,10 @@ export default function ShadowPuppets({ resume, settings }) {
                   <>
                     <div className={s.head}>
                       <h2 dir="auto">{scene.card}</h2>
-                      <p className={s.meta}>Scene {cur + 1} of {scenes.length}</p>
+                      <p className={s.meta} dir="ltr">Scene {cur + 1} of {scenes.length}</p>
                     </div>
                     <div className={s.body}>
-                      <p className={s.hint}>
+                      <p className={s.hint} dir="ltr">
                         Bring {both} to the dotted {cast.length > 1 ? 'marks' : 'mark'} by the wooden {cast.length > 1 ? 'handles' : 'handle'}. Pull a handle up to draw a puppet away from the paper, down to press it close.
                       </p>
                     </div>

@@ -767,7 +767,7 @@
   }
   .caption {
     grid-template-columns: minmax(0, 1fr);
-    height: 262px;
+    height: 290px;
     padding-top: 16px;
     align-content: space-between;
   }
@@ -775,7 +775,7 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    height: 176px;
+    height: 204px;
     font-size: inherit;
     line-height: inherit;
   }
@@ -788,6 +788,16 @@
   .caption h2 {
     font-size: 26px;
     -webkit-line-clamp: 2;
+  }
+  /* room for a finger, without moving the lines */
+  .body .link {
+    display: inline-block;
+    padding: 11px 0;
+    margin: -11px 0;
+  }
+  .links a,
+  .passage .link {
+    padding: 11px 0;
   }
   .caption h2[data-long] {
     font-size: 21px;
