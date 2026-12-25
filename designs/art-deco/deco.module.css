@@ -1,0 +1,944 @@
+/* Art Deco. The page is first a plain stack of framed scenes, readable as it is.
+   Once the script runs, [data-live] turns it into one fixed stage worked by scrolling. */
+
+.root {
+  --display: var(--ad-poiret), var(--ad-raleway), var(--ad-kufi), var(--ad-hebrew), sans-serif;
+  --body: var(--ad-raleway), var(--ad-kufi), var(--ad-hebrew), 'Helvetica Neue', Arial, sans-serif;
+  position: relative;
+  background: var(--black);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  font-variant-numeric: lining-nums;
+}
+.root a {
+  text-decoration: none;
+}
+.root :focus-visible {
+  outline: 2px solid var(--pale);
+  outline-offset: 3px;
+}
+.root [data-title]:focus {
+  outline: none;
+}
+/* a heading reached by keyboard is marked by its rule, not by a box */
+.root [data-title]:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 8px;
+}
+.steady {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 100vh;
+  height: 100svh;
+  visibility: hidden;
+}
+
+/* ---- line work ---- */
+.g,
+.h,
+.q,
+.on {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+}
+.h {
+  stroke: var(--bronze);
+  stroke-width: 1;
+}
+.q {
+  stroke-width: 1;
+  stroke-opacity: 0.55;
+}
+.on {
+  stroke: var(--pale);
+  stroke-width: 7;
+}
+.k {
+  fill: var(--black);
+  stroke: var(--gold);
+  stroke-width: 1.5;
+}
+.b {
+  fill: var(--bronze);
+}
+.e {
+  fill: var(--panel);
+  stroke: var(--gold);
+  stroke-width: 1.5;
+}
+.beam {
+  fill: var(--gold);
+  opacity: 0.11;
+}
+.frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---- words ---- */
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  color: var(--pale);
+}
+.title[data-script],
+.name[data-script] {
+  font-family: var(--body);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.45;
+}
+.title[data-script='joined'],
+.name[data-script='joined'] {
+  letter-spacing: 0;
+}
+.big {
+  display: block;
+  font-size: clamp(29px, 8.2cqi, 46px);
+  line-height: 1.24;
+  text-align: center;
+  text-wrap: balance;
+}
+.mid {
+  font-size: 25px;
+  text-wrap: balance;
+}
+.small {
+  font-size: 21px;
+}
+.title a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+.title a:hover {
+  color: var(--text);
+  text-decoration-thickness: 2px;
+}
+.kicker {
+  display: block;
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--gold);
+}
+.rule {
+  width: 180px;
+  height: 16px;
+  margin: 18px auto;
+}
+.column {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.column p {
+  text-align: start;
+  text-wrap: pretty;
+}
+.column p + p {
+  margin-top: 0.8em;
+}
+.link {
+  color: var(--pale);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+.link:hover {
+  color: var(--text);
+  text-decoration-thickness: 2px;
+}
+.years {
+  color: var(--pale);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  font-size: 0.88em;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---- the stack of scenes, before or without the script ---- */
+.stage {
+  position: relative;
+}
+.scene {
+  position: relative;
+  padding: 40px 14px;
+}
+.window {
+  max-width: 720px;
+  margin: 0 auto;
+  border: 32px solid transparent;
+  border-image: var(--stepped) 32 fill / 32px stretch;
+}
+.scene[data-scene='interlude'] .window {
+  max-width: 1120px;
+  border: 0;
+  border-image-source: none;
+}
+.body {
+  container-type: inline-size;
+}
+.more,
+.needle,
+.readout,
+.fan {
+  display: none;
+}
+.dial ol {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.dial a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+.mark {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+/* ---- prologue ---- */
+.card {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 70vh;
+  text-align: center;
+}
+.name {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--pale);
+  line-height: 1.34;
+  letter-spacing: 0.1em;
+  font-size: min(64px, calc(100cqi / (var(--n, 10) * 0.86)));
+  margin: 0.12em 0 0.02em;
+}
+.name[data-script] span {
+  transform: none;
+}
+.name span {
+  display: block;
+  transform: scaleY(1.2);
+  /* letterspacing trails the last letter; take it back so that lines stay centred */
+  margin-inline-end: calc(var(--space, 0.1em) * -1);
+}
+.name:focus-visible {
+  outline: none !important;
+}
+.sentence {
+  max-width: 31em;
+  margin: 0 auto;
+  font-size: 19px;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.where {
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.sun {
+  display: none;
+}
+.account {
+  padding: 20px 0 48px;
+}
+.box {
+  border: 32px solid transparent;
+  border-image: var(--stepped-black) 32 fill / 32px stretch;
+  padding: 0 6px;
+}
+.account .box {
+  margin-top: 34px;
+}
+.boxTitle {
+  margin-bottom: 14px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.training li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 24px;
+  align-items: baseline;
+}
+.training li > * {
+  grid-column: 1;
+}
+.training li > .years {
+  grid-column: 2;
+  grid-row: 1;
+}
+.training li + li {
+  margin-top: 20px;
+}
+
+.kicker:dir(rtl),
+.where:dir(rtl) {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+/* ---- acts ---- */
+.act {
+  display: block;
+}
+.act .kicker {
+  margin-bottom: 10px;
+}
+.house {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px 22px;
+  margin-bottom: 20px;
+  font-size: 18px;
+  text-align: center;
+}
+.column p + .points {
+  margin-top: 18px;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 30px;
+  text-align: start;
+}
+.points li + li {
+  margin-top: 10px;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 3px;
+  top: 0.62em;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--gold);
+  transform: rotate(45deg);
+}
+.jobs > li {
+  padding-bottom: 8px;
+}
+.jobs > li + li {
+  margin-top: 22px;
+  padding-top: 26px;
+  background: linear-gradient(var(--gold), var(--gold)) center top / 120px 1px no-repeat;
+}
+.jobs .mid {
+  margin: 6px 0;
+  text-align: center;
+}
+.jobs .house {
+  margin-bottom: 10px;
+}
+.earlier {
+  margin: 26px 0;
+}
+.earlier li {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--bronze);
+}
+.earlier .years {
+  flex: none;
+}
+
+/* ---- interlude ---- */
+/* a quiet place among the rings for the title to stand */
+.hush {
+  width: min(100%, 520px);
+  margin: 0 auto;
+  padding: 14px 0 1px;
+  background: radial-gradient(closest-side, var(--black) 62%, transparent);
+}
+.medallions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+  margin-top: 26px;
+}
+.medallions[data-count='1'] {
+  grid-template-columns: minmax(0, 460px);
+  justify-content: center;
+}
+.medallions[data-count='2'] {
+  grid-template-columns: repeat(2, minmax(0, 400px));
+  justify-content: center;
+}
+.medallions li {
+  border: 32px solid transparent;
+  border-image: var(--stepped) 32 fill / 32px stretch;
+  text-align: center;
+}
+.medallion {
+  width: min(100%, 190px);
+  height: auto;
+  margin: 0 auto 20px;
+}
+.medallions .years {
+  margin-top: 8px;
+}
+.line {
+  margin-top: 10px;
+}
+.lower {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  padding: 26px 0 40px;
+}
+.lower .box {
+  border-image-source: var(--stepped);
+  text-align: center;
+}
+.lower .box:has(.bill),
+.lower .box:only-child {
+  grid-column: 1 / -1;
+}
+.bill {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 44px;
+  text-align: start;
+}
+
+/* ---- the company ---- */
+.cast > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: baseline;
+}
+.cast > div + div {
+  margin-top: 18px;
+}
+.cast dt {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 21px;
+  text-align: right;
+}
+.cast dd span,
+.pairs li:nth-child(even) span {
+  text-align: left;
+}
+.cast dd {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: baseline;
+  padding: 2px 0;
+}
+.cast dd::before {
+  content: '';
+  height: 4px;
+  align-self: center;
+  background: radial-gradient(circle, var(--gold) 1.4px, transparent 1.9px) center / 12px 4px repeat-x;
+}
+/* skills that are only a name: paired across the centre line */
+.pairs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr);
+  gap: 8px 18px;
+  align-items: baseline;
+}
+.cast + .pairs {
+  margin-top: 26px;
+}
+.pairs li {
+  font-size: 21px;
+}
+.pairs li:nth-child(odd) {
+  grid-column: 1;
+  text-align: right;
+}
+.pairs li:nth-child(even) {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: baseline;
+}
+.pairs li:nth-child(even)::before {
+  content: '';
+  height: 4px;
+  align-self: center;
+  background: radial-gradient(circle, var(--gold) 1.4px, transparent 1.9px) center / 12px 4px repeat-x;
+}
+.pairs li:nth-child(odd):last-child {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+.direction {
+  margin-top: 28px;
+  padding-top: 26px;
+  background: linear-gradient(var(--gold), var(--gold)) center top / 120px 1px no-repeat;
+}
+
+/* ---- finale ---- */
+.next {
+  font-size: 18px;
+}
+.links {
+  margin-top: 24px;
+  padding-bottom: 20px;
+}
+.links a {
+  display: block;
+  padding: 13px 8px;
+  text-align: center;
+  border-top: 1px solid var(--bronze);
+  transition: background 0.2s;
+}
+.links li:last-child a {
+  border-bottom: 1px solid var(--bronze);
+}
+.links a:hover {
+  background: var(--black);
+}
+.address {
+  color: var(--text);
+}
+
+/* ======== the stage ======== */
+@media screen {
+  .root[data-live] {
+    height: calc(var(--track, 0px) + 100vh);
+    height: calc(var(--track, 0px) + 100svh);
+  }
+  [data-live] .stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100lvh;
+    overflow: clip;
+  }
+  [data-live] .scene {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  [data-live] .scene[data-on] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  [data-live] .window,
+  [data-live] .scene[data-scene='interlude'] .window {
+    position: absolute;
+    top: var(--top);
+    left: 50%;
+    width: calc(var(--half) * 2);
+    max-width: none;
+    height: calc(100vh - var(--top) - var(--bottom));
+    height: calc(100svh - var(--top) - var(--bottom));
+    margin: 0;
+    padding: 0 var(--pad);
+    border: 0;
+    border-image-source: none;
+    transform: translateX(-50%);
+    overflow: clip;
+    -webkit-mask-image: linear-gradient(transparent, #000 var(--fade-top, 0px), #000 calc(100% - var(--fade-bottom, 0px)), transparent);
+    mask-image: linear-gradient(transparent, #000 var(--fade-top, 0px), #000 calc(100% - var(--fade-bottom, 0px)), transparent);
+  }
+  [data-live] .roll {
+    display: grid;
+    align-content: center;
+    min-height: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    transform: translateY(var(--rise, 0px));
+  }
+  [data-live] .card {
+    min-height: calc(100vh - var(--top) - var(--bottom));
+    min-height: calc(100svh - var(--top) - var(--bottom));
+  }
+  [data-live] .cardText {
+    padding-bottom: 150px;
+  }
+  [data-live] .sun {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 260px;
+    height: auto;
+    transform: translateX(-50%);
+  }
+  [data-live] .more {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--bottom) - 14px);
+    width: 24px;
+    margin-left: -12px;
+    fill: none;
+    stroke: var(--pale);
+    stroke-width: 1.5;
+    opacity: var(--more, 0);
+    transition: opacity 0.25s;
+    pointer-events: none;
+  }
+  [data-live] .scene[data-scene='prologue'] .more {
+    display: none;
+  }
+  [data-live] .fan {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  /* the indicator */
+  [data-live] .dial {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0;
+  }
+  .face {
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  [data-live]:not([data-flat]) .dial ol,
+  [data-live]:not([data-flat]) .needle {
+    position: absolute;
+    top: calc(12px + var(--R));
+    left: 50%;
+    width: 0;
+    height: 0;
+    display: block;
+  }
+  [data-live]:not([data-flat]) .dial li {
+    position: absolute;
+    transform: rotate(var(--a)) translateY(calc(23px - var(--R))) rotate(calc(var(--a) * -1));
+  }
+  [data-live] .dial a {
+    transition: color 0.2s;
+  }
+  [data-live]:not([data-flat]) .dial a {
+    width: 32px;
+    height: 32px;
+    margin: -16px;
+    border-radius: 50%;
+  }
+  [data-live] .dial a[aria-current],
+  [data-live] .dial a:hover {
+    color: var(--text);
+  }
+  [data-live] .dial a[aria-current] .mark {
+    stroke-width: 2;
+  }
+  .needle path {
+    fill: var(--pale);
+  }
+  [data-live]:not([data-flat]) .needle svg {
+    position: absolute;
+    left: -7px;
+    bottom: 0;
+    width: 14px;
+    height: calc(var(--R) - 44px);
+    transform: rotate(var(--turn, 0deg));
+    transform-origin: 50% 100%;
+  }
+  [data-live] .readout {
+    position: absolute;
+    top: calc(12px + var(--R) + 15px);
+    left: 50%;
+    display: flex;
+    gap: 14px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pale);
+  }
+
+  /* laid flat: a row of numerals with the needle running under it */
+  [data-flat] .dial {
+    --row: max(calc(var(--count) * 44px), min(100cqw, calc(var(--count) * 72px)));
+    --spare: calc(100cqw - var(--row));
+    --slide: calc(max(var(--spare), 0px) / 2 + var(--at, 0) * min(var(--spare), 0px));
+    container-type: inline-size;
+    height: var(--head);
+    background: var(--black);
+    border-bottom: 1.5px solid var(--gold);
+  }
+  [data-flat] .dial::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 4px;
+    height: 1px;
+    background: var(--bronze);
+  }
+  [data-flat] .dial > * {
+    --row: max(calc(var(--count) * 44px), min(100cqw, calc(var(--count) * 72px)));
+    --spare: calc(100cqw - var(--row));
+    --slide: calc(max(var(--spare), 0px) / 2 + var(--at, 0) * min(var(--spare), 0px));
+  }
+  [data-flat] .dial ol {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--row);
+    flex-wrap: nowrap;
+    transform: translateX(var(--slide));
+  }
+  [data-flat] .dial li {
+    flex: 1 0 44px;
+  }
+  [data-flat] .dial a {
+    width: 100%;
+    height: 46px;
+  }
+  [data-flat] .needle {
+    display: block;
+    position: absolute;
+    top: 40px;
+    left: 0;
+    transform: translateX(calc(var(--slide) + var(--row) * (var(--at, 0) * (var(--count) - 1) + 0.5) / var(--count)));
+  }
+  [data-flat] .needle svg {
+    width: 12px;
+    height: 15px;
+    margin-left: -6px;
+  }
+  [data-flat] .readout {
+    top: 59px;
+  }
+
+  /* ---- widths ---- */
+  .root:not([data-phone]) [data-scene='act'] {
+    font-size: 18px;
+  }
+  .root[data-phone] {
+    font-size: 16px;
+  }
+  [data-phone] .sentence {
+    font-size: 17px;
+  }
+  [data-phone] .mid {
+    font-size: 23px;
+  }
+  [data-phone] .hush {
+    padding: 0;
+    background: none;
+  }
+  [data-phone] .medallions li,
+  [data-phone] .lower .box {
+    border-image-source: var(--stepped-black);
+  }
+  [data-phone][data-live] .sun {
+    width: 210px;
+  }
+  [data-phone][data-live] .cardText {
+    padding-bottom: 110px;
+  }
+  [data-live] .account {
+    padding-top: 40px;
+  }
+  [data-low][data-live] .cardText {
+    padding-bottom: 0;
+  }
+  [data-low][data-live] .sun {
+    display: none;
+  }
+
+  .root[data-low] [data-scene] .big {
+    font-size: 30px;
+  }
+
+  /* the rays of the first scene are drawn outwards, two at a time */
+  [data-live]:not([data-still]) [data-scene='prologue'] .ray {
+    stroke-dasharray: 1;
+    animation: draw 0.9s cubic-bezier(0.3, 0, 0.2, 1) calc(0.1s + var(--i) * 36ms) backwards;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  .links a,
+  .title a,
+  .link {
+    min-height: 44px;
+  }
+  .title a,
+  .link {
+    display: inline-block;
+    padding-block: 9px;
+  }
+  [data-live]:not([data-flat]) .dial a {
+    width: 44px;
+    height: 44px;
+    margin: -22px;
+    font-size: 16px;
+  }
+  /* medallions in a pyramid: one over two */
+  .medallions[data-count='3'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .medallions[data-count='3'] li {
+    grid-column: span 2;
+  }
+  .medallions[data-count='3'] li:first-child {
+    grid-column: 2 / 4;
+  }
+  .medallion {
+    width: min(100%, 136px);
+    margin-bottom: 12px;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .root {
+    font-size: 18px;
+  }
+  .root [data-scene='act'] {
+    font-size: 19.5px;
+  }
+  .root [data-scene='act'] .big {
+    font-size: clamp(29px, 9.4cqi, 50px);
+  }
+  .root [data-scene='interlude'] {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 599px) {
+  .medallion {
+    width: min(100%, 170px);
+    margin-bottom: 14px;
+  }
+  .medallions[data-count] {
+    display: block;
+  }
+  .medallions li + li {
+    margin-top: 20px;
+  }
+  .lower {
+    display: block;
+  }
+  .lower .box + .box {
+    margin-top: 20px;
+  }
+  .bill {
+    display: block;
+  }
+  .bill li + li {
+    margin-top: 16px;
+  }
+  .cast > div {
+    grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+  .cast dd {
+    grid-template-columns: 34px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+  .training li {
+    display: block;
+  }
+  .cast dt {
+    font-size: 18px;
+    letter-spacing: 0.04em;
+  }
+  .cast dd::before,
+  .pairs li:nth-child(even)::before {
+    background-size: 11px 4px;
+  }
+  .pairs {
+    grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+  .pairs li:nth-child(even) {
+    grid-template-columns: 34px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+  .pairs li {
+    font-size: 18px;
+    letter-spacing: 0.04em;
+  }
+  .earlier li {
+    gap: 12px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .root [data-scene='act'] {
+    font-size: 20px;
+  }
+  .root [data-scene='act'] .big {
+    font-size: 54px;
+  }
+}
+
+@media print {
+  .frame,
+  .dial {
+    display: none;
+  }
+}

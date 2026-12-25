@@ -1,0 +1,19 @@
+{
+  "slug": "art-deco",
+  "name": "Art Deco",
+  "brief": "briefs/045-art-deco.md",
+  "summary": "Gold line on black: sunbursts, stepped frames, strict symmetry and elegant capitals.",
+  "license": "MIT",
+  "settings": {
+    "order": "story",
+    "sections": ["about", "education", "experience", "projects", "skills", "contact"],
+    "colors": {
+      "background": "#0e0d0c",
+      "line": "#c9a24a",
+      "pale": "#ead9a6",
+      "panel": "#0f3b34",
+      "text": "#f3ecdc",
+      "shadow": "#7d6229"
+    }
+  }
+}
