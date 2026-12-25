@@ -1,0 +1,20 @@
+{
+  "slug": "seventies-groove",
+  "name": "Seventies Groove",
+  "brief": "briefs/048-seventies-groove.md",
+  "summary": "Earthy orange, brown and avocado in thick rainbow bands with rounded display lettering.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "grain": true,
+    "colors": {
+      "paper": "#fdf7ea",
+      "ink": "#2e1b10",
+      "orange": "#e2711d",
+      "brown": "#6b3a1e",
+      "mustard": "#e0a526",
+      "avocado": "#7a8b2e",
+      "cream": "#f3e3c3"
+    }
+  }
+}
