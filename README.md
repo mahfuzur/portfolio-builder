@@ -4,9 +4,9 @@ An open-source catalogue of portfolio website designs. Pick one, fill it with yo
 
 - **One résumé file.** Every design reads the same `content/resume.json`, so you type your details once and can switch designs without retyping.
 - **Your own site.** The build is plain static files. Put them on any free host. Nothing is stored for you and there are no accounts.
-- **200 designs.** Each brief in [`briefs/`](briefs/README.md) describes one distinct site. They are being built one at a time; the gallery shows every brief, and a live demo for each one that is built.
+- **200 designs.** Each brief in [`briefs/`](briefs/README.md) describes one distinct site, and each is built in [`designs/`](designs/). The gallery shows every design with its brief and a live demo.
 
-Status: early. One design is built so far, [Console](designs/console/README.md).
+Status: all 200 designs are built. They have been checked in one browser (Chrome) at phone, tablet and desktop width, and are still being reviewed one by one.
 
 ![The gallery: 200 designs with search and filters](docs/screenshots/gallery-light.webp)
 
@@ -19,7 +19,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. That is the gallery: all 200 designs, with search and filters. Each design has its own page with its brief, and a live demo if it is built. The sample person in the demos, Linnea Okafor, is invented, and so is everything about her.
+Open http://localhost:3000. That is the gallery: all 200 designs, with search and filters. Each design has its own page with its brief and a live demo. The sample person in the demos, Linnea Okafor, is invented, and so is everything about her.
 
 ## Use your own details
 
