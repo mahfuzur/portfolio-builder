@@ -32,7 +32,7 @@ Edit `design.json` in this folder.
 | Setting | Values | What it does |
 | :--- | :--- | :--- |
 | `sections` | any of `about`, `experience`, `projects`, `skills`, `education`, `contact` | Which parts show. One left out becomes plain glazing. Without `about` the name stays alone. |
-| `lit` | the same words | Panes that have a light fixed behind them from the start. |
+| `lit` | the same words | Panes that have a light fixed behind them from the start. `projects` lights both ruby panes. |
 | `dawn` | `true` or `false` | Whether first light crosses the window when the page opens. |
 | `titles.<part>` | text | The titles, `titles.more` being the second ruby pane. |
 | `colors.stone`, `inscription`, `ruby`, `cobalt`, `amber`, `green` | a hex colour (`#abc` or `#aabbcc`) | The wall and floor, the pale glass, the four coloured glasses. An inscription glass too dark for dark paint, or a stone too light for pale letters, is ignored. |
@@ -57,6 +57,7 @@ On desktop and tablet the floor stays at the foot of the browser window, in fron
 
 ## Not done yet
 
+- On a phone, parts that are empty are left out instead of glazed, except the last one, so that nobody scrolls past glass with nothing on it.
 - The brief puts the skill groups on the border pieces of the green pane. Here they are pale pieces set among the green ones, inside the border, because the brief also asks that text never stands on coloured glass.
 - The titles, the hint and the switch are in English. The titles can be changed in the settings.
 - The window without a canvas has one simple diamond pattern in every border, and a round-headed arch on a phone.

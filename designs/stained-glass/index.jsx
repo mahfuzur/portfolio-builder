@@ -80,7 +80,7 @@ export default function StainedGlass({ resume, settings }) {
   const m = useMemo(() => model(resume, set.sections), [resume, set])
   const t = set.titles
   const [mode, setMode] = useState('') // '' before the scripts, 'gl' with moving light, 'even' lit without it, 'flat' no canvas
-  const [fixed, setFixed] = useState(() => Object.fromEntries(set.lit.map((k) => [k, rest(m.rtl)])))
+  const [fixed, setFixed] = useState(() => Object.fromEntries(set.lit.flatMap((k) => (k === 'projects' ? [k, 'more'] : k)).map((k) => [k, rest(m.rtl)])))
   const [all, setAll] = useState(false)
   const [said, setSaid] = useState('')
   const now = useRef({ fixed, all })
@@ -144,6 +144,8 @@ export default function StainedGlass({ resume, settings }) {
       size.observe(el)
       size.observe(win.current)
       window.addEventListener('resize', again)
+      // a letterform that arrives late changes how wide a title is
+      document.fonts.addEventListener('loadingdone', again)
       const scroll = () => l.scroll()
       window.addEventListener('scroll', scroll, { passive: true })
 
@@ -172,6 +174,7 @@ export default function StainedGlass({ resume, settings }) {
         cancelAnimationFrame(frame)
         size.disconnect()
         window.removeEventListener('resize', again)
+        document.fonts.removeEventListener('loadingdone', again)
         window.removeEventListener('scroll', scroll)
         window.removeEventListener('scroll', ride)
         el.removeEventListener('pointermove', move)
