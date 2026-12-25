@@ -1,0 +1,33 @@
+/* One word in signwriter's capitals. The shade layer lies under the plain letters and takes the colour in --shade. */
+.word {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  max-width: 100%;
+  font-family: var(--board);
+  color: var(--letter);
+  overflow-wrap: anywhere;
+}
+.word::before {
+  content: attr(data-t);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  font-family: var(--sf-shade), var(--fallbacks);
+  color: var(--shade, var(--ink));
+  /* every letter of the shade layer is a tenth of an em wider than its plain letter, all of it on the left */
+  margin-inline: -0.1em 0;
+  letter-spacing: -0.1em;
+}
+.word,
+.word::before {
+  font-kerning: none;
+}
+/* the shade layer has Latin letters only: other scripts get a plain painted shadow */
+.other {
+  font-weight: 700;
+  text-shadow: -0.03em 0.03em 0 var(--shade, var(--ink)), -0.06em 0.06em 0 var(--shade, var(--ink)), -0.09em 0.09em 0 var(--shade, var(--ink));
+}
+.other::before {
+  content: none;
+}

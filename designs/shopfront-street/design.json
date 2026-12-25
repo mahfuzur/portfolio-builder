@@ -1,0 +1,19 @@
+{
+  "slug": "shopfront-street",
+  "name": "Shopfront Street",
+  "brief": "briefs/150-shopfront-street.md",
+  "summary": "A hand-painted high street.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "next", "contact"],
+    "direction": "auto",
+    "colors": {
+      "cream": "#f3e7cf",
+      "brick": "#a8452e",
+      "green": "#2f5a4a",
+      "gold": "#e0a82e",
+      "navy": "#1f2f4f",
+      "ink": "#3a3835"
+    }
+  }
+}

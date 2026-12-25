@@ -1,0 +1,569 @@
+/* One window seen close to. Without scripts it is a card in a stack; with them it fills the view when opened. */
+.closer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  background: var(--wood);
+  border: 2px solid var(--ink);
+  outline: none;
+  scroll-margin: 20px;
+}
+.closer[data-live] {
+  display: none;
+}
+.closer[data-live]:is([data-open], [data-leaving]) {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+}
+.closer[data-leaving] {
+  pointer-events: none;
+}
+.board {
+  flex: none;
+  padding: 22px max(24px, calc(50vw - 560px)) 16px;
+  /* dry strokes along the board */
+  background:
+    linear-gradient(178.6deg, transparent 22%, color-mix(in srgb, #fff 9%, transparent) 23% 29%, transparent 31% 58%, color-mix(in srgb, var(--ink) 12%, transparent) 59% 64%, transparent 66%),
+    var(--wood);
+  text-align: center;
+}
+.closer:not([data-live]) .board {
+  padding-inline: 20px;
+}
+.board h3 {
+  font-size: clamp(22px, calc(132vw / var(--n)), 54px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.closer:not([data-live]) .board h3 {
+  font-size: clamp(20px, calc(100vw / var(--n)), 38px);
+}
+.awning {
+  --w: 56px;
+  position: relative;
+  z-index: 1;
+  flex: none;
+  height: 50px;
+  margin-inline: max(0px, calc(50vw - 640px));
+  background: repeating-linear-gradient(90deg, var(--a) 0 var(--w), var(--b) var(--w) calc(2 * var(--w))) 50% 0;
+  -webkit-mask: linear-gradient(#000 0 0) 0 0 / 100% 34px no-repeat, radial-gradient(ellipse 50% 100% at 50% 0, #000 97%, transparent) 50% 33px / var(--w) 17px repeat-x;
+  mask: linear-gradient(#000 0 0) 0 0 / 100% 34px no-repeat, radial-gradient(ellipse 50% 100% at 50% 0, #000 97%, transparent) 50% 33px / var(--w) 17px repeat-x;
+}
+.awning::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(color-mix(in srgb, #fff 16%, transparent), transparent 40%, color-mix(in srgb, var(--ink) 22%, transparent) 66%);
+}
+.closer:not([data-live]) .awning {
+  margin-inline: 0;
+  height: 40px;
+}
+.glass {
+  flex: 1 0 auto;
+  display: flex;
+  width: min(1240px, 100% - 40px);
+  margin: -34px auto 0;
+  padding-top: 20px;
+  background: radial-gradient(ellipse 60% 70% at 50% 0, var(--paper), transparent), linear-gradient(var(--inside) 62%, var(--inside-d));
+  border: 2px solid var(--ink);
+}
+.glass {
+  position: relative;
+}
+.lamp {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 75px);
+  width: 150px;
+  height: 120px;
+  display: none;
+}
+/* there is room for the lamp above the goods only in a tall window */
+@media (min-height: 700px) {
+  .closer[data-live]:is([data-kind='job'], [data-kind='stall'], [data-kind='education']) .lamp {
+    display: block;
+  }
+  .closer[data-live]:is([data-kind='job'], [data-kind='stall'], [data-kind='education']) .inside {
+    padding-top: 118px;
+  }
+}
+/* the gold line on the glass */
+.inside {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  align-items: center;
+  margin: 14px;
+  padding: 26px 26px 30px;
+  border: 2.5px solid var(--gold);
+}
+.foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px max(20px, calc(50vw - 620px));
+  background: var(--wood);
+  border-top: 2px solid var(--ink);
+}
+.foot button {
+  flex: none;
+  min-height: 48px;
+  padding: 8px 20px;
+  color: var(--navy-d);
+  background: var(--gold);
+  border: 2px solid var(--ink);
+  font-size: 17px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.foot button:hover {
+  background: var(--gold-l);
+}
+.foot .next {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--paper);
+  font-weight: 500;
+}
+.closer a:focus-visible,
+.closer button:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+/* a shop or a stall: a printed card, and goods on a shelf with a ticket on each */
+.display {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  gap: 24px 40px;
+  align-items: center;
+  justify-content: center;
+}
+.card {
+  padding: 24px 26px 26px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 7px 0 color-mix(in srgb, var(--ink) 26%, transparent);
+  overflow-wrap: anywhere;
+}
+.card p + p,
+.card ul {
+  margin-top: 12px;
+}
+.role {
+  font: 32px / 1.08 var(--script);
+  color: var(--brick);
+}
+.card .role + p {
+  margin-top: 4px;
+}
+.when {
+  font-weight: 650;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tags li {
+  padding: 1px 10px;
+  border: 1.5px solid var(--ink);
+  font-size: 15.500px;
+}
+.rest {
+  display: grid;
+  gap: 8px;
+  padding-inline-start: 18px;
+  list-style: disc;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--navy);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.goods {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 26px;
+}
+.goods li {
+  flex: 1 1 190px;
+  max-width: 300px;
+  display: grid;
+  grid-template-rows: auto auto;
+  align-content: start;
+}
+.goods[data-many] li {
+  flex-basis: 30%;
+}
+/* the shelf runs on from one thing to the next */
+.thing {
+  display: grid;
+  justify-items: center;
+  border-bottom: 9px solid var(--gold-d);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.thing svg {
+  height: 172px;
+}
+.goods[data-many] .thing svg {
+  height: 92px;
+}
+.ticket {
+  position: relative;
+  justify-self: center;
+  width: calc(100% - 22px);
+  margin-top: 14px;
+  padding: 14px 14px 13px;
+  background: var(--paper);
+  border: 1.8px solid var(--ink);
+  font-size: 18.500px;
+  font-weight: 500;
+  line-height: 1.32;
+  overflow-wrap: anywhere;
+  rotate: -1deg;
+}
+.goods li:nth-child(even) .ticket {
+  rotate: 1.2deg;
+}
+.ticket::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  height: 16px;
+  border-inline-start: 2px solid var(--ink);
+}
+.plain {
+  display: flex;
+  justify-content: space-evenly;
+  border-bottom: 9px solid var(--gold-d);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.plain svg {
+  width: 30%;
+  max-width: 180px;
+}
+
+/* the general store */
+.shelves {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
+  gap: 30px 44px;
+  align-items: end;
+}
+.shelf h4 {
+  display: inline-block;
+  margin-bottom: 12px;
+  font: 28px / 1.1 var(--script);
+  color: var(--brick);
+  overflow-wrap: anywhere;
+}
+.shelf ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 10px;
+  padding-inline: 10px;
+  border-bottom: 9px solid var(--gold-d);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.jar {
+  position: relative;
+  display: grid;
+  align-items: center;
+  width: 122px;
+  min-height: 104px;
+  margin-top: 20px;
+  padding: 22px 6px 16px;
+  background: linear-gradient(var(--glass) 14px, var(--in) 14px);
+  border: 2px solid var(--ink);
+  border-radius: 20px 20px 13px 13px;
+}
+.jar::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 14px;
+  right: 14px;
+  height: 20px;
+  background: var(--lid);
+  border: 2px solid var(--ink);
+}
+.jar span {
+  padding: 6px 5px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.18;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* certificates */
+.papers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+}
+.papers li {
+  flex: 0 1 430px;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  align-content: center;
+  padding: 38px 28px 34px;
+  background: var(--paper);
+  border: 13px solid var(--navy);
+  outline: 2px solid var(--ink);
+  box-shadow: inset 0 0 0 7px var(--paper), inset 0 0 0 8.500px var(--gold-d);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.from {
+  font-weight: 600;
+}
+.award {
+  font: 36px / 1.1 var(--script);
+  color: var(--brick);
+}
+
+/* bills pasted by the door */
+.bills {
+  columns: 3 280px;
+  column-gap: 26px;
+  max-width: 1080px;
+  margin: auto;
+}
+.closer:not([data-live]) .bills {
+  columns: 2 280px;
+}
+.bills > * {
+  break-inside: avoid;
+  margin-bottom: 24px;
+  padding: 20px 22px 22px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.bills > :nth-child(3n) {
+  background: var(--gold-l);
+}
+.bills > .strip {
+  padding: 14px 20px;
+  color: var(--cream);
+  background: var(--brick);
+  font: 31px / 1.1 var(--script);
+}
+.strip span {
+  display: block;
+}
+.strip small {
+  display: block;
+  font: 600 17px / 1.4 var(--text);
+}
+.bill h4 {
+  margin-bottom: 6px;
+  font: 28px / 1.1 var(--script);
+  color: var(--brick-d);
+}
+.bill p + p {
+  margin-top: 12px;
+}
+.bill[data-lead] {
+  font-size: 19px;
+}
+
+/* written in the whitewash */
+.wash {
+  max-width: 900px;
+  margin: auto;
+  padding: 40px 34px;
+  color: var(--brick);
+  background: var(--paper);
+  border-radius: 46% 54% 50% 50% / 14% 10% 13% 9%;
+  font: clamp(28px, 4.200vw, 54px) / 1.2 var(--script);
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* the noticeboard stands in the open and the bills are pasted on the corner house: no awning, no glass */
+.closer:is([data-kind='contact'], [data-kind='about']) .awning {
+  display: none;
+}
+.closer:is([data-kind='contact'], [data-kind='about']) .glass {
+  margin-top: 0;
+  padding-top: 0;
+}
+.closer:is([data-kind='contact'], [data-kind='about']) .inside {
+  border: 0;
+}
+.closer[data-kind='contact'] .glass {
+  background: var(--gold-d);
+}
+.closer[data-kind='about'] .glass {
+  background: var(--courses) 0 0 / 264px 180px, var(--brick);
+}
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+}
+.cards li {
+  flex: 0 1 330px;
+  min-width: 0;
+  rotate: -1.4deg;
+}
+.cards li:nth-child(even) {
+  rotate: 1.2deg;
+}
+.cards a {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  min-height: 150px;
+  height: 100%;
+  padding: 34px 24px 24px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 5px 6px 0 color-mix(in srgb, var(--ink) 34%, transparent);
+  overflow-wrap: anywhere;
+}
+.cards a::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 16px;
+  background: var(--brick);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+.cards a:hover {
+  background: var(--cream);
+}
+.cards span {
+  font: 30px / 1.1 var(--script);
+  color: var(--brick);
+}
+.cards b {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 1000px) {
+  .display {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .card {
+    width: 100%;
+    max-width: 620px;
+    justify-self: center;
+  }
+}
+@media (max-width: 600px) {
+  .board {
+    padding: 18px 16px 12px;
+  }
+  .awning {
+    --w: 39px;
+  }
+  .glass {
+    width: calc(100% - 20px);
+  }
+  .inside {
+    margin: 8px;
+    padding: 26px 12px 20px;
+  }
+  .card {
+    padding: 18px 18px 20px;
+  }
+  .role {
+    font-size: 29px;
+  }
+  /* the thing on the left of its ticket, each on a shelf of its own */
+  .goods {
+    display: grid;
+    row-gap: 14px;
+  }
+  .goods li {
+    max-width: none;
+    grid-template: auto / 86px minmax(0, 1fr);
+    align-items: end;
+    padding-bottom: 10px;
+    background: linear-gradient(var(--gold-d) 0 8px, var(--ink) 8px) 0 100% / 100% 10px no-repeat;
+  }
+  .thing {
+    border: 0;
+    box-shadow: none;
+  }
+  .goods .thing svg,
+  .goods[data-many] .thing svg {
+    height: 76px;
+  }
+  .ticket {
+    font-size: 17px;
+    width: 100%;
+    margin: 0 0 9px;
+    padding: 10px 12px;
+  }
+  .ticket::before {
+    display: none;
+  }
+  .shelf ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding-inline: 4px;
+  }
+  .jar {
+    width: auto;
+  }
+  .papers li {
+    padding: 30px 18px;
+    border-width: 10px;
+  }
+  .award {
+    font-size: 30px;
+  }
+  .foot {
+    padding: 10px;
+    gap: 10px;
+  }
+  .foot button {
+    padding: 8px 14px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+}

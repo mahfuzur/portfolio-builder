@@ -1,0 +1,1107 @@
+.root {
+  --cream: #f3e7cf;
+  --brick: #a8452e;
+  --green: #2f5a4a;
+  --gold: #e0a82e;
+  --navy: #1f2f4f;
+  --ink: #3a3835;
+  /* the same six paints, let down with white or dirtied with ink */
+  --paper: color-mix(in srgb, var(--cream) 45%, #fff);
+  --cream-d: color-mix(in srgb, var(--cream) 84%, var(--ink));
+  --cream-dd: color-mix(in srgb, var(--cream) 66%, var(--ink));
+  --brick-l: color-mix(in srgb, var(--brick) 72%, var(--cream));
+  --brick-d: color-mix(in srgb, var(--brick) 78%, var(--ink));
+  --brick-dd: color-mix(in srgb, var(--brick) 42%, var(--ink));
+  --green-l: color-mix(in srgb, var(--green) 62%, var(--cream));
+  --green-d: color-mix(in srgb, var(--green) 72%, #101010);
+  --gold-l: color-mix(in srgb, var(--gold) 62%, var(--cream));
+  --gold-d: color-mix(in srgb, var(--gold) 62%, var(--ink));
+  --navy-l: color-mix(in srgb, var(--navy) 74%, var(--cream));
+  --navy-d: color-mix(in srgb, var(--navy) 74%, #101010);
+  --sleeve: color-mix(in srgb, var(--navy) 88%, var(--cream));
+  --slate: color-mix(in srgb, var(--navy) 38%, var(--ink));
+  --roof: color-mix(in srgb, var(--brick) 58%, var(--ink));
+  --stone: color-mix(in srgb, var(--cream) 78%, var(--green));
+  --pane: color-mix(in srgb, var(--navy) 58%, var(--green-l));
+  --glass: color-mix(in srgb, var(--cream) 80%, var(--green-l));
+  --inside: color-mix(in srgb, var(--gold) 34%, var(--cream));
+  --inside-d: color-mix(in srgb, var(--gold) 48%, var(--cream-dd));
+  --skin: color-mix(in srgb, var(--brick) 42%, var(--gold-l));
+  --hair: color-mix(in srgb, var(--brick) 16%, var(--ink));
+  --far: color-mix(in srgb, var(--navy) 20%, var(--cream));
+  --far-d: color-mix(in srgb, var(--brick) 32%, var(--cream));
+  --road: color-mix(in srgb, var(--ink) 62%, var(--cream));
+
+  --fallbacks: var(--sf-noto), var(--sf-arabic), var(--sf-hebrew), sans-serif;
+  --board: var(--sf-board), var(--fallbacks);
+  --script: var(--sf-script), var(--fallbacks);
+  --text: var(--sf-text), var(--fallbacks);
+
+  --kerb: 96px;
+  --tall: max(100svh, 460px);
+  /* everything on the street is drawn in this unit: a shop is 320 of them wide */
+  --u: min(calc((var(--tall) - var(--kerb)) / 706), calc(100vw / 330));
+  --anchor: 0.31;
+  --pace: 1.5;
+  --gable: min(calc(600 * var(--u)), calc(100vw - 26px));
+
+  position: relative;
+  color: var(--ink);
+  background: var(--cream);
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.45;
+}
+.root a:focus-visible,
+.root button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--rows, 2);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.street {
+  height: var(--tall);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) var(--kerb);
+}
+.stage {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  /* a finger moving up or down still scrolls whatever page this one is shown in */
+  touch-action: pan-y pinch-zoom;
+}
+.camera {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---- far away ---- */
+.sky,
+.far {
+  position: absolute;
+  inset-inline-start: 0;
+  display: flex;
+  pointer-events: none;
+  will-change: transform;
+}
+.sky {
+  top: 0;
+}
+.sky svg {
+  width: calc(1200 * var(--u));
+  height: calc(220 * var(--u));
+}
+.far {
+  bottom: calc(230 * var(--u));
+}
+.far svg {
+  width: calc(1200 * var(--u));
+  height: calc(420 * var(--u));
+}
+
+/* ---- the street ---- */
+.world {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 0;
+  display: flex;
+  align-items: flex-end;
+  width: max-content;
+  min-width: 100%;
+  padding-bottom: calc(100 * var(--u));
+  will-change: transform;
+}
+/* pavement, kerb, road, kerb and the near pavement the figure walks on */
+.world::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: calc(101 * var(--u));
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(78 * var(--u)), color-mix(in srgb, var(--ink) 34%, transparent) calc(78 * var(--u)) calc(80 * var(--u))) 0 0 / 100% calc(28 * var(--u)) no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 calc(118 * var(--u)), color-mix(in srgb, var(--ink) 38%, transparent) calc(118 * var(--u)) calc(120.5 * var(--u))) 0 100% / 100% calc(33 * var(--u)) no-repeat,
+    linear-gradient(
+      var(--ink) 0 calc(1.6 * var(--u)),
+      var(--cream-d) calc(1.6 * var(--u)) calc(28 * var(--u)),
+      var(--ink) calc(28 * var(--u)) calc(29.4 * var(--u)),
+      var(--cream) calc(29.4 * var(--u)) calc(35 * var(--u)),
+      var(--ink) calc(35 * var(--u)) calc(36.5 * var(--u)),
+      var(--road) calc(36.5 * var(--u)) calc(61 * var(--u)),
+      var(--ink) calc(61 * var(--u)) calc(62.5 * var(--u)),
+      var(--cream) calc(62.5 * var(--u)) calc(68 * var(--u)),
+      var(--cream-dd) calc(68 * var(--u))
+    );
+}
+.plot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  flex: none;
+}
+.plot[data-kind='end'] {
+  flex: 1 0 auto;
+}
+.way {
+  color: inherit;
+  cursor: pointer;
+}
+.way::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+.root .way:focus-visible {
+  outline: none;
+}
+.way:focus-visible::after {
+  outline: 4px solid var(--gold);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ink), 0 0 0 9px var(--ink);
+}
+.mark {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: calc(50 * var(--u));
+  width: 0;
+  height: 0;
+}
+
+/* the corner house: a brick gable, lettered from the ridge down */
+.gable {
+  position: relative;
+  width: var(--gable);
+  height: calc(600 * var(--u));
+  --rise: calc(118 * var(--u));
+}
+.gable > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.bricks {
+  position: absolute;
+  inset: calc(14 * var(--u)) calc(3 * var(--u)) calc(48 * var(--u));
+  clip-path: polygon(0 var(--rise), 50% 0, 100% var(--rise), 100% 100%, 0 100%);
+  background:
+    radial-gradient(ellipse at 26% 34%, color-mix(in srgb, var(--brick-d) 70%, transparent), transparent 46%),
+    radial-gradient(ellipse at 84% 78%, color-mix(in srgb, var(--brick-l) 40%, transparent), transparent 42%);
+}
+.bricks::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--courses) 0 0 / calc(176 * var(--u)) calc(120 * var(--u));
+}
+.lettered {
+  position: absolute;
+  inset: calc(112 * var(--u)) calc(38 * var(--u)) calc(176 * var(--u));
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: calc(20 * var(--u));
+  container-type: inline-size;
+  text-align: center;
+}
+.sentence {
+  --letter: var(--cream);
+  --shade: var(--ink);
+  font-size: min(calc(100cqi / var(--cpl) / 0.76), calc(38 * var(--u)));
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.plate {
+  position: relative;
+  max-width: 100%;
+  padding: calc(11 * var(--u)) calc(24 * var(--u)) calc(10 * var(--u));
+  color: var(--paper);
+  background: var(--navy);
+  border: calc(3 * var(--u)) solid var(--paper);
+  outline: calc(2 * var(--u)) solid var(--ink);
+  border-radius: calc(7 * var(--u));
+  box-shadow: calc(5 * var(--u)) calc(6 * var(--u)) 0 color-mix(in srgb, var(--ink) 55%, transparent);
+  font-family: var(--board);
+  font-size: min(calc((100cqi - 56 * var(--u)) / var(--cpl) / 0.74), calc(46 * var(--u)));
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+/* four screws, and the light on the enamel */
+.plate::before {
+  content: '';
+  position: absolute;
+  inset: calc(5 * var(--u));
+  --d: radial-gradient(circle, var(--gold-l) 0 calc(2.6 * var(--u)), transparent calc(3 * var(--u)));
+  background: var(--d) 0 0, var(--d) 100% 0, var(--d) 0 100%, var(--d) 100% 100%;
+  background-size: calc(8 * var(--u)) calc(8 * var(--u));
+  background-repeat: no-repeat;
+}
+.cornerMark {
+  inset-inline-start: calc(100% - 214 * var(--u));
+}
+.notice {
+  position: absolute;
+  bottom: calc(22 * var(--u));
+  inset-inline-end: calc(26 * var(--u));
+  width: calc(136 * var(--u));
+  height: calc(140 * var(--u));
+  padding: calc(8 * var(--u)) calc(11 * var(--u));
+  background: var(--paper);
+  border: calc(7 * var(--u)) solid var(--green);
+  outline: calc(1.6 * var(--u)) solid var(--ink);
+  box-shadow: calc(4 * var(--u)) calc(4 * var(--u)) 0 color-mix(in srgb, var(--ink) 50%, transparent);
+}
+.noticeName {
+  font: calc(25 * var(--u)) / 1 var(--script);
+  color: var(--brick);
+}
+.noticeText {
+  --rows: 6;
+  margin-top: calc(4 * var(--u));
+  font-size: calc(11 * var(--u));
+  line-height: 1.25;
+}
+
+/* a building: its picture, then its goods, then what is in front of the glass, then the letters */
+.building {
+  position: relative;
+  width: calc(320 * var(--u));
+  height: calc(570 * var(--u));
+}
+.building[data-kind='store'] {
+  width: calc(400 * var(--u));
+}
+.building[data-kind='school'] {
+  width: calc(380 * var(--u));
+}
+.building > svg,
+.barrow > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.stage[dir='rtl'] .building > svg,
+.stage[dir='rtl'] .barrow > svg {
+  transform: scaleX(-1);
+}
+.window,
+.dim {
+  position: absolute;
+  inset-inline: calc(97 * var(--u)) calc(15 * var(--u));
+  top: calc(374 * var(--u));
+  height: calc(139 * var(--u));
+}
+.window {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.dim {
+  background: var(--navy);
+  opacity: 0.4;
+  transition: opacity 0.5s 0.1s;
+}
+.plot[data-lit] .dim {
+  opacity: 0;
+  transition-delay: 0.15s;
+}
+.building[data-kind='store'] :is(.window, .dim) {
+  top: calc(345 * var(--u));
+  height: calc(174 * var(--u));
+}
+.building[data-kind='school'] :is(.window, .dim) {
+  inset-inline: calc(121 * var(--u)) calc(31 * var(--u));
+  top: calc(393 * var(--u));
+  height: calc(118 * var(--u));
+}
+/* the lamp over the goods */
+.window::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(190 * var(--u));
+  height: calc(130 * var(--u));
+  translate: -50% 0;
+  background: radial-gradient(ellipse at 50% 0, var(--paper), transparent 68%);
+}
+.shelf {
+  position: relative;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-end;
+  padding-inline: calc(3 * var(--u));
+}
+.shelf::after {
+  content: '';
+  position: absolute;
+  inset-inline: calc(3 * var(--u));
+  bottom: calc(24 * var(--u));
+  height: calc(4 * var(--u));
+  background: var(--gold-d);
+}
+.item {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  flex: 1 1 0;
+  max-width: calc(94 * var(--u));
+}
+.item > svg {
+  height: calc(41 * var(--u));
+}
+.ticket {
+  width: calc(100% - 3 * var(--u));
+  min-height: calc(24 * var(--u));
+  margin-top: calc(1 * var(--u));
+  padding: calc(2 * var(--u)) calc(4 * var(--u));
+  background: var(--paper);
+  border: calc(1 * var(--u)) solid var(--ink);
+  font-size: calc(9.6 * var(--u));
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: center;
+  rotate: -1.5deg;
+}
+.item:nth-child(even) .ticket {
+  rotate: 1.5deg;
+}
+.shelf[data-big]::after {
+  bottom: calc(45 * var(--u));
+}
+.shelf[data-big] .item > svg {
+  height: calc(66 * var(--u));
+}
+.shelf[data-big] .ticket {
+  --rows: 3;
+  min-height: calc(44 * var(--u));
+  font-size: calc(11 * var(--u));
+  line-height: 1.15;
+}
+.shelf[data-plain] {
+  padding-bottom: calc(10 * var(--u));
+}
+.shelf[data-plain]::after {
+  bottom: calc(6 * var(--u));
+}
+.shelf[data-plain] > svg {
+  height: calc(44 * var(--u));
+}
+.framed {
+  --rows: 5;
+  display: grid;
+  place-items: center;
+  width: calc(94 * var(--u));
+  min-height: calc(84 * var(--u));
+  padding: calc(6 * var(--u));
+  background: var(--paper);
+  border: calc(5 * var(--u)) solid var(--brick);
+  outline: calc(1.4 * var(--u)) solid var(--ink);
+  font-size: calc(11 * var(--u));
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+}
+.framed[data-short] {
+  --rows: 3;
+  color: var(--brick);
+  font: calc(21 * var(--u)) / 1.05 var(--script);
+}
+.jars {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(92 * var(--u)) minmax(0, 1fr);
+  align-items: end;
+  height: calc(55 * var(--u));
+  margin-inline: calc(6 * var(--u));
+  border-bottom: calc(4 * var(--u)) solid var(--gold-d);
+}
+.jars:last-child {
+  margin-bottom: calc(5 * var(--u));
+}
+.jars > svg {
+  grid-column: 2;
+  justify-self: center;
+  max-width: 100%;
+  height: calc(42 * var(--u));
+}
+.jars > span {
+  --rows: 2;
+  align-self: center;
+  justify-self: start;
+  margin-inline-start: calc(4 * var(--u));
+  padding: calc(3 * var(--u)) calc(7 * var(--u));
+  background: var(--paper);
+  border: calc(1 * var(--u)) solid var(--ink);
+  font-size: calc(12 * var(--u));
+  font-weight: 600;
+  line-height: 1.12;
+}
+.building[data-kind='school'] .window {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: calc(8 * var(--u));
+  padding: calc(8 * var(--u));
+}
+.certificate {
+  --rows: 3;
+  position: relative;
+  flex: 0 1 calc(108 * var(--u));
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  height: calc(88 * var(--u));
+  padding: calc(5 * var(--u));
+  background: var(--paper);
+  border: calc(4 * var(--u)) solid var(--navy);
+  outline: calc(1.4 * var(--u)) solid var(--ink);
+  font-size: calc(11.5 * var(--u));
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+}
+.certificate small {
+  font: calc(13 * var(--u)) / 1.2 var(--script);
+  color: var(--brick);
+}
+
+.boardText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--fs) * var(--u));
+  line-height: 1.02;
+  white-space: nowrap;
+}
+.line {
+  display: flex;
+  justify-content: center;
+}
+.squeeze {
+  scale: var(--sx) 1;
+}
+.boardText [data-t] {
+  max-width: none;
+}
+.fascia {
+  position: absolute;
+  inset-inline: calc(20 * var(--u));
+  top: calc(281 * var(--u));
+  height: calc(47 * var(--u));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+}
+.fascia .way::after {
+  inset: calc(-200 * var(--u)) calc(-20 * var(--u)) calc(-242 * var(--u));
+}
+.building[data-kind='store'] .fascia {
+  top: calc(263 * var(--u));
+  height: calc(65 * var(--u));
+}
+.building[data-kind='school'] .fascia {
+  inset-inline: calc(112 * var(--u)) calc(22 * var(--u));
+  top: calc(318 * var(--u));
+  height: calc(56 * var(--u));
+  background: var(--paper);
+  outline: calc(1.7 * var(--u)) solid var(--ink);
+}
+.building[data-kind='school'] .fascia .way::after {
+  inset: calc(-120 * var(--u)) calc(-20 * var(--u)) calc(-196 * var(--u)) calc(-110 * var(--u));
+}
+.stone {
+  position: absolute;
+  top: calc(262 * var(--u));
+  left: 50%;
+  translate: -50% 0;
+  padding: calc(4 * var(--u)) calc(12 * var(--u)) calc(2 * var(--u));
+  background: var(--cream);
+  border: calc(1.7 * var(--u)) solid var(--ink);
+  font: calc(19 * var(--u)) / 1.1 var(--board);
+}
+.fanlight {
+  position: absolute;
+  inset-inline-start: calc(21 * var(--u));
+  top: calc(353 * var(--u));
+  width: calc(58 * var(--u));
+  height: calc(27 * var(--u));
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font: calc(15 * var(--u)) / 1 var(--script);
+  white-space: nowrap;
+}
+.whitewash {
+  --rows: 5;
+  position: absolute;
+  inset-inline: calc(104 * var(--u)) calc(22 * var(--u));
+  top: calc(356 * var(--u));
+  height: calc(146 * var(--u));
+  display: grid;
+  place-items: center;
+  padding-inline-end: calc(44 * var(--u));
+  color: var(--brick);
+  font: calc(21 * var(--u)) / 1.15 var(--script);
+  text-align: center;
+}
+
+/* the sign on its iron bracket, carrying the role */
+.hanging {
+  position: absolute;
+  top: calc(196 * var(--u));
+  inset-inline-end: calc(4 * var(--u));
+  width: calc(150 * var(--u));
+  transform-origin: 50% 0;
+}
+.hanging svg {
+  width: 100%;
+}
+.stage[dir='rtl'] .hanging svg {
+  transform: scaleX(-1);
+}
+.hanging > span {
+  display: grid;
+  place-items: center;
+  width: calc(134 * var(--u));
+  height: calc(52 * var(--u));
+  margin-top: calc(-3 * var(--u));
+  padding: calc(2 * var(--u)) calc(9 * var(--u));
+  color: var(--gold-l);
+  background: var(--navy);
+  border: calc(2 * var(--u)) solid var(--gold);
+  outline: calc(1.7 * var(--u)) solid var(--ink);
+  font: calc(var(--fs) * var(--u)) / 1.05 var(--script);
+  text-align: center;
+  transform-origin: 50% calc(-10 * var(--u));
+}
+.hanging[data-shape='1'] > span {
+  border-radius: 50%;
+  background: var(--brick-d);
+  color: var(--cream);
+  padding-inline: calc(14 * var(--u));
+}
+.hanging[data-shape='2'] > span {
+  border-radius: calc(5 * var(--u)) calc(5 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u));
+  background: var(--paper);
+  color: var(--brick);
+}
+.plot[data-lit] .hanging > span {
+  animation: swing 1.6s ease-out;
+}
+@keyframes swing {
+  0% { rotate: 0deg; }
+  20% { rotate: 5deg; }
+  45% { rotate: -3.5deg; }
+  70% { rotate: 1.6deg; }
+  100% { rotate: 0deg; }
+}
+
+/* gaps, stalls, the market arch and the end of the street */
+.gap {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+}
+.gap svg {
+  width: 100%;
+  height: calc(190 * var(--u));
+}
+.stalls {
+  display: flex;
+}
+.stall {
+  position: relative;
+  width: calc(250 * var(--u));
+  height: calc(300 * var(--u));
+}
+.stall .mark {
+  inset-inline-start: calc(14 * var(--u));
+}
+.barrow {
+  position: absolute;
+  bottom: calc(-22 * var(--u));
+  inset-inline-end: calc(-4 * var(--u));
+  width: calc(218 * var(--u));
+  height: calc(256 * var(--u));
+}
+.onTable {
+  position: absolute;
+  inset-inline: calc(26 * var(--u));
+  bottom: calc(73 * var(--u));
+  display: flex;
+  justify-content: space-evenly;
+}
+.onTable .item > svg {
+  height: calc(47 * var(--u));
+}
+.stallName {
+  --letter: var(--navy);
+  --shade: transparent;
+  position: absolute;
+  inset-inline: calc(17 * var(--u));
+  top: calc(56 * var(--u));
+  min-height: calc(38 * var(--u));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  padding: calc(3 * var(--u));
+  background: var(--paper);
+  border: calc(1.7 * var(--u)) solid var(--ink);
+}
+.stallName .way::after {
+  inset: calc(-58 * var(--u)) calc(-20 * var(--u)) calc(-164 * var(--u));
+}
+.stallNote {
+  --rows: 2;
+  position: absolute;
+  bottom: calc(27 * var(--u));
+  inset-inline: calc(34 * var(--u));
+  padding: calc(2 * var(--u)) calc(6 * var(--u));
+  background: var(--paper);
+  border: calc(1 * var(--u)) solid var(--ink);
+  font-size: calc(10.5 * var(--u));
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+  rotate: -1deg;
+}
+.arch {
+  position: relative;
+  width: calc(250 * var(--u));
+  height: calc(440 * var(--u));
+}
+.bunting {
+  position: absolute;
+  inset-inline: calc(5 * var(--u));
+  bottom: calc(-14 * var(--u));
+}
+.arch h2 {
+  --letter: var(--brick);
+  --shade: transparent;
+  position: absolute;
+  inset-inline: calc(26 * var(--u));
+  top: calc(150 * var(--u));
+  padding: calc(9 * var(--u)) calc(6 * var(--u));
+  background: var(--paper);
+  border: calc(1.7 * var(--u)) solid var(--ink);
+}
+.end {
+  position: relative;
+  width: 100%;
+  min-width: calc(620 * var(--u));
+  height: calc(300 * var(--u));
+}
+.end .mark {
+  inset-inline-start: calc(44 * var(--u));
+}
+.cork {
+  position: absolute;
+  bottom: calc(40 * var(--u));
+  inset-inline-start: calc(94 * var(--u));
+  width: calc(176 * var(--u));
+  height: calc(180 * var(--u));
+  background: var(--gold-d);
+  border: calc(8 * var(--u)) solid var(--green);
+  outline: calc(1.7 * var(--u)) solid var(--ink);
+}
+.cork::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-inline: calc(8 * var(--u));
+  top: 100%;
+  height: calc(58 * var(--u));
+  border: solid var(--green-d);
+  border-width: 0 calc(10 * var(--u));
+}
+.corkName {
+  padding: calc(3 * var(--u)) 0 calc(5 * var(--u));
+  color: var(--cream);
+  background: var(--green);
+  font: calc(30 * var(--u)) / 1.1 var(--script);
+  text-align: center;
+}
+.pinned {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(9 * var(--u));
+  padding: calc(11 * var(--u)) calc(10 * var(--u));
+}
+.pinned > span {
+  --rows: 1;
+  display: grid;
+  place-items: center;
+  height: calc(44 * var(--u));
+  padding: calc(3 * var(--u));
+  background: var(--paper);
+  border: calc(1.2 * var(--u)) solid var(--ink);
+  font-size: calc(12.5 * var(--u));
+  font-weight: 600;
+  text-align: center;
+  rotate: -2deg;
+}
+.pinned > span:nth-child(2n) {
+  background: var(--gold-l);
+  rotate: 2deg;
+}
+.pinned > span:only-child {
+  grid-column: 1 / -1;
+}
+.postbox {
+  position: absolute;
+  bottom: calc(-20 * var(--u));
+  inset-inline-start: calc(282 * var(--u));
+  width: calc(92 * var(--u));
+}
+.tub {
+  position: absolute;
+  bottom: calc(-12 * var(--u));
+  inset-inline-start: calc(440 * var(--u));
+  width: calc(76 * var(--u));
+}
+
+/* ---- the figure ---- */
+.walker {
+  position: absolute;
+  bottom: calc(11 * var(--u));
+  inset-inline-start: calc(-60 * var(--u));
+  z-index: 5;
+  pointer-events: none;
+}
+.figure {
+  width: calc(120 * var(--u));
+  height: calc(248 * var(--u));
+  will-change: transform;
+  /* where the figure stands before the scripts run: at the corner, by the notice */
+  transform: translateX(calc(var(--gable) - 214 * var(--u)));
+}
+.stage[dir='rtl'] .figure {
+  transform: translateX(calc(214 * var(--u) - var(--gable)));
+}
+.figure svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.frame {
+  visibility: hidden;
+}
+.figure[data-k='0'] [data-k='0'],
+.figure[data-k='1'] [data-k='1'],
+.figure[data-k='2'] [data-k='2'],
+.figure[data-k='3'] [data-k='3'],
+.figure[data-k='4'] [data-k='4'],
+.figure[data-k='5'] [data-k='5'],
+.figure[data-k='facing'] [data-k='facing'] {
+  visibility: visible;
+}
+
+/* ---- nearer than the figure: each thing comes to rest just behind the door it belongs to ---- */
+.near {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  will-change: transform;
+}
+.near > span {
+  --back: 118;
+  position: absolute;
+  bottom: calc(-8 * var(--u));
+  inset-inline-start: calc(var(--pace) * (var(--gable) + var(--x) * var(--u) - var(--anchor) * 100vw) + var(--anchor) * 100vw - var(--back) * var(--u));
+}
+.near svg {
+  height: 100%;
+  overflow: visible;
+}
+.near .lamp {
+  width: calc(90 * var(--u));
+  height: calc(640 * var(--u));
+}
+/* the first post starts at the edge of the corner house and crosses it with the first step */
+.near .lamp:first-child {
+  inset-inline-start: calc(var(--gable) - 36 * var(--u));
+}
+.near .bike {
+  --back: 280;
+  width: calc(215 * var(--u));
+  height: calc(140 * var(--u));
+}
+.near .tree {
+  --back: 270;
+  width: calc(260 * var(--u));
+  height: calc(640 * var(--u));
+}
+
+/* ---- the near kerb: where one stands, the way on, the strip of dots ---- */
+.kerb {
+  position: relative;
+  z-index: 7;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 0 28px;
+  color: var(--cream);
+  background: var(--ink);
+  border-top: 5px solid var(--cream);
+  box-shadow: 0 -2px 0 var(--ink);
+}
+.caption {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+.caption p {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+.caption b,
+.caption span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  justify-self: start;
+}
+.caption span {
+  -webkit-line-clamp: 2;
+}
+.caption b {
+  font-size: 19px;
+  font-weight: 700;
+}
+.caption span {
+  font-size: 15px;
+  color: var(--cream-d);
+}
+.look {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 6px 16px;
+  color: var(--navy-d);
+  background: var(--gold);
+  font-weight: 650;
+  line-height: 1.15;
+  text-align: center;
+}
+.look:hover {
+  background: var(--gold-l);
+}
+.root[data-walking] .caption {
+  opacity: 0.45;
+}
+.steps {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.step {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  cursor: pointer;
+}
+.root:not([data-live]) .step {
+  visibility: hidden;
+}
+.step:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.dots {
+  position: relative;
+  display: flex;
+  max-width: min(36vw, 480px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.dots::-webkit-scrollbar {
+  display: none;
+}
+.dots a {
+  flex: none;
+  width: 30px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.root .dots a:focus-visible {
+  outline-offset: -3px;
+}
+.dots i {
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--cream);
+  border-radius: 50%;
+  transition: scale 0.2s;
+}
+.dots a:hover i {
+  background: var(--cream);
+}
+.dots a[aria-current] i {
+  background: var(--gold);
+  border-color: var(--gold);
+  scale: 1.6;
+}
+.keys {
+  justify-self: end;
+  font-size: 15px;
+  color: var(--cream-d);
+  text-align: end;
+}
+.keys kbd {
+  display: inline-block;
+  min-width: 26px;
+  padding: 0 5px;
+  font: inherit;
+  color: var(--cream);
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  text-align: center;
+}
+.forTouch,
+.root[data-live] .below,
+.root:not([data-live]) :is(.forKeys, .forTouch) {
+  display: none;
+}
+.below {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.closers {
+  display: grid;
+  gap: 28px;
+  padding: 40px max(20px, calc(50vw - 520px)) 60px;
+  background: var(--cream-d);
+}
+.root[data-live] .closers {
+  display: contents;
+}
+
+@media (pointer: coarse) {
+  .root[data-live] .forKeys {
+    display: none;
+  }
+  .root[data-live] .forTouch {
+    display: inline;
+  }
+  .dots a {
+    width: 44px;
+  }
+}
+
+/* tablet, held upright: one shop and the start of the next, two rows on the kerb */
+@media (max-width: 1000px) {
+  .root {
+    --kerb: 142px;
+    --anchor: 0.2;
+  }
+  .kerb {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 8px 20px;
+  }
+  .caption {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+  }
+  .steps {
+    grid-column: 1;
+    margin-inline-start: -12px;
+  }
+  .dots {
+    max-width: min(60vw, 480px);
+  }
+}
+/* phone: a single shop fills the width */
+@media (max-width: 600px) {
+  .root {
+    --kerb: 142px;
+    --anchor: 0.2;
+  }
+  .kerb {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 16px;
+    gap: 4px;
+  }
+  .steps {
+    margin-inline: -10px;
+    justify-content: space-between;
+  }
+  .dots {
+    max-width: none;
+    margin-inline: auto;
+  }
+  .root[data-live] .keys {
+    justify-self: center;
+    margin-top: -4px;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  .caption {
+    gap: 10px;
+  }
+  .caption b {
+    font-size: 17px;
+  }
+  .look {
+    max-width: 44%;
+    padding: 6px 12px;
+    font-size: 15.500px;
+  }
+  .lettered {
+    inset-inline: calc(20 * var(--u));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    --pace: 1;
+  }
+  .plot[data-lit] .hanging > span {
+    animation: none;
+  }
+  .dim,
+  .dots i {
+    transition: none;
+  }
+}
