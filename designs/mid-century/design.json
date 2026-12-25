@@ -1,0 +1,37 @@
+{
+  "slug": "mid-century",
+  "name": "Mid-Century",
+  "brief": "briefs/047-mid-century.md",
+  "summary": "Warm mustard, teal and walnut with organic boomerang shapes and friendly sans type.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "skills", "education", "home", "contact"],
+    "jobs": {
+      "Fernbank Studio": "studio",
+      "Tidewater Parks Trust": "classroom",
+      "Greyfield & Moss": "desk"
+    },
+    "projects": {
+      "Saltmarsh Boardwalk": "signpost",
+      "Kiln Yard Pocket Park": "plant",
+      "Schoolyard Rain Gardens": "books"
+    },
+    "words": {
+      "about": "hello",
+      "work": "worked",
+      "projects": "made",
+      "skills": "handy",
+      "education": "learned",
+      "home": "home",
+      "contact": "ring"
+    },
+    "colors": {
+      "cream": "#f5ecd7",
+      "mustard": "#d9a521",
+      "teal": "#1f7a7a",
+      "walnut": "#5b3a29",
+      "tomato": "#d9562b",
+      "ink": "#2b2623"
+    }
+  }
+}
