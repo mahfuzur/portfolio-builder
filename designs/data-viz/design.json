@@ -1,0 +1,19 @@
+{
+  "slug": "data-viz",
+  "name": "Data Viz",
+  "brief": "briefs/085-data-viz.md",
+  "summary": "The career as one interactive graphic.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "jobs", "projects", "skills", "education", "contact"],
+    "links": {},
+    "colors": {
+      "sheet": "#f7f4ee",
+      "ink": "#22252b",
+      "teal": "#1f8a8a",
+      "ochre": "#d99a2b",
+      "brick": "#c4533a",
+      "slate": "#4c62a8"
+    }
+  }
+}
