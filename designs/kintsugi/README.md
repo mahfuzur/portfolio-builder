@@ -70,6 +70,7 @@ With reduced motion the bowl is mended from the start and the gold shines steadi
 - The brief asks for a maker's seal. A seal with an invented mark would be a false signature, so it is a plain clay disc with the word "Contact" pressed into it.
 - A résumé has no field for a person's own line about a change, so it is a setting (`seams`).
 - The brief leaves every shard to the visitor. Here the first two join by themselves, when there are three or more.
+- The shard "More projects" comes on top of the sixteen the brief allows for work, so a bowl can hold seventeen.
 - A long name breaks into three lines on the foot when that lets it be written larger.
 - Words on the band, and the titles on the glaze, are crossed by the gold in places or shortened to a year on narrow shards. The slip has them whole.
 - With many projects in one shard its rim may hold fewer chips than projects. The last chip then stands for the rest.

@@ -171,7 +171,6 @@ export default function Kintsugi({ resume, settings }) {
       send(step.b)
     } else if (g.shardOf[id]) send(id)
     setChosen(id)
-    if (!plain) return
   }
 
   useEffect(() => {
@@ -260,7 +259,7 @@ export default function Kintsugi({ resume, settings }) {
   const vars = { '--cloth': c.cloth, '--glaze': c.glaze, '--band': c.band, '--gold': c.gold, '--light': c.goldLight, '--text': c.text }
   const empty = total === 0
   const roomy = empty || g.order.some((id) => g.shards[id].hollow)
-  const hint = empty ? '' : whole ? (m.seams.length ? 'Choose a gold seam to read what changed there.' : '') : tray ? 'Tap a shard to send it home, then read the gold.' : 'Drag a shard home, or press it. Then read the gold between.'
+  const hint = empty ? '' : whole ? (m.seams.length ? 'Choose a gold seam to read what changed there.' : '') : `Drag a shard home, or press it.${m.seams.length ? ' Then read the gold between.' : ''}`
 
   return (
     <div

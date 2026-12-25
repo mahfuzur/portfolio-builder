@@ -182,9 +182,9 @@ export function Slip({ x, m, go }) {
         </>
       )}
       {home && (
-        <p className={s.small}>
+        <p className={`${s.small} ${s.also}`}>
           {x.why === 'named' ? 'Set in the shard that names it: ' : 'Set in the shard of the same years: '}
-          <button type="button" className={s.inline} onClick={() => go(home.id)} dir="auto">{home.at || home.title}</button>
+          <button type="button" onClick={() => go(home.id)} dir="auto">{home.at || home.title}</button>
         </p>
       )}
     </>

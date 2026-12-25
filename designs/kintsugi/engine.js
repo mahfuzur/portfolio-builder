@@ -6,6 +6,7 @@ import { scatter } from './scatter'
 const RUN = 600 // the gold runs along a seam
 const FLARE = 1100 // and settles
 const LOW = 0.2 // the steady glow
+const FULL = 0.5 // and without motion, where it does not flare first
 const ease = (t) => 1 - (1 - t) ** 3
 const both = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
 const clamp = (t) => Math.max(0, Math.min(1, t))
@@ -17,7 +18,6 @@ export function makeBowl({ stage, cloth, main, m, g, fonts, on }) {
   if (!c1 || !c2) return null
   const { colors } = m
   const tonesOf = goldTones(colors)
-  const steady = tonesOf(LOW)
   const ribs = Object.fromEntries(g.edges.filter((e) => e.b && e.kind !== 'rim').map((e) => [e.id, ribbon(e, m.name)]))
   const bySize = [...g.order].sort((a, b) => g.shards[b].area - g.shards[a].area) // small ones lie on top
   const pieces = Object.fromEntries(bySize.map((id, z) => [id, { id, shard: g.shards[id], x: 0, y: 0, r: 0, s: 1, home: false, z, lift: 0 }]))
@@ -44,6 +44,7 @@ export function makeBowl({ stage, cloth, main, m, g, fonts, on }) {
   let timers = []
 
   const now = () => performance.now()
+  const low = () => (calm ? FULL : LOW)
   const wake = () => {
     if (!frame && !gone) frame = requestAnimationFrame(tick)
   }
@@ -63,7 +64,12 @@ export function makeBowl({ stage, cloth, main, m, g, fonts, on }) {
     outline()
     if (!old || Math.abs(old.k * old.dpr - v.k * dpr) > 0.004 || old.small !== v.small) paint()
     poses = v.tray ? {} : scatter(g, v.room, v.keep, v.first, m.name)
-    for (const p of Object.values(pieces)) if (!p.home && poses[p.id]) Object.assign(p, poses[p.id])
+    // loose shards lie on the cloth, or in the tray when there is one
+    for (const p of Object.values(pieces)) {
+      if (p.home || p.going) continue
+      p.away = v.tray
+      Object.assign(p, v.tray ? { x: 0, y: 0, r: 0, s: 1 } : { ...poses[p.id], s: 1 })
+    }
     settledGold()
     wake()
   }
@@ -125,7 +131,7 @@ export function makeBowl({ stage, cloth, main, m, g, fonts, on }) {
     goldSheet.height = main.height
     const c = goldSheet.getContext('2d')
     base(c)
-    for (const id of settled) drawGold(c, ribs[id], 1, LOW, steady, colors)
+    for (const id of settled) drawGold(c, ribs[id], 1, low(), tonesOf(low()), colors)
   }
   const base = (c) => c.setTransform(view.k * view.dpr, 0, 0, view.k * view.dpr, view.cx * view.dpr, view.cy * view.dpr)
 
@@ -158,18 +164,18 @@ export function makeBowl({ stage, cloth, main, m, g, fonts, on }) {
   }
 
   function brightness(id, t) {
-    let b = LOW
+    let b = low()
     if (gold[id]) {
       const since = t - gold[id]
       if (since < RUN) b = 0.35 + 0.65 * (since / RUN)
-      else if (since < RUN + FLARE) b = LOW + (1 - LOW) * (1 - ease((since - RUN) / FLARE))
+      else if (since < RUN + FLARE) b = low() + (1 - low()) * (1 - ease((since - RUN) / FLARE))
     }
     if (finale) {
       // each seam in turn round the bowl, then all of them for a breath
       const since = t - finale
       const mine = since - (ribs[id].angle / (Math.PI * 2)) * 1500
       if (mine > 0) b = Math.max(b, mine < 200 ? mine / 200 : Math.max(0.42, 1 - (mine - 200) / 700))
-      if (since > 1900) b = Math.max(b, since < 2300 ? 0.42 + (0.58 * (since - 1900)) / 400 : since < 3500 ? 1 : LOW + (1 - LOW) * (1 - clamp((since - 3500) / 1500)))
+      if (since > 1900) b = Math.max(b, since < 2300 ? 0.42 + (0.58 * (since - 1900)) / 400 : since < 3500 ? 1 : low() + (1 - low()) * (1 - clamp((since - 3500) / 1500)))
     }
     if (lit && seamOf[id] === lit.seam) b = Math.max(b, calm ? 0.72 : 0.72 * clamp((t - lit.t0) / 250))
     return b
@@ -230,7 +236,7 @@ export function makeBowl({ stage, cloth, main, m, g, fonts, on }) {
       const since = t - gold[id]
       const b = brightness(id, t)
       const still = since > RUN + FLARE && !finale
-      if (settled.has(id) && b <= LOW + 0.001) continue
+      if (settled.has(id) && b <= low() + 0.001) continue
       if (since < 0) {
         more = true
         continue
@@ -416,7 +422,11 @@ export function makeBowl({ stage, cloth, main, m, g, fonts, on }) {
   return {
     resize,
     send,
-    calm: (v) => (calm = v),
+    calm(v) {
+      calm = v
+      if (view) settledGold()
+      wake()
+    },
     // lay the shards out: at once when it opens, or sliding apart when asked for later
     apart(slide) {
       moves = []
