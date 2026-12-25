@@ -1,0 +1,18 @@
+{
+  "slug": "brick-build",
+  "name": "Brick Build",
+  "brief": "briefs/167-brick-build.md",
+  "summary": "Studded plastic bricks in primary colours.",
+  "license": "MIT",
+  "settings": {
+    "start": "loose",
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "colors": {
+      "red": "#d42b1f",
+      "yellow": "#f5c400",
+      "blue": "#1e5fbe",
+      "plate": "#2f9d56",
+      "table": "#f6f6f1"
+    }
+  }
+}

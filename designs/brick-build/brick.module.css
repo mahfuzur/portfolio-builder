@@ -1,0 +1,848 @@
+/* ---- shared ---- */
+.root {
+  min-height: 100vh;
+  --ink: #1b1b1b;
+  --soft: #55564f;
+  --rule: #d9d9d0;
+  --paper: #fffefa;
+  --round: var(--bk-round), var(--bk-noto), var(--bk-arabic), var(--bk-hebrew), 'Noto Sans', sans-serif;
+  --text: var(--bk-text), var(--bk-noto), var(--bk-arabic), var(--bk-hebrew), 'Noto Sans', sans-serif;
+  color: var(--ink);
+  background: var(--table);
+  font-family: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.root button {
+  cursor: pointer;
+}
+.root :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.root h1:focus,
+.root h2:focus {
+  outline: none;
+}
+.root a {
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.root a:hover {
+  background: var(--yellow);
+  color: var(--on-yellow);
+}
+.unseen {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap;
+}
+
+.label {
+  color: var(--soft);
+}
+.lead {
+  font-size: 20px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.title {
+  font: 600 34px/1.05 var(--round);
+}
+.blurb {
+  color: var(--soft);
+  margin-top: 4px;
+}
+
+/* a button is a brick seen from the front, studs and all */
+.brick {
+  --face: var(--bg, var(--blue));
+  position: relative;
+  min-height: 48px;
+  margin-top: 7px;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font: 600 17px/1.2 var(--round);
+  color: var(--on, var(--on-blue));
+  background: linear-gradient(rgb(255 255 255 / 0.16), transparent 30%) var(--face);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.14),
+    0 4px 0 color-mix(in srgb, var(--face) 68%, #000),
+    0 9px 14px rgb(40 40 30 / 0.2);
+  transition: transform 0.12s;
+}
+.brick::before {
+  content: '';
+  position: absolute;
+  inset-inline: 10px;
+  top: -6px;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--face) 86%, #000) 0 18px, transparent 18px 28px);
+}
+.brick:hover {
+  transform: translateY(-1px);
+}
+.brick:active {
+  transform: translateY(4px) scaleY(0.94);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.14),
+    0 0 0 color-mix(in srgb, var(--face) 68%, #000),
+    0 2px 4px rgb(40 40 30 / 0.3);
+}
+.quiet {
+  min-height: 48px;
+  margin-top: 7px;
+  padding: 10px 6px;
+  font: 500 16px/1.2 var(--round);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--rule);
+}
+.quiet:hover {
+  text-decoration-color: var(--ink);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  align-items: center;
+}
+
+/* ---- what the bricks print ---- */
+.lines > li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+.lines > li:first-child {
+  border-top: 0;
+}
+.stud {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font: 600 16px/1 var(--round);
+  color: var(--on);
+  background: var(--bg);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.22),
+    inset 0 0 0 4px var(--bg),
+    inset 0 0 0 5px rgb(0 0 0 / 0.16);
+}
+.entry + .entry {
+  margin-top: 14px;
+}
+.entry > p {
+  margin-top: 5px;
+  text-wrap: pretty;
+}
+.entryHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 14px;
+  font: 600 18px/1.3 var(--round);
+}
+.entryHead + .entry {
+  margin-top: 8px;
+}
+.entryHead > span {
+  min-width: 0;
+}
+h4.entryHead {
+  font-size: 16px;
+}
+.when {
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+.entry > .sub {
+  margin-top: 0;
+  color: var(--soft);
+}
+.points {
+  margin-top: 6px;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 18px;
+}
+.points li + li {
+  margin-top: 3px;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 1px;
+  top: 0.52em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+}
+.entry > .tags {
+  color: var(--soft);
+  font-size: 15px;
+}
+.way {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+}
+.way > span {
+  min-width: 78px;
+  color: var(--soft);
+}
+.way a {
+  padding: 2px 0;
+}
+.bands > li {
+  padding: 12px 0;
+}
+.bands > li + li {
+  border-top: 1px solid var(--rule);
+}
+.group {
+  margin-bottom: 8px;
+  font: 600 18px/1.3 var(--round);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 6px;
+  padding-top: 4px;
+}
+.chip {
+  position: relative;
+  max-width: 100%;
+  padding: 6px 12px 7px;
+  border-radius: 3px;
+  font: 500 16px/1.25 var(--round);
+  color: var(--on);
+  background: var(--bg);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.2),
+    0 2px 0 rgb(0 0 0 / 0.18);
+}
+.chip::before {
+  content: '';
+  position: absolute;
+  inset-inline: 7px;
+  top: -4px;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--bg) 82%, #000) 0 10px, transparent 10px 16px);
+}
+.chip[data-fresh] {
+  animation: print 0.42s cubic-bezier(0.2, 1.5, 0.5, 1) both;
+}
+.lines > [data-fresh] {
+  animation: print 0.42s cubic-bezier(0.2, 1.5, 0.5, 1) both, ink 1.6s 0.1s ease-out both;
+}
+@keyframes print {
+  from {
+    transform: translateY(-9px) scaleY(1.05);
+    opacity: 0;
+  }
+}
+@keyframes ink {
+  from {
+    background: linear-gradient(color-mix(in srgb, var(--bg) 34%, transparent) 0 0) 0 0 / 100% 100% no-repeat;
+  }
+  to {
+    background: linear-gradient(color-mix(in srgb, var(--bg) 34%, transparent) 0 0) 100% 0 / 0 100% no-repeat;
+  }
+}
+
+/* ---- the building table ---- */
+.live {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  background: radial-gradient(90% 80% at 34% 34%, #fff, transparent 70%);
+}
+.scene canvas {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.scene[data-ready] canvas {
+  opacity: 1;
+}
+.turns {
+  direction: ltr;
+  position: absolute;
+  z-index: 1;
+  bottom: 20px;
+  inset-inline-start: 20px;
+  display: flex;
+  gap: 8px;
+}
+.turns button,
+.back {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.16),
+    0 3px 8px rgb(40 40 30 / 0.16);
+}
+.turns svg,
+.back svg {
+  width: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.200;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.turns button:disabled {
+  color: #a9a9a0;
+  cursor: default;
+}
+
+/* ---- the leaflet ---- */
+.root svg text {
+  font-family: var(--round);
+  font-weight: 600;
+}
+.sheet path {
+  vector-effect: non-scaling-stroke;
+}
+.sheet {
+  position: absolute;
+  z-index: 2;
+  inset-block: 20px;
+  inset-inline-end: 20px;
+  width: min(440px, 42%);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 1px rgb(60 60 40 / 0.07),
+    0 2px 3px rgb(60 60 40 / 0.12),
+    0 18px 40px rgb(60 60 40 / 0.16);
+}
+.index {
+  display: flex;
+  gap: 4px;
+  justify-content: space-between;
+  padding: 14px 20px 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.back {
+  width: 44px;
+  height: 44px;
+  background: none;
+  box-shadow: none;
+}
+.tab {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.tab span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font: 600 17px/1 var(--round);
+  box-shadow:
+    inset 0 0 0 1px #77776e,
+    inset 0 0 0 4px var(--paper),
+    inset 0 0 0 5px var(--rule);
+}
+.tab[data-done] span {
+  color: var(--on-yellow);
+  background: var(--yellow);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.4),
+    inset 0 0 0 4px var(--yellow),
+    inset 0 0 0 5px rgb(0 0 0 / 0.2);
+}
+.tab[aria-current] span {
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
+}
+.tab:hover span {
+  background: var(--yellow);
+}
+.page {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  position: relative;
+}
+.cover {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 30px 28px 18px;
+}
+.cover h1 {
+  margin: 4px 0 12px;
+  font: 600 50px/1.02 var(--round);
+}
+.who .actions {
+  margin-top: 16px;
+}
+.mail {
+  margin-top: 10px;
+}
+.mail a {
+  display: inline-block;
+  padding: 10px 0;
+}
+.contents {
+  margin-top: 22px;
+  padding-top: 14px;
+}
+.contents:has(li:nth-child(4)) {
+  margin-top: auto;
+}
+.contents li {
+  border-top: 1px solid var(--rule);
+}
+.contents button {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 5px 0;
+  text-align: start;
+}
+.contents button:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+.thumb path {
+  stroke-width: 0.6;
+}
+.thumb svg {
+  width: 58px;
+  height: 52px;
+}
+.contents strong {
+  display: block;
+  font: 600 19px/1.2 var(--round);
+}
+.contents small {
+  display: block;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--soft);
+}
+.tally {
+  font: 600 16px/1 var(--round);
+  font-variant-numeric: tabular-nums;
+}
+.tally[data-done] {
+  padding: 5px 8px;
+  border-radius: 3px;
+  color: var(--on-yellow);
+  background: var(--yellow);
+}
+
+.guide {
+  padding: 18px 28px 26px;
+}
+.running {
+  color: var(--soft);
+  font-size: 15px;
+}
+.art {
+  position: relative;
+  margin: 12px 0 14px;
+}
+.art svg {
+  width: 100%;
+  height: clamp(130px, 25vh, 250px);
+}
+.which {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  font: 600 40px/1 var(--round);
+}
+/* the buttons stay in reach while the lines run on beneath them */
+.step {
+  display: contents;
+}
+.bar {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  margin: 0 -28px;
+  padding: 4px 28px 18px;
+  background: var(--paper);
+}
+.printed {
+  border-top: 2px solid var(--ink);
+}
+.wait {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 14px;
+  padding-top: 8px;
+  color: var(--soft);
+}
+.lines ~ .wait,
+.bands ~ .wait {
+  border-top: 1px solid var(--rule);
+}
+.wait button {
+  min-height: 48px;
+  color: var(--ink);
+  font: 500 16px/1.2 var(--round);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--rule);
+}
+.wait button:hover {
+  text-decoration-color: var(--ink);
+}
+
+/* an upright tablet: the plate above, the leaflet below it, open to two pages */
+@media (max-width: 899px) and (orientation: portrait) {
+  .scene {
+    bottom: 40%;
+  }
+  .sheet {
+    inset: 60% 0 0;
+    width: auto;
+    border-radius: 0;
+    background: linear-gradient(90deg, transparent calc(50% - 26px), rgb(60 60 40 / 0.055) 50%, rgb(255 255 255 / 0.9) calc(50% + 1px), transparent calc(50% + 30px)) var(--paper);
+  }
+  .index {
+    justify-content: center;
+    gap: 14px;
+    padding: 10px 28px;
+  }
+  .tab,
+  .back {
+    width: 48px;
+    height: 48px;
+  }
+}
+@media (min-width: 600px) and (max-width: 899px) and (orientation: portrait) {
+  .cover,
+  .guide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 56px;
+    align-items: start;
+    padding: 28px 32px;
+  }
+  .contents,
+  .contents:has(li:nth-child(4)) {
+    margin: 0;
+    padding: 0;
+  }
+  .contents li:first-child {
+    border-top: 0;
+  }
+  .guide {
+    padding-top: 18px;
+  }
+  .step {
+    display: block;
+    position: sticky;
+    top: 18px;
+  }
+  .bar {
+    position: static;
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+  .art svg {
+    height: 180px;
+  }
+  .printed {
+    border-top: 0;
+  }
+}
+
+/* a phone: the plate in the top half, the leaflet in the bottom half */
+@media (max-width: 599px) and (orientation: portrait) {
+  .scene {
+    bottom: 54%;
+  }
+  .sheet {
+    inset: 46% 0 0;
+    background: var(--paper);
+  }
+  .turns {
+    bottom: 10px;
+    inset-inline-start: 10px;
+    gap: 4px;
+  }
+  .index {
+    gap: 0;
+    justify-content: space-between;
+    padding: 6px 12px;
+  }
+  .cover {
+    padding: 18px 20px 14px;
+  }
+  .cover h1 {
+    font-size: 34px;
+  }
+  .lead {
+    font-size: 18px;
+  }
+  .who .actions {
+    margin-top: 12px;
+  }
+  .guide {
+    padding: 12px 20px 24px;
+  }
+  .running {
+    display: none;
+  }
+  .guide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 118px;
+    column-gap: 12px;
+  }
+  .guide path {
+    stroke-width: 0.6;
+  }
+  .step .title {
+    font-size: 28px;
+    align-self: end;
+  }
+  .step .title,
+  .step .blurb {
+    grid-column: 1;
+  }
+  .step .art {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+  .art svg {
+    height: 84px;
+  }
+  .which {
+    display: none;
+  }
+  .wait > span {
+    display: none;
+  }
+  .bar {
+    grid-column: 1 / -1;
+    margin: 0 -20px;
+    padding: 6px 20px 14px;
+  }
+  .printed {
+    grid-column: 1 / -1;
+  }
+}
+
+/* a low, wide window */
+@media (max-height: 560px) and (orientation: landscape) {
+  .sheet {
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 46%;
+  }
+  .cover,
+  .guide {
+    padding: 14px 18px;
+  }
+  .index {
+    padding: 4px 12px;
+  }
+}
+
+/* ---- the plain page ---- */
+.plain {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 48px 40px 0;
+}
+/* with scripts the building table replaces this page at once: wait a moment before showing it */
+.root[data-first] .plain {
+  animation: show 0.2s 0.9s both;
+}
+@keyframes show {
+  from {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+.plainHead {
+  position: relative;
+  padding: 44px 36px 34px;
+  border-radius: 6px;
+  background: radial-gradient(circle at 50% 46%, var(--plate-hi) 0 8px, var(--plate-lo) 8.5px 9.5px, transparent 10.500px) 0 0 / 30px 30px var(--plate);
+}
+.plainHead h1 {
+  display: block;
+}
+.plainHead h1 > span {
+  padding: 0.08em 0.3em 0.1em;
+  font: 600 clamp(38px, 7.500vw, 88px) / 1.24 var(--round);
+  background: #f8f8f5;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  border-radius: 4px;
+  box-shadow: 0 4px 0 #c9c9c2;
+}
+.plainIntro {
+  width: fit-content;
+  max-width: min(620px, 100%);
+  margin-top: 26px;
+  padding: 18px 22px 20px;
+  border-radius: 4px;
+  background: var(--paper);
+}
+.plainIntro:empty {
+  display: none;
+}
+.plainIntro .brick {
+  margin-top: 22px;
+}
+.plainPart {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 24px 56px;
+  padding: 52px 0;
+  border-bottom: 2px solid var(--ink);
+}
+.plainPart:last-of-type {
+  border-bottom: 0;
+}
+.frames {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+.frame {
+  position: relative;
+  flex: 1 1 100px;
+  max-width: 180px;
+}
+.frame svg {
+  width: 100%;
+  height: 120px;
+}
+.frame b {
+  font: 600 19px/1 var(--round);
+}
+.done {
+  flex: 1 0 100%;
+  max-width: none;
+}
+.done svg {
+  height: 240px;
+}
+.plateStrip {
+  height: 60px;
+}
+
+@media (max-width: 899px) {
+  .plain {
+    padding: 28px 28px 0;
+  }
+  .plainPart {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 40px 0;
+  }
+  .frames {
+    flex-wrap: nowrap;
+    align-items: end;
+  }
+  .done {
+    flex: 2 1 200px;
+  }
+  .done svg {
+    height: 170px;
+  }
+  .way a {
+    padding: 10px 0;
+  }
+  .way > span {
+    padding: 10px 0;
+  }
+}
+@media (max-width: 599px) {
+  .plain {
+    padding: 14px 14px 0;
+  }
+  .plainHead {
+    padding: 26px 16px 18px;
+  }
+  .plainPart {
+    padding: 32px 6px;
+  }
+  .frames {
+    flex-wrap: wrap;
+  }
+  .frame {
+    flex: 1 1 80px;
+  }
+  .frame svg {
+    height: 84px;
+  }
+  .done {
+    flex: 1 0 100%;
+  }
+  .done svg {
+    height: 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition: none !important;
+  }
+}
+@media print {
+  .root[data-first] .plain {
+    animation: none;
+  }
+}
