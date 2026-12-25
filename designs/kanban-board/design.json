@@ -1,0 +1,24 @@
+{
+  "slug": "kanban-board",
+  "name": "Kanban Board",
+  "brief": "briefs/081-kanban-board.md",
+  "summary": "A task board with columns for past, present and next.",
+  "license": "MIT",
+  "settings": {
+    "group": "time",
+    "sections": ["about", "work", "projects", "side", "education", "contact", "next"],
+    "headings": { "then": "Then", "now": "Now", "next": "Next", "picks": "Your picks" },
+    "labels": {},
+    "deal": true,
+    "direction": "auto",
+    "colors": {
+      "board": "#e7ebe4",
+      "card": "#ffffff",
+      "ink": "#1f262b",
+      "work": "#3a6fd8",
+      "project": "#e0664a",
+      "study": "#6f9a4b",
+      "labels": ["#f3cb5f", "#8fd0c8", "#cdb6ea", "#f4b3bf", "#a9c8f0", "#c5d977"]
+    }
+  }
+}
