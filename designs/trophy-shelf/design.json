@@ -1,0 +1,20 @@
+{
+  "slug": "trophy-shelf",
+  "name": "Trophy Shelf",
+  "brief": "briefs/078-trophy-shelf.md",
+  "summary": "A game-library layout: a collection list down the side, a detail pane for each project and badges that light up for milestones.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "study", "skills", "contact"],
+    "reliefs": {},
+    "felt": true,
+    "colors": {
+      "baize": "#10261f",
+      "pane": "#173329",
+      "ivory": "#efe9d8",
+      "brass": "#c9a24b",
+      "bronze": "#5d5a44",
+      "red": "#c8553d"
+    }
+  }
+}
