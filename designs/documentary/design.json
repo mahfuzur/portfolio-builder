@@ -1,0 +1,21 @@
+{
+  "slug": "documentary",
+  "name": "Documentary",
+  "brief": "briefs/112-documentary.md",
+  "summary": "A documentary film in chapters: archive-style stills, lower-third captions, pull quotes and a transport bar to play, pause and skip.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "education", "experience", "projects", "skills", "outside", "next", "contact"],
+    "pace": 190,
+    "titles": {},
+    "pictures": {},
+    "colors": {
+      "page": "#121314",
+      "shadow": "#3b2f24",
+      "highlight": "#e8dcc4",
+      "caption": "#f4f1ea",
+      "captionText": "#1a1a1a",
+      "accent": "#d39b2a"
+    }
+  }
+}
