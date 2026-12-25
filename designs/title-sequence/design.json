@@ -1,0 +1,26 @@
+{
+  "slug": "title-sequence",
+  "name": "Title Sequence",
+  "brief": "briefs/111-title-sequence.md",
+  "summary": "Opening credits for a life.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["story", "starring", "made", "crew", "based", "inspired", "thanks", "roll", "next", "contact"],
+    "roles": 6,
+    "productions": 6,
+    "labels": {
+      "starring": "starring as",
+      "made": "also made",
+      "based": "based on",
+      "thanks": "with thanks to",
+      "end": "directed by"
+    },
+    "colors": {
+      "orange": "#e4572e",
+      "black": "#141414",
+      "bone": "#f2e8cf",
+      "mustard": "#e9b44c",
+      "blue": "#1f3a5f"
+    }
+  }
+}
