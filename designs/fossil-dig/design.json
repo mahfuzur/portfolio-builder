@@ -1,0 +1,20 @@
+{
+  "slug": "fossil-dig",
+  "name": "Fossil Dig",
+  "brief": "briefs/141-fossil-dig.md",
+  "summary": "An excavation square marked with string.",
+  "license": "MIT",
+  "settings": {
+    "start": "buried",
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "direction": "auto",
+    "colors": {
+      "sand": "#d9c29a",
+      "earth": "#9a7b55",
+      "bone": "#f1e8d5",
+      "string": "#c9402f",
+      "ink": "#2a2420",
+      "slate": "#5b6b73"
+    }
+  }
+}
