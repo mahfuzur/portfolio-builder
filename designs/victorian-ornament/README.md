@@ -51,16 +51,20 @@ Without scripts every plate is printed open inside a plain double rule. With red
 
 Old Standard TT, Abril Fatface, Ewert, Playfair Display SC, Imbue, and the Noto faces for other scripts. All are under the SIL Open Font License, loaded at build time and served from your own site.
 
-- Old Standard has no condensed weight, so long names and some playbill lines use **Imbue**, a condensed face of the same family of shapes.
-
 ## Choices worth knowing
 
-- The brief lists five plates and a colophon but asks for six bands. The sixth plate here is "Sundry Particulars", which holds the parts of the résumé that had no place. The colophon is not a band: it is always in view, so nobody has to open anything to find an address.
-- The brief sets medallions two abreast. On a phone the ovals would be too small to read, so they are one abreast there.
 - A project name too long for its oval is set below it, and the project's initials take its place.
 - The first letter becomes a decorated initial only in scripts whose letters stand apart. Arabic, Devanagari and Bengali text starts plainly.
 
 ## Not done yet
+
+Where this departs from the brief:
+
+- Old Standard has no condensed weight, so long names, the title words and some playbill lines use **Imbue**, an open condensed face with the same contrast of thick and thin.
+- The brief lists five plates and a colophon but asks for six bands. The sixth plate here is "Sundry Particulars", which holds the parts of the résumé that had no place. The colophon is not a band: it is always in view, so nobody has to open anything to find an address.
+- The brief sets medallions two abreast. On a phone the ovals would be too small to read, so they are one abreast there.
+
+Still open:
 
 - Chinese, Japanese and Korean use the serif face on the visitor's own device, because their web fonts would add hundreds of files to every build.
 - The book's own words ("Of Employments", "at", the opening lines) are in English only.
