@@ -1,0 +1,18 @@
+{
+  "slug": "swiss-grid",
+  "name": "Swiss Grid",
+  "brief": "briefs/043-swiss-grid.md",
+  "summary": "International Typographic Style: a strict modular grid, one grotesque typeface, flush-left text, numbered sections and a single signal colour.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "opening": true,
+    "colors": {
+      "paper": "#ffffff",
+      "ink": "#111111",
+      "red": "#e2231a",
+      "grey": "#6f6f6f",
+      "tint": "#f1f1ef"
+    }
+  }
+}

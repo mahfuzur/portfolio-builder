@@ -1,0 +1,655 @@
+/* One grid decides everything on this page. Its measures are set once, here, and both the
+   text and the visible grid are drawn from them, so what the grid shows is what the page obeys.
+   Vertically: a baseline of 8px, and modules of 72px with 24px between them (96px in all).
+   Heights are whole multiples of 8, and rules are painted, so they take up no space. */
+.page {
+  --paper: #ffffff;
+  --ink: #111111;
+  --red: #e2231a;
+  --grey: #6f6f6f;
+  --tint: #f1f1ef;
+
+  /* phone: four columns */
+  --cols: 4;
+  --g: 16px;
+  --m: 16px;
+  --text: 16px;
+  --down: -1.8px; /* moves a line of text so that its letters stand on a baseline */
+  --row: 48px;
+  --lock: 4; /* columns the name has, for the opening */
+  --shut: inset(-32px 100% -32px -32px);
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-inline: var(--m);
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--text) / 24px var(--sg-inter), var(--sg-noto), var(--sg-arabic), var(--sg-hebrew), var(--sg-bengali),
+    var(--sg-tamil), var(--sg-telugu), var(--sg-gujarati), var(--sg-gurmukhi), var(--sg-kannada), var(--sg-malayalam), var(--sg-sinhala), var(--sg-thai),
+    var(--sg-khmer), var(--sg-georgian), var(--sg-armenian), var(--sg-ethiopic), 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', 'Yu Gothic', 'Apple SD Gothic Neo',
+    'Malgun Gothic', 'Noto Sans CJK SC', sans-serif;
+  text-align: left;
+  overflow-wrap: anywhere;
+  hyphens: none;
+  -webkit-font-smoothing: antialiased;
+}
+.page[dir='rtl'] {
+  --shut: inset(-32px -32px -32px 100%);
+  text-align: right;
+}
+.page :is(p, h1, h2, h3, li) {
+  unicode-bidi: plaintext;
+}
+.page :is(h1, h2, h3, b) {
+  font-weight: 700;
+}
+.page ::selection {
+  background: var(--red);
+  color: var(--paper);
+}
+.page :focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.big {
+  font-size: 28px;
+  line-height: 32px;
+  position: relative;
+  top: -2.2px;
+}
+.quiet {
+  color: var(--grey);
+}
+/* ---- the visible grid: columns, row modules and baselines, behind the text ---- */
+.page::before,
+.section::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 0 solid var(--tint);
+  border-inline-width: var(--m);
+  visibility: hidden;
+  pointer-events: none;
+  background-origin: padding-box;
+  background-clip: padding-box;
+  background-image: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--red) 26%, transparent) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(to bottom, transparent 0 72px, color-mix(in srgb, var(--paper) 62%, transparent) 72px 96px),
+    repeating-linear-gradient(
+      to right,
+      color-mix(in srgb, var(--red) 17%, transparent) 0 calc((100% - (var(--cols) - 1) * var(--g)) / var(--cols)),
+      transparent 0 calc((100% + var(--g)) / var(--cols))
+    );
+}
+.page[data-grid]::before,
+.page[data-grid] .section::before {
+  visibility: visible;
+}
+
+/* ---- the opening ---- */
+.open {
+  display: contents;
+}
+.name {
+  font-size: 44px;
+  line-height: 48px;
+  letter-spacing: -0.02em;
+  padding-top: 48px;
+}
+.name > span {
+  display: block;
+  margin-inline-end: calc(-1 * var(--g));
+  padding-inline-end: var(--g);
+  word-spacing: 0.03em;
+}
+.name .word {
+  display: inline-block;
+  max-width: calc(100% + 1em * var(--in));
+  margin-inline-start: calc(-1em * var(--in));
+}
+.tall {
+  line-height: 64px;
+}
+.lead {
+  padding-top: 32px;
+  position: relative;
+  top: var(--down);
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--g);
+  row-gap: 24px;
+  padding-block: 72px 72px;
+}
+.facts p {
+  position: relative;
+  top: var(--down);
+}
+.facts :is(b, span) {
+  display: block;
+}
+
+/* ---- index and grid control: on a phone, one line under the name that stays at the top ---- */
+.bar {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  height: 48px;
+  margin-top: 16px;
+  background: var(--paper);
+  box-shadow: inset 0 1px var(--ink), inset 0 -1px var(--ink);
+}
+.index,
+.when {
+  font-variant-numeric: tabular-nums;
+}
+.index ol {
+  display: flex;
+}
+.index a {
+  position: relative;
+  display: block;
+  min-width: 44px;
+  height: 48px;
+  line-height: 48px;
+}
+.index a[data-at] {
+  font-weight: 700;
+}
+/* the red square */
+.index a[data-at]::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+}
+.label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  min-width: 44px;
+  margin-inline-start: auto;
+  line-height: 24px;
+  cursor: pointer;
+}
+.toggle::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.toggle[aria-pressed='true']::after {
+  background: var(--red);
+  box-shadow: none;
+}
+.toggle[aria-pressed='true'] {
+  font-weight: 700;
+}
+
+/* ---- sections ---- */
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  margin-inline: calc(-1 * var(--m));
+  padding: 0 var(--m) 96px;
+  background: var(--paper);
+  scroll-snap-align: start;
+  scroll-margin-top: 64px;
+}
+.section h2,
+.row,
+.skills,
+.modules {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--g);
+}
+.section h2 {
+  height: 96px;
+  padding-top: 16px;
+  align-content: start;
+}
+.section h2 span:last-child {
+  grid-column: 2 / -1;
+}
+/* rules: 1px black, painted across the columns */
+.section::after,
+.row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: var(--m);
+  height: 1px;
+  background: var(--ink);
+}
+.row::before {
+  inset-inline: 0;
+}
+.block {
+  position: relative;
+  top: var(--down);
+  min-width: 0;
+}
+.drawn {
+  top: 0;
+}
+[data-low='2'] :is(.block, .address) {
+  transform: translateY(192px);
+}
+[data-low='1'] :is(.block, .address) {
+  transform: translateY(96px);
+}
+
+.link {
+  position: relative;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+/* focus never lands under the line at the top */
+main .link,
+.address a {
+  scroll-margin-block: 64px;
+}
+/* a finger's height around a link in running text */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: -14px 0;
+}
+.page a:hover,
+.page a:focus-visible,
+.toggle:hover {
+  color: var(--red);
+}
+
+.about p + p {
+  margin-top: 24px;
+}
+.about p::first-line {
+  font-weight: 700;
+}
+
+.row {
+  position: relative;
+  padding-block: 16px 32px;
+}
+.row > * {
+  grid-column: 1 / -1;
+}
+.points li {
+  padding-inline-start: 16px;
+  position: relative;
+}
+.points li::before {
+  content: '–';
+  position: absolute;
+  inset-inline-start: 0;
+}
+.account,
+.caption p,
+.points {
+  max-width: 452px; /* about 60 characters */
+}
+.account {
+  margin-top: 8px;
+}
+
+.modules {
+  row-gap: 48px;
+}
+.modules > li {
+  grid-column: span 4;
+  container-type: inline-size;
+}
+.modules + .rows {
+  margin-top: 48px;
+}
+.figure {
+  width: 100%;
+  height: 264px;
+  height: round(75cqw - 1px, 8px);
+  fill: var(--ink);
+}
+.red {
+  fill: var(--red);
+}
+.caption {
+  padding-top: 16px;
+}
+.caption .quiet {
+  margin-top: 8px;
+}
+.caption .quiet + .quiet {
+  margin-top: 0;
+}
+.caption .no {
+  margin-inline-end: 16px;
+}
+
+.skills {
+  row-gap: 48px;
+}
+.skills > li {
+  grid-column: span 2;
+}
+
+.line {
+  padding-block: 8px;
+}
+.address a {
+  display: block;
+  padding-block: 8px;
+}
+
+/* ---- the measures, while the grid is on ---- */
+.measures {
+  position: fixed;
+  z-index: 4;
+  bottom: 0;
+  inset-inline: 0;
+  height: 48px;
+  padding-inline: var(--m);
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--g);
+  background: var(--paper);
+  color: var(--red);
+  font-size: 15px;
+  pointer-events: none;
+}
+.measures b {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* ---- tablet: eight columns. Everything but the numbers starts on column three ---- */
+@media (min-width: 720px) {
+  .page {
+    --cols: 8;
+    --g: 24px;
+    --m: 80px;
+    --text: 15px;
+    --down: -1.5px;
+    --open: 100vh;
+  }
+  @supports (height: round(down, 1px, 1px)) {
+    .page {
+      --open: round(up, 100svh, 8px);
+    }
+  }
+  .open {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    grid-template-rows: 1fr auto;
+    column-gap: var(--g);
+    min-height: var(--open);
+    padding-block: 96px 48px;
+    scroll-snap-align: start;
+  }
+  .name {
+    grid-column: 1 / span 4;
+    padding: 0 0 96px;
+    position: relative;
+  }
+  .tablet64 {
+    font-size: 64px;
+    line-height: 64px;
+    top: 0.7px;
+  }
+  .tablet64.tall {
+    line-height: 96px;
+  }
+  .lead {
+    grid-column: 5 / -1;
+    padding: 8px 0 96px;
+  }
+  .facts {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    align-content: start;
+    min-height: calc(var(--n) * var(--row));
+    padding: 0;
+    position: relative;
+  }
+  .facts p {
+    grid-column: 3 / span 3;
+  }
+  .facts p + p {
+    grid-column: 6 / span 3;
+  }
+  .facts::before {
+    content: '';
+    position: absolute;
+    top: -16px;
+    inset-inline: 0;
+    height: 1px;
+    background: var(--ink);
+  }
+
+  /* the index runs down the margin; its names stand on column one while the opening is up */
+  .bar {
+    display: contents;
+  }
+  .index {
+    position: fixed;
+    z-index: 3;
+    top: calc(var(--open) - 48px - var(--n) * var(--row));
+    inset-inline-start: calc(var(--m) - 64px);
+  }
+  .index ol {
+    display: block;
+  }
+  .index a {
+    width: 64px;
+    height: var(--row);
+    padding-inline-start: 24px;
+    line-height: 24px;
+  }
+  .index a:focus-visible {
+    outline-offset: -2px;
+  }
+  .index a > .no {
+    position: relative;
+    top: var(--down);
+  }
+  .index a[data-at]::before {
+    inset-inline-start: 8px;
+    top: 8px;
+    bottom: auto;
+  }
+  .index a:is(:hover, :focus-visible) .label,
+  .index[data-named] .label {
+    top: var(--down);
+    inset-inline-start: 64px;
+    width: auto;
+    height: 24px;
+    clip-path: none;
+  }
+  .index:not([data-named]) a:is(:hover, :focus-visible) .label {
+    padding-inline-end: 8px;
+    background: var(--paper);
+  }
+  .toggle {
+    position: fixed;
+    z-index: 3;
+    top: 0;
+    inset-inline-end: 0;
+    width: var(--m);
+    height: 48px;
+    padding-inline-start: 12px;
+  }
+
+  .section {
+    min-height: 576px;
+    scroll-margin-top: 48px;
+    padding-bottom: 144px;
+  }
+  main .section:last-child {
+    min-height: var(--open);
+  }
+  .section h2 span:last-child,
+  .row > .address {
+    grid-column: 3 / -1;
+  }
+  .row > .when {
+    grid-column: 1 / span 2;
+  }
+  .row > :is(.who, .account) {
+    grid-column: 3 / -1;
+  }
+  .about {
+    margin-inline-start: calc(2 * (100% + var(--g)) / var(--cols));
+    max-width: 452px;
+  }
+  .skills > li {
+    grid-column: span 3;
+  }
+  .skills > li:nth-child(odd) {
+    grid-column: 3 / span 3;
+  }
+  .line > .when {
+    padding-top: 16px;
+  }
+  .measures b {
+    grid-column: span 2;
+  }
+}
+
+/* ---- desktop: twelve columns ---- */
+@media (min-width: 1120px) {
+  .page {
+    --cols: 12;
+    --row: 24px;
+    --lock: 8;
+    --m: max(80px, calc((100vw - 1440px) / 2));
+  }
+  .name {
+    grid-column: 1 / span 8;
+  }
+  .name.desk96 {
+    font-size: 96px;
+    line-height: 96px;
+    letter-spacing: -0.03em;
+    top: -2.9px;
+  }
+  .name.desk64 {
+    font-size: 64px;
+    line-height: 64px;
+    top: 0.7px;
+  }
+  .name.desk44 {
+    font-size: 44px;
+    line-height: 48px;
+    top: 0;
+  }
+  .name.desk96.tall {
+    line-height: 128px;
+  }
+  .name.desk64.tall {
+    line-height: 96px;
+  }
+  .name.desk44.tall {
+    line-height: 64px;
+  }
+  .lead {
+    grid-column: 9 / -1;
+  }
+  .facts p {
+    grid-column: 5 / span 4;
+  }
+  .facts p + p {
+    grid-column: 9 / span 4;
+  }
+  .about {
+    margin-inline-start: calc(4 * (100% + var(--g)) / var(--cols));
+    margin-top: -72px;
+  }
+  .row > .who {
+    grid-column: 3 / span 5;
+  }
+  .row > .account {
+    grid-column: 8 / -1;
+    margin-top: 0;
+  }
+  .skills > li:nth-child(n) {
+    grid-column: span 3;
+  }
+  .measures b {
+    grid-column: span 3;
+  }
+}
+@media (min-width: 1120px) and (pointer: coarse) {
+  .page {
+    --row: 48px;
+  }
+}
+
+/* ---- the opening moment: grid for 400ms, the name column by column, grid off ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-opening]::before,
+  .page[data-opening] .section::before {
+    animation: field 880ms steps(1, end) both;
+  }
+  .page[data-opening] .name > span {
+    animation: lock 480ms steps(var(--lock), end) 400ms both;
+  }
+}
+@keyframes field {
+  from {
+    visibility: visible;
+  }
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes lock {
+  from {
+    clip-path: var(--shut);
+  }
+  to {
+    clip-path: inset(-32px);
+  }
+}
+
+/* without scripts nothing can tell when the opening has gone, so the index keeps to its numbers */
+@media (scripting: none) {
+  .index[data-named] a:not(:hover, :focus-visible) .label {
+    clip-path: inset(50%);
+  }
+  .index a[data-at] {
+    font-weight: 400;
+  }
+  .index a[data-at]::before,
+  .toggle {
+    display: none;
+  }
+}
+@media print {
+  .index,
+  .toggle {
+    display: none;
+  }
+  .page .block {
+    transform: none;
+  }
+}
