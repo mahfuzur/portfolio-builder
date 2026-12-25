@@ -1,0 +1,576 @@
+/* Kinetic Type. The built page is a stack of large words with everything under them (it needs no script).
+   Once the script runs, [data-live] turns it into one fixed poster. */
+
+.root {
+  --ground: #ff4a1c;
+  --ink: #0b0b0b;
+  --paper: #fffdf8;
+  --black: #0b0b0b;
+  --head: var(--kt-anybody), var(--kt-noto), var(--kt-arabic), var(--kt-hebrew), system-ui, sans-serif;
+  --plain: var(--kt-noto), var(--kt-arabic), var(--kt-hebrew), system-ui, sans-serif;
+  --text: var(--kt-instrument), var(--kt-noto), var(--kt-arabic), var(--kt-hebrew), system-ui, sans-serif;
+  --pad: 28px;
+  --late: 3.5s; /* how long the bars wait for the script before the stack shows instead */
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 17px/1.2 var(--text);
+  font-size: max(17px, min(1.15vw, 2.1vh)); /* larger on a large screen */
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-wrap: anywhere;
+  font-kerning: normal;
+}
+.root[data-ground='yellow'] {
+  --ground: #e8ff3a;
+}
+.root[data-ground='cobalt'] {
+  --ground: #2440ff;
+  --ink: #fffdf8;
+}
+.root ::selection {
+  background: var(--ink);
+  color: var(--ground);
+}
+.root :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---------- the headline ---------- */
+
+.type {
+  --air: 26px; /* clear space above the letters at rest */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54vh;
+  height: 54svh;
+  pointer-events: none;
+  user-select: none;
+}
+.first {
+  position: absolute;
+  top: var(--air);
+  bottom: 0;
+  width: max(3px, 0.6%);
+  transform: translateX(-50%);
+  background: var(--ink);
+}
+.root:not([data-live]) .type {
+  animation: leave 0.01s var(--late) forwards;
+}
+.word {
+  position: absolute;
+  inset: 0;
+}
+.letter {
+  position: absolute;
+  left: 0;
+  font-size: 200px;
+  line-height: 1;
+  white-space: pre;
+  font-kerning: none;
+}
+.bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  transform-origin: 0 0;
+  background: var(--ink);
+}
+.faceLatin {
+  font-family: var(--head);
+}
+.facePlain {
+  font-family: var(--plain);
+}
+
+/* ---------- the stack: no script ---------- */
+
+.root:not([data-live]) .menu,
+.root:not([data-live]) .section {
+  opacity: 0;
+  animation: show 0.01s var(--late) forwards;
+}
+.root:not([data-live]) .menu {
+  padding: var(--pad) var(--pad) 0;
+}
+.root:not([data-live]) .menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.root:not([data-live]) .hint,
+.root:not([data-live]) .foot,
+.root:not([data-live]) .close,
+.root:not([data-live]) .sheetWord {
+  display: none;
+}
+.root:not([data-live]) .section {
+  padding: 40px var(--pad) 56px;
+}
+.root:not([data-live]) .heading {
+  font-family: var(--head);
+  font-variation-settings: 'wdth' 60, 'wght' 850;
+  font-size: min(60vh, calc((100vw - 2 * var(--pad)) / (var(--n) * 0.5)));
+  line-height: 0.86;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+}
+.root:not([data-live]) .facts,
+.root:not([data-live]) .entry {
+  max-width: 60ch;
+}
+.root:not([data-live]) .fact + .fact,
+.root:not([data-live]) .entry + .entry {
+  margin-top: 20px;
+}
+/* nothing is said twice */
+.root:not([data-live]) [data-again] {
+  display: none;
+}
+/* a word with a long text shows that instead of the short facts */
+.root:not([data-live]) .section[data-long]:not([data-kind='about']) .facts {
+  display: none;
+}
+.root:not([data-live]) .panel {
+  display: block;
+  position: static;
+  width: auto;
+  background: none;
+  color: inherit;
+  margin-top: 24px;
+}
+@keyframes show {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes leave {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* ---------- the poster ---------- */
+
+.root[data-live] .stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  overflow: clip;
+}
+.root[data-live] .type {
+  position: absolute;
+  height: 54%;
+}
+.root[data-live] .heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.root[data-live] .facts {
+  --gap: 9px;
+  position: absolute;
+  inset-inline-start: var(--pad);
+  top: calc(54% + 22px);
+  bottom: var(--pad);
+  width: min(34ch, calc(100% - 2 * var(--pad)));
+  pointer-events: none;
+}
+.root[data-live] .section[data-kind='contact'] .facts {
+  width: min(62ch, 62%);
+}
+.root[data-live] .page {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  transition: opacity 0.09s;
+}
+.root[data-open] .page[data-on] {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.16s 0.34s;
+}
+.root[data-open] .page[data-on][data-turn] {
+  transition-delay: 0.06s;
+}
+.root[data-live] .fact + .fact {
+  margin-top: var(--gap);
+}
+.root .fact[data-joined] + .fact,
+.root[data-live] .fact + .fact[data-joined] {
+  margin-top: 0;
+}
+.root[data-live] .fact + .fact:not([data-joined]) {
+  margin-top: var(--gap);
+}
+
+/* text in either direction keeps to the side the page starts from */
+.root .facts :is(p, h3),
+.root .panel :is(p, h3, li) {
+  text-align: left;
+}
+.root[dir='rtl'] .facts :is(p, h3),
+.root[dir='rtl'] .panel :is(p, h3, li) {
+  text-align: right;
+}
+
+.lead,
+.title {
+  font-weight: 650;
+}
+.lead {
+  font-size: 1.12em;
+  line-height: 1.2;
+}
+.root[data-live] .lead {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+  overflow: hidden;
+}
+.root[data-live] .title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.root[data-live] .title:has(a) {
+  display: block;
+  overflow: visible;
+}
+.root[data-live] .cut {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.big {
+  font-size: 2em;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.16em;
+}
+.link:hover {
+  text-decoration-thickness: 0.16em;
+}
+
+@media (pointer: coarse) {
+  /* a finger needs 44 pixels; the padding of a link inside a line moves nothing */
+  .link {
+    padding-block: 13px;
+  }
+  .big .link {
+    padding-block: 6px;
+  }
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 44px;
+  font-variant-numeric: tabular-nums;
+}
+.foot button {
+  height: 44px;
+  min-width: 44px;
+  text-align: start;
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.2em;
+}
+.foot button:hover {
+  text-decoration-thickness: 0.16em;
+}
+
+/* ---------- the list of words ---------- */
+
+.menu a {
+  --p: 0;
+  display: block;
+  font-family: var(--head);
+  font-size: 2em;
+  line-height: 1.06;
+  white-space: nowrap;
+  font-variation-settings: 'wdth' 60, 'wght' 360;
+  letter-spacing: 0.015em;
+  transition: font-variation-settings 0.18s;
+}
+.menu a:hover {
+  font-variation-settings: 'wdth' 76, 'wght' 640;
+}
+/* the word in hand widens as its stretch of the track goes by */
+.menu a[aria-current] {
+  font-variation-settings: 'wdth' calc(66 + 84 * var(--p)), 'wght' 900;
+  transition: none;
+}
+.root[data-live] .menu {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: var(--pad);
+  bottom: calc(var(--pad) - 7px);
+  text-align: end;
+}
+.hint {
+  position: absolute;
+  inset-inline-end: 100%;
+  bottom: 9px;
+  width: 27ch;
+  margin-inline-end: 48px;
+  text-align: start;
+  text-wrap: balance;
+}
+.root[dir='rtl'] .hint {
+  right: auto;
+  left: 100%;
+  margin: 0 0 0 48px;
+}
+
+/* ---------- the long-text panel ---------- */
+
+.panel {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: var(--black);
+  overflow: hidden;
+}
+.panel::backdrop {
+  background: transparent;
+}
+.root[data-live] .sheet {
+  position: absolute;
+  inset: auto 0 0;
+  height: 80%;
+  display: grid;
+  grid-template: 1fr / minmax(0, 4fr) minmax(0, 7fr);
+  background: var(--paper);
+  animation: raise 0.34s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.root[data-live] .panel .link:focus-visible,
+.root[data-live] .panel button:focus-visible {
+  outline-color: var(--black);
+}
+@keyframes raise {
+  from {
+    transform: translateY(100%);
+  }
+}
+.root[data-live] .sheetTop {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--pad);
+}
+.sheetWord {
+  font-family: var(--head);
+  font-variation-settings: 'wdth' 50, 'wght' 820;
+  font-size: 96px;
+  line-height: 0.8;
+  padding-top: 8px;
+}
+.close {
+  min-height: 48px;
+  padding: 0 22px;
+  background: var(--black);
+  color: var(--paper);
+  font-weight: 650;
+  cursor: pointer;
+}
+.close:hover {
+  background: var(--ground);
+  color: var(--ink);
+}
+.root[data-live] .sheetBody {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--pad) var(--pad) 64px;
+  outline: none;
+}
+.root[data-live] .entry {
+  max-width: 58ch;
+  font-size: 1.06em;
+  line-height: 1.45;
+}
+.root[data-live] .entry + .entry {
+  margin-top: 36px;
+}
+.entry h3 {
+  font-size: 1.34em;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.entry p + p,
+.entry h3 + p:not(.sub),
+.entry ul,
+.entry ul + p {
+  margin-top: 0.5em;
+}
+.sub span + span::before {
+  content: ' · ';
+}
+.entry li {
+  padding-inline-start: 1.1em;
+  text-indent: -1.1em;
+}
+.entry li::before {
+  content: '';
+  display: inline-block;
+  width: 0.36em;
+  height: 0.74em;
+  margin-inline-end: 0.74em;
+  background: currentColor;
+}
+
+/* ---------- tablet, held upright ---------- */
+
+@media (max-width: 1000px) and (min-aspect-ratio: 1/2) {
+  .menu a {
+    font-size: 34px;
+    line-height: 44px;
+  }
+  .root[data-live] .menu {
+    bottom: calc(var(--pad) - 10px);
+  }
+  .root {
+    font-size: 20px;
+  }
+  .root[data-live] .facts {
+    --gap: 16px;
+    width: 34ch;
+  }
+  .hint {
+    position: static;
+    width: 15ch;
+    margin: 0 0 20px auto;
+    text-align: end;
+  }
+  .root[dir='rtl'] .hint {
+    margin: 0 auto 20px 0;
+  }
+}
+
+/* ---------- phone: the headline turns a quarter and runs up the edge ---------- */
+
+@media (max-width: 599px), (max-height: 479px) {
+  .root {
+    --pad: 16px;
+    font-size: 16px;
+  }
+  .type,
+  .root[data-live] .type {
+    --air: 6px;
+    right: auto;
+    width: 100vh;
+    width: 100svh;
+    height: 33vw;
+    transform-origin: 0 0;
+    transform: translateY(100vh) rotate(-90deg);
+    transform: translateY(100svh) rotate(-90deg);
+  }
+  .root[dir='rtl'] .type,
+  .root[data-live][dir='rtl'] .type {
+    left: 100%;
+    transform: rotate(90deg);
+  }
+  .root[data-live] .facts,
+  .root[data-live] .section[data-kind='contact'] .facts {
+    --gap: 16px;
+    inset-inline-start: calc(33vw + 16px);
+    inset-inline-end: 14px;
+    top: 22px;
+    bottom: 176px;
+    width: auto;
+  }
+  .big {
+    font-size: 32px;
+  }
+  .root[data-live] .menu {
+    inset-inline-start: calc(33vw + 16px);
+    inset-inline-end: 14px;
+    bottom: 12px;
+    text-align: start;
+  }
+  .root[data-live] .menu ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .menu a {
+    font-size: 24px;
+    line-height: 44px;
+    overflow: hidden;
+  }
+  .menu a[aria-current] {
+    font-variation-settings: 'wdth' calc(56 + 40 * var(--p)), 'wght' 900;
+  }
+  .hint {
+    position: static;
+    width: auto;
+    margin: 0 0 10px;
+    text-align: start;
+  }
+  .root[dir='rtl'] .hint {
+    margin: 0 0 10px;
+    text-align: right;
+  }
+  .root[data-live] .sheet {
+    height: 92%;
+    grid-template: auto minmax(0, 1fr) / 1fr;
+  }
+  .root[data-live] .sheetTop {
+    flex-direction: row;
+    align-items: flex-end;
+    padding-bottom: 14px;
+  }
+  .sheetWord {
+    font-size: 56px;
+  }
+  .root[data-live] .sheetBody {
+    padding-top: 10px;
+  }
+  .root[data-live] .entry {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root[data-live] .page,
+  .root[data-open] .page[data-on],
+  .menu a {
+    transition: none;
+  }
+  .hint {
+    display: none;
+  }
+  .root[data-live] .sheet {
+    animation: none;
+  }
+}
+
+/* a short phone has no room for the hint */
+@media (max-width: 599px) and (max-height: 700px), (max-height: 479px) {
+  .hint {
+    display: none;
+  }
+}

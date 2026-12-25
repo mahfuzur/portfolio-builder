@@ -1,0 +1,18 @@
+{
+  "slug": "kinetic-type",
+  "name": "Kinetic Type",
+  "brief": "briefs/057-kinetic-type.md",
+  "summary": "Type is the only image.",
+  "license": "MIT",
+  "settings": {
+    "ground": "vermilion",
+    "sections": ["work", "projects", "skills", "education", "contact"],
+    "words": {
+      "work": "WORKED",
+      "projects": "MADE",
+      "skills": "KNOWS",
+      "education": "LEARNED",
+      "contact": "WRITE"
+    }
+  }
+}
