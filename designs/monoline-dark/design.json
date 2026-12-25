@@ -1,0 +1,12 @@
+{
+  "slug": "monoline-dark",
+  "name": "Monoline Dark",
+  "brief": "briefs/059-monoline-dark.md",
+  "summary": "Matte black with hairline borders, one lime accent and a monospace for metadata.",
+  "license": "MIT",
+  "settings": {
+    "accent": "#c6f432",
+    "fold": 10,
+    "sections": ["profile", "experience", "projects", "skills", "education", "contact"]
+  }
+}

@@ -1,0 +1,921 @@
+/* One table on black. Colour means one of two things: you are here, or still going. */
+.root {
+  --ground: #0a0a0a;
+  --rule: #232323;
+  --here: #141414;
+  --text: #ededed;
+  --quiet: #8a8a8a;
+  --accent: #c6f432;
+  --sans: var(--font-line), system-ui, 'Noto Sans', sans-serif;
+  --mono: var(--font-meta), var(--font-line), ui-monospace, monospace;
+  --row: 34px;
+  --gap: 20px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 72px 24px 88px;
+  background: var(--ground);
+  color: var(--text);
+  color-scheme: dark;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+/* a monospace is of no use to a script it does not have */
+.root[data-sans] {
+  --mono: var(--sans);
+}
+.root[data-sans] h1 {
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+.root[data-sans] .kind,
+.root[data-sans] .years {
+  font-size: 13px;
+}
+.head,
+.grid,
+.legend,
+.dock > div {
+  max-width: 980px;
+  margin-inline: auto;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- the title of the document ---- */
+.head {
+  margin-bottom: 44px;
+}
+.head h1 {
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.lead {
+  max-width: 42em;
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  overflow-wrap: anywhere;
+}
+.keys,
+.columns,
+.years,
+.kind,
+.section,
+.legend,
+.detail dt,
+.meta,
+.dock {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-stretch: 82%;
+  line-height: 1.5;
+  color: var(--quiet);
+}
+.keys {
+  margin-top: 20px;
+}
+.keys b {
+  font-weight: 400;
+  color: var(--text);
+}
+.withTouch {
+  display: none;
+}
+
+/* ---- the table ----
+   Every line takes its columns from the one grid, so they are as wide as this résumé needs. */
+.grid {
+  display: grid;
+  --cols: 10px auto fit-content(300px) fit-content(210px) fit-content(110px) minmax(0, 1fr);
+  grid-template-columns: var(--cols);
+  column-gap: var(--gap);
+  border-top: 1px solid var(--rule);
+}
+.noYears {
+  --cols: 10px fit-content(300px) fit-content(210px) fit-content(110px) minmax(0, 1fr);
+}
+.noOrg {
+  --cols: 10px auto fit-content(420px) fit-content(110px) minmax(0, 1fr);
+}
+.noYears.noOrg {
+  --cols: 10px fit-content(420px) fit-content(110px) minmax(0, 1fr);
+}
+.group {
+  display: contents;
+}
+.columns,
+.section,
+.row {
+  position: relative;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+}
+/* where rows cannot share one grid, fixed columns line up just as well */
+@supports not (grid-template-columns: subgrid) {
+  .columns,
+  .section,
+  .row {
+    column-gap: var(--gap);
+    grid-template-columns: 10px 76px minmax(0, 1.2fr) minmax(0, 0.8fr) 84px minmax(0, 1.6fr);
+  }
+}
+.columns {
+  height: 30px;
+}
+.columns > *,
+.row > * {
+  min-width: 0;
+}
+/* a table of one short row still has columns */
+.columns .title {
+  min-width: 200px;
+}
+.columns .org {
+  min-width: 150px;
+}
+.section {
+  height: 46px;
+  align-items: end;
+  padding-bottom: 7px;
+}
+.digit {
+  color: var(--text);
+}
+.name {
+  grid-column: 2 / -2;
+}
+.size {
+  justify-self: end;
+}
+.row {
+  min-height: var(--row);
+}
+.row::before {
+  content: '';
+  position: absolute;
+  inset: 0 -12px;
+  background: var(--here);
+  border-inline-start: 2px solid var(--accent);
+  opacity: 0;
+  transition: opacity 90ms linear;
+}
+.row > * {
+  position: static;
+}
+/* text above the ground of the selected row */
+.row > *,
+.section > * {
+  z-index: 1;
+}
+.root[data-live][data-filled] .on::before {
+  opacity: 1;
+}
+.mark {
+  display: flex;
+}
+.years {
+  white-space: nowrap;
+  color: var(--quiet);
+}
+.title,
+.org,
+.kind,
+.title h3 > *,
+.more {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.row .title {
+  letter-spacing: -0.003em;
+}
+.title h3 {
+  min-width: 0;
+}
+.wide .title {
+  display: flex;
+  align-items: baseline;
+}
+.title h3 > * {
+  display: block;
+  max-width: 100%;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+}
+.title h3 > span {
+  cursor: default;
+}
+/* the whole row answers to a click, and wears the outline */
+.title h3 > *::after {
+  content: '';
+  position: absolute;
+  inset: 0 -12px;
+  inset-inline-start: -10px;
+  z-index: 2;
+}
+.title h3 > *:focus-visible::after {
+  outline: 1px solid var(--quiet);
+  outline-offset: -1px;
+}
+.org {
+  color: var(--quiet);
+}
+.wide .title {
+  grid-column: span 2;
+  contain: inline-size;
+}
+.noOrg .wide .title {
+  grid-column: auto;
+}
+.wide h3:not(:last-child) {
+  max-width: 70%;
+}
+.more {
+  flex: 1 1 0;
+  min-width: 0;
+  margin-inline-start: 14px;
+  color: var(--quiet);
+}
+.foldRow .title h3 > * {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  font-stretch: 82%;
+}
+.line {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+}
+.columns .line {
+  font-size: 11px;
+}
+.row .line {
+  opacity: 0;
+}
+.root[data-live][data-filled] .on .line {
+  opacity: 1;
+  transition: opacity 160ms linear;
+}
+.grid .folded {
+  height: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  visibility: hidden;
+  border-bottom-width: 0;
+}
+
+/* ---- status marks, 6px ---- */
+.now,
+.past,
+.side,
+.study,
+.studying {
+  flex: none;
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.now {
+  background: var(--accent);
+}
+.past {
+  box-shadow: inset 0 0 0 1px var(--quiet);
+}
+.side {
+  box-shadow: inset 0 0 0 1px var(--quiet);
+  background: linear-gradient(to right, var(--quiet) 50%, transparent 50%);
+}
+.study,
+.studying {
+  border-radius: 0;
+  background: var(--quiet);
+}
+.studying {
+  background: var(--accent);
+}
+
+/* ---- what a row opens to ----
+   Closed until scripts take over. If they never do, it opens by itself. */
+.detail {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  animation: unveil 0s 4s forwards;
+}
+@keyframes unveil {
+  to {
+    height: auto;
+    visibility: visible;
+  }
+}
+.root[data-live] .detail {
+  display: none;
+  height: auto;
+  visibility: visible;
+  animation: none;
+}
+.root[data-live] .open {
+  display: grid;
+}
+.sheet,
+.sheet dl,
+.sheet dl > div {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+.sheet {
+  padding-block: 20px 26px;
+  border-bottom: 1px solid var(--rule);
+  contain: inline-size;
+}
+.sheet dl {
+  row-gap: 16px;
+}
+.sheet dt {
+  grid-column: 2;
+  padding-top: 4px;
+}
+.sheet dd {
+  grid-column: 3 / -1;
+  min-width: 0;
+  max-width: 33em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  line-height: 1.55;
+}
+.noYears .sheet dt {
+  grid-column: 2 / -1;
+}
+.noYears .sheet dd {
+  grid-column: 2 / -1;
+}
+@supports not (grid-template-columns: subgrid) {
+  .detail,
+  .sheet,
+  .sheet dl {
+    display: block;
+  }
+  .sheet dl > div {
+    grid-template-columns: 10px 76px minmax(0, 1fr);
+    column-gap: var(--gap);
+    margin-bottom: 16px;
+  }
+}
+.sheet p + p {
+  margin-top: 10px;
+}
+.sheet .meta {
+  color: var(--text);
+  padding-top: 4px;
+}
+.sheet li + li {
+  margin-top: 6px;
+}
+.link {
+  color: var(--text);
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: #555;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.link:hover {
+  text-decoration-color: var(--text);
+}
+.link:focus-visible,
+.key:focus-visible {
+  outline: 1px solid var(--text);
+  outline-offset: 2px;
+}
+.seen li > span {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  margin-inline-start: 16px;
+}
+.seen small {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-stretch: 82%;
+  color: var(--quiet);
+}
+.seen .link {
+  color: var(--quiet);
+}
+.seen .link:hover {
+  color: var(--text);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  padding-top: 18px;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---- the footer: where you are, and the keys ---- */
+.dock {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 5;
+  padding-inline: 24px;
+  background: var(--ground);
+  border-top: 1px solid var(--rule);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dock > div {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 47px;
+}
+.spot {
+  color: var(--text);
+  white-space: nowrap;
+}
+.brief {
+  display: none;
+}
+.pad,
+.jumps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.jumps {
+  gap: 16px;
+  margin-inline-start: auto;
+}
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.key span {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding-inline: 6px;
+  border: 1px solid #3a3a3a;
+  border-radius: 3px;
+  color: var(--text);
+  transition: background-color 200ms linear, color 200ms linear;
+}
+.jumps .key span {
+  min-width: 0;
+  padding: 0;
+  height: auto;
+  border: 0;
+  color: inherit;
+}
+.key em {
+  font-style: normal;
+}
+.enter em {
+  min-width: 5ch;
+  text-align: start;
+}
+.enter[aria-disabled='true'] em {
+  opacity: 0;
+}
+.esc[aria-disabled='true'] em {
+  opacity: 0.45;
+}
+.key:hover em,
+.jumps [aria-current] {
+  color: var(--text);
+}
+/* the key just pressed lights at once and fades out */
+.lit span {
+  background: var(--text);
+  color: var(--ground);
+  transition-duration: 0s;
+}
+.jumps .lit span {
+  background: none;
+  color: var(--text);
+}
+
+/* ---- the one authored moment, and the only movement: fades ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .section,
+  .row {
+    animation: fade 180ms linear both;
+    animation-delay: calc(var(--i) * 20ms);
+  }
+  .folded {
+    animation: none;
+  }
+  .revealed {
+    animation: reveal 160ms linear both;
+  }
+  .root[data-live] .open .sheet {
+    animation: fade 160ms linear both;
+  }
+  .brief bdi {
+    animation: fade 160ms linear both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    transition: none !important;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- a wide touch screen: the same table with room for a finger ---- */
+@media (pointer: coarse) {
+  .root {
+    --row: 46px;
+  }
+  .key {
+    min-height: 46px;
+  }
+  .sheet .link {
+    display: inline-block;
+    padding-block: 11px;
+  }
+}
+
+/* ---- tablet: two lines a row, place under title, the summary still at the far end ---- */
+@media (max-width: 999px) {
+  .root {
+    --row: 56px;
+    --gap: 22px;
+    padding: 64px 32px 112px;
+    font-size: 16px;
+  }
+  .head {
+    margin-bottom: 40px;
+  }
+  .head h1 {
+    font-size: 60px;
+  }
+  .lead {
+    font-size: 20px;
+  }
+  .withKeys {
+    display: none;
+  }
+  .withTouch {
+    display: block;
+  }
+  .grid,
+  .noOrg {
+    --cols: 10px auto fit-content(290px) fit-content(100px) minmax(0, 1fr);
+  }
+  .noYears,
+  .noYears.noOrg {
+    --cols: 10px fit-content(340px) fit-content(100px) minmax(0, 1fr);
+  }
+  .columns .org {
+    display: none;
+  }
+  .row {
+    padding-block: 9px;
+    grid-template-rows: auto;
+  }
+  .double {
+    grid-template-rows: auto auto;
+  }
+  .row .title {
+    grid-column: 3;
+    grid-row: 1;
+    line-height: 1.4;
+  }
+  .noYears .row .title {
+    grid-column: 2;
+  }
+  .double > * {
+    grid-row: 1 / span 2;
+  }
+  .row .org {
+    grid-column: 3;
+    grid-row: 2;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .noYears .row .org {
+    grid-column: 2;
+  }
+  .double .title {
+    grid-row: 1;
+  }
+  .row .kind {
+    grid-column: 4;
+  }
+  .row .line {
+    grid-column: 5;
+  }
+  .noYears .row .kind {
+    grid-column: 3;
+  }
+  .noYears .row .line {
+    grid-column: 4;
+  }
+  .row:not(.double) > * {
+    grid-row: 1;
+  }
+  .wide .title {
+    display: block;
+    contain: none;
+  }
+  .wide h3:not(:last-child) {
+    max-width: none;
+  }
+  .more {
+    display: block;
+    margin: 0;
+    font-size: 14px;
+  }
+  .row .line {
+    white-space: normal;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .row .line > span {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .section {
+    height: 58px;
+    padding-bottom: 9px;
+  }
+  .sheet {
+    padding-block: 22px 28px;
+  }
+
+  .dock {
+    padding: 0 32px env(safe-area-inset-bottom);
+  }
+  .dock > div {
+    gap: 20px;
+    height: 71px;
+  }
+  .pad:last-child {
+    margin-inline-start: auto;
+  }
+  .pad {
+    order: 3;
+    gap: 8px;
+  }
+  .jumps {
+    order: 2;
+    gap: 0;
+    margin-inline: auto 0;
+  }
+  .jumps .key {
+    min-width: 44px;
+    height: 48px;
+    padding-inline: 8px;
+    justify-content: center;
+  }
+  .jumps .key span,
+  .esc,
+  .enter span {
+    display: none;
+  }
+  .pad .key {
+    height: 48px;
+    min-width: 52px;
+    justify-content: center;
+    border: 1px solid #3a3a3a;
+    border-radius: 4px;
+    color: var(--text);
+    touch-action: none;
+    transition: background-color 200ms linear, color 200ms linear;
+  }
+  .pad .key span {
+    width: auto;
+    height: auto;
+    border: 0;
+    font-size: 16px;
+  }
+  .pad .enter {
+    min-width: 78px;
+  }
+  .pad .enter em {
+    min-width: 0;
+    font-size: 12px;
+  }
+  .enter[aria-disabled='true'] {
+    opacity: 0.45;
+  }
+  .enter[aria-disabled='true'] em {
+    opacity: 1;
+  }
+  .pad .lit,
+  .pad .lit span,
+  .pad .lit em {
+    background: var(--text);
+    color: var(--ground);
+    transition-duration: 0s;
+  }
+}
+
+/* ---- phone: mark, title and years; the summary moves into the bar ---- */
+@media (max-width: 599px) {
+  .root {
+    --row: 54px;
+    --gap: 12px;
+    padding: 44px 20px 136px;
+  }
+  .head {
+    margin-bottom: 30px;
+  }
+  .head h1 {
+    font-size: clamp(38px, 11.5vw, 46px);
+  }
+  .lead {
+    margin-top: 14px;
+    font-size: 17px;
+  }
+  .keys {
+    margin-top: 16px;
+  }
+  .grid,
+  .noOrg {
+    --cols: 8px minmax(0, 1fr) auto;
+  }
+  .noYears,
+  .noYears.noOrg {
+    --cols: 8px minmax(0, 1fr);
+  }
+  .columns {
+    display: none;
+  }
+  .row .kind,
+  .row .line {
+    display: none;
+  }
+  .row .title,
+  .row .org,
+  .noYears .row .title,
+  .noYears .row .org {
+    grid-column: 2;
+  }
+  .row .years {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: center;
+    justify-self: end;
+  }
+  /* no years on this line: the title has the width to itself */
+  .wide .title {
+    grid-column: 2 / -1;
+  }
+  .double .mark {
+    grid-row: 1;
+  }
+  .row::before,
+  .title h3 > *::after {
+    inset-inline: -20px;
+  }
+  .title h3 > *::after {
+    inset-inline-start: -18px;
+  }
+  .name {
+    grid-column: 2;
+  }
+  .size {
+    grid-column: -2;
+  }
+  .noYears .section {
+    grid-template-columns: 8px minmax(0, 1fr) auto;
+    column-gap: var(--gap);
+  }
+  .noYears .size {
+    grid-column: 3;
+  }
+  .sheet dl > div {
+    display: block;
+    grid-column: 2 / -1;
+  }
+  .sheet dt {
+    padding: 0 0 3px;
+  }
+  .sheet .meta {
+    padding-top: 0;
+  }
+  .seen li > span {
+    display: flex;
+    margin: 0;
+  }
+
+  .dock {
+    padding-inline: 20px;
+  }
+  .dock > div {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 14px;
+    height: auto;
+    padding-block: 9px 10px;
+  }
+  .brief {
+    display: block;
+    min-width: 0;
+    height: 20px;
+    overflow: hidden;
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 20px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--text);
+  }
+  .jumps {
+    display: none;
+  }
+  .pad,
+  .pad:last-child {
+    grid-column: 1 / -1;
+    margin: 9px 0 0;
+  }
+  .pad .key,
+  .pad .enter {
+    flex: 1;
+  }
+}
+
+@media print {
+  .root {
+    --ground: #fff;
+    --here: #fff;
+    --text: #000;
+    --quiet: #555;
+    --accent: #000 !important; /* the setting is written on the element itself */
+    --rule: #ccc;
+    padding: 0;
+  }
+  .row::before {
+    display: none;
+  }
+  .root[data-live] .detail {
+    display: grid;
+  }
+  .grid .folded {
+    height: auto;
+    min-height: var(--row);
+    visibility: visible;
+    border-bottom-width: 1px;
+  }
+  .dock,
+  .keys,
+  .foldRow {
+    display: none;
+  }
+}
