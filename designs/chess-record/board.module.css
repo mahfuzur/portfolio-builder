@@ -1,0 +1,121 @@
+/* The diagram and its pieces. Colours come from the root element in chess.module.css. */
+.board {
+  width: var(--board);
+  height: var(--board);
+  user-select: none;
+}
+.frame {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.edge {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.light {
+  fill: var(--light);
+}
+.dark {
+  fill: var(--dark);
+  fill-opacity: 0.5;
+}
+.hatch {
+  stroke: color-mix(in srgb, var(--dark) 78%, var(--ink));
+  stroke-width: 4;
+}
+.marks text {
+  font: 26px var(--old), serif;
+  fill: var(--ink);
+}
+.last {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 7;
+}
+.ring {
+  fill: none;
+  stroke: var(--pencil);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+/* Pieces: a paper edge first, so they stand clear of the hatching. */
+.halo {
+  fill: var(--sheet);
+  stroke: var(--sheet);
+  stroke-width: 13;
+  stroke-linejoin: round;
+}
+.body {
+  stroke: var(--ink);
+  stroke-width: 4.2;
+  stroke-linejoin: round;
+}
+.white .body {
+  fill: var(--sheet);
+}
+.black .body {
+  fill: var(--ink);
+}
+.cut {
+  fill: none;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+.white .cut {
+  stroke: var(--ink);
+}
+.black .cut {
+  stroke: var(--sheet);
+}
+.white .dot {
+  fill: var(--ink);
+}
+.black .dot {
+  fill: var(--sheet);
+}
+
+/* A move: up, and down on the new square. Nothing slides. */
+.lifted {
+  transform: translate(-6px, -16px) scale(1.12);
+}
+
+.tray {
+  display: flex;
+}
+.tray > div {
+  display: flex;
+}
+.taken {
+  flex: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landed {
+    animation: land 0.1s steps(1, end);
+  }
+  .set {
+    animation: set 0.1s steps(1, end) calc(0.2s + var(--turn) * 0.17s) backwards;
+  }
+  .taken {
+    animation: drop 0.12s steps(1, end);
+  }
+}
+@keyframes land {
+  from {
+    transform: translate(-3px, -8px) scale(1.06);
+  }
+}
+@keyframes set {
+  from {
+    opacity: 0;
+    transform: translate(-6px, -16px) scale(1.12);
+  }
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+  }
+}

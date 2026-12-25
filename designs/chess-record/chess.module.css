@@ -1,0 +1,902 @@
+/* Chess Record: a printed diagram and a score sheet, on one page. */
+.page {
+  --paper: #f6f1e4;
+  --ink: #1e1e1c;
+  --light: #e9dfc6;
+  --dark: #a9966a;
+  --mark: #8c2f2a;
+  --pencil: #3f5c8a;
+  --sheet: color-mix(in srgb, var(--paper) 42%, #fff);
+  --soft: color-mix(in srgb, var(--ink) 74%, var(--paper));
+  --rule: color-mix(in srgb, var(--ink) 26%, var(--paper));
+  --faint: color-mix(in srgb, var(--ink) 13%, var(--paper));
+  --scripts: var(--cr-noto), var(--cr-arabic), var(--cr-hebrew), var(--cr-devanagari), var(--cr-bengali);
+  --old: var(--cr-old), var(--scripts);
+  --text: var(--cr-text), var(--scripts);
+  /* phone: the board is pinned over the sheet */
+  --side: 16px;
+  --board: min(358px, 100vw - 32px, 56svh);
+  --reply: 66px;
+  --cover: calc(var(--board) + 72px); /* what the pinned board hides at the top of the window */
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.5 var(--text), Georgia, serif;
+  overflow-wrap: anywhere;
+  overflow-anchor: none;
+}
+.page button {
+  cursor: pointer;
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+/* reached by keyboard, a move stops below the pinned board, not behind it */
+.sheet :is(button, a),
+.legend :is(button, a) {
+  scroll-margin-block: calc(var(--cover) + 8px) 12px;
+}
+.page :is(button, a):focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: 2px;
+}
+.page .row button:focus-visible {
+  outline-offset: -3px;
+}
+.hear {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- the board ---------- */
+.spread {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--side) 40px;
+}
+.figureBox {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  margin-inline: calc(-1 * var(--side));
+  padding: 6px var(--side) 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+}
+.figureBox > div:first-of-type {
+  width: var(--board);
+  height: 20px;
+  justify-content: space-between;
+}
+.figureBox > div:first-of-type svg {
+  width: 17px;
+  height: 20px;
+  margin-inline-end: -3px;
+}
+.under {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--board);
+}
+.step {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.step svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+.step:disabled {
+  cursor: default;
+}
+.step:disabled svg {
+  opacity: 0.25;
+}
+.caption {
+  position: relative;
+  font: italic 17px/1.2 var(--old), serif;
+  text-align: center;
+}
+/* the decision the board stands at: shown where there is room for it, beside the tablet's board */
+.subject {
+  display: none;
+}
+.caption .san {
+  font-style: normal;
+}
+
+/* ---------- notation ---------- */
+.san {
+  display: inline-block;
+  font-family: var(--old), serif;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.figure {
+  font: 400 1.12em/1 var(--cr-figures), 'Apple Symbols', 'Segoe UI Symbol', serif;
+}
+.sign {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 27px;
+  height: 27px;
+  padding: 0 5px;
+  font: 700 19px/1 var(--old), serif;
+  color: var(--pencil);
+  white-space: nowrap;
+}
+.sign svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--pencil);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.flag {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--ink);
+}
+
+/* ---------- the sheet ---------- */
+.sheet {
+  position: relative;
+  min-width: 0;
+  padding-top: 14px;
+}
+.form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 13px/1 var(--old), serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.form::before,
+.form::after {
+  content: '';
+  flex: 1;
+  height: 4px;
+  border-block: 1px solid var(--ink);
+}
+.field {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  align-items: baseline;
+  padding: 7px 0 6px;
+  border-bottom: 1px dotted var(--soft);
+}
+.tag {
+  font: italic 15px/1.3 var(--old), serif;
+  color: var(--soft);
+}
+.field h1 {
+  font: 700 30px/1.1 var(--old), serif;
+  text-wrap: balance;
+}
+.label {
+  margin-top: 3px;
+  line-height: 1.35;
+}
+.occasion {
+  line-height: 1.4;
+}
+.note button {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr) 24px;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+}
+.note {
+  border-bottom: 1px dotted var(--soft);
+}
+.peek {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--pencil);
+}
+.note button svg {
+  width: 20px;
+  height: 20px;
+  justify-self: end;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+.note button[aria-expanded='true'] svg {
+  transform: scaleY(-1);
+}
+.note .entry {
+  padding-block: 0 14px;
+  padding-inline-start: 70px;
+}
+
+.columns {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--ink);
+  font: 700 17px/1.2 var(--old), serif;
+}
+.columns h2 {
+  padding-inline-start: 40px;
+}
+.columns > span {
+  width: calc(var(--reply) - 6px);
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rule);
+  font: italic 15px/1.35 var(--old), serif;
+}
+.key b {
+  font-style: normal;
+  color: var(--pencil);
+}
+.key .flag {
+  margin-inline-end: 2px;
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--reply);
+  align-items: baseline;
+  border-bottom: 1px solid var(--rule);
+}
+/* the line between White and Black */
+.row:not(.yours)::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--reply);
+  width: 1px;
+  background: var(--rule);
+}
+.row[data-open]::after {
+  height: 40px;
+}
+.row button,
+.yours h3 > p {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px 88px minmax(0, 1fr);
+  align-items: baseline;
+  align-content: center;
+  column-gap: 6px;
+  width: 100%;
+  min-height: 46px;
+  padding: 5px 8px 6px 4px;
+}
+.page[dir='rtl'] .row button {
+  padding: 5px 4px 6px 8px;
+}
+.no {
+  font: 17px/1 var(--old), serif;
+  text-align: end;
+  padding-inline-end: 4px;
+}
+.row .flag {
+  position: absolute;
+  inset-inline-start: -3px;
+  top: 18px;
+}
+.white {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  font-size: 19px;
+}
+.white .sign {
+  margin-block: -6px;
+}
+.title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 16px;
+  line-height: 1.22;
+}
+.title span {
+  color: var(--soft);
+}
+.when {
+  display: none;
+}
+.reply {
+  padding-inline-start: 7px;
+  font-size: 18px;
+  color: var(--soft);
+}
+.row > h3 {
+  min-width: 0;
+}
+@media (hover: hover) {
+  .row button:hover .title,
+  .row button:hover .ask {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+/* the move on the board */
+.row[data-at] :is(.no, .san, .ask) {
+  color: var(--mark);
+}
+.row[data-at] .reply .san {
+  color: inherit;
+}
+.row[data-at]::before {
+  content: '';
+  position: absolute;
+  inset-block: 0 -1px;
+  inset-inline-start: -8px;
+  width: 4px;
+  background: var(--mark);
+}
+.row[data-open] .title {
+  display: block;
+}
+
+/* ---------- annotations ---------- */
+.fold {
+  grid-column: 1 / -1;
+  display: none;
+}
+.fold[data-open] {
+  display: block;
+}
+.entry {
+  padding: 0 4px 16px;
+  padding-inline-start: 40px;
+  color: var(--pencil);
+}
+.entry + .entry {
+  border-top: 1px dotted var(--rule);
+  padding-top: 12px;
+}
+.entry h3 {
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.entry > * + * {
+  margin-top: 7px;
+}
+.did {
+  font: italic 16px/1.35 var(--old), serif;
+  color: var(--soft);
+}
+.lead {
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.42;
+}
+.entry li {
+  position: relative;
+  padding-inline-start: 18px;
+}
+.entry li + li {
+  margin-top: 4px;
+}
+.entry li::before {
+  content: '–';
+  position: absolute;
+  inset-inline-start: 0;
+}
+.tags {
+  font-size: 15px;
+  color: var(--soft);
+}
+.link {
+  display: inline-block;
+  padding-block: 10px;
+  margin-block: -4px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.link:hover {
+  color: var(--mark);
+}
+
+/* ---------- the last row ---------- */
+.row.yours {
+  grid-template-columns: minmax(0, 1fr);
+  border-bottom: 2px solid var(--ink);
+}
+.row.yours button,
+.yours h3 > p {
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 54px;
+}
+.yours .no {
+  min-width: 34px;
+}
+.ask {
+  font: italic 700 23px/1.2 var(--old), serif;
+}
+.links > div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: baseline;
+}
+.links dt {
+  font: italic 16px/1.3 var(--old), serif;
+  color: var(--soft);
+}
+.links .link {
+  margin-block: 0;
+}
+.result {
+  padding-top: 14px;
+  text-align: center;
+  font: italic 16px/1.2 var(--old), serif;
+}
+.result span {
+  font: 700 24px/0.6 var(--old), serif;
+  vertical-align: -0.28em;
+}
+
+/* ---------- the pieces: skills ---------- */
+.legend {
+  margin-top: 34px;
+}
+.legend h2 {
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--ink);
+  font: 700 17px/1.2 var(--old), serif;
+}
+.legend ul {
+  display: grid;
+  grid-template-columns: repeat(min(var(--n), 3), minmax(0, 1fr));
+}
+.legend button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  padding: 8px 4px;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.legend button > span:last-child {
+  text-align: center;
+}
+.stand {
+  flex: none;
+  width: 36px;
+  height: 43px;
+}
+.legend button[aria-expanded='true'] {
+  color: var(--pencil);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.legend .fold[data-open] {
+  padding: 8px 0;
+  border-top: 1px dotted var(--soft);
+}
+.area {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--pencil);
+}
+.area b {
+  margin-inline-end: 6px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- tablet: the board and its key pinned above, the sheet passing below ---------- */
+@media (min-width: 720px) {
+  .page {
+    --side: 32px;
+    --board: min(420px, 51vw, 56svh);
+    --tray: 34px;
+    --band: calc(var(--board) + 32px);
+    --reply: 104px;
+    --cover: var(--band);
+  }
+  .spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .spread > * {
+    grid-area: 1 / 1;
+    align-self: start;
+  }
+  .figureBox {
+    grid-template-columns: var(--board) var(--tray) minmax(0, 1fr);
+    justify-items: stretch;
+    height: var(--band);
+    padding-block: 16px 0;
+  }
+  .figureBox > div:first-of-type {
+    flex-direction: column;
+    width: var(--tray);
+    height: calc(var(--board) - 22px);
+    padding-inline-start: 8px;
+  }
+  .figureBox > div:first-of-type > div {
+    flex-direction: column;
+  }
+  .figureBox > div:first-of-type svg {
+    width: 22px;
+    height: 26px;
+    margin-block-end: -3px;
+  }
+  .under {
+    align-self: end;
+    width: auto;
+    margin-inline-start: 24px;
+    margin-bottom: 16px;
+    border-top: 1px solid var(--ink);
+    padding-top: 6px;
+  }
+  .under {
+    flex-wrap: wrap;
+  }
+  .subject {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    order: -1;
+    width: 100%;
+    margin-bottom: 4px;
+    padding: 4px 8px 0;
+    font: 24px/1.2 var(--old), serif;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .caption {
+    font-size: 19px;
+  }
+  .sheet {
+    margin-top: var(--band);
+    padding-top: 20px;
+  }
+  .legend {
+    position: sticky;
+    z-index: 3;
+    top: 16px;
+    margin-top: 16px;
+    margin-inline-start: calc(var(--board) + var(--tray) + 24px);
+    max-height: calc(var(--board) - 150px);
+    overflow-y: auto;
+  }
+  /* an open list takes the room of the decision's name */
+  .spread:has(.legend .fold[data-open]) .subject {
+    display: none;
+  }
+  .legend:has(.fold[data-open]) {
+    max-height: calc(var(--board) - 66px);
+  }
+  .legend ul {
+    grid-template-columns: repeat(min(var(--n), 2), minmax(0, 1fr));
+  }
+  .legend button {
+    flex-direction: row;
+    padding: 6px 4px;
+  }
+  .legend button > span:last-child {
+    text-align: start;
+  }
+  .stand {
+    width: 32px;
+    height: 38px;
+  }
+  .field,
+  .note button {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+  .note button {
+    grid-template-columns: 92px minmax(0, 1fr) 24px;
+  }
+  .note .entry {
+    padding-inline-start: 92px;
+  }
+  .pair {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    column-gap: 28px;
+  }
+  .pair .field + .field {
+    grid-template-columns: 60px minmax(0, 1fr);
+  }
+  .field h1 {
+    font-size: 40px;
+  }
+  .columns h2 {
+    padding-inline-start: 56px;
+  }
+  .columns > span {
+    width: calc(var(--reply) - 14px);
+  }
+  .row[data-open]::after {
+    height: auto;
+  }
+  .row button {
+    grid-template-columns: 40px 112px minmax(0, 1fr) auto;
+    column-gap: 12px;
+  }
+  .row .flag {
+    inset-inline-start: 4px;
+  }
+  .no {
+    padding-inline-end: 6px;
+  }
+  .white {
+    font-size: 21px;
+    gap: 8px;
+  }
+  .title {
+    font-size: 17px;
+  }
+  .did [data-solo] {
+    display: none;
+  }
+  .when {
+    display: block;
+    font: 16px/1 var(--old), serif;
+    color: var(--soft);
+  }
+  .reply {
+    padding-inline-start: 14px;
+    font-size: 20px;
+  }
+  .entry {
+    padding-inline: 180px calc(var(--reply) + 24px);
+    padding-bottom: 20px;
+  }
+  .links > div {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+  .yours .entry,
+  .note .entry {
+    padding-inline-end: 24px;
+  }
+  .yours .entry {
+    padding-inline-start: 56px;
+  }
+  /* where the sheet was folded once */
+  .sheet::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(50% - 20px);
+    width: 40px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 5%, transparent) 47%, transparent 53%);
+  }
+}
+
+/* ---------- desktop, and a phone on its side: board and sheet side by side ---------- */
+@media (min-width: 960px), (min-width: 640px) and (max-height: 560px) {
+  .page {
+    --side: clamp(20px, 3.1vw, 40px);
+    --tray: 34px;
+    --top: 24px;
+    --board: min(560px, 43.75vw, max(300px, 100svh - 254px));
+    --figure: calc(var(--board) + 62px);
+    --reply: 86px;
+    --cover: 0px;
+  }
+  .spread {
+    display: grid;
+    grid-template-columns: calc(var(--board) + var(--tray)) minmax(0, 1fr);
+    column-gap: clamp(20px, 2.4vw, 32px);
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-block: var(--top) 48px;
+  }
+  .figureBox {
+    grid-area: 1 / 1;
+    top: var(--top);
+    grid-template-columns: var(--board) var(--tray);
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .under {
+    width: var(--board);
+    margin: 4px 0 0;
+    padding: 0;
+    border: 0;
+  }
+  .subject {
+    display: none;
+  }
+  .sheet {
+    grid-area: 1 / 2;
+    align-self: stretch;
+    margin-top: 0;
+    padding: 18px 22px 20px;
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+  }
+  .legend {
+    grid-area: 1 / 1;
+    top: calc(var(--top) + var(--figure));
+    margin-top: var(--figure);
+    margin-inline-start: 0;
+    width: var(--board);
+    overflow: visible;
+  }
+  .legend,
+  .legend:has(.fold[data-open]) {
+    max-height: none;
+  }
+  .legend ul {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  }
+  .legend[data-many] button {
+    flex-direction: column;
+  }
+  .legend[data-many] button > span:last-child {
+    text-align: center;
+  }
+  .stand {
+    width: 40px;
+    height: 48px;
+  }
+  .field,
+  .note button {
+    grid-template-columns: 82px minmax(0, 1fr);
+  }
+  .note button {
+    grid-template-columns: 82px minmax(0, 1fr) 24px;
+  }
+  .note .entry {
+    padding-inline-start: 82px;
+  }
+  .field h1 {
+    font-size: 36px;
+  }
+  .columns h2 {
+    padding-inline-start: 40px;
+  }
+  .columns > span {
+    width: calc(var(--reply) - 10px);
+  }
+  .row button {
+    grid-template-columns: 28px 94px minmax(0, 1fr) auto;
+    column-gap: 8px;
+  }
+  .row .flag {
+    inset-inline-start: -6px;
+  }
+  .row[data-at]::before {
+    inset-inline-start: -23px;
+    width: 5px;
+  }
+  .title {
+    -webkit-line-clamp: 3;
+  }
+  .links .link {
+    padding-block: 5px;
+  }
+  .white {
+    font-size: 20px;
+    gap: 4px;
+  }
+  .reply {
+    padding-inline-start: 10px;
+    font-size: 19px;
+  }
+  .entry {
+    padding-inline: 40px calc(var(--reply) + 14px);
+  }
+  .yours .entry {
+    padding-inline-start: 40px;
+  }
+}
+@media (min-width: 640px) and (max-width: 959px) and (max-height: 560px) {
+  .page {
+    --top: 8px;
+    --board: min(46vw, 100svh - 68px);
+  }
+  .legend {
+    position: static;
+    grid-area: 2 / 2;
+    width: auto;
+    margin-top: 24px;
+  }
+}
+/* narrower than a full desktop, the years move into the annotation, as on a phone */
+@media (min-width: 960px) and (max-width: 1179px), (min-width: 640px) and (max-width: 959px) and (max-height: 560px) {
+  .row button {
+    grid-template-columns: 28px 94px minmax(0, 1fr);
+  }
+  .when {
+    display: none;
+  }
+  .did [data-solo] {
+    display: inline;
+  }
+}
+
+/* The annotation is there at once; its ink takes two beats. */
+@media (prefers-reduced-motion: no-preference) {
+  .page:not([data-printed]) .fold[data-open] {
+    animation: ink 0.16s steps(2, jump-none);
+  }
+}
+@keyframes ink {
+  from {
+    opacity: 0.25;
+  }
+}
+
+/* Before the scripts take over, only the headings show, so nothing jumps. If they never come,
+   the whole sheet opens by itself, as it does with scripts switched off. */
+@media screen and (scripting: enabled) {
+  .page[data-printed] .fold {
+    height: 0;
+    padding-block: 0;
+    overflow: hidden;
+    visibility: hidden;
+    border: 0;
+    animation: give-up 1ms 6s forwards;
+  }
+}
+@keyframes give-up {
+  to {
+    height: auto;
+    visibility: visible;
+  }
+}
+@media (scripting: none) {
+  .step {
+    visibility: hidden;
+  }
+}
+@media print {
+  .fold {
+    display: block;
+  }
+  .page .figureBox,
+  .page .legend {
+    position: static;
+  }
+  .step {
+    visibility: hidden;
+  }
+}

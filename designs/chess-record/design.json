@@ -1,0 +1,24 @@
+{
+  "slug": "chess-record",
+  "name": "Chess Record",
+  "brief": "briefs/100-chess-record.md",
+  "summary": "A chessboard beside a score sheet.",
+  "license": "MIT",
+  "settings": {
+    "marks": {
+      "Greyfield & Moss": { "sign": "?", "note": "I drew other people's sites from a desk. I should have asked to stand in one much sooner." },
+      "Kiln Yard Pocket Park": { "sign": "!?", "note": "Everyone said to clear the yard first. We kept the kiln and hoped the rest would follow." },
+      "Saltmarsh Boardwalk": { "sign": "!", "note": "We stopped trying to keep the water out. Every good part of the design came after that." }
+    },
+    "black": "Circumstance",
+    "sections": ["about", "education", "work", "projects", "skills", "contact"],
+    "colors": {
+      "paper": "#f6f1e4",
+      "ink": "#1e1e1c",
+      "light": "#e9dfc6",
+      "dark": "#a9966a",
+      "mark": "#8c2f2a",
+      "pencil": "#3f5c8a"
+    }
+  }
+}
