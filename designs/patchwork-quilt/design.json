@@ -1,0 +1,21 @@
+{
+  "slug": "patchwork-quilt",
+  "name": "Patchwork Quilt",
+  "brief": "briefs/177-patchwork-quilt.md",
+  "summary": "A hand-sewn quilt of printed fabric squares.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "notes", "experience", "projects", "side", "education", "skills", "contact"],
+    "sewName": true,
+    "colors": {
+      "calico": "#f3ead9",
+      "indigo": "#2f4a6d",
+      "red": "#b5332e",
+      "mustard": "#d9a441",
+      "sage": "#8aa588",
+      "ink": "#3a2f2a",
+      "sashing": "#ddcba7",
+      "table": "#8d7f6c"
+    }
+  }
+}
