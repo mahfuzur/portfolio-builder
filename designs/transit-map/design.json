@@ -1,0 +1,20 @@
+{
+  "slug": "transit-map",
+  "name": "Transit Map",
+  "brief": "briefs/200-transit-map.md",
+  "summary": "A metro diagram.",
+  "license": "MIT",
+  "settings": {
+    "lines": [],
+    "meets": {},
+    "uses": {},
+    "sections": ["work", "projects", "study", "own", "skills", "contact", "next"],
+    "direction": "auto",
+    "opening": true,
+    "colors": {
+      "paper": "#f8f6f0",
+      "ink": "#1d2433",
+      "lines": ["#d8343a", "#1f6fd1", "#1d9a6c", "#f0b323"]
+    }
+  }
+}
