@@ -1,0 +1,19 @@
+{
+  "slug": "flip-card",
+  "name": "Flip Card",
+  "brief": "briefs/193-flip-card.md",
+  "summary": "A single business card in the middle of the screen and nothing else.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "details": true,
+    "labels": {},
+    "colors": {
+      "desk": "#24332e",
+      "card": "#f6f1e7",
+      "ink": "#1b1b1b",
+      "edge": "#e4572e",
+      "quiet": "#6d6a63"
+    }
+  }
+}
