@@ -1,0 +1,37 @@
+{
+  "slug": "changelog",
+  "name": "Changelog",
+  "brief": "briefs/084-changelog.md",
+  "summary": "Release notes for a person.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["unreleased", "work", "projects", "skills", "education", "notes", "contact"],
+    "tags": {
+      "Set up a planting trial yard": "changed",
+      "The deck sits on screw piles": "fixed"
+    },
+    "learned": {
+      "Hand sketching": "Halden School of Design",
+      "Physical models": "Halden School of Design",
+      "CAD": "Greyfield & Moss",
+      "Grading and drainage": "Greyfield & Moss",
+      "Planting design": "Tidewater Parks Trust",
+      "Play spaces": "Tidewater Parks Trust",
+      "Community workshops": "Tidewater Parks Trust",
+      "Waterfronts": "Fernbank Studio",
+      "Planning hearings": "Fernbank Studio",
+      "Site supervision": "Fernbank Studio"
+    },
+    "guessKinds": true,
+    "showFirst": 6,
+    "direction": "auto",
+    "colors": {
+      "page": "#fcfbf8",
+      "ink": "#1d2126",
+      "spine": "#c9cdd3",
+      "added": "#2e8b57",
+      "changed": "#2f6fd0",
+      "fixed": "#c98a14"
+    }
+  }
+}
