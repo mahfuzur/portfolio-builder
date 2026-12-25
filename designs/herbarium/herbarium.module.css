@@ -1,0 +1,1092 @@
+.root {
+  --folder: #d8cdb4;
+  --sheet: #f4eedf;
+  --ink: #2d2a26;
+  --leaf: #6f7a4a;
+  --petal: #a8556a;
+  --stamp: #4b4f8a;
+  --graphite: color-mix(in srgb, var(--ink) 80%, var(--sheet));
+  --soft: color-mix(in srgb, var(--ink) 72%, var(--sheet));
+  --bark: color-mix(in srgb, var(--leaf) 45%, #6b4e33);
+  --buff: color-mix(in srgb, var(--folder) 90%, #8a6a38);
+  --line: color-mix(in srgb, var(--ink) 28%, var(--folder));
+  /* the faint tooth and fibres of rag paper */
+  --tooth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09 .5' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .14 0 0 0 .5 -.2'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23a)' opacity='.24'/%3E%3C/svg%3E");
+  --name: var(--hb-name), var(--hb-serif), var(--hb-arabic), var(--hb-hebrew), var(--hb-devanagari), var(--hb-bengali), Georgia, serif;
+  --typed: var(--hb-typed), var(--hb-serif), var(--hb-arabic), var(--hb-hebrew), var(--hb-devanagari), var(--hb-bengali), Georgia, serif;
+  --pencil: var(--hb-pencil), var(--hb-serif), var(--hb-arabic), var(--hb-hebrew), var(--hb-devanagari), var(--hb-bengali), Georgia, serif;
+  --gap: 18px;
+  --tab: 46px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 22px 26px 0;
+  background: var(--tooth), var(--folder);
+  color: var(--ink);
+  font-family: var(--typed);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.root a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.root a:hover {
+  color: var(--stamp);
+}
+.root :focus-visible {
+  outline: 2px solid var(--stamp);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- the folder and its two sheets ---------- */
+.folder {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 26px), rgb(74 54 24 / 0.13) calc(50% - 2px), rgb(74 54 24 / 0.3) 50%, rgb(255 250 235 / 0.35) calc(50% + 2px), transparent calc(50% + 22px)),
+    var(--tooth),
+    var(--buff);
+  border-radius: 3px 3px 0 0;
+  box-shadow:
+    0 0 0 1px rgb(84 62 28 / 0.22),
+    0 2px 3px rgb(70 50 20 / 0.2),
+    0 14px 34px -10px rgb(70 50 20 / 0.4);
+}
+.spread {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+  padding: var(--gap) var(--gap) calc(var(--gap) - 2px);
+  isolation: isolate;
+  outline: none !important;
+}
+.root[data-live] .spread {
+  animation: lay 0.24s ease-out;
+}
+@keyframes lay {
+  from {
+    transform: translateY(-9px);
+    opacity: 0.2;
+  }
+}
+.plate,
+.facing {
+  position: relative;
+  min-width: 0;
+  background: var(--tooth), var(--sheet);
+  box-shadow:
+    0 0 0 0.5px rgb(84 62 28 / 0.35),
+    0 1px 2px rgb(70 50 20 / 0.28),
+    1px 5px 12px -3px rgb(70 50 20 / 0.34);
+}
+/* notes longer than the screen scroll past the plant, which stays beside them */
+.plate {
+  position: sticky;
+  top: 12px;
+  align-self: start;
+  height: max(580px, calc(100dvh - 102px));
+}
+.plot {
+  position: absolute;
+  inset: 0;
+}
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ---------- the label ---------- */
+.foot {
+  position: absolute;
+  inset-inline: 18px 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+.foot > * {
+  pointer-events: auto;
+}
+.label {
+  position: relative;
+  z-index: 3;
+  flex: 0 1 318px;
+  min-width: 0;
+  margin-inline-start: auto;
+  padding: 13px 16px 14px;
+  background: color-mix(in srgb, var(--sheet) 55%, #fffdf6);
+  box-shadow:
+    0 0 0 0.5px rgb(60 45 20 / 0.5),
+    0 1px 2px rgb(60 45 20 / 0.28);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.label::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid color-mix(in srgb, var(--ink) 38%, transparent);
+  pointer-events: none;
+}
+.title {
+  font-family: var(--name);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 25px;
+  line-height: 1.08;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+.spread[data-type='sprig'] .label {
+  flex-basis: 372px;
+  padding: 18px 21px 18px;
+  font-size: 14.5px;
+}
+.spread[data-type='sprig'] .title {
+  font-size: clamp(36px, 3.7vw, 50px);
+  line-height: 0.98;
+}
+.label dl {
+  margin-top: 7px;
+}
+.label dl > div {
+  display: grid;
+  grid-template-columns: 9.2ch 1fr;
+}
+.label dl > div[data-bare] {
+  display: block;
+}
+.label dt {
+  color: var(--soft);
+}
+.label dd {
+  min-width: 0;
+}
+.remark {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.remark p:first-child {
+  color: var(--soft);
+  font-size: 0.92em;
+}
+.blank {
+  margin-top: 6px;
+}
+.all {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  min-height: 32px;
+  padding: 2px 4px;
+  font-family: var(--pencil);
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--graphite);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.all:hover {
+  color: var(--stamp);
+}
+
+/* ---------- the stamp ---------- */
+.stamp {
+  position: absolute;
+  top: 20px;
+  inset-inline-start: 20px;
+  width: 88px;
+  height: 88px;
+  transform: rotate(-13deg);
+  opacity: 0.78;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.stamp circle {
+  fill: none;
+  stroke: var(--stamp);
+  stroke-width: 1.3;
+}
+.stamp circle:first-child {
+  stroke-width: 2;
+}
+.stamp .star {
+  fill: var(--stamp);
+  stroke: none;
+}
+.stamp text {
+  fill: var(--stamp);
+  font-family: var(--typed);
+  text-anchor: middle;
+}
+.ring {
+  font-size: 10.5px;
+}
+.sheetNo {
+  font-size: 9.5px;
+}
+.no {
+  font-size: 24px;
+}
+.spread[data-type='leaves'] .stamp {
+  top: auto;
+  bottom: 62px;
+  width: 80px;
+  height: 80px;
+}
+
+/* ---------- the plant ---------- */
+.half path:first-child,
+.half path:nth-child(2) {
+  stroke: color-mix(in srgb, var(--leaf) 62%, #33321c);
+  stroke-width: 0.7;
+  stroke-opacity: 0.55;
+}
+.sprout {
+  --green: color-mix(in srgb, var(--leaf) 94%, #a58f55);
+}
+.sprout[data-tone='1'] {
+  --green: color-mix(in srgb, var(--leaf) 80%, #a98f4e);
+}
+.sprout[data-tone='2'] {
+  --green: color-mix(in srgb, var(--leaf) 88%, #4c5238);
+}
+.half path:first-child {
+  fill: var(--green);
+}
+.back path:first-child {
+  fill: color-mix(in srgb, var(--green) 58%, #d6cda4);
+  stroke: color-mix(in srgb, var(--leaf) 62%, #33321c);
+  stroke-width: 0.7;
+  stroke-opacity: 0.6;
+}
+.fade0 {
+  stop-color: #8a6a35;
+  stop-opacity: 0;
+}
+.fade1 {
+  stop-color: #8a6a35;
+  stop-opacity: 0.42;
+}
+.half .vein,
+.back .vein {
+  fill: none;
+  stroke: color-mix(in srgb, var(--green) 55%, #ece3bd);
+  stroke-width: 0.9;
+  stroke-opacity: 0.8;
+}
+.back .vein {
+  stroke: color-mix(in srgb, var(--green) 88%, #33321c);
+  stroke-opacity: 0.45;
+}
+.rib {
+  fill: none;
+  stroke: color-mix(in srgb, var(--green) 40%, #e4d9ab);
+  stroke-linecap: round;
+}
+.ghost {
+  fill: #8d7038;
+  fill-opacity: 0.15;
+}
+.flap {
+  transform: scaleY(-0.88);
+  transition: transform 0.3s cubic-bezier(0.3, 0.1, 0.3, 1);
+}
+.face {
+  opacity: 0;
+  transition: opacity 0s 0.12s;
+}
+.back {
+  transition: opacity 0s 0.12s;
+}
+[data-open] > g > .flap {
+  transform: none;
+}
+[data-open] .face {
+  opacity: 1;
+}
+[data-open] .back {
+  opacity: 0;
+}
+.petal {
+  transform: rotate(calc(var(--a) * 0.24)) scale(0.96);
+  transition: transform 0.3s cubic-bezier(0.3, 0.1, 0.3, 1);
+  fill: color-mix(in srgb, var(--petal) 88%, #d9b48f);
+  stroke: color-mix(in srgb, var(--petal) 70%, #40202a);
+  stroke-width: 0.7;
+  stroke-opacity: 0.6;
+  fill-opacity: 0.93;
+}
+.petal[data-tone='1'] {
+  fill: color-mix(in srgb, var(--petal) 66%, #dcb490);
+}
+[data-open] > .petal {
+  transform: rotate(var(--a));
+}
+.petal .streak {
+  fill: none;
+  stroke-width: 1.4;
+  stroke-opacity: 0.35;
+}
+.petal .ray {
+  fill: none;
+  stroke: var(--bark);
+  stroke-width: 1.5;
+  stroke-opacity: 1;
+}
+.disc circle {
+  fill: #a98a45;
+  stroke: #5b4526;
+  stroke-width: 0.8;
+}
+.disc .pollen {
+  fill: none;
+  stroke: #5b4526;
+  stroke-width: 1.6;
+  stroke-dasharray: 1.4 2.4;
+}
+.calyx {
+  fill: var(--leaf);
+}
+.stem,
+.cut,
+.crown {
+  fill: var(--bark);
+}
+.crown {
+  fill: color-mix(in srgb, #7d5c3b 86%, var(--sheet));
+}
+.cut {
+  fill: color-mix(in srgb, var(--bark) 45%, #e2d3a5);
+  stroke: var(--bark);
+  stroke-width: 0.8;
+}
+.stemGhost {
+  fill: #8d7038;
+  fill-opacity: 0.16;
+  transform: translate(4px, 3px);
+}
+.petiole {
+  fill: none;
+  stroke: var(--bark);
+  stroke-linecap: round;
+}
+.roots path {
+  fill: color-mix(in srgb, #7d5c3b 86%, var(--sheet));
+}
+.strand {
+  transform: rotate(calc(var(--a) * 0.36));
+  transition: transform 0.3s cubic-bezier(0.3, 0.1, 0.3, 1);
+}
+[data-open] .strand {
+  transform: rotate(var(--a));
+}
+.tape rect {
+  fill: #ece2c9;
+  stroke: #8f7d55;
+  stroke-width: 0.6;
+  stroke-opacity: 0.75;
+}
+.tape path {
+  fill: none;
+  stroke: #8f7d55;
+  stroke-width: 0.5;
+  stroke-opacity: 0.4;
+}
+.rule {
+  stroke: color-mix(in srgb, var(--ink) 20%, transparent);
+  stroke-width: 0.8;
+}
+.outline {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 1.1;
+  stroke-dasharray: 5 5;
+  opacity: 0.62;
+}
+.rise {
+  fill: none;
+  stroke: #fff;
+  stroke-dasharray: 1.02 1.02;
+}
+.tag {
+  position: absolute;
+  transform: translate(-50%, 0) rotate(-2deg);
+  padding: 2px 8px;
+  background: color-mix(in srgb, var(--sheet) 50%, #fffdf6);
+  box-shadow: 0 0 0 0.5px rgb(60 45 20 / 0.55), 0 1px 2px rgb(60 45 20 / 0.25);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* growing: up from the base, once, in under a second */
+[data-grow] .rise {
+  animation: rise 0.72s cubic-bezier(0.35, 0, 0.35, 1) backwards;
+}
+@keyframes rise {
+  from {
+    stroke-dashoffset: 1.02;
+  }
+}
+[data-grow] .sprout {
+  animation: sprout 0.28s ease-out calc(var(--t) * 0.62s) backwards;
+}
+@keyframes sprout {
+  from {
+    transform: scale(0);
+  }
+}
+[data-grow] .sprout2,
+[data-grow] .tape {
+  animation: show 0.12s linear calc(var(--t) * 0.62s) backwards;
+}
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- the parts as buttons ---------- */
+.touch {
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.root .touch:focus-visible {
+  outline-offset: 3px;
+}
+
+/* ---------- the notes ---------- */
+.facing {
+  display: flex;
+  flex-direction: column;
+  padding: 34px 38px 22px 58px;
+}
+.root[dir='rtl'] .facing {
+  padding: 34px 58px 22px 38px;
+}
+.typed {
+  max-width: 34em;
+  font-size: 17px;
+  line-height: 1.62;
+}
+.typed p + p {
+  margin-top: 0.7em;
+}
+.caption {
+  font-family: var(--name);
+  font-style: italic;
+  font-size: 32px;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.typed + .caption {
+  margin-top: 26px;
+}
+.notes {
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-evenly;
+  gap: 14px;
+  padding: 20px 0 14px;
+}
+.spread[data-type='rootstock'] .notes {
+  flex-direction: column;
+}
+.note {
+  position: relative;
+  max-width: 31em;
+  font-family: var(--pencil);
+  font-size: 20px;
+  line-height: 1.28;
+  color: var(--graphite);
+}
+.head {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  font-family: var(--typed);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+.words {
+  display: block;
+  min-height: 1.28em;
+  padding-bottom: 3px;
+  /* a faint ruled line waits where the note will be written */
+  background: linear-gradient(color-mix(in srgb, var(--ink) 26%, transparent) 0 0) 0 100% / 100% 1px no-repeat;
+}
+.root[data-live] .words {
+  color: transparent;
+  clip-path: inset(0 0 -4px 0);
+}
+.root[data-live] .note:not([data-open]) .words * {
+  visibility: hidden;
+}
+.root[data-live] .note[data-open] .words {
+  color: inherit;
+  background-size: 0 1px;
+  animation: write 0.42s 0.12s ease-out backwards;
+}
+@keyframes write {
+  from {
+    clip-path: inset(0 100% -4px 0);
+  }
+}
+.root[dir='rtl'][data-live] .note[data-open] .words {
+  animation-name: writeleft;
+}
+@keyframes writeleft {
+  from {
+    clip-path: inset(0 0 -4px 100%);
+  }
+}
+.words b {
+  display: block;
+  font-weight: 400;
+  font-size: 1.16em;
+  line-height: 1.2;
+}
+.note[data-looking] .head {
+  color: var(--ink);
+}
+.rows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 18px;
+  padding: 18px 0 14px;
+}
+.rows h4 {
+  margin-bottom: 4px;
+  font-family: var(--name);
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.2;
+}
+.rows .note + .note {
+  margin-top: 5px;
+}
+.further {
+  margin: 6px 0 14px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.further h4 {
+  font-family: var(--name);
+  font-style: italic;
+  font-size: 20px;
+}
+.further li {
+  margin-top: 5px;
+  padding-inline-start: 16px;
+  text-indent: -16px;
+}
+.further li::before {
+  content: '– ';
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-bottom: 8px;
+}
+.hint {
+  font-family: var(--pencil);
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--soft);
+  transition: opacity 0.3s;
+}
+.caption + .hint {
+  margin-top: 8px;
+}
+.typed + .hint {
+  margin-top: 24px;
+}
+.hint[data-gone] {
+  opacity: 0;
+}
+.root:not([data-live]) .hint {
+  display: none;
+}
+.root .next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 10px;
+  padding-top: 11px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  text-decoration: none;
+}
+.next i {
+  font-style: normal;
+  color: var(--soft);
+  margin-inline-end: 8px;
+}
+.next svg {
+  flex: none;
+  width: 20px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+.root[dir='rtl'] .next svg {
+  transform: scaleX(-1);
+}
+
+/* ---------- the hairlines ---------- */
+.lines {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.lines path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.8;
+  stroke-dasharray: 1 1;
+  animation: draw 0.3s ease-out backwards;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.lines circle {
+  fill: var(--ink);
+}
+.lines g {
+  opacity: 0.3;
+  transition: opacity 0.3s;
+}
+.lines g[data-looking] {
+  opacity: 1;
+}
+
+/* ---------- the back of the folder ---------- */
+.spread[data-type='reserved'] .facing {
+  justify-content: center;
+  background: none;
+  box-shadow: none;
+}
+.slip {
+  position: relative;
+  padding: 30px 32px 34px;
+  background: color-mix(in srgb, var(--sheet) 50%, #fffdf6);
+  box-shadow:
+    0 0 0 0.5px rgb(60 45 20 / 0.5),
+    0 2px 5px rgb(60 45 20 / 0.3);
+}
+.slip::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid color-mix(in srgb, var(--ink) 38%, transparent);
+  pointer-events: none;
+}
+.slip > p {
+  margin-top: 10px;
+}
+.slip dl {
+  position: relative;
+  margin-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.slip dl > div {
+  display: grid;
+  grid-template-columns: 12ch 1fr;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
+}
+.slip dt {
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.slip dd {
+  min-width: 0;
+}
+.slip dd a {
+  display: block;
+  padding: 12px 0;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+/* ---------- the tabs along the bottom edge ---------- */
+.tabs {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 14px;
+  background: var(--tooth), var(--folder);
+  box-shadow: 0 -1px 0 rgb(84 62 28 / 0.3);
+}
+.tabs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+.tabs li {
+  display: flex;
+  align-items: stretch;
+  height: var(--tab);
+}
+.divider {
+  display: flex;
+  align-items: center;
+  padding-inline: 4px 9px;
+  font-size: 14px;
+}
+.root .tabs a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 35px;
+  margin-inline-end: 2px;
+  padding: 0 8px;
+  border-radius: 0 0 7px 7px;
+  background: linear-gradient(rgb(74 54 24 / 0.2), transparent 7px), var(--tooth), var(--buff);
+  box-shadow:
+    0 0 0 0.5px rgb(84 62 28 / 0.5),
+    0 2px 4px -1px rgb(70 50 20 / 0.35);
+  font-size: 14px;
+  text-decoration: none;
+  transition: height 0.15s;
+}
+.tabs li:not([data-many]) a {
+  padding: 0 16px;
+}
+.root .tabs[data-dense] li[data-many] a {
+  min-width: 28px;
+  padding: 0 4px;
+}
+.tabs[data-dense] ul {
+  column-gap: 7px;
+}
+.root .tabs a:hover {
+  height: 39px;
+  color: inherit;
+}
+.root .tabs a[aria-current] {
+  height: 41px;
+  background: var(--tooth), var(--sheet);
+}
+.peek {
+  position: absolute;
+  z-index: 6;
+  width: 208px;
+  margin: -12px 0 0 -104px;
+  padding: 8px 12px 12px;
+  transform: translateY(-100%);
+  background: var(--tooth), var(--sheet);
+  box-shadow:
+    0 0 0 0.5px rgb(84 62 28 / 0.5),
+    0 8px 22px -4px rgb(70 50 20 / 0.5);
+  pointer-events: none;
+  animation: hold 0.16s ease-out;
+}
+@keyframes hold {
+  from {
+    opacity: 0;
+    margin-top: 2px;
+  }
+}
+.peek .art {
+  position: static;
+  height: 212px;
+}
+.peek p {
+  margin-top: 6px;
+  font-family: var(--name);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.12;
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- before the script arrives, or if it never does ----------
+   The first sheet waits blank for a moment and then shows everything open and written. */
+.root:not([data-live]) .art,
+.root:not([data-live]) .words,
+.root:not([data-live]) .tag {
+  animation: show 0.4s 2.5s backwards;
+}
+.root:not([data-live]) .all {
+  display: none;
+}
+.root:not([data-live]) .spread + .spread {
+  margin-top: 20px;
+}
+
+@media (hover: none) {
+  .links a,
+  .words a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .root .next {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .label {
+    flex-basis: 268px;
+  }
+  .spread[data-type='sprig'] .label {
+    flex-basis: 312px;
+  }
+}
+
+/* ---------- tablet: two tall sheets, each label under its plant ---------- */
+@media (max-width: 999px) {
+  .root {
+    --gap: 12px;
+    --tab: 52px;
+    padding: 14px 14px 0;
+  }
+  .spread {
+    gap: 16px;
+  }
+  .plate {
+    display: flex;
+    flex-direction: column;
+    height: max(620px, calc(100dvh - 90px));
+  }
+  .plot {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    min-height: 380px;
+  }
+  .foot {
+    position: static;
+    margin: 4px 14px 14px;
+  }
+  .label,
+  .spread[data-type='sprig'] .label {
+    flex: 1 1 0;
+  }
+  .foot {
+    flex-direction: row-reverse;
+    align-items: flex-end;
+  }
+  .label {
+    margin: 0;
+  }
+  .all {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .facing {
+    padding: 28px 22px 16px 40px;
+  }
+  .root[dir='rtl'] .facing {
+    padding: 28px 40px 16px 22px;
+  }
+  .spread[data-type='reserved'] .facing {
+    padding: 0;
+  }
+  .slip {
+    padding: 24px 20px 26px;
+  }
+  .slip dl > div {
+    display: block;
+    padding: 8px 0 2px;
+  }
+  .slip dd a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 0;
+  }
+  .caption {
+    font-size: 28px;
+  }
+  .spread[data-type='leaves'] .stamp {
+    top: 20px;
+    bottom: auto;
+  }
+  .tabs {
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    box-shadow: 0 -1px 0 rgb(84 62 28 / 0.3), 0 -6px 12px -6px rgb(70 50 20 / 0.35);
+  }
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .tabs ul {
+    flex-wrap: nowrap;
+    gap: 0 5px;
+    width: max-content;
+    padding: 0 8px;
+  }
+  .tabs li:not([data-many]) a {
+    padding: 0 12px;
+  }
+  .divider {
+    white-space: nowrap;
+  }
+  .root .tabs a,
+  .root .tabs[data-dense] li[data-many] a,
+  .root .tabs a:hover {
+    min-width: 44px;
+    height: 44px;
+  }
+  .root .tabs a[aria-current] {
+    height: 48px;
+  }
+}
+
+/* ---------- phone: one sheet above the other ---------- */
+@media (max-width: 699px) {
+  .root {
+    --gap: 8px;
+    padding: 8px 8px 0;
+    font-size: 16px;
+  }
+  .folder {
+    background: var(--tooth), var(--buff);
+  }
+  .spread {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 10px;
+  }
+  .plate {
+    position: relative;
+    top: auto;
+    height: auto;
+  }
+  .plot {
+    flex: none;
+    height: clamp(310px, calc(100dvh - 470px), 440px);
+    min-height: 0;
+  }
+  .spread[data-type='leaves'] .plot {
+    height: clamp(420px, calc(100dvh - 330px), 520px);
+  }
+  .foot {
+    margin: 0 10px 10px;
+    gap: 8px;
+  }
+  .label,
+  .spread[data-type='sprig'] .label {
+    padding: 12px 14px 13px;
+    font-size: 14px;
+  }
+  .spread[data-type='sprig'] .title {
+    font-size: 36px;
+  }
+  .all {
+    width: 48px;
+    font-size: 19px;
+    line-height: 1.05;
+  }
+  .stamp,
+  .spread[data-type='leaves'] .stamp {
+    top: 12px;
+    inset-inline-start: 12px;
+    width: 66px;
+    height: 66px;
+  }
+  .facing {
+    padding: 20px 18px 14px 34px;
+  }
+  .root[dir='rtl'] .facing {
+    padding: 20px 34px 14px 18px;
+  }
+  .notes {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 14px 0 12px;
+  }
+  .rows {
+    justify-content: flex-start;
+  }
+  .rows .note + .note {
+    margin-top: 8px;
+  }
+  /* the notes come nearer to their leaves, and the rest of the remarks follow them */
+  .spread[data-type='sprig'] .typed {
+    order: 1;
+    margin: 10px 0 14px;
+    font-size: 16px;
+  }
+  .typed + .hint {
+    margin-top: 0;
+  }
+  .spread[data-type='sprig'] .next {
+    order: 2;
+  }
+  .head {
+    font-size: 14px;
+  }
+  .further {
+    font-size: 16px;
+  }
+  .lines g {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "herbarium",
+  "name": "Herbarium",
+  "brief": "briefs/127-herbarium.md",
+  "summary": "Pressed plants mounted on archival sheets with typed labels.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["experience", "projects", "skills", "education", "contact"],
+    "open": false,
+    "seed": "",
+    "colors": {
+      "folder": "#d8cdb4",
+      "sheet": "#f4eedf",
+      "ink": "#2d2a26",
+      "leaf": "#6f7a4a",
+      "petal": "#a8556a",
+      "stamp": "#4b4f8a"
+    }
+  }
+}
