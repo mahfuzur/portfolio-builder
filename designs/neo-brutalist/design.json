@@ -1,0 +1,22 @@
+{
+  "slug": "neo-brutalist",
+  "name": "Neo-Brutalist",
+  "brief": "briefs/050-neo-brutalist.md",
+  "summary": "Loud flat colours, thick black outlines and hard offset shadows.",
+  "license": "MIT",
+  "settings": {
+    "start": "pile",
+    "sticker": "hello",
+    "tilt": 6,
+    "sections": ["about", "work", "projects", "skills", "education", "contact"],
+    "colors": {
+      "ground": "#fdf6e3",
+      "ink": "#111111",
+      "about": "#ffd60a",
+      "work": "#ff5fa2",
+      "projects": "#3a86ff",
+      "skills": "#5ef2b0",
+      "education": "#fdf6e3"
+    }
+  }
+}
