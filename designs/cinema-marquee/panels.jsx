@@ -189,7 +189,7 @@ export function TicketsPanel({ m }) {
   return (
     <div className={s.counter}>
       <h2 className={s.title}>Get in touch</h2>
-      <ul className={s.tickets}>
+      <ul className={s.strips}>
         {m.contact.map((c, i) => (
           <li key={i}>
             <a href={c.href} className={s.ticket}>

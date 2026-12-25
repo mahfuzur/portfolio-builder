@@ -361,10 +361,10 @@
   font-size: clamp(1.8rem, 5vw, 2.6rem);
   text-align: center;
 }
-.tickets {
+.strips {
   margin: 20px 0 10px;
 }
-.tickets li + li {
+.strips li + li {
   margin-top: 14px;
 }
 .ticket {
@@ -382,19 +382,19 @@
     radial-gradient(circle 9px at 100% 50%, transparent 98%, #000) 100% 0 / 51% 100% no-repeat;
   transition: translate 0.2s, rotate 0.2s;
 }
-.tickets li {
+.strips li {
   filter: drop-shadow(0 4px 6px rgba(70, 34, 8, 0.45));
 }
-.tickets li:nth-child(3n + 2) .ticket {
+.strips li:nth-child(3n + 2) .ticket {
   --paper: #f0b9a8;
 }
-.tickets li:nth-child(3n) .ticket {
+.strips li:nth-child(3n) .ticket {
   --paper: #b9d8cf;
 }
-.tickets li:nth-child(odd) .ticket {
+.strips li:nth-child(odd) .ticket {
   rotate: -0.6deg;
 }
-.tickets li:nth-child(even) .ticket {
+.strips li:nth-child(even) .ticket {
   rotate: 0.5deg;
 }
 .ticket:hover {
