@@ -1,0 +1,22 @@
+{
+  "slug": "bonsai-growth",
+  "name": "Bonsai Growth",
+  "brief": "briefs/186-bonsai-growth.md",
+  "summary": "A small tree in a shallow pot.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "education", "experience", "projects", "skills", "aside", "contact"],
+    "shaped": {},
+    "belongs": {},
+    "direction": "auto",
+    "colors": {
+      "wall": "#ece7dc",
+      "glaze": "#5b6f73",
+      "bark": "#5a4636",
+      "foliage": "#4f7a4a",
+      "moss": "#a3b86c",
+      "ink": "#26221d"
+    },
+    "words": {}
+  }
+}

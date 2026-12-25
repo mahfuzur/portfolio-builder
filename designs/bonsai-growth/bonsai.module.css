@@ -1,0 +1,906 @@
+/* Two pages in one sheet. Without scripts: the grown tree over a plain page, in reading order.
+   With them ([data-live], set by engine.js): one pinned screen on which scrolling grows the tree. */
+
+.root {
+  --title: var(--bg-title), 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', Georgia, serif;
+  --text: var(--bg-text), 'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', system-ui, sans-serif;
+  --copper: #a4582f;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--wall);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='5' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .2 .55 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23p)' opacity='.26'/%3E%3C/svg%3E");
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.root ::selection {
+  background: var(--moss);
+  color: var(--ink);
+}
+.root a {
+  color: var(--leafy);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.root a:hover {
+  text-decoration-thickness: 2px;
+}
+.root :focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* While scripts are still on their way, show the bare wall and not the finished tree.
+   If they never arrive the plain page appears after three seconds. */
+@media (scripting: enabled) {
+  .root:not([data-live]) {
+    animation: late 0s 3s both;
+  }
+}
+@keyframes late {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+
+/* ---- the drawing ---- */
+
+.sceneBox {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 24px 12px 0;
+}
+.scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  container-type: inline-size;
+}
+.drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.limb {
+  cursor: pointer;
+}
+.bud {
+  cursor: pointer;
+}
+.shut,
+.bloom {
+  transition: transform 0.55s cubic-bezier(0.3, 0.9, 0.4, 1);
+}
+.bloom {
+  transform: scale(0) rotate(-50deg);
+}
+.bud[data-open] .bloom {
+  transform: none;
+}
+.bud[data-open] .shut {
+  transform: scale(0);
+}
+
+/* the wooden label: one unit of the drawing is 100cqw divided by its width */
+.label {
+  --u: calc(100cqw / var(--w));
+  --small: 1;
+  --letters: var(--size);
+  --board: var(--wide);
+  position: absolute;
+  left: calc(var(--lx) * var(--u));
+  top: calc(var(--ly) * var(--u));
+  padding-bottom: calc(31 * var(--u));
+  transform: translate(-70%, -100%) rotate(-2deg) scale(var(--small));
+  transform-origin: 70% 100%;
+}
+.label::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 70%;
+  width: calc(11 * var(--u));
+  height: calc(50 * var(--u));
+  margin-left: calc(-5.5 * var(--u));
+  background: linear-gradient(90deg, #d8b787, #c6a06c 60%, #a88353);
+}
+.label[data-mirror] {
+  transform: translate(-30%, -100%) rotate(2deg) scale(var(--small));
+  transform-origin: 30% 100%;
+}
+.label[data-mirror]::before {
+  left: 30%;
+}
+.label h1 {
+  position: relative;
+  width: calc(var(--board) * 1em + 26 * var(--u));
+  padding: calc(5 * var(--u)) calc(13 * var(--u)) calc(7 * var(--u));
+  border-radius: calc(2.5 * var(--u)) calc(3 * var(--u)) calc(2 * var(--u)) calc(3 * var(--u));
+  background:
+    repeating-linear-gradient(1.2deg, transparent 0 calc(5 * var(--u)), rgb(140 96 48 / 0.13) calc(5 * var(--u)) calc(5.6 * var(--u)), transparent calc(6 * var(--u)) calc(9 * var(--u))),
+    linear-gradient(178deg, #ecd3a8, #dfbf8d 62%, #cda873);
+  box-shadow:
+    inset 0 calc(-1.6 * var(--u)) 0 rgb(120 80 40 / 0.32),
+    inset 0 calc(0.9 * var(--u)) 0 rgb(255 246 226 / 0.6),
+    calc(3 * var(--u)) calc(5 * var(--u)) calc(9 * var(--u)) rgb(60 42 26 / 0.24);
+  color: var(--ink);
+  font-family: var(--title);
+  font-size: calc(var(--letters) * var(--u));
+  font-weight: 700;
+  line-height: 1.12;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+/* ---- words, as a plain page ---- */
+
+.stage {
+  padding-bottom: 72px;
+}
+.thread,
+.tag,
+.toolTag,
+.start {
+  display: none;
+}
+.entry {
+  width: min(100% - 40px, 640px);
+  margin: 0 auto;
+  padding: 26px 0;
+}
+.part {
+  width: min(100% - 40px, 640px);
+  margin: 0 auto;
+  padding: 26px 0 0;
+  font-family: var(--title);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.24;
+}
+.inner > * + *,
+.note > * + *,
+.next > * + * {
+  margin-top: 10px;
+}
+.title {
+  font-family: var(--title);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.24;
+  text-wrap: balance;
+}
+.root:not([data-live]) ol .title {
+  font-size: 20px;
+}
+.root:not([data-live]) ol .entry {
+  padding: 14px 0 20px;
+}
+.small {
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.inner > .small {
+  margin-top: 18px;
+}
+.inner > .small + p {
+  margin-top: 3px;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  color: var(--quiet);
+}
+.inner > .title + .facts {
+  margin-top: 4px;
+}
+.when {
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.course > .line,
+.course > .facts ~ :is(p, ul) {
+  margin-top: 6px;
+}
+.course > .title {
+  font-size: 1.2em;
+}
+.course + .course,
+.title + .course {
+  margin-top: 14px;
+}
+.quiet {
+  color: var(--quiet);
+}
+.points li {
+  position: relative;
+  padding-inline-start: 20px;
+}
+.points li + li {
+  margin-top: 6px;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 1px;
+  top: 0.62em;
+  width: 11px;
+  height: 6px;
+  border-radius: 100% 0;
+  background: var(--foliage);
+}
+
+/* the line about a period, held by two turns of wire */
+.line {
+  position: relative;
+  padding-inline-start: 20px;
+  font-family: var(--title);
+  font-size: 1.13em;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.line::before {
+  content: '';
+  position: absolute;
+  inset-block: 5px;
+  inset-inline-start: 2px;
+  width: 7px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(158deg, #86492a 0 1px, #d9986a 1px 3px, #a4582f 3px 4.5px, transparent 4.5px 8px);
+}
+
+.notes {
+  padding-top: 6px;
+}
+.notesTitle {
+  margin-bottom: 2px;
+  color: var(--quiet);
+  font-size: 0.93em;
+}
+.notes details {
+  border-top: 1px solid var(--edge);
+}
+.notes details:last-child {
+  border-bottom: 1px solid var(--edge);
+}
+.notes summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.notes summary::-webkit-details-marker {
+  display: none;
+}
+.notes summary > :is(h3, h4) {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.notes summary:hover > :is(h3, h4) {
+  color: var(--leafy);
+}
+.budMark {
+  flex: none;
+  width: 15px;
+  height: 22px;
+  transition: transform 0.3s;
+}
+details[open] .budMark {
+  transform: rotate(38deg) scale(1.12);
+}
+.note {
+  padding: 2px 0 16px 25px;
+}
+.root[dir='rtl'] .note {
+  padding: 2px 25px 16px 0;
+}
+
+.kit {
+  margin-top: 12px;
+}
+.kit li {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.kit li[data-bare] {
+  padding-inline-start: 72px;
+  grid-template-columns: 1fr;
+}
+.kit li + li {
+  margin-top: 13px;
+}
+.tool {
+  width: 58px;
+  margin-top: 3px;
+}
+
+.role {
+  color: var(--quiet);
+}
+.role span + span::before {
+  content: '';
+  display: inline-block;
+  width: 11px;
+  height: 6px;
+  margin: 0 10px 2px;
+  border-radius: 100% 0;
+  background: var(--foliage);
+}
+.lead {
+  font-family: var(--title);
+  font-size: clamp(19px, 1.1vw + 13px, 25px);
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.next {
+  font-family: var(--title);
+  font-size: 1.13em;
+  font-weight: 500;
+}
+.links li + li {
+  border-top: 1px solid var(--edge);
+}
+.links a {
+  display: grid;
+  grid-template-columns: minmax(74px, auto) 1fr;
+  gap: 4px 14px;
+  align-items: baseline;
+  align-content: center;
+  min-height: 44px;
+  padding: 7px 0;
+  text-decoration: none;
+}
+.links a > span {
+  color: var(--quiet);
+}
+.links a > bdi {
+  font-weight: 700;
+  text-align: start;
+}
+.links a:hover > bdi {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.badge {
+  display: none;
+}
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- the pinned screen ---- */
+
+@media screen {
+  .root[data-live] {
+    overflow-x: visible;
+  }
+  .root[data-live] .stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    padding: 0;
+    overflow: clip;
+  }
+  .root[data-live] .sceneBox {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .root[data-live] .scene {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+  }
+  .root[data-live] .thread {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .thread path {
+    fill: none;
+    stroke: #8d7c64;
+    stroke-width: 1.2;
+  }
+  .root[data-live] .start {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2px 20px;
+    margin-top: 10px;
+    color: var(--quiet);
+    font-size: 15px;
+  }
+  .root[data-calm] .moving,
+  .root:not([data-calm]) .calm {
+    display: none;
+  }
+  .start button {
+    min-height: 44px;
+    padding: 0 2px;
+    color: var(--leafy);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  .start button:hover {
+    text-decoration-thickness: 2px;
+  }
+  .root[data-live] .part {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* an entry is a sheet of paper that unfolds from its top edge */
+  .root[data-live] .entry {
+    position: absolute;
+    z-index: 3;
+    margin: 0;
+    padding: 0;
+    overflow: clip;
+    border-radius: 3px;
+    background: var(--paper);
+    box-shadow:
+      0 0 0 1px rgb(90 70 54 / 0.13),
+      0 14px 26px -16px rgb(50 36 24 / 0.5);
+    font-size: 15px;
+    line-height: 1.6;
+    clip-path: inset(-6px -30px 101% -30px);
+    pointer-events: none;
+    transition: clip-path 0.16s ease-in;
+  }
+  .root[data-live] .entry[data-open] {
+    clip-path: inset(-6px -30px -40px -30px);
+    pointer-events: auto;
+    transition: clip-path 0.42s cubic-bezier(0.25, 0.8, 0.35, 1) 0.1s;
+  }
+  .root[data-live] .entry[data-rest]::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 44px;
+    background: linear-gradient(transparent, var(--paper));
+    pointer-events: none;
+  }
+  .root[data-live] .inner {
+    padding: 24px 26px 24px 28px;
+  }
+  .root[data-live] .entry:not(.intro) .inner::before {
+    content: '';
+    position: absolute;
+    top: 11px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--wall);
+    box-shadow:
+      inset 0 1px 1.5px rgb(50 36 24 / 0.5),
+      0 0 0 2.5px rgb(164 88 47 / 0.28);
+  }
+  .root[data-live] [data-hole='start'] .inner::before {
+    left: 6px;
+  }
+  .root[data-live] [data-hole='end'] .inner::before {
+    right: 6px;
+  }
+  .root[data-live] .entry.intro {
+    background: none;
+    box-shadow: none;
+    text-align: center;
+  }
+  .root[data-live] .entry.intro .inner {
+    padding: 0;
+  }
+  .root[data-live] .entry.intro .inner > .lead {
+    margin-top: 4px;
+  }
+  .root[data-live] .entry.intro[data-rest]::after {
+    background: linear-gradient(transparent, var(--wall));
+  }
+
+  /* paper tags */
+  .root[data-live] .tag {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    top: 0;
+    max-width: 196px;
+    padding: 9px 0 0;
+    font-size: 13px;
+    line-height: 1.3;
+    text-align: start;
+    cursor: pointer;
+    pointer-events: none;
+  }
+  .root[data-live] .tag[data-out] {
+    pointer-events: auto;
+  }
+  .slip {
+    display: block;
+    position: relative;
+    padding: 5px 10px 6px;
+    border-radius: 2px;
+    background: var(--paper);
+    box-shadow:
+      0 0 0 1px rgb(90 70 54 / 0.2),
+      0 5px 9px -5px rgb(50 36 24 / 0.55);
+    clip-path: inset(0 -10px 110% -10px);
+    transition: clip-path 0.3s;
+  }
+  .tag[data-out] .slip,
+  .tag:focus-visible .slip {
+    clip-path: inset(-10px);
+  }
+  .slip::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 17px;
+    width: 1.2px;
+    height: 9px;
+    background: #8d7c64;
+  }
+  .tag[data-side='left'] .slip::before {
+    left: auto;
+    right: 17px;
+  }
+  /* tied to the side of the shoot instead of hanging under a branch */
+  .tag[data-tag='end'] .slip::before {
+    bottom: auto;
+    top: 13px;
+    left: -14px;
+    width: 14px;
+    height: 1.2px;
+  }
+  .tag[data-tag='end'][data-side='left'] .slip::before {
+    left: auto;
+    right: -14px;
+  }
+  .tag[data-tag='end'][data-out] .slip {
+    clip-path: inset(-10px -16px);
+  }
+  .tag[data-row] {
+    z-index: 1;
+  }
+  .words b {
+    display: block;
+  }
+  .tag .words .when {
+    display: block;
+    font-size: 12px;
+  }
+  .number,
+  .more {
+    display: none;
+  }
+  /* a branch with several periods shows one tag until it is read; the number says how many more it carries */
+  .tag[data-folded] .slip {
+    padding-inline-end: 34px;
+  }
+  .tag[data-folded] .more {
+    display: block;
+    position: absolute;
+    inset-inline-end: 9px;
+    top: 4px;
+    color: var(--copper);
+    font-weight: 700;
+  }
+  .root[data-live] .tag[data-near] {
+    z-index: 3;
+  }
+  .tag:hover .slip {
+    background: #fff;
+  }
+  .tag[aria-current] .slip {
+    box-shadow:
+      0 0 0 1.5px var(--copper),
+      0 5px 9px -5px rgb(50 36 24 / 0.55);
+  }
+  /* resting on a tag also reads out its one line */
+  .hint {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 230px;
+    padding: 8px 12px;
+    border-radius: 2px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 13px;
+    line-height: 1.45;
+    pointer-events: none;
+  }
+  .tag[data-side='left'] .hint {
+    left: auto;
+    right: 0;
+  }
+  @media (hover: hover) {
+    .tag[data-out]:not([aria-current]):hover,
+    .tag[data-out]:not([aria-current]):focus-visible {
+      z-index: 5;
+    }
+    .tag[data-out]:not([aria-current]):hover .hint {
+      display: block;
+    }
+  }
+
+  .root[data-live] .toolTag {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    top: 0;
+    max-width: 112px;
+    font-size: 12px;
+    line-height: 1.25;
+    text-align: center;
+    pointer-events: none;
+  }
+  .toolTag > span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    padding: 3px 7px 4px;
+    border-radius: 2px;
+    background: var(--paper);
+    box-shadow:
+      0 0 0 1px rgb(90 70 54 / 0.2),
+      0 4px 7px -4px rgb(50 36 24 / 0.55);
+    clip-path: inset(0 -6px 110% -6px);
+    transition: clip-path 0.3s;
+  }
+  .toolTag[data-out] > span {
+    clip-path: inset(-6px);
+  }
+
+  /* several periods on one branch: their tags hang as a strip */
+  .root[data-mode='beside'] .tag:has(.number i) .slip {
+    padding-block: 3px;
+  }
+  .root[data-mode='beside'] .tag:has(.number i) .words {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    white-space: nowrap;
+  }
+  .root[data-mode='beside'] .tag:has(.number i) .words b {
+    max-width: 104px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .root[data-mode='beside'] .tag[data-row] .slip::before {
+    height: 10px;
+  }
+
+  /* ---- a low wide screen: numbers for tags, repeated on the sheets ---- */
+  .root[data-tight] .tag:not([data-plain]) .words,
+  .root[data-tight] .tag .more {
+    display: none;
+  }
+  .root[data-tight] .tag:not([data-plain]) {
+    min-width: 44px;
+    padding: 6px 8px 14px;
+    text-align: center;
+  }
+  .root[data-tight] .tag:not([data-plain]) .slip {
+    padding: 2px 4px;
+  }
+  .root[data-tight] .slip::before {
+    display: none;
+  }
+  .root[data-tight] .number {
+    display: block;
+    font-size: 14px;
+  }
+  .root[data-tight] .badge {
+    display: inline-block;
+    font-size: 15px;
+    line-height: 24px;
+  }
+  .badge {
+    min-width: 27px;
+    margin-inline-end: 10px;
+    padding: 0 6px;
+    border-radius: 2px;
+    background: var(--copper);
+    color: #fff;
+    text-align: center;
+    vertical-align: 3px;
+  }
+
+  /* ---- tablet: the tree above, the open sheet below on the side of its branch ---- */
+  .root[data-mode='under'] .stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 60%, var(--under) 72%);
+    opacity: 0.8;
+  }
+  .root[data-mode='under'] .entry {
+    font-size: 17px;
+  }
+  .root[data-mode='under'] .inner {
+    padding: 28px 32px 30px;
+  }
+  .root[data-mode='under'] .entry:not(.intro) .inner::before {
+    display: none;
+  }
+  .root[data-mode='under'][data-calm] .entry.intro .inner {
+    padding-top: 16px;
+  }
+  /* links on their own line are a full finger high */
+  .root[data-mode='under'] .inner p > a:only-child,
+  .root[data-mode='under'] .inner .small > a {
+    display: inline-block;
+    padding: 11px 0;
+  }
+  .root[data-mode='under'] .tag {
+    max-width: 168px;
+    font-size: 14px;
+  }
+  .root[data-mode='under'] .slip {
+    display: grid;
+    align-content: center;
+    min-height: 44px;
+  }
+  .root[data-mode='under'] .role {
+    font-size: 17px;
+  }
+  .root[data-mode='under'] .lead {
+    font-size: 27px;
+  }
+  .root[data-mode='under'] .start {
+    margin-top: 16px;
+    font-size: 17px;
+  }
+
+  /* ---- phone: numbered labels at the edges, and the sheet fills the lower half ---- */
+  .root[data-phone] .entry {
+    font-size: 16px;
+  }
+  .root[data-phone] .inner {
+    padding: 20px 20px 24px;
+  }
+  .root[data-phone] .title {
+    font-size: 22px;
+  }
+  .root[data-phone] .lead {
+    font-size: 21px;
+  }
+  .root[data-phone] .role {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .root[data-phone] .role span {
+    display: block;
+  }
+  .root[data-phone] .role span::before {
+    display: none;
+  }
+  .root[data-phone] .start {
+    margin-top: 10px;
+    font-size: 16px;
+  }
+  .root[data-mode='under'] .label {
+    --letters: var(--size-p);
+    --board: var(--wide-p);
+  }
+  .root[data-phone] .tag {
+    max-width: 130px;
+    min-width: 44px;
+    padding: 2px 0;
+    font-size: 14px;
+  }
+  .root[data-phone] .slip {
+    display: grid;
+    place-items: center;
+    min-height: 40px;
+    padding: 3px 9px;
+    line-height: 1.2;
+  }
+  .root[data-phone] .slip::before,
+  .root[data-phone] .tag:not([data-plain]) .words,
+  .root[data-phone] .words .when,
+  .root[data-phone] .tag .more,
+  .root[data-phone] .toolTag {
+    display: none;
+  }
+  .root[data-phone] .words b {
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  /* words lie low on the bench, clear of the pot; the button itself stays 44px high */
+  .root[data-phone] .tag[data-plain] {
+    padding: 15px 0 2px;
+    font-size: 13px;
+  }
+  .root[data-phone] .tag[data-plain] .slip {
+    min-height: 27px;
+    padding: 2px 8px;
+  }
+  .root[data-phone] .number {
+    display: block;
+    font-family: var(--title);
+    font-size: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .number b {
+    font-weight: inherit;
+  }
+  .number i {
+    display: none;
+    font-size: 15px;
+    font-style: normal;
+  }
+  .root[data-phone] .tag[data-folded] .number b {
+    display: none;
+  }
+  .root[data-phone] .tag[data-folded] .number i {
+    display: block;
+  }
+  .root[data-phone] .tag[aria-current] .slip {
+    background: var(--copper);
+    color: #fff;
+  }
+  .root[data-phone] .badge {
+    display: inline-block;
+    font-size: 16px;
+    line-height: 27px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .root:not([data-live]) {
+    animation: none;
+  }
+}
