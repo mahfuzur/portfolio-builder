@@ -1,0 +1,99 @@
+/* The finished picture in one column: no scripts needed. */
+.column {
+  width: min(680px, 100%);
+  margin: 0 auto;
+  padding: 40px 16px 60px;
+  display: grid;
+  gap: 26px;
+}
+.panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--face);
+  border-radius: 3px;
+  box-shadow:
+    0 3px 0 var(--tint),
+    0 5px 12px rgb(50 26 8 / 0.42);
+}
+/* the cut, as hairlines */
+.panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.2;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='216' height='150' fill='none' stroke='%232a2826' stroke-width='1.2'%3E%3Cpath d='M0 75C24 73 44 78 50 70 55 62 38 58 40 46 44 34 72 34 74 46 76 58 58 62 62 70 68 78 86 74 108 75 132 77 150 72 156 80 160 88 144 92 146 104 150 116 178 116 180 104 182 92 164 88 168 80 176 72 194 76 216 75M108 0C110 14 105 22 112 28 120 32 124 18 136 20 146 24 146 46 136 50 124 52 120 38 112 42 105 48 109 60 108 75 106 90 111 98 104 104 96 108 92 94 80 96 70 100 70 122 80 126 92 128 96 114 104 118 111 124 107 136 108 150M0 0C2 14-3 22 4 28 12 32 16 18 28 20 38 24 38 46 28 50 16 52 12 38 4 42-3 48 1 60 0 75M216 0C218 14 213 22 220 28M216 75C214 90 219 98 212 104 204 108 200 94 188 96 178 100 178 122 188 126 200 128 204 114 212 118 219 124 215 136 216 150'/%3E%3C/svg%3E");
+}
+.picture {
+  height: 170px;
+}
+.wide {
+  width: 100%;
+  height: 100%;
+}
+.group {
+  display: grid;
+  gap: 26px;
+}
+.row > div {
+  padding-inline: 30px;
+}
+.row > div + div {
+  padding-top: 0;
+  margin-top: -14px;
+}
+.row + .row {
+  border-top: 2px dotted color-mix(in srgb, var(--ink) 24%, transparent);
+}
+.label,
+.border {
+  padding: 22px 28px;
+  border-radius: 3px;
+}
+.label {
+  background: var(--face);
+  border: 6px solid var(--teal);
+}
+.label h2,
+.border h2 {
+  font-family: var(--jg-letter), Georgia, serif;
+  font-weight: 800;
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+.label li {
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+}
+.label a {
+  text-decoration: underline;
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.border {
+  background: var(--ink);
+  color: var(--face);
+}
+.border ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+}
+.border li {
+  font-weight: 800;
+}
+.border small {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+  opacity: 0.86;
+}
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

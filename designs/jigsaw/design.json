@@ -1,0 +1,19 @@
+{
+  "slug": "jigsaw",
+  "name": "Jigsaw",
+  "brief": "briefs/101-jigsaw.md",
+  "summary": "Loose puzzle pieces on a table.",
+  "license": "MIT",
+  "settings": {
+    "start": "loose",
+    "sections": ["about", "experience", "projects", "skills", "education", "notes", "contact"],
+    "colors": {
+      "oak": "#b98f5e",
+      "face": "#f6efdc",
+      "ink": "#2a2826",
+      "coral": "#dd6146",
+      "teal": "#2c7c84",
+      "mustard": "#e0ae36"
+    }
+  }
+}

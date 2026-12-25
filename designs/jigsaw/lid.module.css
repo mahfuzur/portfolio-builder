@@ -1,0 +1,388 @@
+/* The box lid: propped at the right edge, docked along the bottom, or seen side-on. */
+.lid {
+  position: absolute;
+  z-index: 10;
+  top: 26px;
+  right: -6px;
+  width: 326px;
+  transform: rotate(-1.1deg);
+  transform-origin: 100% 0;
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  filter: drop-shadow(-5px 14px 12px rgb(40 16 2 / 0.5));
+}
+.top {
+  background: #fffaf0;
+  padding: 16px 16px 14px;
+  border-radius: 5px 5px 0 0;
+}
+.picture {
+  position: relative;
+  margin: 0 auto;
+  background: #e8dfc8;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+.small {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+.part {
+  position: absolute;
+  overflow: hidden;
+  filter: grayscale(1) contrast(0.55) brightness(1.24);
+  opacity: 0.62;
+  box-shadow: 0 0 0 4px #fffaf0;
+}
+.part[data-done] {
+  filter: none;
+  opacity: 1;
+  transition: opacity 0.7s, filter 0.7s;
+}
+.regions button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-family: var(--jg-hand), cursive;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--ink);
+}
+.regions button::before {
+  content: '';
+  position: absolute;
+  inset: min(0px, calc((100% - 28px) / 2)) 0;
+}
+.regions span {
+  position: relative;
+  padding: 1px 6px 2px;
+  background: #fffaf0;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.regions button:hover {
+  box-shadow: inset 0 0 0 3px var(--coral);
+}
+.regions button:focus-visible {
+  outline: 4px solid var(--coral);
+  outline-offset: 1px;
+  z-index: 2;
+}
+.count {
+  font-family: var(--jg-letter), Georgia, serif;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1.1;
+}
+.notes {
+  margin-top: 13px;
+}
+.tip,
+.rest {
+  font-family: var(--jg-hand), cursive;
+  font-size: 18px;
+  line-height: 1.2;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.actions button {
+  flex: 1;
+  min-height: 38px;
+  padding: 2px 10px 3px;
+  font-weight: 800;
+  font-size: 15px;
+  white-space: nowrap;
+  border-radius: 4px;
+  cursor: pointer;
+  background: var(--ink);
+  color: #fffaf0;
+}
+.actions button + button {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.actions button:hover {
+  background: var(--teal-d);
+  color: #fffaf0;
+}
+.actions button:focus-visible,
+.rest button:focus-visible,
+.contact a:focus-visible,
+.chips button:focus-visible,
+.edge a:focus-visible,
+.edge button:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+.rest {
+  margin-top: 10px;
+  max-height: 118px;
+  overflow-y: auto;
+}
+.rest li + li {
+  margin-top: 5px;
+}
+.rest button {
+  text-decoration: underline;
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  margin-inline-end: 8px;
+}
+.rest span {
+  opacity: 0.86;
+  overflow-wrap: anywhere;
+}
+
+/* the side of the lid, with its printed label */
+.side {
+  background: var(--teal);
+  border-top: 2px solid color-mix(in srgb, var(--teal) 60%, black);
+  border-radius: 0 0 5px 5px;
+  padding: 11px 14px 13px;
+}
+.contact {
+  background: #fffaf0;
+  padding: 9px 12px 10px;
+}
+.contact h2 {
+  font-family: var(--jg-letter), Georgia, serif;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.1;
+  margin-bottom: 3px;
+}
+.contact a {
+  display: flex;
+  gap: 10px;
+  padding: 2px 0;
+  font-size: 14.5px;
+  line-height: 1.3;
+}
+.contact span {
+  flex: 0 0 68px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.contact b {
+  min-width: 0;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+.contact a:hover b {
+  text-decoration-color: var(--ink);
+}
+
+/* ---------- tablet: lying along the lower edge ---------- */
+.flat {
+  position: absolute;
+  z-index: 10;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  filter: drop-shadow(0 6px 12px rgb(40 16 2 / 0.5));
+}
+.flat .top {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-radius: 5px 0 0 5px;
+  min-width: 0;
+}
+.flat .picture {
+  flex: none;
+  margin: 0;
+}
+.flat .notes {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+.flat .actions button {
+  min-height: 44px;
+  padding: 2px 6px 3px;
+}
+.flat .rest {
+  margin-top: 2px;
+  max-height: 92px;
+}
+.flat .rest li {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+.flat .rest button {
+  flex: none;
+}
+.flat .rest span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.flat .rest button {
+  min-height: 44px;
+}
+.flat .side {
+  flex: 0 0 286px;
+  border-top: 0;
+  border-inline-start: 2px solid color-mix(in srgb, var(--teal) 60%, black);
+  border-radius: 0 5px 5px 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.flat .contact a {
+  min-height: 44px;
+  align-items: center;
+}
+.flat .contact span {
+  flex-basis: 66px;
+  font-size: 14px;
+}
+.flat .regions button::before {
+  inset: min(0px, calc((100% - 44px) / 2)) min(0px, calc((100% - 44px) / 2));
+}
+
+/* ---------- phone: the lid seen from the side ---------- */
+.dock {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--teal);
+  border-top: 5px solid #fffaf0;
+  box-shadow: 0 -5px 14px rgb(40 16 2 / 0.45);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.edge {
+  display: flex;
+  gap: 8px;
+  padding: 9px 12px 0;
+  font-size: 15px;
+}
+.printed {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 12px;
+  line-height: 1.15;
+  background: #fffaf0;
+}
+.printed b {
+  min-width: 0;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-decoration: underline;
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.open {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 14px;
+  font-weight: 800;
+  background: var(--ink);
+  color: #fffaf0;
+  cursor: pointer;
+}
+.edge .open:only-child {
+  flex: 1;
+}
+.dock > .tip {
+  padding: 7px 14px 0;
+  color: #fffaf0;
+}
+.chips {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 7px 12px 11px;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar {
+  display: none;
+}
+.chips button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px 1px;
+  font-family: var(--jg-hand), cursive;
+  font-size: 18px;
+  background: #fffaf0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.inside {
+  padding-top: 48px;
+}
+.inside .tip {
+  margin-top: 14px;
+}
+.inside .actions button {
+  min-height: 46px;
+}
+.inside .rest {
+  max-height: none;
+}
+.inside .rest button {
+  min-height: 44px;
+}
+.inside .contact {
+  margin-top: 14px;
+  border: 5px solid var(--teal);
+}
+.inside .contact a {
+  min-height: 44px;
+  align-items: center;
+}
+.inside .regions button::before {
+  inset: min(0px, calc((100% - 44px) / 2)) min(0px, calc((100% - 44px) / 2));
+}
+.hush {
+  opacity: 0;
+}
+.regions button:focus-visible .hush {
+  opacity: 1;
+}
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.lid .top,
+.lid .side {
+  padding-inline-end: 26px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .part[data-done] {
+    transition: none;
+  }
+}

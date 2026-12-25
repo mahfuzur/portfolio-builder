@@ -1,0 +1,320 @@
+/* What is printed on the pieces. */
+.face,
+.block,
+.scene {
+  position: absolute;
+}
+.face {
+  background: var(--face);
+}
+.scene {
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.text {
+  padding: 24px 30px 26px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  hyphenate-limit-chars: 13 5 5;
+}
+.text p + p {
+  margin-top: 0.5em;
+}
+.top {
+  padding-bottom: 6px;
+}
+.side {
+  padding-inline-start: 34px;
+}
+.tight {
+  padding-top: 4px;
+}
+.date {
+  padding-inline: 30px 8px;
+}
+
+.name {
+  padding: 34px 38px 8px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+/* drawn lettering: soft black letters, a cream line round them and a coral block shade */
+.letters {
+  font-family: var(--jg-letter), Georgia, serif;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 72;
+  font-weight: 900;
+  font-size: clamp(34px, 10.4vw, 64px);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-shadow:
+    0.022em 0.022em 0 var(--face),
+    0.03em 0.034em 0 var(--face),
+    0.045em 0.05em 0 var(--coral),
+    0.06em 0.066em 0 var(--coral),
+    0.075em 0.082em 0 var(--coral);
+  padding-bottom: 0.1em;
+  text-wrap: balance;
+}
+.keep {
+  white-space: nowrap;
+}
+.label {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.where {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.sentence {
+  margin: 8px auto 0;
+  max-width: 440px;
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.heading {
+  font-family: var(--jg-letter), Georgia, serif;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+.title {
+  font-family: var(--jg-letter), Georgia, serif;
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
+  font-weight: 700;
+  font-size: 19.5px;
+  line-height: 1.17;
+  margin-bottom: 5px;
+}
+.about p {
+  font-size: 16.5px;
+}
+.org {
+  font-weight: 700;
+}
+.place {
+  font-size: 18px;
+  font-weight: 700;
+}
+.when {
+  font-weight: 700;
+  font-size: 14.5px;
+}
+.text .org + .when {
+  margin-top: 0;
+}
+.years {
+  font-family: var(--jg-letter), Georgia, serif;
+  font-weight: 700;
+  font-size: 19.5px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.kicker {
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--plum);
+}
+.text .kicker + * {
+  margin-top: 0;
+}
+.text ul + p {
+  margin-top: 0.55em;
+}
+.words {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--teal-d);
+}
+.points {
+  margin-top: 0.45em;
+}
+.points:first-child {
+  margin-top: 0;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 16px;
+}
+.points li + li {
+  margin-top: 0.3em;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 1px;
+  top: 0.5em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+}
+.link,
+.rest,
+.text a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--coral);
+}
+.link,
+.rest {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 800;
+  padding: 0;
+  cursor: pointer;
+}
+.text a:hover,
+.rest:hover {
+  text-decoration-color: var(--ink);
+}
+.text a:focus-visible,
+.rest:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.older {
+  columns: 2;
+  column-gap: 30px;
+}
+.older li {
+  break-inside: avoid;
+  padding-bottom: 7px;
+  line-height: 1.3;
+}
+.older b {
+  font-weight: 800;
+}
+.olderAt,
+.older .when {
+  display: block;
+  font-size: 14.5px;
+}
+
+.strip {
+  position: absolute;
+  inset: 0;
+}
+.band {
+  position: absolute;
+  inset: -40px;
+  background: var(--ink);
+}
+.stripe,
+.dots {
+  position: absolute;
+  z-index: 1;
+}
+.dots {
+  background: radial-gradient(circle at 50% 50%, var(--mustard) 3px, transparent 3.5px) 0 0 / 18px 9px;
+}
+.skill {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 14px 24px 10px;
+  text-align: center;
+  color: var(--face);
+}
+.skill[data-side='bottom'] {
+  padding: 10px 24px 14px;
+}
+.skill[data-side='left'],
+.skill[data-side='right'] {
+  padding: 8px 16px;
+}
+.skillIn {
+  display: block;
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.skill b {
+  display: block;
+  font-weight: 800;
+  font-size: 16.5px;
+}
+.skill small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.86;
+}
+
+@media (max-width: 639px) {
+  .text {
+    padding: 20px 28px 22px 24px;
+    font-size: 15px;
+  }
+  .side {
+    padding-inline-start: 26px;
+  }
+  .tight {
+    padding-top: 2px;
+  }
+  .name {
+    padding: 26px 22px 6px;
+  }
+  .label {
+    font-size: 16.5px;
+  }
+  .sentence {
+    font-size: 16px;
+  }
+  .heading {
+    font-size: 27px;
+  }
+  .title {
+    font-size: 17.5px;
+  }
+  .about p {
+    font-size: 15.5px;
+  }
+  .older {
+    columns: 1;
+  }
+  .role {
+    padding-inline: 16px 14px;
+  }
+  .role .title {
+    font-size: 16.5px;
+  }
+  .skill[data-side='left'],
+  .skill[data-side='right'] {
+    padding: 6px 13px;
+  }
+  .skill b {
+    font-size: 15px;
+  }
+}
+/* fingers need more room than a pointer does */
+@media (max-width: 1099px) {
+  .link,
+  .rest {
+    padding: 11px 0;
+    margin-bottom: -8px;
+  }
+}

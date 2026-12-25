@@ -1,0 +1,403 @@
+/* The table, the pieces on it and the finished panels. */
+.table {
+  position: fixed;
+  inset: 0;
+}
+.store {
+  position: absolute;
+}
+.view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  overflow: clip;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  background: var(--oak);
+}
+.view[data-busy='table'] {
+  cursor: grabbing;
+}
+/* one lamp, from the upper left */
+.view::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 110% at 26% 12%, rgb(255 236 200 / 0.2), transparent 46%, rgb(52 26 6 / 0.3) 100%);
+}
+.plane {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  --iz: 1;
+}
+.wood {
+  position: absolute;
+  background: var(--oak) var(--wood, none) 0 0 / 1500px 900px;
+}
+
+/* ---------- pieces ---------- */
+.piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  pointer-events: none;
+  outline: none;
+}
+.under,
+.edge,
+.seams,
+.tray,
+.gaps {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.shade {
+  fill: rgb(48 22 4 / 0.55);
+  filter: blur(4px);
+  transform: translate(3px, 6px);
+}
+.board {
+  fill: var(--tint);
+  stroke: var(--tint);
+  stroke-width: 1.2;
+  transform: translate(0.5px, 3.5px);
+}
+.cut {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: auto;
+  cursor: grab;
+}
+.copy {
+  position: absolute;
+  pointer-events: none;
+}
+/* these two are drawn in table coordinates from a single point */
+.tray,
+.gaps {
+  width: 1px;
+  height: 1px;
+}
+.edge path {
+  fill: none;
+  stroke: var(--tint);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.piece[data-lift],
+.piece[data-held] {
+  will-change: transform;
+}
+.piece[data-lift] .cut {
+  cursor: grabbing;
+}
+.piece[data-lift] .shade,
+.piece[data-held] .shade {
+  fill: rgb(48 22 4 / 0.4);
+  filter: blur(8px);
+  transform: translate(8px, 16px);
+}
+.piece[data-held] .edge path,
+.piece:focus-visible .edge path {
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+.piece:focus-visible {
+  z-index: 9000 !important;
+}
+.piece:focus-visible .board {
+  stroke: var(--face);
+  stroke-width: 12;
+}
+.piece[data-near] .edge path {
+  stroke: var(--face);
+  stroke-width: 5;
+}
+
+/* ---------- finished panels ---------- */
+.section {
+  outline: none;
+}
+.panel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+.panel[data-done] {
+  z-index: 2;
+  opacity: 1;
+  pointer-events: auto;
+  transition: transform 0.85s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.sheet {
+  position: absolute;
+  inset: 0;
+}
+.panel[data-done] [data-text] {
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+.panel[data-done] a,
+.panel[data-done] button {
+  cursor: pointer;
+}
+.seams path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 46%, transparent);
+  stroke-width: 1.1;
+  animation: thin 0.9s ease-out;
+}
+.seams .light {
+  stroke: rgb(255 255 255 / 0.42);
+  transform: translate(1px, 1.2px);
+}
+@keyframes thin {
+  from {
+    stroke-width: 3.4;
+  }
+}
+.section:focus-visible .seams path:last-child {
+  stroke: var(--face);
+  stroke-width: 6;
+}
+.panel[data-closed] .shade {
+  opacity: 0.6;
+}
+.panel[data-closed] .board {
+  fill: var(--ink);
+  stroke: none;
+}
+
+/* ---------- gaps ---------- */
+.tray path {
+  fill: rgb(60 30 8 / 0.24);
+  stroke: rgb(60 30 8 / 0.35);
+  stroke-width: 2;
+}
+.gaps {
+  z-index: 3;
+}
+.gaps[data-over] {
+  z-index: 8000;
+}
+.gaps path {
+  fill: color-mix(in srgb, var(--face) 14%, transparent);
+  stroke: var(--face);
+  stroke-width: 2.4;
+  stroke-dasharray: 7 6;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.gaps[data-over] path {
+  fill: color-mix(in srgb, var(--face) 46%, transparent);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.gaps[data-tray][data-hint] path[data-mine] {
+  fill: color-mix(in srgb, var(--face) 62%, transparent);
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-dasharray: none;
+}
+
+/* ---------- slips ---------- */
+.tag {
+  position: absolute;
+  z-index: 7000;
+  width: 0;
+  height: 0;
+}
+.slip {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transform-origin: 0 100%;
+  transform: scale(var(--iz)) rotate(-1.2deg);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  padding: 5px 6px 5px 14px;
+  background: #fffaf0;
+  color: var(--ink);
+  box-shadow:
+    0 2px 5px rgb(48 22 4 / 0.45),
+    inset 6px 0 0 var(--tint);
+}
+.tag[data-side='right'] .slip {
+  left: auto;
+  right: 0;
+  transform-origin: 100% 100%;
+}
+.tag[data-side='mid'] .slip {
+  transform-origin: 50% 100%;
+  transform: translateX(-50%) scale(var(--iz)) rotate(-1.2deg);
+}
+.tagName {
+  font-family: var(--jg-letter), Georgia, serif;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  font-weight: 800;
+  font-size: 18px;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-inline-start: 4px;
+}
+.slip button {
+  min-height: 32px;
+  padding: 2px 12px 3px;
+  font-weight: 800;
+  font-size: 14.5px;
+  background: var(--ink);
+  color: #fffaf0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.slip button:hover {
+  background: var(--teal-d);
+}
+.slip button:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+.table:not([data-mode='desktop']) .slip button {
+  min-height: 44px;
+}
+
+/* ---------- the leaflet ---------- */
+.leaflet {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(600px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 40px);
+  height: fit-content;
+  background: transparent;
+  color: var(--ink);
+  overflow: visible;
+}
+.leaflet::backdrop {
+  background: rgb(40 18 4 / 0.55);
+}
+.paper {
+  position: relative;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 30px 34px 34px;
+  background: #fffaf0;
+  box-shadow: 0 18px 50px rgb(30 12 2 / 0.5);
+  font-size: 16.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.paper h2 {
+  font-family: var(--jg-letter), Georgia, serif;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1.12;
+  padding-inline-end: 84px;
+}
+.paper h3 {
+  font-family: var(--jg-letter), Georgia, serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+}
+.sub {
+  font-weight: 700;
+}
+.entry {
+  margin-top: 16px;
+}
+.entry p + p,
+.entry ul {
+  margin-top: 8px;
+}
+.entry li {
+  padding-inline-start: 18px;
+  position: relative;
+}
+.entry li + li {
+  margin-top: 5px;
+}
+.entry li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 1px;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+.entry a {
+  display: inline-block;
+  padding: 8px 0;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.close {
+  position: absolute;
+  inset-inline-end: 14px;
+  top: 14px;
+  z-index: 2;
+  min-height: 44px;
+  padding: 0 16px;
+  font-weight: 800;
+  background: var(--ink);
+  color: #fffaf0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.close:focus-visible,
+.entry a:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .paper {
+    padding: 22px 20px 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel[data-done] {
+    transition: none;
+  }
+  .seams path {
+    animation: none;
+  }
+}

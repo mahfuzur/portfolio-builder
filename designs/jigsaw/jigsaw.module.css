@@ -1,0 +1,59 @@
+.root {
+  --coral-l: color-mix(in srgb, var(--coral) 40%, var(--face));
+  --teal-l: color-mix(in srgb, var(--teal) 34%, var(--face));
+  --mustard-l: color-mix(in srgb, var(--mustard) 42%, var(--face));
+  --teal-d: color-mix(in srgb, var(--teal) 76%, black);
+  /* what the three inks make where they overprint */
+  --olive: color-mix(in srgb, var(--teal) 52%, var(--mustard));
+  --plum: color-mix(in srgb, var(--coral) 46%, color-mix(in srgb, var(--teal) 55%, #4a1f4a));
+  min-height: 100vh;
+  background: var(--oak);
+  color: var(--ink);
+  font-family: var(--jg-print), 'Nunito', system-ui, sans-serif;
+  line-height: 1.45;
+}
+/* The column is held back while the pieces are being cut. If nothing cuts them, it shows. */
+.plain {
+  animation: show 0s 2.2s both;
+}
+.plain[data-show] {
+  animation: none;
+}
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+/* Where texts are measured before the cut. The optical size is fixed, or widths would not scale. */
+.measure {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.measure > div {
+  width: max-content;
+}
+.letters {
+  display: inline-block;
+  white-space: nowrap;
+  font-family: var(--jg-letter), Georgia, serif;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 72;
+  font-weight: 900;
+  font-size: 100px;
+  letter-spacing: -0.015em;
+}
+.skill > * {
+  display: inline-block;
+  white-space: nowrap;
+  font-weight: 800;
+  font-size: 16.5px;
+}
+.skill > small {
+  font-weight: 600;
+  font-size: 13px;
+}
