@@ -135,7 +135,7 @@ export function engrave(score, v) {
         if (found.dynamic) ink.push(word(nx, line, found.dynamic, 19, 'dynamic'))
         const size = v.pocket ? 18 : 15.5
         const name = clip(found.name, size, Math.max(84, Math.min(2, found.to - found.from) * (v.pocket ? 112 : 128) - 34))
-        const from = nx + (found.dynamic ? (found.dynamic.length > 1 ? 24 : 14) : 0)
+        const from = nx + (found.dynamic ? (found.dynamic.length > 1 ? 32 : 15) : 0)
         ink.push(word(from, line, name, size, 'phrase'))
         if (s === 'lower') names.push([x, x + from + widthOf(name, size)])
       }

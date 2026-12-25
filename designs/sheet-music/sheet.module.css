@@ -263,3 +263,11 @@
     border-top: 1px solid var(--ink);
   }
 }
+@media (scripting: none) and (max-width: 599px) {
+  .strip {
+    height: 356px;
+  }
+  .strip > * {
+    zoom: 0.66;
+  }
+}
