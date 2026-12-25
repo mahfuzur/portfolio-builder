@@ -53,7 +53,7 @@ Fonts: Newsreader and Barlow Condensed (both SIL Open Font License), loaded at b
 
 ## Widths
 
-- **Desktop (1280px):** the disc in the middle at 80 percent of the window's height, name and objectives on the left, notes on the right.
+- **Desktop (1280px):** the disc in the middle, up to 80 percent of the window's height, name and objectives on the left, notes on the right.
 - **Tablet (820px, upright):** name and sentence side by side, a large disc, the objectives in a row with the name of what each shows, and notes in two columns.
 - **Phone (390px):** the disc fills the width, the objectives are 48px buttons, and the notes turn like pages. On a low phone the disc gives up some width so that the notes keep room.
 
@@ -73,6 +73,6 @@ The page is one screen. In a window lower than about 620px it grows and scrolls.
 ## Not done yet
 
 - The brief asks for violet titles. On the black they would be too dark to read, so in the notes the violet is mixed with white. The teal of the links is lightened a little too.
-- Between about 1000px and 1190px wide the disc is smaller than 80 percent of the height, so that the text beside it keeps its room.
+- Where the window is narrow for its height (1280x960, or anything between 1000px and about 1190px wide) the disc is a little smaller than 80 percent of the height, so that the text beside it keeps its room.
 - On a phone the end label in the disc is blank: the name stands right above it.
 - The words of the design itself ("On this slide", "Read on") are English only.

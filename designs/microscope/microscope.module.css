@@ -95,7 +95,6 @@
   aspect-ratio: 1;
   border-radius: 50%;
   container-type: size;
-  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   cursor: grab;
@@ -136,6 +135,7 @@
   visibility: hidden;
 }
 .room[data-live] .disc {
+  touch-action: none;
   background: none;
 }
 .glass {
@@ -188,6 +188,16 @@
   transform: translate(-50%, -50%);
   border-radius: 50%;
   display: block;
+}
+/* a thin cell is still a full-sized target for a finger */
+:is(.spot, .cell)::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 48px);
+  height: max(100%, 48px);
+  transform: translate(-50%, -50%);
 }
 .caption {
   position: absolute;
@@ -935,8 +945,12 @@
   .notes[data-kind='detail'] .flow > p:not([class]) {
     font-size: 1.125rem;
   }
-  .index button {
+  .index button,
+  .tag {
     min-height: 48px;
+  }
+  .linkline a {
+    padding: 0.75rem 0;
   }
   .foot {
     flex-wrap: nowrap;

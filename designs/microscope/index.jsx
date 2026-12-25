@@ -18,6 +18,14 @@ const DIVIDE = 1500 // and for a colony to grow
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2)
 const chain = (node) => (node ? [...chain(node.parent), node] : [])
 const inside = (node, top) => chain(node).includes(top)
+// the node an address names; an address nobody wrote on purpose names nothing
+const named = (m) => {
+  try {
+    return m.index[decodeURIComponent(window.location.hash.slice(1))]
+  } catch {
+    return undefined
+  }
+}
 const pct = (v) => `${(v * 50).toFixed(3)}%`
 
 // The camera at a node, or over one of the things in its field.
@@ -138,7 +146,7 @@ export default function Microscope({ resume, settings }) {
     canvas.addEventListener('webglcontextlost', onLost)
     setLive(true)
     // an address like #experience/fernbank-studio opens there
-    const start = m.index[decodeURIComponent(window.location.hash.slice(1))]
+    const start = named(m)
     if (start && start !== m.root) {
       e.cam = aim(start)
       e.soak = 1
@@ -387,7 +395,7 @@ export default function Microscope({ resume, settings }) {
     }
 
     const onHash = () => {
-      const node = m.index[decodeURIComponent(window.location.hash.slice(1))]
+      const node = named(m)
       if (node && node.key !== now.current.at) calls.current.go(node)
     }
 
@@ -526,7 +534,7 @@ export default function Microscope({ resume, settings }) {
   const alone = at.kind === 'detail' || at.kind === 'entry' || at.alone || at.paper
   const row = alone ? at.parent.kids : at.kids
   const i = alone ? at.i : (view.focus ?? -1)
-  const following = alone ? (row.length > 1 ? row[(i + 1) % row.length] : null) : row[i + 1] || at
+  const following = alone ? (row.length > 1 ? row[(i + 1) % row.length] : null) : row.length ? row[i + 1] || at : null
   const next = following ? name(following) : ''
 
   const vars = { '--surround': colors.surround, '--field': colors.field, '--rose': colors.cell, '--violet': colors.nucleus, '--teal': colors.link, '--note': colors.note }
@@ -562,41 +570,46 @@ export default function Microscope({ resume, settings }) {
           </div>
         </div>
 
-        <nav className={s.turret} aria-label="Objectives">
-          <ol>
-            {turret.map(({ power, node, now: on, ahead }) => (
-              <li key={power}>
-                <button
-                  type="button"
-                  className={s.power}
-                  data-power={power}
-                  aria-current={on ? 'true' : undefined}
-                  data-ahead={ahead ? '' : undefined}
-                  disabled={!node}
-                  aria-label={node ? `${power} times: ${name(node)}` : `${power} times: nothing more to see here`}
-                  onClick={() => node && go(node)}
-                >
-                  <b dir="ltr">{power}×</b>
-                  <span>
-                    <T>{node ? name(node) : ''}</T>
-                  </span>
-                  <i aria-hidden="true" />
+        {/* a résumé with nothing but a name leaves a clean slide, and nothing to turn to */}
+        {m.root.kids.length > 0 && (
+          <>
+            <nav className={s.turret} aria-label="Objectives">
+              <ol>
+                {turret.map(({ power, node, now: on, ahead }) => (
+                  <li key={power}>
+                    <button
+                      type="button"
+                      className={s.power}
+                      data-power={power}
+                      aria-current={on ? 'true' : undefined}
+                      data-ahead={ahead ? '' : undefined}
+                      disabled={!node}
+                      aria-label={node ? `${power} times: ${name(node)}` : `${power} times: nothing more to see here`}
+                      onClick={() => node && go(node)}
+                    >
+                      <b dir="ltr">{power}×</b>
+                      <span>
+                        <T>{node ? name(node) : ''}</T>
+                      </span>
+                      <i aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
+              </ol>
+              {paper && (
+                <button type="button" className={s.label} aria-current={at === paper ? 'true' : undefined} onClick={() => go(paper)}>
+                  Contact
                 </button>
-              </li>
-            ))}
-          </ol>
-          {paper && (
-            <button type="button" className={s.label} aria-current={at === paper ? 'true' : undefined} onClick={() => go(paper)}>
-              Contact
-            </button>
-          )}
-        </nav>
+              )}
+            </nav>
 
-        <Notes node={shown} near={kid && kid.kids.length + kid.blocks.length > 0 ? kid : null} m={m} go={go} step={step} next={next}>
-          <button type="button" className={s.astext} onClick={() => read(true)}>
-            Read as text
-          </button>
-        </Notes>
+            <Notes node={shown} near={kid && kid.kids.length + kid.blocks.length > 0 ? kid : null} m={m} go={go} step={step} next={next}>
+              <button type="button" className={s.astext} onClick={() => read(true)}>
+                Read as text
+              </button>
+            </Notes>
+          </>
+        )}
         <p className={s.sr} role="status">
           {live && `${at.power} times. ${[shown.title, shown.meta].filter(Boolean).join(', ')}`}
         </p>
