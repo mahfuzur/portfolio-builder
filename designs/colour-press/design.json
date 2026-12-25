@@ -1,0 +1,24 @@
+{
+  "slug": "colour-press",
+  "name": "Colour Press",
+  "brief": "briefs/164-colour-press.md",
+  "summary": "A stencil-duplicator print in two or three spot colours that never quite line up.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "notes", "contact"],
+    "opening": "all",
+    "direction": "auto",
+    "colors": {
+      "paper": "#f4ecd8",
+      "bench": "#8a8477",
+      "blue": "#2238a8",
+      "red": "#c8321f",
+      "green": "#0b7a55"
+    },
+    "names": {
+      "blue": "Blue",
+      "red": "Red",
+      "green": "Green"
+    }
+  }
+}
