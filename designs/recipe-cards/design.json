@@ -1,0 +1,29 @@
+{
+  "slug": "recipe-cards",
+  "name": "Recipe Cards",
+  "brief": "briefs/039-recipe-cards.md",
+  "summary": "A tin of handwritten recipe cards.",
+  "license": "MIT",
+  "settings": {
+    "hop": true,
+    "marks": true,
+    "sections": ["basics", "work", "projects", "skills", "education", "contact"],
+    "labels": {
+      "basics": "Basics",
+      "work": "Slow Cooks",
+      "projects": "Quick Bakes",
+      "skills": "Pantry",
+      "education": "Learnt From",
+      "contact": "Pass It On"
+    },
+    "serves": {},
+    "colors": {
+      "linen": "#f1e4cf",
+      "enamel": "#3f8f8a",
+      "card": "#fffaf0",
+      "rule": "#d6453d",
+      "line": "#9dbbd6",
+      "ink": "#2c2a33"
+    }
+  }
+}
