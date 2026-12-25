@@ -39,7 +39,7 @@
 .page[dir='rtl'] h1 {
   line-height: 1.12;
   letter-spacing: 0;
-  margin-bottom: -0.3em;
+  margin-bottom: -0.16em;
 }
 .defs {
   position: absolute;
@@ -192,6 +192,11 @@
   line-height: 0.86;
   letter-spacing: -0.025em;
   margin-bottom: -0.115em; /* the feet of the letters stand on the turf */
+  /* a letter that hangs below the line goes into the soil, so it keeps a pale edge there */
+  --rim: 2px;
+  text-shadow:
+    var(--rim) 0 var(--paper), calc(-1 * var(--rim)) 0 var(--paper), 0 var(--rim) var(--paper), 0 calc(-1 * var(--rim)) var(--paper),
+    1.4px 1.4px var(--paper), -1.4px 1.4px var(--paper), 1.4px -1.4px var(--paper), -1.4px -1.4px var(--paper);
 }
 .said {
   order: 1;
@@ -400,6 +405,10 @@
 }
 .bed .plate {
   width: min(430px, 100%);
+}
+/* with no range chart the text takes some of its room */
+.noChart .plate {
+  width: min(560px, 100%);
 }
 .range {
   font: 500 16px/1.35 var(--font-strata-scale), 'Arial Narrow', sans-serif;

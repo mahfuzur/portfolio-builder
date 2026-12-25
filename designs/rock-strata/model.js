@@ -252,7 +252,7 @@ export function build(resume, settings, now) {
     perYear,
     rtl: isRtl([basics.name, basics.label, basics.summary].join(' ')),
     jumps: [
-      ...beds.map((b) => ({ href: `#${b.id}`, text: b.when || b.name, title: [b.position, b.name].filter(Boolean).join(', ') })),
+      ...beds.map((b) => ({ href: `#${b.id}`, text: b.when || b.name, years: Boolean(b.when), title: [b.position, b.name].filter(Boolean).join(', ') })),
       education.length > 0 && { href: '#basement', text: 'Basement', title: 'Education' },
       { href: '#key', text: 'Key', title: links.length ? 'Key and contact' : 'Key' },
     ].filter(Boolean),

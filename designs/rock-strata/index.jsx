@@ -148,6 +148,7 @@ export default function RockStrata({ resume, settings }) {
   const dated = beds.some((b) => b.span)
   const open = (b, i) => (taller.length ? taller[i] : !b.toScale)
   const anyOpen = beds.some((b, i) => b.span && open(b, i))
+  const anyTrue = beds.some((b, i) => b.span && !open(b, i))
 
   return (
     <div
@@ -237,7 +238,7 @@ export default function RockStrata({ resume, settings }) {
                   {m.jumps.map((j) => (
                     <li key={j.href}>
                       <a href={j.href} title={j.title} aria-label={`${j.text}: ${j.title}`}>
-                        {j.text}
+                        {j.years ? <bdi dir="ltr">{j.text}</bdi> : j.text}
                       </a>
                     </li>
                   ))}
@@ -375,121 +376,123 @@ export default function RockStrata({ resume, settings }) {
         )}
       </main>
 
-      {/* ---------------------------------------------------------------- the key */}
-      <footer className={s.key} id="key">
-        <h2>Key</h2>
+      {/* ---------------------------------------------------------------- the key, when there is anything to explain */}
+      {(column || m.links.length > 0 || m.skills.length > 0) && (
+        <footer className={s.key} id="key">
+          <h2>Key</h2>
 
-        {m.links.length > 0 && (
-          <section className={s.links} aria-labelledby={`${id}-links`}>
-            <h3 id={`${id}-links`}>Where to find me</h3>
-            <ul>
-              {m.links.map((l, i) => (
-                <li key={i}>
-                  <span>{l.name}</span>
-                  <a href={l.href}>{l.text}</a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+          {m.links.length > 0 && (
+            <section className={s.links} aria-labelledby={`${id}-links`}>
+              <h3 id={`${id}-links`}>Where to find me</h3>
+              <ul>
+                {m.links.map((l, i) => (
+                  <li key={i}>
+                    <span>{l.name}</span>
+                    <a href={l.href}>{l.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-        {m.skills.length > 0 && (
-          <section className={s.skills} aria-labelledby={`${id}-skills`}>
-            <h3 id={`${id}-skills`}>{bars.length ? 'Ranges' : 'Skills'}</h3>
-            <ul>
-              {m.legend.map((k) => (
-                <li key={k.id} id={k.id}>
-                  {bars.length > 0 && <i className={k.used.length ? s.swBar : s.swUnknown} aria-hidden="true" />}
-                  <div>
-                    <h4>{k.name}</h4>
-                    {k.range && <p className={cx(s.range, s.ours)}>{k.range}</p>}
-                    {k.keywords.length > 0 && <p>{k.keywords.join(', ')}</p>}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+          {m.skills.length > 0 && (
+            <section className={s.skills} aria-labelledby={`${id}-skills`}>
+              <h3 id={`${id}-skills`}>{bars.length ? 'Ranges' : 'Skills'}</h3>
+              <ul>
+                {m.legend.map((k) => (
+                  <li key={k.id} id={k.id}>
+                    {bars.length > 0 && <i className={k.used.length ? s.swBar : s.swUnknown} aria-hidden="true" />}
+                    <div>
+                      <h4>{k.name}</h4>
+                      {k.range && <p className={cx(s.range, s.ours)}>{k.range}</p>}
+                      {k.keywords.length > 0 && <p>{k.keywords.join(', ')}</p>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-        {column && (
-          <section className={s.rocks} aria-labelledby={`${id}-rocks`}>
-            <h3 id={`${id}-rocks`}>Rock</h3>
-            <ul>
-              {[...usedRocks, education.length > 0 && 'basement'].filter(Boolean).map((rock) => (
-                <li key={rock}>
-                  <svg className={cx(s.swatch, s[rock])} width="72" height="44" aria-hidden="true">
-                    <rect width="72" height="44" className={s.face} />
-                    <rect width="72" height="44" fill={`url(#${id}-${rock})`} />
-                  </svg>
-                  <div>
-                    <h4>{ROCK_NAMES[rock]}</h4>
-                    <p>
-                      {(rock === 'basement' ? education.map((e) => ({ id: 'basement', name: e.institution })) : beds.filter((b) => b.rock === rock)).map((b, i) => (
-                        <span key={i}>
-                          {i > 0 && ', '}
-                          <a href={`#${b.id}`}>{b.name}</a>
-                        </span>
-                      ))}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+          {column && (
+            <section className={s.rocks} aria-labelledby={`${id}-rocks`}>
+              <h3 id={`${id}-rocks`}>Rock</h3>
+              <ul>
+                {[...usedRocks, education.length > 0 && 'basement'].filter(Boolean).map((rock) => (
+                  <li key={rock}>
+                    <svg className={cx(s.swatch, s[rock])} width="72" height="44" aria-hidden="true">
+                      <rect width="72" height="44" className={s.face} />
+                      <rect width="72" height="44" fill={`url(#${id}-${rock})`} />
+                    </svg>
+                    <div>
+                      <h4>{ROCK_NAMES[rock]}</h4>
+                      <p>
+                        {(rock === 'basement' ? education.map((e) => ({ id: 'basement', name: e.institution })) : beds.filter((b) => b.rock === rock)).map((b, i) => (
+                          <span key={i}>
+                            {i > 0 && ', '}
+                            <a href={`#${b.id}`}>{b.name}</a>
+                          </span>
+                        ))}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-        {column && (
-          <section className={s.marks} aria-labelledby={`${id}-marks`}>
-            <h3 id={`${id}-marks`}>Marks</h3>
-            <ul>
-              {dated && (
-                <li>
-                  <i className={s.swScale} aria-hidden="true" />
-                  <p className={s.ours}>Filled scale: drawn true, {m.perYear} pixels to the year.</p>
-                </li>
-              )}
-              {anyOpen && (
-                <li>
-                  <i className={cx(s.swScale, s.swOpen)} aria-hidden="true" />
-                  <p className={s.ours}>Open scale: a bed drawn thicker than its time, so its writing fits.</p>
-                </li>
-              )}
-              {beds.some((b) => !b.span) && (
-                <li>
-                  <i className={cx(s.swScale, s.swNone)} aria-hidden="true" />
-                  <p className={s.ours}>Blank scale: no dates given, so the thickness means nothing.</p>
-                </li>
-              )}
-              {[
-                ['break', 'Wavy line: a break between one post and the next.'],
-                ['overlap', 'Toothed line: two posts laid down at the same time.'],
-              ].map(
-                ([kind, text]) =>
-                  contacts.includes(kind) && (
-                    <li key={kind}>
-                      <svg className={cx(s.swLine, s.contact, s.strong)} viewBox={`0 0 ${kind === 'break' ? 40 : 30} ${EDGE}`} preserveAspectRatio="none" aria-hidden="true">
-                        <path d={contact(edge(kind, kind))} />
-                      </svg>
-                      <p className={s.ours}>{text}</p>
-                    </li>
-                  )
-              )}
-              {anyFossil && (
-                <li>
-                  <svg className={s.swFossil} viewBox="0 0 120 120" aria-hidden="true">
-                    <Glyph kind={0} name="a find among beds" />
-                  </svg>
-                  <p className={s.ours}>Fossil: a project, with a rib, vein or bone for each letter of its name.{beds.some((b) => b.fossils.length) && ' In a bed it lies as near its own years as the writing allows.'}</p>
-                </li>
-              )}
-            </ul>
-          </section>
-        )}
+          {column && (
+            <section className={s.marks} aria-labelledby={`${id}-marks`}>
+              <h3 id={`${id}-marks`}>Marks</h3>
+              <ul>
+                {anyTrue && (
+                  <li>
+                    <i className={s.swScale} aria-hidden="true" />
+                    <p className={s.ours}>Filled scale: drawn true, {m.perYear} pixels to the year.</p>
+                  </li>
+                )}
+                {anyOpen && (
+                  <li>
+                    <i className={cx(s.swScale, s.swOpen)} aria-hidden="true" />
+                    <p className={s.ours}>Open scale: a bed drawn thicker than its time, so its writing fits.</p>
+                  </li>
+                )}
+                {beds.some((b) => !b.span) && (
+                  <li>
+                    <i className={cx(s.swScale, s.swNone)} aria-hidden="true" />
+                    <p className={s.ours}>Blank scale: no dates given, so the thickness means nothing.</p>
+                  </li>
+                )}
+                {[
+                  ['break', 'Wavy line: a break between one post and the next.'],
+                  ['overlap', 'Toothed line: two posts laid down at the same time.'],
+                ].map(
+                  ([kind, text]) =>
+                    contacts.includes(kind) && (
+                      <li key={kind}>
+                        <svg className={cx(s.swLine, s.contact, s.strong)} viewBox={`0 0 ${kind === 'break' ? 40 : 30} ${EDGE}`} preserveAspectRatio="none" aria-hidden="true">
+                          <path d={contact(edge(kind, kind))} />
+                        </svg>
+                        <p className={s.ours}>{text}</p>
+                      </li>
+                    )
+                )}
+                {anyFossil && (
+                  <li>
+                    <svg className={s.swFossil} viewBox="0 0 120 120" aria-hidden="true">
+                      <Glyph kind={0} name="a find among beds" />
+                    </svg>
+                    <p className={s.ours}>Fossil: a project, with a rib, vein or bone for each letter of its name.{beds.some((b) => b.fossils.length) && ' In a bed it lies as near its own years as the writing allows.'}</p>
+                  </li>
+                )}
+              </ul>
+            </section>
+          )}
 
-        <p className={s.up}>
-          <a href="#surface">Back to the surface</a>
-        </p>
-      </footer>
+          <p className={s.up}>
+            <a href="#surface">Back to the surface</a>
+          </p>
+        </footer>
+      )}
     </div>
   )
 }
