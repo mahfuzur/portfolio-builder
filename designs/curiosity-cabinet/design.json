@@ -1,0 +1,30 @@
+{
+  "slug": "curiosity-cabinet",
+  "name": "Curiosity Cabinet",
+  "brief": "briefs/154-curiosity-cabinet.md",
+  "summary": "A glass-fronted cabinet of strange small objects, one per memory or project, lit by a moving beam and examined under a magnifier.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "side", "education", "skills", "contact"],
+    "plates": {
+      "about": "About",
+      "experience": "Experience",
+      "projects": "Projects",
+      "side": "On the side",
+      "education": "Education",
+      "skills": "Skills",
+      "contact": "Contact"
+    },
+    "curios": {},
+    "beam": true,
+    "magnifier": true,
+    "colors": {
+      "room": "#15110e",
+      "oak": "#4a3320",
+      "beam": "#f6e3b4",
+      "paper": "#efe4c8",
+      "brass": "#b68a3c",
+      "ink": "#2a2118"
+    }
+  }
+}
