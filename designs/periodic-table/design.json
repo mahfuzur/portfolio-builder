@@ -1,0 +1,21 @@
+{
+  "slug": "periodic-table",
+  "name": "Periodic Table",
+  "brief": "briefs/125-periodic-table.md",
+  "summary": "The elements of a person.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["education", "skills", "keywords", "interests", "work", "projects", "notes", "contact"],
+    "firstLight": true,
+    "links": {},
+    "symbols": {},
+    "colors": {
+      "ground": "#101216",
+      "line": "#3a3f4a",
+      "text": "#e9ecf1",
+      "rose": "#ff6f91",
+      "cyan": "#45c8e6",
+      "amber": "#ffb84d"
+    }
+  }
+}
