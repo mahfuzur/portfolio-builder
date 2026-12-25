@@ -1,0 +1,45 @@
+.pack { position: relative; display: block; flex: none; container-type: size; color: var(--ink); font-family: var(--print); user-select: none; }
+.face { position: absolute; inset: 0; display: block; }
+.face svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.metal { fill: #c3ccce; }
+.dark { fill: #0a0f14; opacity: .16; }
+.shine { fill: #fff; opacity: .34; }
+.tops { fill: #b9c3c6; }
+
+.print { position: absolute; inset: 11% 11% 15% 10%; display: flex; flex-direction: column; justify-content: space-between; gap: 2cqh; overflow: hidden; }
+.pack[data-kind='carton'] .print { top: 27%; bottom: 14%; }
+.pack[data-kind='multi'] .print { top: 22%; bottom: 14%; }
+.pack[data-kind='packet'] .print { inset: 14% 12% 16% 13%; }
+.pack[data-kind='can'] .print { inset: 13% 12% 16% 15%; }
+.initial { display: block; flex: none; font-size: min(30cqh, 44cqw); font-weight: 800; line-height: .84; letter-spacing: -.03em; }
+.label { display: block; min-width: 0; line-height: 1.08; }
+.label > * { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font-style: normal; }
+.label b { -webkit-line-clamp: 2; font-size: clamp(9.5px, min(11.5cqh, 13cqw), 26px); font-weight: 700; letter-spacing: -.01em; }
+.label i { -webkit-line-clamp: 1; margin-top: 1.5cqh; font-size: clamp(9px, min(8cqh, 9.4cqw), 18px); font-weight: 400; }
+.label em { -webkit-line-clamp: 1; margin-top: 1.5cqh; font-size: clamp(9px, min(8cqh, 9.4cqw), 18px); font-weight: 600; }
+.pack[data-kind='packet'] .label i { -webkit-line-clamp: 2; }
+/* what fits: everything on a tall pack, then no role, then no year, then the name alone */
+@container (max-height: 132px) {
+  .initial { font-size: min(36cqh, 44cqw); }
+  .pack[data-kind='multi'] .initial { font-size: min(28cqh, 40cqw); }
+  .pack[data-kind='carton'] .initial { font-size: min(24cqh, 40cqw); }
+  .pack:not([data-kind='packet']) .label i { display: none; }
+  .pack[data-kind='packet'] .label i { -webkit-line-clamp: 1; }
+}
+@container (max-height: 98px) {
+  .label em, .label i { display: none; }
+}
+/* and when even that would be too small to read, the name is on the shelf edge instead */
+.pack[data-bare] .label { display: none; }
+.pack[data-bare] .print { justify-content: center; }
+.pack[data-bare] .initial { font-size: min(54cqh, 60cqw); }
+@container (max-width: 58px) {
+  .label { display: none; }
+}
+
+/* a can on its side shows its lid */
+.pack[data-kind='can'] .face { transform: scaleY(calc(1 - var(--tip, 0) * .8)); opacity: calc(1 - var(--tip, 0) * 1.1); }
+.lid { position: absolute; left: 0; top: 50%; width: 100cqw; height: 100cqw; border-radius: 50%; display: grid; place-items: center; background: var(--base); border: 5cqw solid #c3ccce; box-shadow: inset 0 0 0 2cqw rgba(10, 15, 20, .22), inset 0 0 0 7cqw var(--stripe); transform: translateY(-50%) scaleY(var(--tip, 0)); opacity: calc(var(--tip, 0) * 2); }
+.lid span { font-size: 48cqw; font-weight: 800; line-height: 1; }
+
+.token { position: relative; display: grid; flex: none; place-items: center; border-radius: 50%; background: var(--base); color: var(--ink); font-family: var(--print); font-weight: 800; line-height: 1; box-shadow: inset 0 0 0 .1em rgba(10, 15, 20, .28), inset 0 0 0 .22em var(--stripe); }

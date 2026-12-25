@@ -1,0 +1,20 @@
+{
+  "slug": "vending-machine",
+  "name": "Vending Machine",
+  "brief": "briefs/162-vending-machine.md",
+  "summary": "A lit vending machine.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "skills", "education", "contact"],
+    "flap": "push",
+    "sound": true,
+    "colors": {
+      "corridor": "#101418",
+      "body": "#d83a34",
+      "interior": "#1f2a33",
+      "light": "#f4f7ee",
+      "display": "#7dff9b",
+      "accent": "#ffd23f"
+    }
+  }
+}

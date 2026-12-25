@@ -1,0 +1,37 @@
+/* The back of a pack: dark ink on light card, ruled like a contents label. */
+.story { display: grid; gap: 14px; font-size: 16px; line-height: 1.55; overflow-wrap: anywhere; }
+.lead { font-size: 18px; line-height: 1.5; }
+.facts { border-top: 8px solid currentColor; border-bottom: 4px solid currentColor; }
+.facts > div { display: flex; gap: 16px; justify-content: space-between; padding: 7px 0; }
+.facts > div + div { border-top: 1px solid currentColor; }
+.facts dt { flex: none; font-weight: 400; }
+.facts dd { min-width: 0; font-weight: 700; text-align: end; }
+.small { padding-top: 10px; border-top: 1px solid currentColor; font-size: 16px; font-weight: 700; line-height: 1.3; }
+.small + * { margin-top: 6px; }
+.story > .small + * { margin-top: -6px; }
+.inside { display: grid; gap: 8px; }
+.inside li { padding-inline-start: 18px; position: relative; }
+.inside li::before { content: ''; position: absolute; inset-inline-start: 0; top: .52em; width: 9px; height: 9px; background: currentColor; }
+.contains { padding: 10px 12px; border: 2px solid currentColor; }
+.story > .contains:only-child { font-size: 19px; line-height: 1.5; }
+.link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.link:hover { text-decoration-thickness: 4px; }
+.rest { display: grid; gap: 24px; overflow-wrap: anywhere; }
+.rest > li > h3, .rest > li > h4 { margin-bottom: 8px; font-size: 19px; font-weight: 700; line-height: 1.25; }
+
+.links { display: grid; gap: 4px; }
+.links a { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 6px 0; }
+.links li + li { border-top: 1px solid currentColor; }
+.links a > span:last-child { display: grid; min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
+.links a > span:last-child > span { text-decoration: underline; text-underline-offset: 3px; }
+.links a:hover > span:last-child > span { text-decoration-thickness: 3px; }
+
+.packing { display: grid; gap: 40px; }
+.packing > section > :first-child { padding-bottom: 6px; border-bottom: 8px solid currentColor; font-size: 26px; font-weight: 800; line-height: 1.15; }
+.packing > section > ul:not(.links) > li { display: grid; grid-template-columns: 52px minmax(0, 1fr); padding: 20px 0; }
+.packing > section > ul:not(.links) > li + li { border-top: 1px solid currentColor; }
+.code { font: 400 30px/1 var(--digits); }
+.packing > section > ul > li > div > :first-child { margin-bottom: 10px; font-size: 20px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .packing > section > ul:not(.links) > li { grid-template-columns: 40px minmax(0, 1fr); }
+}
