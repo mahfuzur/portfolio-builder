@@ -1,0 +1,20 @@
+{
+  "slug": "synthwave-horizon",
+  "name": "Synthwave Horizon",
+  "brief": "briefs/117-synthwave-horizon.md",
+  "summary": "A 1980s dream of the future: a magenta sun, a glowing perspective grid and chrome lettering.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "opening": true,
+    "evening": true,
+    "colors": {
+      "night": "#140a2b",
+      "magenta": "#ff3f81",
+      "yellow": "#ffd13b",
+      "grid": "#2ee0e6",
+      "dusk": "#7a2fbf",
+      "chrome": "#e8edf6"
+    }
+  }
+}
