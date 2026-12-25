@@ -1,0 +1,20 @@
+{
+  "slug": "music-box",
+  "name": "Music Box",
+  "brief": "briefs/166-music-box.md",
+  "summary": "A cylinder music box with its lid open.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "also", "contact"],
+    "sound": true,
+    "secondsPerTurn": 1.8,
+    "colors": {
+      "walnut": "#4b2f1d",
+      "brass": "#c9a24b",
+      "steel": "#b8bdc2",
+      "paper": "#f3ead5",
+      "ink": "#2a231e",
+      "felt": "#7b1f2c"
+    }
+  }
+}

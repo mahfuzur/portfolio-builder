@@ -1,0 +1,1179 @@
+/* The box: lid, front, crank, comb and the table it stands on. The band is in band.module.css.
+   The view is unfolded: the lid and the front are seen from the front, the inside of the box from above. */
+
+.root {
+  --walnut: #4b2f1d;
+  --brass: #c9a24b;
+  --steel: #b8bdc2;
+  --paper: #f3ead5;
+  --ink: #2a231e;
+  --felt: #7b1f2c;
+
+  --walnut-deep: color-mix(in srgb, var(--walnut) 58%, #0d0502);
+  --walnut-lit: color-mix(in srgb, var(--walnut) 80%, #e0a468);
+  --brass-lit: color-mix(in srgb, var(--brass) 52%, #fff6da);
+  --brass-deep: color-mix(in srgb, var(--brass) 56%, #2b1603);
+  --engraved: color-mix(in srgb, var(--brass) 22%, #1d0f04);
+  --cream: color-mix(in srgb, var(--paper) 90%, var(--brass));
+
+  /* the sizes everything else is measured from */
+  --bw: min(1080px, 100vw - 200px); /* the box */
+  --wall: 26px; /* its side walls, seen from above */
+  --d: 15px; /* from one guide line to the next */
+  --m: 27px; /* blank paper above and below them */
+  --band: calc(19 * var(--d) + 2 * var(--m));
+  --lid: clamp(168px, 100svh - var(--band) - var(--front) - 176px, 300px);
+  --front: 146px;
+  --tip: 60%; /* where along the inside the comb stands */
+  --roll: 0px;
+
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  overflow: clip;
+  color: var(--ink);
+  font-family: var(--mb-print), 'Helvetica Neue', Arial, sans-serif;
+  background: color-mix(in srgb, var(--steel) 88%, #6f7a80);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (max-height: 880px) {
+  .root {
+    --d: 13px;
+    --m: 26px;
+    --front: 132px;
+  }
+}
+@media (max-height: 740px) {
+  .root {
+    --d: 12px;
+    --m: 24px;
+    --front: 124px;
+    --lid: 176px;
+  }
+}
+
+@media (min-width: 1600px) and (min-height: 1000px) {
+  .root {
+    --bw: 1360px;
+    --d: 18px;
+    --m: 32px;
+    --front: 164px;
+    --lid: clamp(200px, 100svh - var(--band) - var(--front) - 190px, 380px);
+  }
+}
+
+/* ---- a table by a window: cool grey, so that the wood is the only warm thing in the room */
+.scene {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(101deg, transparent 12%, rgb(255 255 255 / 0.3) 12.4%, rgb(255 255 255 / 0.2) 31%, transparent 31.6%, transparent 34%, rgb(255 255 255 / 0.24) 34.5%, rgb(255 255 255 / 0.12) 56%, transparent 57%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--steel) 70%, #fff), color-mix(in srgb, var(--steel) 92%, #fff) 100%);
+}
+.scene::after {
+  content: '';
+  position: absolute;
+  inset: 26% 0 0;
+  background:
+    linear-gradient(101deg, transparent 8%, rgb(255 255 255 / 0.2) 9.5%, rgb(255 255 255 / 0.1) 33%, transparent 35%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--steel) 74%, #4d575e), color-mix(in srgb, var(--steel) 92%, #59646b) 60%);
+  border-top: 1px solid rgb(255 255 255 / 0.35);
+}
+
+.stage {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: minmax(var(--lid), auto) auto var(--front);
+  justify-items: center;
+  align-content: center;
+  padding: 18px 0 34px;
+}
+
+/* ---- wood */
+.lid,
+.front,
+.walls span {
+  background-color: var(--walnut);
+  background-image: url('./grain.svg');
+}
+
+/* ---- the lid, standing open behind the box */
+.lid {
+  grid-row: 1;
+  position: relative;
+  width: calc(var(--bw) - 12px);
+  padding: 20px 22px 14px;
+  border-radius: 16px 16px 0 0;
+  background-size: 100% 210%;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--walnut-lit) 80%, #fff),
+    inset 0 0 0 5px color-mix(in srgb, var(--walnut) 86%, #e0a468),
+    inset 0 0 0 6px var(--walnut-deep),
+    inset 0 -20px 18px -8px rgb(0 0 0 / 0.5),
+    0 -2px 26px rgb(38 46 52 / 0.32),
+    16px 10px 36px rgb(38 46 52 / 0.4);
+}
+.latch {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 44px;
+  height: 15px;
+  margin-left: -22px;
+  border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(to bottom, var(--brass-lit), var(--brass) 45%, var(--brass-deep));
+  box-shadow: 0 2px 3px rgb(0 0 0 / 0.5);
+}
+.latch::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--engraved);
+}
+.felt {
+  height: 100%;
+  padding-block: 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background:
+    radial-gradient(120% 130% at 30% 0%, rgb(255 190 170 / 0.17), transparent 55%),
+    repeating-linear-gradient(58deg, rgb(0 0 0 / 0.045) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(-32deg, rgb(255 210 200 / 0.03) 0 1px, transparent 1px 4px),
+    var(--felt);
+  box-shadow:
+    inset 0 9px 16px rgb(0 0 0 / 0.55),
+    inset 0 0 0 1px rgb(0 0 0 / 0.5),
+    inset 9px 0 14px -6px rgb(0 0 0 / 0.4),
+    inset -9px 0 14px -6px rgb(0 0 0 / 0.4),
+    0 1px 0 rgb(255 220 180 / 0.2);
+}
+.hinges::before,
+.hinges::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  z-index: 3;
+  width: 74px;
+  height: 18px;
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, transparent 24.2%, rgb(40 20 0 / 0.55) 24.6% 25.6%, transparent 26% 49.4%, rgb(40 20 0 / 0.55) 49.6% 50.6%, transparent 51% 74.4%, rgb(40 20 0 / 0.55) 74.6% 75.6%, transparent 76%),
+    linear-gradient(to bottom, var(--brass-deep), var(--brass-lit) 38%, var(--brass) 60%, var(--brass-deep));
+  box-shadow: 0 3px 4px rgb(0 0 0 / 0.45);
+}
+.hinges::before {
+  left: 15%;
+}
+.hinges::after {
+  right: 15%;
+}
+
+/* ---- the engraved plate */
+.plate {
+  position: relative;
+  min-width: 44%;
+  max-width: 76%;
+  padding: clamp(14px, 2.6svh, 30px) 58px clamp(14px, 2.6svh, 28px);
+  text-align: center;
+  color: var(--engraved);
+  border-radius: 5px;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.055) 0 1px, transparent 1px 3px, rgb(60 30 0 / 0.04) 3px 4px, transparent 4px 7px),
+    linear-gradient(104deg, var(--brass) 0%, var(--brass-lit) 26%, var(--brass) 44%, color-mix(in srgb, var(--brass) 82%, #5a3405) 70%, var(--brass) 86%, var(--brass-lit) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    inset 0 -1px 0 rgb(70 35 0 / 0.6),
+    0 1px 1px rgb(0 0 0 / 0.6),
+    0 6px 12px rgb(0 0 0 / 0.42);
+}
+/* the engraver's double rule */
+.plate::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 3px double color-mix(in srgb, var(--engraved) 66%, transparent);
+  border-radius: 2px;
+  box-shadow: 0 1px 0 rgb(255 250 225 / 0.35);
+}
+.plate i::before,
+.plate i::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  margin-top: -6.5px;
+  border-radius: 50%;
+  background:
+    linear-gradient(35deg, transparent 43%, var(--engraved) 44% 56%, transparent 57%),
+    radial-gradient(circle at 35% 30%, var(--brass-lit), var(--brass-deep));
+  box-shadow: 0 1px 2px rgb(40 20 0 / 0.7);
+}
+.plate i::before {
+  left: 22px;
+}
+.plate i::after {
+  right: 22px;
+}
+.plate h1,
+.plate p {
+  position: relative;
+  text-shadow: 0 1px 0 rgb(255 250 225 / 0.6);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.plate h1 {
+  font-family: var(--mb-plate), Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(38px, 7.2svh, 64px);
+  line-height: 1.08;
+  letter-spacing: 0.012em;
+}
+.plate[data-name='1'] h1 {
+  font-size: clamp(32px, 5.6svh, 50px);
+}
+.plate[data-name='2'] h1 {
+  font-size: clamp(27px, 4.5svh, 42px);
+}
+.plate[data-name='3'] h1 {
+  font-size: clamp(22px, 3.4svh, 30px);
+}
+.plate p {
+  margin-top: clamp(6px, 1.1svh, 12px);
+  font-family: var(--mb-plate), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(16px, 2.1svh, 20px);
+  line-height: 1.35;
+}
+
+@media (max-height: 880px) and (min-width: 601px) {
+  .plate:is([data-name='2'], [data-name='3']) {
+    max-width: 90%;
+    padding-block: 13px;
+  }
+  .plate[data-name='2'] h1 {
+    font-size: 30px;
+  }
+  .plate:is([data-name='2'], [data-name='3']) p {
+    margin-top: 3px;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+}
+
+/* ---- the inside, seen from above. It is as wide as the page, because the paper is. */
+.tray {
+  grid-row: 2;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: calc(var(--band) + 72px);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  --side: calc((100% - var(--bw)) / 2);
+}
+.bed {
+  position: absolute;
+  inset: 0 var(--side);
+  background:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.06) 0 1px, transparent 1px 3px, rgb(60 30 0 / 0.05) 3px 4px, transparent 4px 6px),
+    linear-gradient(97deg, var(--brass-deep), var(--brass) 22%, color-mix(in srgb, var(--brass) 70%, #fff3cf) 40%, var(--brass) 60%, color-mix(in srgb, var(--brass) 70%, #3a2006) 88%, var(--brass-deep));
+}
+/* what is left between the walls: index.jsx reads its size */
+.floor {
+  position: absolute;
+  top: 36px;
+  height: var(--band);
+  inset-inline: calc(var(--side) + var(--wall));
+}
+.window {
+  position: absolute;
+  inset: 0 0 -46px;
+  overflow: hidden;
+  overflow: clip;
+}
+.zero {
+  position: absolute;
+  top: 36px;
+  height: var(--band);
+  inset-inline-start: calc(var(--side) + var(--wall) + (var(--bw) - 2 * var(--wall)) * 0.6);
+  width: 0;
+}
+.track {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 0;
+  cursor: grab;
+}
+.tray:active .track {
+  cursor: grabbing;
+}
+
+/* ---- the paper itself, one long sheet under all the notes */
+.paper {
+  position: absolute;
+  inset-block: 0;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--paper) 88%, #fff), var(--paper) 9%, var(--paper) 90%, color-mix(in srgb, var(--paper) 90%, #8a6a3a));
+  box-shadow:
+    0 0 0 0.5px rgb(90 65 30 / 0.55),
+    0 15px 15px -3px rgb(20 14 8 / 0.42);
+}
+.paper::before,
+.paper::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: calc(9 * var(--d) + 1px);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--ink) 21%, transparent) 1px, transparent 1px) 0 0 / 100% var(--d);
+}
+.paper::before {
+  top: var(--m);
+}
+.paper::after {
+  bottom: calc(var(--m) - 1px);
+}
+.tongue {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: -26px;
+  width: 26.5px;
+  background: var(--paper);
+  clip-path: polygon(0 0, 100% 16%, 100% 84%, 0 100%);
+}
+[dir='rtl'] .tongue {
+  clip-path: polygon(100% 0, 0 16%, 0 84%, 100% 100%);
+}
+
+/* ---- the comb, the rollers and the slack stand still over the moving paper */
+.works {
+  position: absolute;
+  top: 36px;
+  height: var(--band);
+  inset-inline: calc(var(--side) + var(--wall));
+  pointer-events: none;
+}
+.comb {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 60%;
+  overflow: visible;
+}
+.steelLight {
+  stop-color: color-mix(in srgb, var(--steel) 55%, #fff);
+}
+.steelMid {
+  stop-color: var(--steel);
+}
+.steelDark {
+  stop-color: color-mix(in srgb, var(--steel) 62%, #2b343c);
+}
+.brassLight {
+  stop-color: var(--brass-lit);
+}
+.brassMid {
+  stop-color: var(--brass);
+}
+.brassDark {
+  stop-color: var(--brass-deep);
+}
+.toothShade {
+  fill: rgb(40 28 14 / 0.42);
+  transform: translate(1.5px, 2.6px);
+}
+.comb [data-tooth] {
+  --lift: 0;
+  transform: translate(calc(var(--lift) * -1.5px), calc(var(--lift) * -3.4px));
+}
+.tooth {
+  fill: color-mix(in srgb, color-mix(in srgb, var(--steel) 82%, #55616b), #fff calc(var(--lift) * 75%));
+  stroke: color-mix(in srgb, var(--steel) 45%, #1f262c);
+  stroke-width: 0.6;
+}
+.toothShine {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.75;
+  stroke-width: 0.8;
+}
+.combShade {
+  fill: rgb(20 14 8 / 0.4);
+  transform: translate(3px, 6px);
+}
+.combEdge {
+  fill: none;
+  stroke: color-mix(in srgb, var(--steel) 40%, #1a2026);
+  stroke-width: 0.8;
+}
+.screwEdge {
+  stroke: rgb(40 20 0 / 0.7);
+  stroke-width: 0.7;
+}
+.slot {
+  fill: none;
+  stroke: var(--engraved);
+  stroke-width: 1.6;
+}
+
+.roller {
+  position: absolute;
+  inset-block: -11px;
+  width: 22px;
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, rgb(20 10 0 / 0.72), rgb(255 246 214 / 0.62) 34%, rgb(255 246 214 / 0.1) 56%, rgb(20 10 0 / 0.72)),
+    repeating-linear-gradient(90deg, var(--brass) 0 3px, var(--brass-deep) 3px 4px) var(--roll) 0;
+  box-shadow:
+    -5px 2px 7px rgb(30 18 6 / 0.36),
+    6px 4px 9px rgb(30 18 6 / 0.42);
+}
+.roller::before,
+.roller::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  width: 10px;
+  height: 9px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--steel) 50%, #111), var(--steel) 40%, color-mix(in srgb, var(--steel) 50%, #111));
+}
+.roller::before {
+  top: -8px;
+}
+.roller::after {
+  bottom: -8px;
+}
+.roller[data-end='in'] {
+  inset-inline-start: 6px;
+}
+.roller[data-end='out'] {
+  inset-inline-end: 34px;
+}
+
+.slack {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 62px;
+  overflow: visible;
+}
+.archPaper {
+  fill: var(--paper);
+  stroke: rgb(90 65 30 / 0.5);
+  stroke-width: 0.6;
+}
+.archUnder {
+  fill: color-mix(in srgb, var(--brass-deep) 60%, #1a0c02);
+}
+.archRules {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.21;
+  stroke-width: 1;
+}
+.slack [data-shade] {
+  opacity: var(--up, 1);
+}
+.archEdge {
+  stop-color: #6b4c22;
+  stop-opacity: 0;
+}
+.archRise {
+  stop-color: #6b4c22;
+  stop-opacity: 0.2;
+}
+.archTop {
+  stop-color: #fffaf0;
+  stop-opacity: 0.85;
+}
+.archFall {
+  stop-color: #6b4c22;
+  stop-opacity: 0.4;
+}
+
+/* printed on the leader: it goes up with the arch, and out of the box with the paper */
+.hint {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 62px;
+  width: calc(40% - 154px);
+  padding-inline: 8px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.3;
+  transform: translate(var(--x, 0px), calc(-50% - var(--up, 1) * 16px));
+}
+.hint b {
+  display: block;
+  font-family: var(--mb-plate), Georgia, serif;
+  font-weight: 600;
+  font-style: italic;
+  font-size: 25px;
+  line-height: 1.1;
+}
+/* which way the paper goes */
+.hint b::after {
+  content: '';
+  display: block;
+  width: 92px;
+  height: 13px;
+  margin: 9px auto 10px;
+  background: var(--felt);
+  clip-path: polygon(0 42%, 84% 42%, 84% 0, 100% 50%, 84% 100%, 84% 58%, 0 58%);
+}
+[dir='rtl'] .hint b::after {
+  transform: scaleX(-1);
+}
+.hint :is(.forWheel, .forHand) {
+  display: none;
+}
+
+/* ---- the walls lie over the paper; it passes through a slot in each side */
+.walls {
+  position: absolute;
+  inset: 0 var(--side);
+  pointer-events: none;
+}
+.walls span {
+  position: absolute;
+  box-shadow: 0 0 12px rgb(20 10 2 / 0.6);
+}
+.walls span:nth-child(1),
+.walls span:nth-child(2) {
+  inset-inline: 0;
+  height: 24px;
+  background-size: 130% 300px;
+  background-position: 0 38%;
+}
+.walls span:nth-child(1) {
+  top: 0;
+  box-shadow:
+    inset 0 1px 0 var(--walnut-lit),
+    0 7px 12px rgb(20 10 2 / 0.62);
+}
+.walls span:nth-child(2) {
+  bottom: 0;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--walnut-lit) 80%, #fff),
+    inset 0 -1px 0 var(--walnut-deep),
+    0 -3px 8px rgb(20 10 2 / 0.4);
+}
+.walls span:nth-child(n + 3) {
+  inset-block: 0;
+  width: var(--wall);
+  background-image: linear-gradient(90deg, rgb(255 200 140 / 0.12), transparent 40%, rgb(0 0 0 / 0.3)), url('./grain.svg');
+  background-size:
+    100% 100%,
+    900px 130%;
+  background-position:
+    0 0,
+    -500px 0;
+  box-shadow:
+    inset 0 0 0 1px rgb(10 4 0 / 0.35),
+    -9px 3px 14px rgb(24 16 8 / 0.42),
+    9px 3px 14px rgb(24 16 8 / 0.42);
+}
+.walls span:nth-child(3) {
+  left: 0;
+}
+.walls span:nth-child(4) {
+  right: 0;
+}
+
+/* ---- the front */
+.front {
+  grid-row: 3;
+  position: relative;
+  z-index: 2;
+  width: var(--bw);
+  height: var(--front);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 34px 14px;
+  border-radius: 0 0 9px 9px;
+  background-size: 100% 260%;
+  background-position: 0 70%;
+  color: var(--cream);
+  box-shadow:
+    inset 0 2px 0 color-mix(in srgb, var(--walnut-lit) 75%, #fff),
+    inset 0 14px 18px -10px rgb(255 190 120 / 0.22),
+    inset 0 -14px 16px -6px rgb(0 0 0 / 0.5),
+    0 3px 3px rgb(20 24 28 / 0.55),
+    0 16px 22px -4px rgb(30 38 44 / 0.55),
+    18px 26px 46px rgb(30 38 44 / 0.42);
+}
+/* a line of brass let into the wood */
+.front::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid color-mix(in srgb, var(--brass) 72%, transparent);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.studs {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: space-around;
+}
+.studs button,
+.sound {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 9px;
+  min-width: 78px;
+  min-height: 78px;
+  padding: 6px 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--mb-plate), Georgia, serif;
+  font-size: 15.5px;
+  line-height: 1.1;
+  text-shadow: 0 -1px 0 rgb(0 0 0 / 0.65);
+}
+.studs i {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 28%, #fffbe9 0 4%, var(--brass-lit) 16%, var(--brass) 48%, var(--brass-deep) 88%);
+  box-shadow:
+    0 0 0 3px var(--walnut-deep),
+    0 0 0 4px color-mix(in srgb, var(--brass) 50%, transparent),
+    0 5px 6px 2px rgb(0 0 0 / 0.5);
+}
+.studs button[aria-current] i {
+  /* pressed in: a dish instead of a dome, in a ring of felt */
+  background: radial-gradient(circle at 60% 72%, #fffbe9 0 4%, var(--brass-lit) 20%, var(--brass) 52%, var(--brass-deep) 92%);
+  box-shadow:
+    inset 0 2px 3px rgb(50 25 0 / 0.6),
+    0 0 0 3px color-mix(in srgb, var(--felt) 88%, #ff8a7a),
+    0 0 0 4px var(--brass);
+}
+.studs button[aria-current] span {
+  text-decoration: underline;
+  text-decoration-color: var(--brass);
+  text-underline-offset: 5px;
+}
+@media (hover: hover) {
+  .studs button:hover span,
+  .sound:hover span {
+    color: #fff;
+  }
+}
+/* the mute: a small lever in a slot */
+.sound {
+  min-width: 88px;
+}
+.sound i {
+  position: relative;
+  width: 46px;
+  height: 20px;
+  margin-block: 4px;
+  border-radius: 10px;
+  background: linear-gradient(to bottom, #120804, #2c1a0f);
+  box-shadow:
+    inset 0 2px 3px #000,
+    0 0 0 2px var(--brass),
+    0 1px 0 3px rgb(0 0 0 / 0.4);
+}
+.sound i::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 28%, #fff, color-mix(in srgb, var(--steel) 70%, #fff) 22%, var(--steel) 52%, color-mix(in srgb, var(--steel) 45%, #15191c) 92%);
+  box-shadow: 0 3px 4px rgb(0 0 0 / 0.6);
+}
+.sound[aria-pressed='true'] i::after {
+  left: 22px;
+}
+.sound[aria-pressed='true'] i {
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--felt) 80%, #000), var(--felt));
+}
+
+.crank {
+  position: relative;
+  flex: none;
+  align-self: stretch;
+  width: 240px;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: none;
+  border-radius: 10px;
+}
+.crank:active {
+  cursor: grabbing;
+}
+.crankWide {
+  width: 240px;
+  height: 144px;
+  overflow: visible;
+}
+.crankThumb {
+  display: none;
+  overflow: visible;
+}
+.bezel {
+  fill: var(--brass);
+  stroke: var(--brass-deep);
+  stroke-width: 1;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.6));
+}
+.pit {
+  fill: #150b05;
+  stroke: rgb(0 0 0 / 0.8);
+  stroke-width: 3;
+}
+.gear {
+  fill: var(--brass);
+  stroke: var(--brass-deep);
+  stroke-width: 1;
+}
+.gearDish {
+  fill: color-mix(in srgb, var(--brass) 84%, #4a2a04);
+  stroke: color-mix(in srgb, var(--brass-lit) 80%, transparent);
+  stroke-width: 1;
+}
+.gearHole {
+  fill: #1c0f06;
+  stroke: var(--brass-deep);
+  stroke-width: 1;
+}
+.gearHub {
+  fill: var(--brass-lit);
+  stroke: var(--brass-deep);
+  stroke-width: 1.2;
+}
+.armShade {
+  fill: rgb(0 0 0 / 0.42);
+}
+.arm {
+  fill: var(--steel);
+  stroke: color-mix(in srgb, var(--steel) 40%, #1a2026);
+  stroke-width: 1;
+}
+.armShine {
+  stroke: #fff;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+.nut {
+  fill: var(--brass-lit);
+  stroke: var(--brass-deep);
+  stroke-width: 1.4;
+}
+.knobShade {
+  fill: rgb(0 0 0 / 0.42);
+}
+.knob {
+  fill: var(--felt);
+  stroke: color-mix(in srgb, var(--felt) 40%, #000);
+  stroke-width: 1;
+}
+.knobPin {
+  fill: var(--brass);
+  stroke: var(--brass-deep);
+}
+.thumbShade {
+  fill: rgb(0 0 0 / 0.5);
+}
+.thumb {
+  fill: var(--brass);
+  stroke: var(--brass-deep);
+  stroke-width: 1.4;
+}
+.knurl {
+  fill: none;
+  stroke: var(--brass-deep);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.thumbFace {
+  fill: color-mix(in srgb, var(--brass) 78%, #fff3cf);
+  stroke: var(--brass-deep);
+  stroke-width: 1;
+}
+.dimple {
+  fill: color-mix(in srgb, var(--brass) 60%, #3a2006);
+  stroke: var(--brass-lit);
+  stroke-width: 1.2;
+}
+
+.root :is(button, a, [role='slider']):focus-visible {
+  outline: 3px solid var(--brass-lit);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1000px) {
+  .hint .forHand {
+    display: block;
+  }
+  .hint .forKeys {
+    display: none;
+  }
+}
+
+/* ---- a tablet held upright: a bigger band, and a lid that stands taller */
+@media (max-width: 1000px) {
+  .root {
+    --bw: calc(100vw - 40px);
+    --wall: 22px;
+  }
+  .front {
+    padding-inline: 20px 0;
+  }
+  .studs button {
+    min-width: 44px;
+    font-size: 14.5px;
+  }
+  .sound {
+    min-width: 74px;
+    font-size: 14.5px;
+  }
+  .crank {
+    width: 204px;
+  }
+  .crankWide {
+    width: 204px;
+    height: 122px;
+  }
+  .plate {
+    min-width: 60%;
+    max-width: 86%;
+  }
+}
+@media (max-width: 1000px) and (min-width: 601px) and (min-height: 900px) {
+  .root {
+    --d: 19px;
+    --m: 31px;
+    --front: 178px;
+    --lid: clamp(220px, 100svh - var(--band) - var(--front) - 220px, 380px);
+  }
+  .front {
+    padding-inline: 18px 4px;
+    gap: 2px;
+  }
+  .crank {
+    width: 226px;
+  }
+  .crankWide {
+    width: 226px;
+    height: 136px;
+  }
+  .plate h1 {
+    font-size: 62px;
+  }
+  .plate[data-name='1'] h1 {
+    font-size: 50px;
+  }
+  .plate[data-name='2'] h1 {
+    font-size: 42px;
+  }
+  .plate p {
+    font-size: 20px;
+  }
+}
+
+/* ---- a phone: the box is as wide as the screen, and the comb comes in two halves with the words between them */
+@media (max-width: 600px) {
+  .root {
+    --bw: calc(100vw - 12px);
+    --wall: 13px;
+    --d: 9px;
+    --m: 13px;
+    --front: 124px;
+    --lid: clamp(110px, 22svh, 190px);
+    --band: clamp(312px, 100svh - var(--lid) - var(--front) - 100px, 460px);
+  }
+  .stage {
+    padding: 14px 0 26px;
+  }
+  .lid {
+    width: calc(var(--bw) - 6px);
+    padding: 12px 13px 8px;
+    border-radius: 12px 12px 0 0;
+  }
+  .felt {
+    padding-block: 6px;
+  }
+  .latch {
+    width: 34px;
+    height: 12px;
+    margin-left: -17px;
+  }
+  .hinges::before,
+  .hinges::after {
+    width: 48px;
+    height: 13px;
+    bottom: -7px;
+  }
+  .plate {
+    min-width: 80%;
+    max-width: 94%;
+    padding: 12px 26px 13px;
+  }
+  .plate::before {
+    inset: 5px;
+  }
+  .plate i::before,
+  .plate i::after {
+    width: 9px;
+    height: 9px;
+    margin-top: -4.5px;
+  }
+  .plate i::before {
+    left: 11px;
+  }
+  .plate i::after {
+    right: 11px;
+  }
+  .plate h1 {
+    font-size: 33px;
+  }
+  .plate[data-name='1'] h1 {
+    font-size: 27px;
+  }
+  .plate[data-name='2'] h1 {
+    font-size: 23px;
+  }
+  .plate[data-name='3'] h1 {
+    font-size: 18px;
+  }
+  .plate p {
+    font-size: 14.5px;
+    line-height: 1.3;
+    margin-top: 5px;
+  }
+  .tray {
+    height: calc(var(--band) + 40px);
+  }
+  .floor,
+  .zero,
+  .works {
+    top: 20px;
+  }
+  .walls span:nth-child(1),
+  .walls span:nth-child(2) {
+    height: 14px;
+  }
+  .roller {
+    width: 13px;
+    inset-block: -5px;
+    background:
+      linear-gradient(90deg, rgb(20 10 0 / 0.72), rgb(255 246 214 / 0.62) 34%, rgb(255 246 214 / 0.1) 56%, rgb(20 10 0 / 0.72)),
+      repeating-linear-gradient(90deg, var(--brass) 0 2px, var(--brass-deep) 2px 3px) var(--roll) 0;
+  }
+  .roller::before,
+  .roller::after {
+    display: none;
+  }
+  .roller[data-end='in'] {
+    inset-inline-start: -8px;
+  }
+  .roller[data-end='out'] {
+    inset-inline-end: -8px;
+  }
+  .slack {
+    inset-inline-end: 6px;
+  }
+  .hint {
+    top: auto;
+    bottom: 22px;
+    inset-inline: 0 40%;
+    width: auto;
+    font-size: 14.5px;
+    background: var(--paper);
+    transform: translateX(var(--x, 0px));
+  }
+  .hint b {
+    font-size: 20px;
+  }
+  .hint b::after {
+    margin: 4px auto 3px;
+    height: 10px;
+  }
+  .hint .forWheel {
+    display: block;
+  }
+  .hint .forCrank {
+    display: none;
+  }
+  .front {
+    gap: 0;
+    padding-inline: 8px 0;
+  }
+  .front::before {
+    inset: 6px;
+  }
+  .studs {
+    display: contents;
+  }
+  .front {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) 100px;
+    grid-template-rows: 1fr 1fr;
+    align-items: stretch;
+  }
+  .crank {
+    grid-area: 1 / 5 / 3 / 6;
+    width: 100px;
+  }
+  /* four or fewer stand in one row */
+  .front[data-few] {
+    grid-template-columns: repeat(var(--keys), 1fr) 100px;
+    grid-template-rows: 1fr;
+  }
+  .front[data-few] .crank {
+    grid-area: 1 / -2 / 2 / -1;
+  }
+  .studs button,
+  .sound {
+    min-width: 0;
+    min-height: 44px;
+    gap: 5px;
+    padding: 4px 0 2px;
+    font-size: 13px;
+  }
+  .studs i {
+    width: 17px;
+    height: 17px;
+    box-shadow:
+      0 0 0 2px var(--walnut-deep),
+      0 0 0 3px color-mix(in srgb, var(--brass) 50%, transparent),
+      0 3px 4px 1px rgb(0 0 0 / 0.5);
+  }
+  .studs button[aria-current] i {
+    box-shadow:
+      inset 0 1px 2px rgb(50 25 0 / 0.6),
+      0 0 0 2px color-mix(in srgb, var(--felt) 88%, #ff8a7a),
+      0 0 0 3px var(--brass);
+  }
+  .sound i {
+    width: 30px;
+    height: 13px;
+    margin-block: 2px;
+  }
+  .sound i::after {
+    top: -2px;
+    width: 17px;
+    height: 17px;
+  }
+  .sound[aria-pressed='true'] i::after {
+    left: 14px;
+  }
+  .crankWide {
+    display: none;
+  }
+  .crankThumb {
+    display: block;
+  }
+}
+
+/* ---- without scripts, and on a printer: the lid, and under it the notes one below the other */
+@media (scripting: none), print {
+  .stage {
+    display: block;
+    padding: 24px 0 48px;
+  }
+  .lid {
+    margin-inline: auto;
+    height: auto;
+    border-radius: 14px;
+  }
+  .felt {
+    padding: 26px 12px;
+  }
+  .front,
+  .hinges,
+  .works,
+  .walls,
+  .bed,
+  .floor,
+  .paper {
+    display: none;
+  }
+  .tray {
+    height: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+  }
+  .notes {
+    width: min(820px, 100% - 24px);
+    margin: 34px auto 0;
+    background: var(--paper);
+    box-shadow:
+      0 0 0 0.5px rgb(90 65 30 / 0.55),
+      0 14px 30px rgb(30 38 44 / 0.45);
+  }
+  .scene::after {
+    display: none;
+  }
+  .window,
+  .zero,
+  .track {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    transform: none !important;
+    cursor: auto;
+  }
+}
+/* a short phone gives the height to the paper */
+@media (max-width: 600px) and (max-height: 720px) {
+  .root {
+    --d: 8px;
+    --m: 10px;
+    --front: 112px;
+    --lid: 104px;
+    --band: clamp(340px, 100svh - var(--lid) - var(--front) - 66px, 460px);
+  }
+  .stage {
+    padding: 10px 0 14px;
+  }
+  .lid {
+    padding: 8px 10px 6px;
+  }
+  .plate {
+    padding-block: 9px;
+  }
+  .plate h1 {
+    font-size: 27px;
+  }
+  .plate[data-name='1'] h1 {
+    font-size: 23px;
+  }
+  .plate[data-name='2'] h1 {
+    font-size: 20px;
+  }
+  .plate p {
+    margin-top: 2px;
+    font-size: 13.5px;
+    line-height: 1.22;
+  }
+  .hint {
+    bottom: 12px;
+  }
+}
+@media (max-width: 379px) {
+  .studs button,
+  .sound {
+    font-size: 11.5px;
+  }
+}
