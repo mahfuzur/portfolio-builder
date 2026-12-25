@@ -1,0 +1,208 @@
+/* The room, the frame of the desk, and the long strip of tape along its lower edge. */
+.room {
+  --ink: #1c1a17;
+  --felt: #b3262c;
+  --metal: color-mix(in srgb, var(--console) 86%, #fff);
+  --deep: color-mix(in srgb, var(--console) 45%, #000);
+  --panel: var(--md-panel), var(--md-noto), var(--md-arabic), var(--md-hebrew), 'Arial Narrow', sans-serif;
+  --pen-face: var(--md-pen), var(--md-noto), var(--md-arabic), var(--md-hebrew), cursive, sans-serif;
+  --print: var(--md-sheet), var(--md-noto), var(--md-arabic), var(--md-hebrew), Arial, sans-serif;
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 16px;
+  color: var(--legend);
+  font: 500 15px/1.25 var(--panel);
+  background:
+    radial-gradient(70% 60% at 50% -8%, color-mix(in srgb, var(--amber) 26%, transparent), transparent 75%),
+    #0c0d0f;
+}
+.desk {
+  position: relative;
+  display: grid;
+  grid-template: 'bank master sheet' minmax(0, 1fr) 'tape tape tape' auto / minmax(0, 1fr) clamp(236px, 16vw, 290px) minmax(320px, 27%);
+  gap: 10px;
+  width: 100%;
+  max-width: 1720px;
+  min-height: calc(100vh - 32px);
+  min-height: calc(100svh - 32px);
+  margin-inline: auto;
+  padding: 12px;
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.09), transparent 3px),
+    linear-gradient(90deg, #131417, #26282d 3%, #191b1e 10%, #1c1e22 90%, #26282d 97%, #111214);
+  box-shadow:
+    0 0 0 1px #000,
+    0 2px 0 1px rgb(255 255 255 / 0.06),
+    0 24px 50px rgb(0 0 0 / 0.7);
+}
+.desk[data-bank='']:not([data-sheet]) {
+  grid-template: 'bank master' minmax(0, 1fr) 'tape tape' auto / minmax(0, 1fr) 300px;
+}
+/* no skills: the master takes the bank's place */
+.desk:not([data-bank]) {
+  grid-template: 'master sheet' minmax(0, 1fr) 'tape tape' auto / minmax(0, 0.8fr) minmax(0, 1fr);
+}
+.desk:not([data-bank], [data-sheet]) {
+  grid-template: 'master' minmax(0, 1fr) 'tape' auto / minmax(0, 1fr);
+}
+.desk[data-single]:not([data-bank]) {
+  max-width: 1000px;
+  min-height: min(560px, calc(100svh - 32px));
+}
+
+.tape {
+  grid-area: tape;
+  container-type: inline-size;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px 34px;
+  min-height: 98px;
+  margin: 2px -3px 0;
+  padding: 6px 34px 8px;
+  color: var(--ink);
+  font-family: var(--pen-face);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.4), transparent 12%, transparent 86%, rgb(80 50 0 / 0.16)),
+    repeating-linear-gradient(91deg, rgb(120 90 40 / 0.05) 0 2px, transparent 2px 7px),
+    linear-gradient(90deg, color-mix(in srgb, var(--tape) 82%, #6b4d1e), var(--tape) 24% 74%, color-mix(in srgb, var(--tape) 84%, #6b4d1e));
+  /* torn by hand at both ends */
+  clip-path: polygon(0 4%, 0.5% 14%, 0.1% 27%, 0.7% 39%, 0.2% 52%, 0.6% 66%, 0.1% 79%, 0.5% 90%, 0.2% 100%, 99.7% 100%, 99.3% 88%, 99.9% 76%, 99.4% 61%, 99.8% 47%, 99.3% 33%, 100% 20%, 99.6% 9%, 99.9% 0);
+}
+.tape h1 {
+  flex: none;
+  max-width: 62%;
+  font-size: clamp(38px, calc(58cqi * var(--pen)), 92px);
+  font-weight: 700;
+  line-height: 0.92;
+  overflow-wrap: anywhere;
+  transform: rotate(-1deg);
+}
+.tape[data-alone] h1 {
+  max-width: 100%;
+  font-size: clamp(38px, calc(86cqi * var(--pen)), 92px);
+}
+.tape > div {
+  flex: 1;
+  min-width: 0;
+}
+.role {
+  color: var(--felt);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+.lead {
+  margin-top: 4px;
+  font-size: clamp(25px, 2.15vw, 34px);
+  font-weight: 500;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+.lead[data-long] {
+  font-size: 23px;
+}
+
+/* on a short window the desk is taller than the screen; the tape stays in sight */
+@media (min-width: 1100px) and (min-height: 700px) {
+  .tape {
+    position: sticky;
+    z-index: 3;
+    bottom: 6px;
+  }
+  .desk :is(button, a, [tabindex]) {
+    scroll-margin-bottom: 130px;
+  }
+}
+
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.room :focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* tablet: the bank across the top, the tape, then the master beside a sheet that runs on down the page */
+@media (max-width: 1099px) {
+  .room {
+    align-items: start;
+    padding: 12px;
+  }
+  .desk,
+  .desk[data-bank='']:not([data-sheet]) {
+    grid-template: 'bank bank' auto 'tape tape' auto 'master sheet' 1fr / 268px minmax(0, 1fr);
+    min-height: calc(100svh - 24px);
+  }
+  .desk:not([data-bank]) {
+    grid-template: 'tape tape' auto 'master sheet' 1fr / 300px minmax(0, 1fr);
+  }
+  .desk:not([data-sheet], [data-bank]) {
+    grid-template: 'tape' auto 'master' auto / minmax(0, 1fr);
+  }
+  .desk[data-single]:not([data-bank]) {
+    min-height: min(700px, calc(100svh - 24px));
+  }
+  .room:has(.desk[data-single]) {
+    align-items: center;
+  }
+  .tape {
+    gap: 4px 24px;
+    padding-inline: 26px;
+  }
+  .tape h1 {
+    max-width: 54%;
+    font-size: clamp(38px, calc(50cqi * var(--pen)), 84px);
+  }
+  .role {
+    font-size: 23px;
+  }
+  .lead {
+    font-size: 26px;
+  }
+}
+
+/* phone: the tape first, then the master, the bank that swipes, and the sheet */
+@media (max-width: 639px) {
+  .room {
+    padding: 8px;
+  }
+  .desk,
+  .desk[data-bank='']:not([data-sheet]),
+  .desk:not([data-bank]),
+  .desk:not([data-sheet], [data-bank]) {
+    grid-template: 'tape' auto 'master' auto 'bank' auto 'sheet' 1fr / minmax(0, 1fr);
+    min-height: calc(100svh - 16px);
+    gap: 8px;
+    padding: 8px;
+  }
+  .tape {
+    display: block;
+    margin: 0 -5px;
+    padding: 8px 18px 12px;
+  }
+  .tape h1,
+  .tape[data-alone] h1 {
+    max-width: none;
+    font-size: clamp(40px, calc(96cqi * var(--pen)), 72px);
+  }
+  .role {
+    margin-top: 2px;
+    font-size: 23px;
+  }
+  .lead,
+  .lead[data-long] {
+    font-size: 23px;
+  }
+}

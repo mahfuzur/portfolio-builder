@@ -1,0 +1,261 @@
+/* The clipboard. --lit on a line (0 to 1) is how much lamplight falls on it. */
+.board {
+  grid-area: sheet;
+  position: relative;
+  min-width: 0;
+  min-height: 420px;
+  padding: 26px 12px 12px;
+  border-radius: 8px;
+  background:
+    radial-gradient(80% 40% at 50% 0, rgb(255 190 110 / 0.22), transparent),
+    repeating-linear-gradient(12deg, rgb(0 0 0 / 0.08) 0 1px, transparent 1px 5px),
+    linear-gradient(170deg, #54402d, #35281c);
+  box-shadow:
+    inset 0 1px rgb(255 255 255 / 0.2),
+    0 2px 6px #000;
+}
+.clip {
+  position: absolute;
+  z-index: 2;
+  top: 3px;
+  left: 50%;
+  width: 128px;
+  height: 36px;
+  margin-left: -64px;
+  border-radius: 7px 7px 4px 4px;
+  background: linear-gradient(180deg, #e4e7ea, #999fa6 28%, #6f757c 58%, #b7bcc1 64%, #7c8289);
+  box-shadow:
+    0 4px 7px rgb(0 0 0 / 0.55),
+    inset 0 1px #fff;
+}
+.clip i {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: #2c2118;
+  box-shadow:
+    inset 0 2px 3px #000,
+    0 1px #fff;
+}
+.paper {
+  position: absolute;
+  inset: 26px 12px 12px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  color: #17150f;
+  font: 500 15px/1.45 var(--print);
+  /* the form goes on, ruled and empty, below the last line */
+  background:
+    repeating-linear-gradient(180deg, transparent 0 57px, rgb(60 45 20 / 0.45) 57px 58px),
+    color-mix(in srgb, var(--tape) 45%, #978f7c);
+  border-radius: 2px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.6);
+  scrollbar-width: thin;
+  scrollbar-color: #5e553f transparent;
+}
+.head {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  border-bottom: 1px solid rgb(60 45 20 / 0.55);
+  padding: 25px 16px 7px;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  background: color-mix(in srgb, var(--tape) 72%, #978f7c);
+}
+.side {
+  padding: 11px 16px 4px;
+  border-top: 2px solid #17150f;
+  font-size: 15px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--tape) 45%, #978f7c);
+}
+.line {
+  position: relative;
+  border-top: 1px solid rgb(60 45 20 / 0.55);
+  background: color-mix(in srgb, #fbf4e1 calc(var(--lit) * 100%), #978f7c);
+}
+.line[data-open] {
+  --lit: 1 !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--amber) 34%, #fdf6e4), #fdf6e4 58px);
+}
+.line button {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 9px;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 14px 9px 13px;
+  text-align: start;
+  cursor: pointer;
+}
+.line button:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.paper :focus-visible {
+  outline-color: #17150f;
+  outline-offset: -3px;
+}
+.no {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 22px;
+  border: 1.5px solid #17150f;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+.line[data-open] .no {
+  color: #fdf6e4;
+  background: #17150f;
+}
+.no i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentcolor;
+}
+.what {
+  min-width: 0;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.what b {
+  display: block;
+  font-size: 16.5px;
+  font-weight: 700;
+}
+.when {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.story {
+  display: none;
+  padding: 0 16px 17px 48px;
+  overflow-wrap: anywhere;
+}
+.line[data-open] .story {
+  display: block;
+}
+.line[data-open]:has(.story:empty) button {
+  padding-bottom: 12px;
+}
+.story:empty {
+  padding: 0;
+}
+.notes {
+  background: color-mix(in srgb, var(--tape) 88%, #978f7c);
+}
+.notes > div {
+  padding: 11px 16px 13px 48px;
+  border-top: 1px solid rgb(60 45 20 / 0.55);
+  overflow-wrap: anywhere;
+}
+.notes h4 {
+  font-weight: 700;
+  font-size: 16.5px;
+  line-height: 1.3;
+}
+.notes p + p {
+  margin-top: 8px;
+}
+.story > * + * {
+  margin-top: 9px;
+}
+.story a {
+  display: inline-block;
+  padding-block: 3px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tag {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+}
+.points {
+  display: grid;
+  gap: 6px;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 15px;
+}
+.points li::before {
+  position: absolute;
+  inset-block-start: 0.62em;
+  inset-inline-start: 0;
+  width: 7px;
+  height: 2px;
+  background: var(--felt);
+  content: '';
+}
+.used {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+}
+.used .tag {
+  width: 100%;
+  margin-bottom: -2px;
+}
+.track {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 14.5px;
+}
+.track i {
+  min-width: 19px;
+  padding: 1px 3px;
+  border-radius: 2px;
+  color: #fdf6e4;
+  font-size: 12.5px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  background: var(--felt);
+}
+
+@media (max-width: 1099px) {
+  .board {
+    min-height: 0;
+  }
+  .paper {
+    position: static;
+    height: 100%;
+    overflow: visible;
+    font-size: 16px;
+  }
+  .head {
+    position: static;
+  }
+  .line button {
+    padding-block: 12px;
+  }
+  .line {
+    scroll-margin-top: 12px;
+  }
+  .story a {
+    padding-block: 10px;
+  }
+}
+@media (max-width: 639px) {
+  .board {
+    padding: 26px 7px 7px;
+  }
+}

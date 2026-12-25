@@ -1,0 +1,31 @@
+{
+  "slug": "mixing-desk",
+  "name": "Mixing Desk",
+  "brief": "briefs/159-mixing-desk.md",
+  "summary": "A studio console of channel strips.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "skills", "education", "side", "contact"],
+    "tags": {
+      "Planting design": ["Fernbank Studio", "Tidewater Parks Trust", "Saltmarsh Boardwalk"],
+      "Grading and drainage": ["Tidewater Parks Trust", "Schoolyard Rain Gardens"],
+      "Play spaces": ["Tidewater Parks Trust", "Schoolyard Rain Gardens"],
+      "Waterfronts": ["Fernbank Studio", "Saltmarsh Boardwalk"],
+      "Hand sketching": ["Tidewater Parks Trust", "The Puddle Atlas"],
+      "CAD": ["Greyfield & Moss", "Saltmarsh Boardwalk"],
+      "Physical models": ["Greyfield & Moss", "Kiln Yard Pocket Park"],
+      "Community workshops": ["Tidewater Parks Trust", "Schoolyard Rain Gardens"],
+      "Planning hearings": ["Fernbank Studio", "Saltmarsh Boardwalk"],
+      "Site supervision": ["Fernbank Studio", "Kiln Yard Pocket Park", "Saltmarsh Boardwalk"]
+    },
+    "sweep": true,
+    "colors": {
+      "console": "#1e2023",
+      "tape": "#efe6cf",
+      "amber": "#ffb347",
+      "green": "#63d37e",
+      "red": "#e5484d",
+      "legend": "#a9afb5"
+    }
+  }
+}
