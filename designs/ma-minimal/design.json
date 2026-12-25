@@ -1,0 +1,21 @@
+{
+  "slug": "ma-minimal",
+  "name": "Ma Minimal",
+  "brief": "briefs/056-ma-minimal.md",
+  "summary": "Japanese-influenced restraint: off-centre placement, vertical rhythm, a brush accent and large empty intervals.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["why", "how", "work", "projects", "skills", "education", "outside", "next", "contact"],
+    "interval": 70,
+    "pause": 1,
+    "direction": "auto",
+    "words": {},
+    "colors": {
+      "paper": "#f4f1ea",
+      "ink": "#22211f",
+      "wash": "#a7a39a",
+      "hollow": "#e3ded2",
+      "seal": "#b5402c"
+    }
+  }
+}
