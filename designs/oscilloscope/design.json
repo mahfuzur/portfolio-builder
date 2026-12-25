@@ -1,0 +1,21 @@
+{
+  "slug": "oscilloscope",
+  "name": "Oscilloscope",
+  "brief": "briefs/163-oscilloscope.md",
+  "summary": "A green phosphor screen with a graticule.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "opening": true,
+    "sweep": true,
+    "belongs": {},
+    "colors": {
+      "case": "#cdc6b4",
+      "screen": "#06150e",
+      "trace": "#6dfb9a",
+      "grid": "#1f5a3c",
+      "knob": "#2b2a27",
+      "legend": "#c5432b"
+    }
+  }
+}
