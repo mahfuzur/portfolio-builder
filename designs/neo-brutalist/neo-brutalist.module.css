@@ -295,7 +295,8 @@
 }
 .visit {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 10px 16px;
   align-items: center;
 }
 .visit .button {
@@ -743,8 +744,21 @@
     min-width: 76px;
     padding-inline: 12px;
   }
+  .hint,
+  .tab,
+  .role,
+  .pills > li,
+  .when,
+  .address,
+  .links span {
+    font-size: 16px;
+  }
   .hint {
-    font-size: 14px;
+    letter-spacing: -0.03em;
+  }
+  .tab {
+    margin-inline-start: calc(var(--tab) * 0.6);
+    max-width: calc(100% - var(--tab) * 0.6);
   }
   .older > li {
     grid-template-columns: 1fr;

@@ -49,5 +49,6 @@ With reduced motion, blocks go straight to where they are dropped, with no drop-
 
 ## Not done yet
 
+- **"More" does not fill the whole screen.** The brief asks for full screen; here the block grows to a large card that scrolls inside, up to 960px wide on a desktop and almost the whole screen on a phone. The heap stays visible behind it.
 - **Chinese, Japanese and Korean titles** use the heaviest font of that script on the visitor's own device. Noto Sans Black for those scripts would add several megabytes to every built site.
 - **The words of the design itself** ("More", "Get in touch", the tab names) are in English, also when the résumé is not.
