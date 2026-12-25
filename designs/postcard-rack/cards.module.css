@@ -1,0 +1,579 @@
+/* An opened card: its flight, its written back, the stamps and the reply card. */
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: none;
+  color: var(--ink);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.dialog::backdrop {
+  background: none;
+}
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgb(22 32 38 / 0.66);
+}
+.table {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 100%;
+  padding: 24px 12px;
+}
+.flyer {
+  position: relative;
+  width: min(840px, 100%);
+  perspective: 1900px;
+  font-family: var(--print);
+}
+.flip {
+  position: relative;
+  transform-style: preserve-3d;
+  min-height: 560px;
+  display: grid;
+}
+.front,
+.back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 18px 50px rgb(10 18 24 / 0.4);
+}
+.front {
+  position: absolute;
+  inset: 0;
+  background: #fffdf6;
+}
+.back {
+  transform: rotateY(180deg);
+  background-color: var(--back);
+  background-image: radial-gradient(rgb(120 96 50 / 0.07) 0.7px, transparent 1px);
+  background-size: 5px 5px;
+  display: grid;
+}
+/* once it has landed the card lies flat, so its writing is drawn sharp */
+.dialog[data-settled] .front {
+  display: none;
+}
+.dialog[data-settled] .flip {
+  transform: none !important; /* over the finished animation, which is kept for the way back */
+  transform-style: flat;
+}
+.dialog[data-settled] .back {
+  transform: none;
+}
+
+.foot {
+  flex: none;
+}
+.away {
+  min-height: 48px;
+  padding: 13px 26px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 26px;
+  background: var(--sun);
+  font-family: var(--print);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.away:hover {
+  background: #ffc94f;
+}
+.away:focus-visible {
+  outline: 3px solid #fffdf6;
+  outline-offset: 3px;
+}
+
+/* ---- the usual two halves */
+
+.halves {
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) 22px minmax(0, 1fr);
+  gap: 0 20px;
+  padding: 30px 34px 30px;
+}
+.left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.printed {
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-caps: small-caps;
+  font-synthesis: small-caps;
+  letter-spacing: 0.09em;
+  line-height: 1.15;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.printed[data-joined] {
+  letter-spacing: 0;
+}
+.note {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 8px 0 0;
+  transform: rotate(-0.8deg);
+}
+.message {
+  font-family: var(--hand);
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.16;
+  color: #1f3b66;
+  overflow-wrap: anywhere;
+}
+.message[data-size='xl'] {
+  font-size: 43px;
+}
+.message[data-size='l'] {
+  font-size: 37px;
+}
+.message[data-size='m'] {
+  font-size: 32px;
+}
+.message[data-size='s'] {
+  font-size: 28px;
+}
+.message[data-foreign] {
+  font-family: var(--script);
+  font-style: italic;
+  font-size: 0.68em;
+  font-size: 21px;
+  line-height: 1.6;
+}
+.signed {
+  padding-top: 14px;
+  font-family: var(--hand);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #1f3b66;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+.rule {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.rule::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 1.500px;
+  background: rgb(45 52 54 / 0.6);
+}
+.rule i {
+  position: relative;
+  padding: 12px 0;
+  background: var(--back);
+  writing-mode: vertical-rl;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #55544b;
+}
+.right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 26px;
+  min-width: 0;
+}
+.corner {
+  position: relative;
+  height: 142px;
+}
+.stamp {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  width: 114px;
+  height: 136px;
+}
+.mark {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  inset-inline-end: 44px;
+  width: 268px;
+  height: 124px;
+  color: #232a33;
+  opacity: 0.8;
+  transform: rotate(-5deg);
+}
+.lines li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
+  min-height: 52px;
+  padding: 12px 2px 3px;
+  border-bottom: 1.500px solid rgb(45 52 54 / 0.45);
+  font-family: var(--hand);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.12;
+  color: #1f3b66;
+  overflow-wrap: anywhere;
+}
+.lines li > :not(.label) {
+  min-width: 0;
+}
+.lines a,
+.list a {
+  text-decoration: underline;
+  text-decoration-thickness: 1.500px;
+  text-underline-offset: 3px;
+}
+.lines a:hover,
+.list a:hover {
+  color: var(--red);
+}
+.lines a:focus-visible,
+.list a:focus-visible,
+.form textarea:focus-visible,
+.post:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+.label {
+  font-family: var(--print);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #55544b;
+}
+.list {
+  margin-top: 14px;
+  max-height: 440px;
+  overflow-y: auto;
+}
+.list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 0 3px;
+  border-bottom: 1px solid rgb(45 52 54 / 0.25);
+  font-family: var(--hand);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #1f3b66;
+  overflow-wrap: anywhere;
+}
+.list small {
+  flex: none;
+  max-width: 50%;
+  font-family: var(--print);
+  font-size: 14px;
+  font-weight: 400;
+  color: #55544b;
+}
+
+/* ---- the sheet of stamps */
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 28px 28px;
+}
+.stamps {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(132px, 1fr);
+  border: 1.500px dotted #a99f86;
+  border-width: 0 0 2px 2px;
+}
+.stamps[data-count='few'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.stamps[data-count='some'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.stamps li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 9px 9px 8px;
+  border: 2px dotted #a99f86;
+  border-width: 2px 2px 0 0;
+  background: #fffdf6;
+  text-align: center;
+}
+.stamps b {
+  padding-top: 8px;
+  font-size: 16.500px;
+  font-weight: 700;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.stamps small {
+  padding-top: 2px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: #55544b;
+  overflow-wrap: anywhere;
+}
+.engraved {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 74px;
+  background: repeating-linear-gradient(-38deg, rgb(255 253 246 / 0.24) 0 1px, transparent 1px 4px), var(--ink);
+}
+.engraved svg {
+  height: 58px;
+}
+
+/* ---- the reply card */
+
+.form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 6px;
+}
+.form label {
+  font-size: 15.500px;
+  line-height: 1.35;
+  color: #45443c;
+}
+.form textarea {
+  flex: 1;
+  min-height: 220px;
+  padding: 0 4px;
+  border: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0 38.500px, rgb(45 52 54 / 0.35) 38.500px 40px) local;
+  font-family: var(--hand);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 40px;
+  color: #1f3b66;
+  resize: none;
+}
+.form textarea::placeholder {
+  color: #6b6a60;
+}
+.post {
+  align-self: flex-start;
+  min-height: 46px;
+  padding: 13px 20px 9px;
+  background: var(--red);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.post:hover {
+  background: var(--ink);
+}
+.stripes {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: 112px;
+  height: 26px;
+  background: repeating-linear-gradient(112deg, var(--red) 0 8px, transparent 8px 16px, var(--sea) 16px 24px, transparent 24px 32px);
+}
+.paid {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 0;
+  display: grid;
+  place-content: center;
+  width: 150px;
+  height: 96px;
+  border: 3px solid var(--ink);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+}
+.paid small {
+  padding-top: 5px;
+  font-size: 12.500px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.to {
+  margin-top: auto;
+  font-family: var(--hand);
+  font-size: 35px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #1f3b66;
+  overflow-wrap: anywhere;
+}
+.to + .lines {
+  margin-top: -20px;
+}
+
+/* a finger needs 44px */
+@media (max-width: 1239px) {
+  .lines a,
+  .list a {
+    display: inline-block;
+    padding-block: 11px 4px;
+    margin-block: -9px -3px;
+    min-height: 44px;
+  }
+}
+
+/* ---- tablet */
+
+@media (max-width: 860px) {
+  .flyer {
+    width: min(780px, 100%);
+  }
+  .halves {
+    padding: 28px 26px;
+    gap: 0 14px;
+  }
+  .lines li {
+    font-size: 26px;
+  }
+}
+
+/* ---- phone: the message above the address */
+
+@media (max-width: 599px) {
+  .table {
+    gap: 12px;
+    padding: 12px;
+  }
+  .flip {
+    min-height: min(620px, calc(100svh - 96px));
+  }
+  .halves {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto;
+    gap: 12px 0;
+    padding: 20px 20px 18px;
+  }
+  .printed {
+    font-size: 19px;
+  }
+  .message[data-size='xl'] {
+    font-size: 35px;
+  }
+  .message[data-size='l'] {
+    font-size: 30px;
+  }
+  .message[data-size='m'] {
+    font-size: 26px;
+  }
+  .message[data-size='s'] {
+    font-size: 24px;
+  }
+  .message[data-foreign] {
+    font-size: 18px;
+  }
+  .signed {
+    padding-top: 8px;
+    font-size: 26px;
+  }
+  .rule::before {
+    inset: 50% 0 auto;
+    width: auto;
+    height: 1.500px;
+  }
+  .rule i {
+    padding: 0 12px;
+    writing-mode: horizontal-tb;
+    font-size: 11.500px;
+  }
+  .right {
+    gap: 6px;
+  }
+  .corner {
+    height: 94px;
+  }
+  .stamp {
+    width: 77px;
+    height: 92px;
+  }
+  .mark {
+    top: 4px;
+    inset-inline-end: 34px;
+    width: 192px;
+    height: 88px;
+  }
+  .lines li {
+    min-height: 44px;
+    padding-top: 10px;
+    font-size: 23px;
+  }
+  .lines li:empty {
+    display: none;
+  }
+  .list {
+    max-height: none;
+  }
+  .sheet {
+    padding: 18px 14px;
+  }
+  .stamps,
+  .stamps[data-count] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(118px, 1fr);
+  }
+  .stamps[data-count='few'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stamps li {
+    padding: 7px 6px 6px;
+  }
+  .stamps b {
+    font-size: 14px;
+  }
+  .stamps small {
+    font-size: 12px;
+  }
+  .engraved {
+    height: 56px;
+  }
+  .engraved svg {
+    height: 44px;
+  }
+  .form textarea {
+    min-height: 164px;
+    font-size: 25px;
+  }
+  .paid {
+    width: 132px;
+    height: 78px;
+    font-size: 17px;
+  }
+  .to {
+    font-size: 29px;
+  }
+  .to + .lines {
+    margin-top: 0;
+  }
+}

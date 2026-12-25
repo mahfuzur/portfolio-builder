@@ -1,0 +1,20 @@
+{
+  "slug": "postcard-rack",
+  "name": "Postcard Rack",
+  "brief": "briefs/033-postcard-rack.md",
+  "summary": "A revolving rack of picture postcards.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "skills", "education", "contact"],
+    "sentence": "",
+    "scenes": {},
+    "messages": {},
+    "colors": {
+      "wall": "#e9e2d0",
+      "wire": "#2d3436",
+      "red": "#d1483b",
+      "sea": "#2f7fa3",
+      "sun": "#f2b632"
+    }
+  }
+}
