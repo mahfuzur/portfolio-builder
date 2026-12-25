@@ -1,0 +1,68 @@
+/* Metal is mixed from the six colours in design.json, so a changed setting changes every shade. */
+.brass { stop-color: var(--brass); }
+.brassLight { stop-color: color-mix(in srgb, var(--brass) 62%, #fff3cf); }
+.brassPale { stop-color: color-mix(in srgb, var(--brass) 74%, #fff3cf); }
+.brassDark { stop-color: color-mix(in srgb, var(--brass) 66%, #3a2408); }
+.steel { stop-color: var(--steel); }
+.steelWhite { stop-color: color-mix(in srgb, var(--steel) 25%, #fff); }
+.steelLight { stop-color: color-mix(in srgb, var(--steel) 48%, #fff); }
+.steelMid { stop-color: color-mix(in srgb, var(--steel) 82%, #20262c); }
+.steelDark { stop-color: color-mix(in srgb, var(--steel) 62%, #20262c); }
+.pearlLight { stop-color: color-mix(in srgb, var(--plate) 74%, #cfd6e0); }
+.pearlDark { stop-color: var(--plate); }
+.rubyLight { stop-color: color-mix(in srgb, var(--ruby) 55%, #ffb7c4); }
+.ruby { stop-color: var(--ruby); }
+.rubyDark { stop-color: color-mix(in srgb, var(--ruby) 55%, #1c0008); }
+.screwLight { stop-color: color-mix(in srgb, var(--screw) 55%, #cfe0ff); }
+.screw { stop-color: var(--screw); }
+.screwDark { stop-color: color-mix(in srgb, var(--screw) 55%, #050a1c); }
+
+.plate { fill: var(--plate); }
+.pearl { stroke: color-mix(in srgb, var(--plate) 70%, #cfd6e0); stroke-width: 0.6; }
+.well { fill: color-mix(in srgb, var(--plate) 78%, #000); stroke: rgb(255 255 255 / 0.12); stroke-width: 1; }
+.edge { stroke: rgb(18 16 12 / 0.72); stroke-width: 0.9; }
+.bevel { fill: none; stroke: rgb(255 248 222 / 0.55); stroke-width: 1.1; }
+.bright { fill: none; stroke: rgb(255 255 255 / 0.75); stroke-width: 1.4; }
+.chamfer { fill: none; stroke: color-mix(in srgb, var(--steel) 22%, #fff); stroke-width: 4; stroke-linejoin: round; }
+.shade { fill: rgb(0 0 0 / 0.3); stroke: rgb(0 0 0 / 0.3); stroke-width: 9; stroke-linejoin: round; }
+.soft { fill: rgb(0 0 0 / 0.3); }
+.groove { fill: none; stroke: rgb(30 22 8 / 0.4); stroke-width: 0.9; }
+.column { stroke: rgb(18 16 12 / 0.8); stroke-width: 1; }
+.hole { fill: #15120e; }
+.sink { fill: rgb(16 18 22 / 0.62); }
+.slot { stroke: #070b18; stroke-width: 2.4; }
+.gold { fill: color-mix(in srgb, var(--brass) 78%, #ffe9a8); stroke: rgb(40 26 4 / 0.8); stroke-width: 1; }
+.spark { fill: rgb(255 255 255 / 0.75); }
+.glow { fill: transparent; }
+.drum { fill: color-mix(in srgb, var(--brass) 34%, #14100a); }
+.mainspring { fill: none; stroke: color-mix(in srgb, var(--steel) 86%, #1b2740); stroke-width: 3; }
+.hairspring { fill: none; stroke: color-mix(in srgb, var(--screw) 78%, #cfe0ff); stroke-width: 1.7; }
+.wire { fill: none; stroke: color-mix(in srgb, var(--screw) 80%, #cfe0ff); stroke-width: 3; stroke-linecap: round; }
+.ridge { fill: none; stroke: rgb(20 24 30 / 0.6); stroke-width: 2.2; }
+
+.cut,
+.glint { font-family: var(--caps); font-weight: 600; text-transform: uppercase; }
+.cut { fill: #23272e; }
+.glint { fill: rgb(255 255 255 / 0.8); }
+.years { font-family: var(--notes); font-weight: 600; }
+.serial { font-family: var(--notes); font-weight: 500; text-transform: none; }
+
+.fieldA { fill: color-mix(in srgb, var(--steel) 62%, #fff); }
+.fieldB { fill: color-mix(in srgb, var(--steel) 88%, #fff); }
+.sectorOn .fieldA,
+.sectorOn .fieldB { fill: color-mix(in srgb, var(--brass) 62%, #fff6da); }
+.divide { stroke: #23272e; stroke-width: 1.6; }
+.tickYear { stroke: #23272e; stroke-width: 1.4; }
+.glassy,
+.pointer { pointer-events: none; }
+.milled { fill: none; stroke: rgb(30 34 40 / 0.35); stroke-width: 34; stroke-dasharray: 1.4 4.2; }
+.scale { fill: none; stroke: color-mix(in srgb, var(--mat) 45%, #3a3428); stroke-width: 1.6; }
+.pointerShade { fill: rgb(0 0 0 / 0.28); transform: translate(5px, 6px); }
+
+/* what the open card is about */
+.svg[data-at='skills']:not([data-one]) [data-lit] .glow,
+.svg[data-one] [data-jewel][data-lit] .glow { fill: color-mix(in srgb, var(--ruby) 48%, transparent); }
+.svg [data-tooth][data-lit] { fill: var(--screw); }
+.svg [data-course][data-lit] { filter: brightness(1.7); }
+.svg [data-site],
+.svg [data-pick] { cursor: pointer; }

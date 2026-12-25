@@ -1,0 +1,383 @@
+/* The bench: a pale mat with the watch pinned on it and the notes beside. Without scripts the notes simply follow
+   one another; with them (data-live) the stage is pinned and one note at a time lies under the rod. */
+.root {
+  --caps: var(--wm-cinzel), var(--wm-noto), var(--wm-arabic), var(--wm-hebrew), var(--wm-devanagari), var(--wm-bengali), serif;
+  --notes: var(--wm-garamond), var(--wm-noto), var(--wm-arabic), var(--wm-hebrew), var(--wm-devanagari), var(--wm-bengali), serif;
+  --ink: #26231c;
+  --faint: #5d5747;
+  --rule: color-mix(in srgb, var(--mat) 72%, #3a3428);
+  --paper: color-mix(in srgb, var(--mat) 26%, #fff);
+  --blue: color-mix(in srgb, var(--screw) 88%, #000);
+  --plate-h: 0px;
+  --D: calc(100vw - 14px);
+  position: relative;
+  min-height: 100svh;
+  color: var(--ink);
+  background-color: var(--mat);
+  font-family: var(--notes);
+  font-size: 1.125rem;
+  line-height: 1.42;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.root a:focus-visible,
+.root button:focus-visible,
+.paper:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.stage {
+  position: relative;
+  min-height: 100svh;
+  overflow: clip;
+  background-image: linear-gradient(rgb(90 80 50 / 0.09) 1px, transparent 1px), linear-gradient(90deg, rgb(90 80 50 / 0.09) 1px, transparent 1px);
+  background-size: 60px 60px;
+  background-position: 50% 0;
+}
+.root[data-live] .track { height: calc(100svh + var(--turns) * var(--stretch)); }
+.root[data-live] .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+
+/* ---------- the watch ---------- */
+.bench { position: relative; }
+.watch {
+  position: absolute;
+  width: var(--D);
+  height: var(--D);
+  overflow: visible;
+  filter: drop-shadow(0 calc(var(--D) * 0.012) calc(var(--D) * 0.018) rgb(50 40 15 / 0.42));
+}
+.rod { display: none; }
+
+/* ---------- the marks ---------- */
+.marks a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--faint);
+}
+.markName { font-family: var(--caps); font-weight: 600; }
+.markLine { display: block; background: currentColor; }
+.marks svg { fill: none; stroke: currentColor; stroke-width: 1.6; }
+.marks a:hover { color: var(--ink); }
+.marks a[aria-current] { color: var(--blue); }
+.hint {
+  font-style: italic;
+  color: var(--faint);
+}
+/* only said where scrolling does wind it */
+.root:not([data-live]) .hint,
+.root[data-wound] .hint { visibility: hidden; }
+
+/* ---------- the notes ---------- */
+.plateName {
+  font-family: var(--wm-noto), var(--wm-arabic), var(--wm-hebrew), var(--wm-devanagari), var(--wm-bengali), serif;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.paper {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  box-shadow: 0 1px 0 #fff inset, 0 10px 22px -12px rgb(50 40 15 / 0.45);
+}
+.sheet { padding: 1.35rem 1.5rem 1.6rem; }
+.card + .card { margin-top: 1.25rem; }
+.root[data-live] .card {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.root[data-live] .card[data-on] {
+  opacity: 1;
+  pointer-events: auto;
+  animation: drop 140ms steps(3, end);
+}
+@keyframes drop {
+  from { transform: translateY(-15px); }
+}
+.root[data-live] .paper {
+  max-height: 100%;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--faint) 55%, transparent) transparent;
+}
+/* a card with more to read fades at its foot */
+.root[data-live] .paper[data-more]::after {
+  content: '';
+  position: sticky;
+  display: block;
+  bottom: 0;
+  height: 3.6rem;
+  margin-top: -3.6rem;
+  background: linear-gradient(transparent, var(--paper) 88%);
+  pointer-events: none;
+}
+
+.head { margin-bottom: 0.9rem; }
+.head h1,
+.head h2:not(.sr) {
+  font-family: var(--caps);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+.head h1 { font-size: 1.95rem; }
+.head h2:not(.sr) { font-size: 1.75rem; }
+.role { margin-top: 0.35rem; font-size: 1.2rem; font-style: italic; line-height: 1.3; overflow-wrap: anywhere; }
+.role span { display: block; }
+.role span + span { color: var(--faint); font-size: 1.08rem; }
+.works {
+  margin-top: 0.6rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--rule);
+  color: var(--faint);
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+.works b { font-weight: 500; color: var(--blue); }
+
+.sheet p,
+.sheet li { overflow-wrap: anywhere; }
+/* everything keeps to the right in a right-to-left note, Latin words too */
+.root[dir='rtl'] .sheet [dir] { text-align: right; }
+.root[dir='rtl'] .sheet span[dir] { display: block; }
+.lead p + p,
+.note p + p,
+.more > * + * { margin-top: 0.55rem; }
+.note { margin-top: 1rem; }
+.note h3 { font-style: italic; color: var(--blue); }
+.link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; color: var(--blue); }
+.link:hover { text-decoration-thickness: 2px; }
+
+.item { border-top: 1px solid var(--rule); }
+.item:first-child { border-top: 0; }
+.item button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 0.8rem;
+  width: 100%;
+  min-height: 44px;
+  align-content: center;
+  padding: 0.45rem 0;
+  text-align: start;
+  cursor: pointer;
+}
+.title { font-weight: 500; font-size: 1.2rem; line-height: 1.22; overflow-wrap: anywhere; }
+.item > h3 > .title { display: block; padding: 0.6rem 0 0.3rem; }
+.when { color: var(--faint); font-variant-numeric: lining-nums; white-space: nowrap; }
+.sub { grid-column: 1 / -1; color: var(--faint); font-style: italic; line-height: 1.25; }
+.item button:hover .title { color: var(--blue); }
+.item[data-chosen] .title { color: var(--blue); }
+.more { padding: 0.1rem 0 0.9rem; }
+.root[data-live] .item:not([data-chosen]) .more { display: none; }
+.points li { position: relative; padding-inline-start: 1.05rem; }
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brass);
+  box-shadow: 0 0 0 1px rgb(60 40 5 / 0.45) inset;
+}
+.points li + li { margin-top: 0.3rem; }
+.tags { font-style: italic; color: var(--faint); }
+
+.stones { padding-bottom: 0.7rem; }
+.stones li { position: relative; padding-inline-start: 1.3rem; }
+.stones li[data-set]::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0.1rem;
+  top: 0.42em;
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--ruby) 40%, #fff) 0 14%, var(--ruby) 48%);
+  box-shadow: 0 0 0 2px var(--brass);
+}
+
+.links li + li { border-top: 1px solid var(--rule); }
+.links a {
+  display: grid;
+  min-height: 52px;
+  align-content: center;
+  padding: 0.5rem 0;
+}
+.kind { font-style: italic; color: var(--faint); line-height: 1.2; }
+.address { font-size: 1.25rem; line-height: 1.25; color: var(--blue); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; overflow-wrap: anywhere; }
+.links a:hover .address { text-decoration-thickness: 2px; }
+
+/* ---------- phone: the watch above, the note below ---------- */
+@media (max-width: 599.98px) and (max-aspect-ratio: 1099/1000) {
+  .root { --D: min(calc(100vw - 14px), 50svh); --head: calc(36px + var(--plate-h)); --note: calc(var(--head) + var(--D) + 66px); }
+  .bench { height: var(--note); }
+  .watch { top: var(--head); left: calc(50% - var(--D) / 2); }
+  .watch [data-scale] { display: none; }
+  .hint { position: absolute; top: 5px; inset-inline-start: 14px; font-size: 1.05rem; line-height: 1.3; }
+  .marks {
+    position: absolute;
+    inset-inline: 10px;
+    bottom: 5px;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+  }
+  .marks a { position: relative; flex: 0 1 54px; height: 46px; }
+  .marks svg { width: 28px; height: 28px; }
+  .markName { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .markLine { position: absolute; inset: auto 6px 0; height: 3px; opacity: 0.3; }
+  .marks a[data-past] .markLine,
+  .marks a[aria-current] .markLine { opacity: 1; }
+  .cards { position: relative; margin: 0 10px; padding-bottom: 16px; }
+  .root[data-live] .cards { position: absolute; margin: 0; padding: 0; inset: var(--note) 10px 10px; }
+  .sheet { padding: 1rem 1.1rem 1.2rem; }
+  .head h1 { font-size: 1.6rem; }
+  .head h2:not(.sr) { font-size: 1.5rem; }
+  .root[data-plate] { --plate-h: 30px; }
+  .plateName { position: absolute; z-index: 1; inset: 6px 14px auto; font-size: 1.25rem; line-height: 1.3; }
+  .plateName ~ .bench .hint { display: none; }
+}
+
+/* ---------- wider: a scale of names at the side of the watch, and a rod from the pointer to the note ---------- */
+@media (min-width: 600px), (min-aspect-ratio: 11/10) {
+  .marks svg { display: none; }
+  .marks a {
+    position: absolute;
+    inset-inline-start: calc(var(--cx) + var(--x) * var(--D));
+    top: calc(var(--cy) + var(--y) * var(--D));
+    gap: 10px;
+    height: 44px;
+    padding-inline-start: 6px;
+    transform: translate(-100%, -50%);
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+  }
+  .markLine { width: 16px; height: 2px; transform: rotate(var(--a)); transform-origin: 100% 50%; }
+  .marks a[data-past] .markLine { height: 4px; }
+  .marks a[aria-current] .markLine { width: 26px; height: 5px; }
+  .watch { inset-inline-start: calc(var(--cx) - var(--D) / 2); top: calc(var(--cy) - var(--D) / 2); }
+  .hint {
+    position: absolute;
+    inset-inline-start: var(--cx);
+    top: calc(var(--cy) + var(--D) * 0.5 + 12px);
+    transform: translateX(-50%);
+  }
+  .rod {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    inset-inline-start: var(--cx);
+    top: calc(var(--cy) - var(--D) * 0.584 - 4px);
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(color-mix(in srgb, var(--steel) 45%, #fff), var(--steel) 45%, color-mix(in srgb, var(--steel) 55%, #20262c));
+    box-shadow: 0 0 0 1px rgb(20 20 20 / 0.35), 3px 7px 7px rgb(50 40 15 / 0.35);
+    pointer-events: none;
+  }
+  .rod::before,
+  .rod::after { content: ''; position: absolute; }
+  /* the spring clip that holds the note */
+  .rod::after {
+    inset-inline-end: -4px;
+    top: -5px;
+    width: 40px;
+    height: calc(var(--drop) + 26px);
+    border-radius: 4px 4px 7px 7px;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--brass) 70%, #3a2408), color-mix(in srgb, var(--brass) 55%, #fff3cf) 35%, var(--brass) 60%, color-mix(in srgb, var(--brass) 62%, #3a2408));
+    box-shadow: 0 0 0 1px rgb(40 28 5 / 0.5), 2px 6px 7px rgb(50 40 15 / 0.35);
+  }
+  .root[dir='rtl'] .marks a { transform: translate(100%, -50%); }
+  .root[dir='rtl'] .markLine { transform-origin: 0 50%; }
+  .root[dir='rtl'] .hint { transform: translateX(50%); }
+}
+
+/* ---------- tablet held upright: the note lies underneath, its heading at the side ---------- */
+@media (min-width: 600px) and (max-aspect-ratio: 1099/1000) {
+  .root {
+    --D: min(63vw, 45svh);
+    --cx: calc(50% + 48px);
+    --cy: calc(66px + var(--plate-h) + var(--D) / 2);
+    --note: calc(66px + var(--plate-h) + var(--D) + 46px);
+    --drop: calc(var(--D) * 1.084 + 46px);
+    font-size: 1.1875rem;
+  }
+  .bench { height: var(--note); }
+  .cards { position: relative; margin: 0 28px; padding-bottom: 28px; }
+  .root[data-live] .cards { position: absolute; margin: 0; padding: 0; inset: var(--note) 28px 28px; }
+  .rod { inset-inline-end: 26px; }
+  .rod::before {
+    inset-inline-end: 0;
+    top: 0;
+    width: 8px;
+    height: var(--drop);
+    border-radius: 4px;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--steel) 45%, #fff), var(--steel) 45%, color-mix(in srgb, var(--steel) 55%, #20262c));
+    box-shadow: 0 0 0 1px rgb(20 20 20 / 0.35);
+  }
+  .rod::after { inset-inline-end: -11px; top: calc(var(--drop) - 14px); width: 30px; height: 40px; }
+  .sheet { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 0 2.2rem; padding: 1.7rem 2.4rem 1.8rem 1.9rem; }
+  .sheet:has(> .body:empty) { grid-template-columns: 1fr; }
+  .head { position: sticky; top: 1.7rem; align-self: start; }
+  .root[data-plate] { --plate-h: 48px; }
+  .plateName { position: absolute; z-index: 3; inset: 14px 28px auto; font-size: 1.7rem; line-height: 1.3; }
+}
+
+/* ---------- side by side: the note lies to the right ---------- */
+@media (min-aspect-ratio: 11/10) {
+  .root {
+    --D: min(70svh, 50vw);
+    --cx: calc(var(--D) * 0.588 + 128px);
+    --cy: calc(50svh + var(--D) * 0.03);
+    --drop: 20px;
+    --note: calc(var(--cy) - var(--D) * 0.584 + var(--drop));
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: calc(var(--D) * 1.148 + 150px) minmax(0, 500px);
+    justify-content: center;
+    padding-inline: 14px 26px;
+  }
+  .bench { position: sticky; z-index: 1; top: 0; height: 100svh; }
+  .rod { inset-inline-end: -66px; }
+  .cards { position: relative; padding-block: var(--note) 40px; }
+  .root[data-live] .cards { padding: 0; height: 100svh; }
+  .root[data-live] .card { inset: var(--note) 0 34px; }
+  .sheet { padding-top: 1.9rem; }
+  .plateName {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: flex-end;
+    height: calc(var(--note) - 42px);
+    font-size: 1.75rem;
+    line-height: 1.25;
+  }
+  .bench { grid-column: 1; grid-row: 1; }
+  .cards { grid-column: 2; grid-row: 1; }
+}
+
+/* fingers need more room than a line of text */
+@media (max-width: 1099.98px), (pointer: coarse) {
+  .link { display: inline-block; min-height: 44px; padding-block: 0.55rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root[data-live] .card[data-on] { animation: none; }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "watch-movement",
+  "name": "Watch Movement",
+  "brief": "briefs/161-watch-movement.md",
+  "summary": "The back of a mechanical watch.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "wind": 50,
+    "colors": {
+      "mat": "#e8e4d6",
+      "brass": "#c7a252",
+      "steel": "#bfc5ca",
+      "plate": "#24262b",
+      "ruby": "#b0133a",
+      "screw": "#2a4d9e"
+    }
+  }
+}
