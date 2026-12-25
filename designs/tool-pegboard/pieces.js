@@ -1,0 +1,100 @@
+// The finished pieces on the shelf: small wooden things, the same twelve for everybody. A project gets one
+// by its name's hash. Drawn on a sheet 120 wide and 120 high, standing on the lower edge.
+import { box, disc } from './shapes'
+
+export const PIECES = {
+  arch: [
+    ['wood', 'M14 120V58a46 46 0 0 1 92 0v62H80V60a20 20 0 0 0-40 0v60z'],
+    ['woodShade', 'M80 120V60a20 20 0 0 0-14-19l22-20a46 46 0 0 1 18 37v62z'],
+    ['handle', disc(60, 101, 19)],
+    ['handleShade', 'M66 83a19 19 0 0 1-4 37 24 24 0 0 0 4-37z'],
+    ['pale', disc(53, 94, 3.4)],
+  ],
+  chest: [
+    ['wood', box(10, 56, 100, 64, 3)],
+    ['woodShade', `${box(10, 56, 100, 7)}${box(10, 112, 100, 8, 2)}${box(28, 62, 3, 51)}${box(89, 62, 3, 51)}`],
+    ['steel', 'M10 56q0-26 18-26h64q18 0 18 26z'],
+    ['steelShade', 'M10 50h100v6H10z'],
+    ['ink', box(52, 50, 16, 20, 3)],
+    ['pale', disc(60, 60, 2.6)],
+  ],
+  house: [
+    ['pale', box(24, 52, 72, 68)],
+    ['wood', box(76, 52, 20, 68)],
+    ['handle', 'M60 12l52 42-6 8-46-37-46 37-6-8z'],
+    ['pale', 'M60 25l36 29H24z'],
+    ['ink', disc(60, 62, 13)],
+    ['wood', `${box(56, 84, 8, 14, 3)}${box(14, 112, 92, 8, 2)}`],
+  ],
+  stool: [
+    ['woodShade', 'M40 54h10l-2 66h-9zM70 54h10l1 66h-9z'],
+    ['wood', 'M22 54h12L20 120H9zM86 54h12l13 66h-11z'],
+    ['steel', box(20, 84, 80, 7, 2)],
+    ['handle', box(8, 38, 104, 18, 7)],
+    ['handleShade', box(10, 50, 100, 6, 3)],
+  ],
+  rings: [
+    ['wood', box(18, 110, 84, 10, 4)],
+    ['handle', box(20, 90, 80, 20, 10)],
+    ['steel', box(27, 71, 66, 19, 9)],
+    ['green', box(34, 53, 52, 18, 9)],
+    ['pale', box(40, 36, 40, 17, 8)],
+    ['wood', disc(60, 24, 13)],
+    ['woodShade', 'M64 12a13 13 0 0 1-2 25 18 18 0 0 0 2-25z'],
+  ],
+  boat: [
+    ['wood', 'M6 84h108l-16 28H22z'],
+    ['woodShade', 'M12 95h96l-10 17H22z'],
+    ['ink', box(57, 10, 4, 76)],
+    ['pale', 'M64 14c26 18 34 38 36 62H64z'],
+    ['handle', 'M54 24v52H22c6-24 16-40 32-52z'],
+    ['woodShade', 'M34 112h8v8H30zM78 112h8l4 8H78z'],
+  ],
+  tower: [
+    ['wood', box(16, 80, 40, 40, 2)],
+    ['green', box(60, 80, 40, 40, 2)],
+    ['handle', box(38, 40, 40, 40, 2)],
+    ['pale', box(48, 4, 36, 36, 2)],
+    ['woodShade', box(48, 80, 8, 40)],
+    ['greenShade', box(92, 80, 8, 40)],
+    ['handleShade', box(70, 40, 8, 40)],
+    ['wood', box(77, 4, 7, 36)],
+  ],
+  bowl: [
+    ['green', disc(46, 38, 17)],
+    ['handle', disc(76, 34, 18)],
+    ['handleShade', 'M82 17a18 18 0 0 1-2 34 24 24 0 0 0 2-34z'],
+    ['wood', 'M6 48h108c0 36-20 60-40 64v8H46v-8C26 108 6 84 6 48z'],
+    ['woodShade', `M6 48h108l-1 9H7zM46 112h28v8H46z`],
+  ],
+  bird: [
+    ['wood', box(26, 110, 68, 10, 4)],
+    ['ink', `${box(56, 86, 3, 25)}${box(68, 86, 3, 25)}`],
+    ['handle', 'M20 58C22 34 40 22 58 26c14 3 20 14 28 18l30 4c-8 28-28 42-54 42-26 0-40-14-42-32z'],
+    ['handleShade', 'M52 52c16-4 34-2 50 8-10 12-24 18-38 16-8-4-12-14-12-24z'],
+    ['ink', `${disc(38, 44, 3)}M21 50L6 56l15 6z`],
+  ],
+  bridge: [
+    ['woodShade', `${box(8, 60, 14, 60, 2)}${box(98, 60, 14, 60, 2)}`],
+    ['wood', 'M0 72q60-40 120 0v16q-60-40-120 0z'],
+    ['handle', `${box(20, 42, 6, 28)}${box(40, 32, 6, 30)}${box(74, 32, 6, 30)}${box(94, 42, 6, 28)}`],
+    ['steel', 'M10 48q50-34 100 0v7q-50-34-100 0z'],
+  ],
+  lantern: [
+    ['ink', 'M44 22a16 16 0 0 1 32 0h-5a11 11 0 0 0-22 0z'],
+    ['steel', 'M30 38l12-18h36l12 18z'],
+    ['wood', `${box(28, 38, 64, 8, 2)}${box(24, 108, 72, 12, 3)}${box(32, 46, 6, 62)}${box(82, 46, 6, 62)}`],
+    ['pale', box(38, 46, 44, 62)],
+    ['handle', 'M60 62c12 14 12 34 0 34s-12-20 0-34z'],
+    ['woodShade', `${box(58.5, 46, 3, 14)}${box(24, 115, 72, 5, 2)}`],
+  ],
+  windmill: [
+    ['wood', 'M44 54h32l12 66H32z'],
+    ['woodShade', 'M66 54h10l12 66H74z'],
+    ['green', 'M40 54q20-34 40 0z'],
+    ['ink', box(53, 96, 14, 24, 6)],
+    ['pale', 'M58 46L22 12l10-8 32 38zM64 42l30-38 10 9-36 34zM66 48l36 34-10 9-32-38zM60 53L31 91l-10-9 35-34z'],
+    ['handle', disc(62, 47, 6)],
+  ],
+}
+export const PIECE_NAMES = Object.keys(PIECES)

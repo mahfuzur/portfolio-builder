@@ -1,0 +1,21 @@
+{
+  "slug": "tool-pegboard",
+  "name": "Tool Pegboard",
+  "brief": "briefs/152-tool-pegboard.md",
+  "summary": "A workshop wall with outlined tools on hooks.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "skills", "education", "experience", "projects", "contact"],
+    "usedAt": {},
+    "tools": {},
+    "pieces": {},
+    "colors": {
+      "board": "#3f6b5c",
+      "outline": "#f4f1e6",
+      "bench": "#b98a55",
+      "steel": "#c3c7c9",
+      "handle": "#c8452f",
+      "ink": "#1f2320"
+    }
+  }
+}
