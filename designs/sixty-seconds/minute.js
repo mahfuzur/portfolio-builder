@@ -283,7 +283,9 @@ export function makeMinute(resume, { sections = SECTIONS, first = [] } = {}) {
   // Every beat gets its reading time, and all are stretched or squeezed alike to fill the minute exactly.
   const needs = beats.map((b) => timeOf([b]))
   const need = needs.reduce((a, b) => a + b, 0)
-  const total = need * STRETCH >= MINUTE ? MINUTE : Math.max(5000, Math.floor((need * STRETCH) / 5000) * 5000)
+  // A shorter clock has an even number of seconds, so that the slower pace ends on a whole second too.
+  const most = need * STRETCH
+  const total = most >= MINUTE ? MINUTE : most >= 10000 ? Math.floor(most / 10000) * 10000 : Math.max(4000, Math.floor(most / 2000) * 2000)
   let at = 0
   beats.forEach((b, i) => {
     b.start = Math.round((at / need) * total)
@@ -297,6 +299,7 @@ export function makeMinute(resume, { sections = SECTIONS, first = [] } = {}) {
   const shown = beats.some((b) => b.year)
   const from = shown ? Math.min(...beats.map((b) => b.year || Infinity)) : null
   const to = shown ? Math.max(...dated) : null
+  const since = shown ? Math.min(...dated) : null // of the whole résumé, not only of what the minute has room for
   const links = on('contact') ? linksOf(resume) : []
   beats.push({
     section: links.length ? 'contact' : '',
@@ -307,7 +310,7 @@ export function makeMinute(resume, { sections = SECTIONS, first = [] } = {}) {
     of: '',
     links,
     year: to,
-    when: shown ? (goingOn ? `${from}–now` : from === to ? '' : `${from}–${to}`) : '',
+    when: shown ? (goingOn ? `${since}–now` : since === to ? '' : `${since}–${to}`) : '',
     start: total,
     end: total,
     last: true,
@@ -321,7 +324,7 @@ export function makeMinute(resume, { sections = SECTIONS, first = [] } = {}) {
 
 // ---- small words ----
 
-const TENS = { 5: 'five', 10: 'ten', 15: 'fifteen', 20: 'twenty', 30: 'thirty', 40: 'forty', 50: 'fifty', 60: 'sixty', 70: 'seventy', 80: 'eighty', 90: 'ninety' }
+const TENS = { 4: 'four', 5: 'five', 6: 'six', 8: 'eight', 9: 'nine', 10: 'ten', 12: 'twelve', 15: 'fifteen', 20: 'twenty', 30: 'thirty', 40: 'forty', 50: 'fifty', 60: 'sixty', 70: 'seventy', 80: 'eighty', 90: 'ninety' }
 export function spoken(seconds) {
   if (seconds === 60) return 'one minute'
   const n = Math.round(seconds)

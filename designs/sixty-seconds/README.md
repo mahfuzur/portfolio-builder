@@ -44,7 +44,7 @@ Every line is in the résumé's own words, or a plain count of its entries such 
 Each line first gets a comfortable reading time: about a second to find it, then sixteen letters a second (five signs in scripts written without spaces). Then all of them are stretched or squeezed alike to fill sixty seconds to the millisecond.
 
 - **Too much.** A line never gets less than 95% of that time. What does not fit stays in the full text, lowest rank first: second points of jobs, then full descriptions of projects, then projects, skills and education, and jobs last. When jobs or projects were left out, a line says so ("3 of 10 projects").
-- **Too little.** First more is looked for: further points of jobs and projects, then more about the person. If the lines would still have to stand for more than 2.2 times their reading time, the clock is made shorter and the button says so, "ten seconds" for a name and one job. Holding three words on screen for half a minute would look broken, and a button that says "one minute" must mean it.
+- **Too little.** First more is looked for: further points of jobs and projects, then more about the person. If the lines would still have to stand for more than 2.2 times their reading time, the clock is made shorter and the button says so, "ten seconds" for a name and one job, "four seconds" for a name alone. Holding three words on screen for half a minute would look broken, and a button that says "one minute" must mean it.
 
 ## Settings
 
@@ -73,11 +73,12 @@ The size of a line is worked out from its letters and the room there is, so a lo
 - **Reduced motion:** the full text lies open under the opening screen, and the minute is still offered. Digits and rail then change without moving.
 - **Without scripts** the page is the name, the sentence and the full text.
 - **Right-to-left scripts:** the rail fills from the right, back and forward and the arrow keys change sides, and digits keep their order.
-- Nothing flashes. A digit rolls at most about eight places a second, the seconds once a second, and a jump in time takes each digit the short way round.
+- Nothing flashes. The seconds roll once a second. Eight years or fewer go by one at a time, about five a second. Over a longer stretch, and after a jump, each digit goes the short way round, five places at most.
 
 ## Not done yet
 
 - The brief asks for the lines in a polite live region. A line announced every four seconds would talk over the reader, so only lines reached by hand are announced.
 - The brief says the minute is never short. For a résumé with next to nothing in it the clock is shorter; see above.
+- The brief has the years roll forward. They do within the jobs and within the projects, but projects come after all the jobs, so the counter can step back once between the two (from 2021 to 2020 with the sample). Where some entries have no date, the order of the résumé is kept and the years may step back more often.
 - The brief allows three lines of type. On a phone a line of twelve words at 30px needs four or five, and a very long name can take a fourth on the wider screens.
 - Section names and buttons are in English whatever the language of the résumé.

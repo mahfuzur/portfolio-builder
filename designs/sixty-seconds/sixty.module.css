@@ -226,10 +226,6 @@
 .of {
   position: absolute;
   inset: auto 0 calc(100% + 14px);
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
   color: var(--quiet);
   font-size: 16px;
   letter-spacing: 0;

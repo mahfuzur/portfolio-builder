@@ -14,7 +14,7 @@ const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i
 const COLORS = { ground: '--ground', text: '--text', accent: '--accent', rail: '--idle', quiet: '--quiet' }
 const SLOW = 1.5 // the slower pace: ninety seconds for sixty
 const TURN = 320 // ms a digit of the seconds takes to roll
-const JUMP = 420 // ms the counters take to follow a jump
+const JUMP = 700 // ms the counters take to follow a jump
 const SPIN = 8 // years rolled through one by one. A longer stretch goes digit by digit
 
 const ease = (p) => p * p * (3 - 2 * p)
@@ -565,7 +565,7 @@ export default function SixtySeconds({ resume, settings }) {
                 {time(rate)}
               </span>
             </button>
-            {Object.keys(times).length > 0 && <p className={s.hint} dir="ltr">Press a time to play from that line.</p>}
+            {Object.keys(times).some((k) => k !== 'who') &&<p className={s.hint} dir="ltr">Press a time to play from that line.</p>}
           </header>
         )}
         {text}
