@@ -1,0 +1,20 @@
+{
+  "slug": "lab-notebook",
+  "name": "Lab Notebook",
+  "brief": "briefs/129-lab-notebook.md",
+  "summary": "A bound laboratory notebook on squared paper.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["owner", "experiments", "log", "methods", "training", "contacts"],
+    "uses": {},
+    "sketches": {},
+    "colors": {
+      "cover": "#2b3a34",
+      "page": "#f7f4ea",
+      "grid": "#c9d6e2",
+      "ink": "#1e2a44",
+      "red": "#c23b2e",
+      "pencil": "#7a7a78"
+    }
+  }
+}
