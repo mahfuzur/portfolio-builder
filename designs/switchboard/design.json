@@ -1,0 +1,37 @@
+{
+  "slug": "switchboard",
+  "name": "Switchboard",
+  "brief": "briefs/165-switchboard.md",
+  "summary": "A telephone exchange board.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["skills", "work", "projects", "side", "education", "contact", "more"],
+    "opening": "call",
+    "links": {
+      "Planting design": {
+        "Fernbank Studio": "planting trial yard",
+        "Tidewater Parks Trust": "replacing lawn with meadow"
+      },
+      "Play spaces": {
+        "Tidewater Parks Trust": "schoolyards",
+        "Schoolyard Rain Gardens": "schoolyards"
+      },
+      "Hand sketching": {
+        "Greyfield & Moss": "Drawings",
+        "The Puddle Atlas": "hand-drawn map"
+      },
+      "Physical models": {
+        "Greyfield & Moss": "models"
+      }
+    },
+    "direction": "auto",
+    "colors": {
+      "board": "#16140f",
+      "brass": "#b8923a",
+      "lamp": "#ffb347",
+      "cordOne": "#9c2b2b",
+      "cordTwo": "#2f5d4a",
+      "label": "#efe6cf"
+    }
+  }
+}
