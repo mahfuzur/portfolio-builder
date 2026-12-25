@@ -62,3 +62,4 @@ With reduced motion there are no bands, blur or coasting, and each frame replace
 - The words on the machine and the forms ("Employer", "Duties", "See also") are English, whatever the résumé's language.
 - Chinese, Japanese and Korean use the serif fonts of the visitor's own system.
 - Text on the glass cannot be selected with the mouse, because dragging there winds the film.
+- On a phone held sideways, or with many links on a small phone, a full page scrolls inside the glass.
