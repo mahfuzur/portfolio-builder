@@ -86,5 +86,5 @@ Without scripts the chapters stand one under another on a dawn-coloured page, wi
 ## Not done yet
 
 - The design's own words ("Noon", "Experience", "What I want next") are English, also on a mirrored page.
-- With more than about 24 jobs, or on a phone with many projects, the clouds get too small to press. The arrow buttons under the text still reach every entry.
+- On a phone or an upright tablet a cloud can only be pressed while it is at least 44px across (a tower) or high (a row). With about five projects or more on a phone, or more than about 20 jobs, use the arrow buttons under the text: they always reach every entry.
 - On a phone on its side there is only room for a few lines of text at a time.

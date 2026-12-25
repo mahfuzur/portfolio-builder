@@ -25,7 +25,8 @@ export function measure(W, H, m) {
     const sunk = -(r * 1.25) / arc
     if (u <= down) return sunk * ((u - g) / (down - g))
     const t = (u - down) / (1 - down)
-    return sunk + (0.8 - sunk) * Math.sin((t * Math.PI) / 2)
+    // where the arc is very flat the moon goes higher, clear of the trees
+    return sunk + ((arc < 70 ? 1.25 : 0.8) - sunk) * Math.sin((t * Math.PI) / 2)
   }
   const Y = (u) => horizon - alt(u) * arc
 
@@ -90,7 +91,7 @@ export function boxes(stop, geo) {
     return items.map((_, i) => {
       // heights differ by chance only
       const h = Math.min(high, w * 2.6) * (0.8 + rand() * 0.2)
-      return { x: left + pitch * i + (pitch - w) / 2, y: sky.y + high - h, w, h, hit: { x: left + pitch * i, y: sky.y + high - h, w: pitch, h: h + tag }, tag: true, press: pitch >= 40 || geo.side, sway: Math.min(24, w * 0.13) }
+      return { x: left + pitch * i + (pitch - w) / 2, y: sky.y + high - h, w, h, hit: { x: left + pitch * i, y: sky.y + high - h, w: pitch, h: h + tag }, tag: true, press: pitch >= 44 || (geo.side && !geo.small), sway: Math.min(24, w * 0.13) }
     })
   }
 
@@ -122,7 +123,7 @@ export function boxes(stop, geo) {
     return items.map((item, i) => {
       const w = size * item.letters.length
       const x = sky.x + (sky.w - w) * (geo.side ? 0.92 - 0.3 * rand() : 0.2 + rand() * 0.6)
-      return { x, y: y0 + rowH * i, w, h, size, hit: { x: sky.x, y: y0 + rowH * i, w: sky.w, h: rowH }, tagX: x - sky.x, tag, press: geo.side || rowH >= 40, sway: 14 }
+      return { x, y: y0 + rowH * i, w, h, size, hit: { x: sky.x, y: y0 + rowH * i, w: sky.w, h: rowH }, tagX: x - sky.x, tag, press: rowH >= 44 || (geo.side && !geo.small), sway: 14 }
     })
   }
 
