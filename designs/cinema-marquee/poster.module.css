@@ -1,0 +1,12 @@
+.poster {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  user-select: none;
+}
+.title {
+  font-family: var(--f-title), 'Didot', 'Noto Serif CJK SC', 'Songti SC', serif;
+}
+.plain {
+  font-family: var(--f-plain), 'Oswald', 'Arial Narrow', 'Noto Sans CJK SC', 'PingFang SC', sans-serif;
+}

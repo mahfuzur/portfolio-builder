@@ -1,0 +1,563 @@
+/* Everything that opens in place, in one dialog over the darkened front. Sizes are in rem: this is for reading. */
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  overflow: hidden;
+  color: #2a1a20;
+  background: rgba(10, 6, 13, 0.84);
+  font-family: Georgia, 'Noto Serif CJK SC', 'Songti SC', 'Times New Roman', serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+.dialog[open] {
+  animation: dim 0.25s;
+}
+.dialog::backdrop {
+  background: none;
+}
+@keyframes dim {
+  from {
+    background-color: rgba(10, 6, 13, 0);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.dialog :focus-visible {
+  outline: 3px solid #8e1b2f;
+  outline-offset: 2px;
+}
+.dialog .close:focus-visible,
+.dialog .arrowSign:focus-visible,
+.passage :focus-visible {
+  outline-color: var(--hot);
+}
+.scroll {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 76px 40px 40px;
+}
+.scroll > * {
+  margin: auto;
+}
+.close {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  inset-inline-end: 24px;
+  min-width: 44px;
+  height: 44px;
+  padding: 2px 18px 0;
+  font-family: var(--f-plain), 'Arial Narrow', sans-serif;
+  font-size: 1.125rem;
+  letter-spacing: 0.06em;
+  color: #17111a;
+  background: var(--warm);
+  border-radius: 3px;
+}
+.close:hover {
+  background: var(--hot);
+}
+.title {
+  font-family: var(--f-title), 'Didot', 'Noto Serif CJK SC', 'Songti SC', serif;
+  font-weight: 400;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.by {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  font-family: var(--f-plain), 'Arial Narrow', 'PingFang SC', sans-serif;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+.by b {
+  font-weight: 400;
+  color: #8e1b2f;
+}
+.link {
+  display: inline-block;
+  max-width: 100%;
+  padding: 9px 0;
+  color: #8e1b2f;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.link:hover {
+  color: #17111a;
+}
+
+/* ---------- a poster off the wall, and its sheet ---------- */
+.feature {
+  display: grid;
+  grid-template-columns: auto minmax(0, 420px);
+  align-items: center;
+  gap: 0;
+}
+.bill {
+  position: relative;
+  z-index: 1;
+  width: min(440px, 40vw, calc((100vh - 130px) / 1.5));
+  min-width: 250px;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    0 0 90px rgba(255, 210, 122, 0.2);
+}
+.sheet {
+  padding: 34px 38px 24px 42px;
+  background: linear-gradient(90deg, rgba(60, 30, 20, 0.28), transparent 26px), #f3ead7;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+  animation: slide 0.4s 0.16s both cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(-46px);
+  }
+}
+.dialog:dir(rtl) .sheet {
+  background: linear-gradient(-90deg, rgba(60, 30, 20, 0.28), transparent 26px), #f3ead7;
+}
+.kicker {
+  font-family: var(--f-plain), 'Arial Narrow', sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: #1e5f5e;
+}
+.sheet .title {
+  margin: 2px 0 10px;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+}
+.words {
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+.words p + p,
+.words ul {
+  margin-top: 0.7em;
+}
+.words li {
+  position: relative;
+  padding-inline-start: 20px;
+}
+.words li + li {
+  margin-top: 0.5em;
+}
+.words li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e9a13c;
+  box-shadow: 0 0 0 1.5px #7d1a2e;
+}
+.tags {
+  margin-top: 14px;
+  font-family: var(--f-plain), 'Arial Narrow', 'PingFang SC', sans-serif;
+  letter-spacing: 0.04em;
+  color: #1e5f5e;
+  overflow-wrap: anywhere;
+}
+.sheet .link {
+  margin-top: 6px;
+}
+.flip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(42, 26, 32, 0.35);
+  font-family: var(--f-plain), 'Arial Narrow', sans-serif;
+  letter-spacing: 0.06em;
+}
+.flip button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 44px;
+  color: #f3ead7;
+  background: #2a1a35;
+  border-radius: 3px;
+}
+.flip button:hover {
+  background: #8e1b2f;
+}
+.back {
+  transform: scaleX(-1);
+}
+.flip button:dir(rtl) svg {
+  scale: -1 1;
+}
+
+/* ---------- the lobby card ---------- */
+.lobby {
+  background:
+    radial-gradient(70% 60% at 50% 0, rgba(255, 205, 120, 0.34), transparent),
+    linear-gradient(transparent 82%, rgba(125, 26, 46, 0.7) 82.2%),
+    rgba(22, 11, 14, 0.93);
+}
+.card {
+  width: min(860px, 100%);
+  padding: 12px;
+  background: linear-gradient(135deg, #f1cf87, #a5752f 30%, #6e4a1c 62%, #d6a656);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+  animation: rise 0.4s 0.12s both cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.cardIn {
+  padding: 40px 52px 44px;
+  background: #f3ead7;
+  box-shadow: inset 0 0 0 1px rgba(60, 30, 20, 0.5), inset 0 0 0 7px #f3ead7, inset 0 0 0 8px rgba(142, 27, 47, 0.7);
+  overflow-wrap: anywhere;
+}
+.card .title {
+  font-size: clamp(1.9rem, 4.4vw, 3rem);
+}
+.card .by {
+  margin-top: 8px;
+}
+.lead {
+  max-width: 34em;
+  margin-top: 20px;
+  font-size: 1.2rem;
+}
+.lead p + p {
+  margin-top: 0.7em;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 44px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(42, 26, 32, 0.35);
+}
+.columns section:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.card h3 {
+  margin-bottom: 4px;
+  font-family: var(--f-plain), 'Arial Narrow', sans-serif;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  color: #8e1b2f;
+}
+.strong {
+  font-weight: 700;
+}
+.dialog .full:focus-visible {
+  outline: 0;
+}
+.school,
+.full {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(42, 26, 32, 0.35);
+  outline: 0;
+}
+.school li {
+  margin-top: 8px;
+}
+.school span {
+  display: block;
+}
+.listing h4 {
+  margin: 16px 0 4px;
+  font-family: var(--f-plain), 'Arial Narrow', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  color: #1e5f5e;
+}
+.listing button {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 24px;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 8px;
+  text-align: start;
+  border-bottom: 1px dotted rgba(42, 26, 32, 0.55);
+}
+.listing button b {
+  font-family: var(--f-title), 'Songti SC', serif;
+  font-weight: 400;
+  font-size: 1.15rem;
+}
+.listing button:hover {
+  color: #f3ead7;
+  background: #8e1b2f;
+}
+
+/* ---------- the programme of skills ---------- */
+.brass {
+  width: min(560px, 100%);
+  padding: 18px;
+  background: linear-gradient(135deg, #f6d998, #a5752f 28%, #6e4a1c 60%, #dcae5e);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6), 0 0 90px rgba(255, 210, 122, 0.2);
+  animation: rise 0.4s both cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.brassIn {
+  padding: 34px 36px 40px;
+  text-align: center;
+  background: #f3ead7;
+  box-shadow: inset 0 2px 12px rgba(50, 26, 10, 0.55);
+}
+.brass .title {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #2a1a20;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+}
+.brass dl > div {
+  margin-top: 22px;
+}
+.brass dt {
+  font-family: var(--f-plain), 'Arial Narrow', 'PingFang SC', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  color: #8e1b2f;
+}
+.brass dd {
+  font-family: var(--f-title), 'Songti SC', serif;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- the ticket window ---------- */
+.counter {
+  width: min(640px, 100%);
+  padding: 30px 34px 36px;
+  background:
+    linear-gradient(transparent calc(100% - 20px), #7b5320 0),
+    radial-gradient(90% 90% at 50% 0, #ffe9b8, #e0a044 75%, #b97830);
+  border: 12px solid #7d5a2a;
+  border-color: #c39a55 #7b5320 #5a3e1b #9a7136;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+  animation: rise 0.4s both cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.counter .title {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  text-align: center;
+}
+.tickets {
+  margin: 20px 0 10px;
+}
+.tickets li + li {
+  margin-top: 14px;
+}
+.ticket {
+  --paper: #f7e2a8;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  min-height: 84px;
+  background: var(--paper);
+  /* a bite out of each end, and the row of holes the stub tears along */
+  -webkit-mask:
+    radial-gradient(circle 9px at 0 50%, transparent 98%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% 50%, transparent 98%, #000) 100% 0 / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 9px at 0 50%, transparent 98%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% 50%, transparent 98%, #000) 100% 0 / 51% 100% no-repeat;
+  transition: translate 0.2s, rotate 0.2s;
+}
+.tickets li {
+  filter: drop-shadow(0 4px 6px rgba(70, 34, 8, 0.45));
+}
+.tickets li:nth-child(3n + 2) .ticket {
+  --paper: #f0b9a8;
+}
+.tickets li:nth-child(3n) .ticket {
+  --paper: #b9d8cf;
+}
+.tickets li:nth-child(odd) .ticket {
+  rotate: -0.6deg;
+}
+.tickets li:nth-child(even) .ticket {
+  rotate: 0.5deg;
+}
+.ticket:hover {
+  translate: 0 -4px;
+  rotate: 0deg;
+}
+.stub {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-inline-end: 2px dashed rgba(42, 26, 32, 0.6);
+}
+.stub i {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  max-height: 76px;
+  overflow: hidden;
+  font-family: var(--f-plain), 'Arial Narrow', sans-serif;
+  font-style: normal;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+}
+.print {
+  align-self: center;
+  padding: 12px 24px 10px 20px;
+}
+.print b {
+  display: block;
+  font-family: var(--f-title), serif;
+  font-weight: 400;
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+.print span {
+  display: block;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- the side passage ---------- */
+.passage {
+  width: 100%;
+}
+div.passage {
+  max-width: 1240px;
+  text-align: center;
+}
+.neon {
+  margin-bottom: 34px;
+  font-family: var(--f-title), serif;
+  font-size: 2.1rem;
+  line-height: 1.1;
+  color: #ffd9d6;
+  text-shadow:
+    0 0 2px #ff8d8d,
+    0 0 9px var(--red),
+    0 0 26px var(--red);
+}
+.row > ul {
+  --u: 1.1px;
+  --on: 1;
+  flex-wrap: wrap;
+  gap: 28px 16px;
+  height: auto;
+}
+.row > ul > li {
+  --pw: min(184px, calc((100vw - 170px) / 6));
+}
+.dialog.passage {
+  background: linear-gradient(rgba(10, 6, 13, 0.35), rgba(10, 6, 13, 0.1) 30%, rgba(10, 6, 13, 0.75)), var(--brick) 50% 0 / 176px auto, #1b1420;
+}
+.arrowSign {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 30px;
+  min-height: 48px;
+  padding: 8px 20px;
+  font-family: var(--f-plain), 'Arial Narrow', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  color: #f3ead7;
+  background: #8e1b2f;
+  border-radius: 3px;
+}
+.arrowSign:hover {
+  background: #a8233a;
+}
+.arrowSign:dir(rtl) svg {
+  scale: -1 1;
+}
+
+@media (max-width: 999px) and (min-width: 640px) {
+  .feature {
+    grid-template-columns: 330px minmax(0, 1fr);
+  }
+  .bill {
+    width: 330px;
+  }
+  .sheet {
+    padding: 28px 26px 20px 34px;
+  }
+  .row > ul > li {
+    --pw: 200px;
+  }
+}
+@media (max-width: 639px) {
+  .scroll {
+    padding: 70px 16px 28px;
+  }
+  .close {
+    inset-inline-end: 16px;
+    top: 13px;
+  }
+  .feature {
+    display: block;
+    width: 100%;
+  }
+  .bill {
+    width: min(290px, 78vw);
+    margin: 0 auto;
+  }
+  .sheet {
+    margin-top: -46px;
+    padding: 66px 22px 18px;
+    background: linear-gradient(rgba(60, 30, 20, 0.3) 46px, transparent 70px), #f3ead7;
+    animation-name: rise;
+  }
+  .card {
+    padding: 8px;
+  }
+  .cardIn {
+    padding: 28px 24px 30px;
+  }
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .lead {
+    font-size: 1.12rem;
+  }
+  .brass {
+    padding: 11px;
+  }
+  .brassIn {
+    padding: 26px 18px 30px;
+  }
+  .counter {
+    padding: 22px 14px 32px;
+    border-width: 8px;
+  }
+  .ticket {
+    grid-template-columns: 46px minmax(0, 1fr);
+  }
+  .print {
+    padding: 12px 18px 10px 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog,
+  .dialog * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

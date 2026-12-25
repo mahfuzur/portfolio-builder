@@ -1,0 +1,17 @@
+{
+  "slug": "cinema-marquee",
+  "name": "Cinema Marquee",
+  "brief": "briefs/109-cinema-marquee.md",
+  "summary": "A picture-house front at night.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "skills", "education", "contact"],
+    "board": [],
+    "deadBulbs": 2,
+    "colors": {
+      "bulb": "#ffd27a",
+      "neon": "#e23d4b",
+      "trim": "#2d8c8a"
+    }
+  }
+}
