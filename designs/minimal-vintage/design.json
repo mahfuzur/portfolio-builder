@@ -1,0 +1,20 @@
+{
+  "slug": "minimal-vintage",
+  "name": "Minimal Vintage",
+  "brief": "briefs/054-minimal-vintage.md",
+  "summary": "Cream, faded brown, olive and charcoal with a serif for headings.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "skills", "education", "notes", "contact"],
+    "latest": 12,
+    "seeAlso": [],
+    "grain": true,
+    "colors": {
+      "cream": "#f3ecdc",
+      "charcoal": "#2e2b27",
+      "brown": "#7a5c44",
+      "olive": "#6f7148",
+      "buff": "#e4d8bf"
+    }
+  }
+}

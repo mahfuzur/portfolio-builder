@@ -1,0 +1,1101 @@
+/* Minimal Vintage. The only thing that ever changes here is how strongly something is printed:
+   300ms to come forward, 500ms to recede. Nothing moves and nothing scales. */
+
+.page {
+  --cream: #f3ecdc;
+  --charcoal: #2e2b27;
+  --brown: #7a5c44;
+  --olive: #6f7148;
+  --buff: #e4d8bf;
+  /* cited entries stand between resting brown and charcoal */
+  --between: color-mix(in srgb, var(--brown) 45%, var(--charcoal));
+  /* olive and brown are too pale for small type on the buff card, so words there take them inked twice */
+  --olive-ink: color-mix(in srgb, var(--olive) 62%, var(--charcoal));
+  --brown-ink: color-mix(in srgb, var(--brown) 74%, var(--charcoal));
+  --hair: color-mix(in srgb, var(--brown) 34%, var(--cream));
+  --scripts: var(--mv-serif), var(--mv-arabic), var(--mv-hebrew), var(--mv-devanagari), var(--mv-bengali), 'Songti SC', 'Hiragino Mincho ProN', 'Noto Serif CJK SC', 'Nanum Myeongjo';
+  --caslon: var(--mv-caslon), var(--scripts), Georgia, serif;
+  --karla: var(--mv-karla), var(--scripts), Georgia, sans-serif;
+  --typed: var(--mv-cutive), var(--scripts), 'Courier New', monospace;
+  --col: 560px;
+  --plate: 172px;
+  --slip: 292px;
+  --near: 44px;
+  --far: 36px;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  /* a slip that is not showing must not make the page longer */
+  overflow: clip;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: var(--karla);
+  font-size: 16.5px;
+  line-height: 1.6;
+  font-synthesis-style: none;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: anywhere;
+}
+/* uncoated paper: a fine, even tooth */
+.page[data-grain]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82 .7' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .9 -.4'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23a)' opacity='.42'/%3E%3C/svg%3E");
+}
+.page ::selection {
+  background: color-mix(in srgb, var(--olive) 35%, transparent);
+}
+.page a:focus-visible,
+.page button:focus-visible,
+.page summary:focus-visible,
+.page h2:focus-visible {
+  outline: 2px solid var(--olive-ink);
+  outline-offset: 4px;
+}
+.page h2:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.sheet {
+  position: relative;
+  width: calc(var(--col) + var(--near) + var(--plate) + var(--far) + var(--slip));
+  margin: 0 auto;
+  padding: 116px 0 150px;
+}
+
+/* ---- the collection note ---- */
+.head {
+  position: relative;
+}
+.name {
+  max-width: calc(var(--col) + var(--near) + var(--plate));
+  font-family: var(--caslon);
+  font-size: 76px;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  color: var(--charcoal);
+  text-wrap: balance;
+}
+.nameMid {
+  font-size: 58px;
+}
+.nameLong {
+  font-size: 48px;
+}
+.note {
+  width: var(--col);
+}
+.line {
+  margin-top: 26px;
+  font-family: var(--caslon);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.62;
+  color: var(--charcoal);
+}
+.scope {
+  margin-top: 34px;
+}
+.scope h2,
+.notes h2 {
+  font-family: var(--caslon);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--charcoal);
+}
+.scope p {
+  margin-top: 6px;
+}
+
+/* ---- the slip, wherever it lies ---- */
+.slip,
+.finding,
+.enquiries {
+  background-color: var(--buff);
+  color: var(--charcoal);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--brown) 42%, var(--buff)),
+    0 7px 16px -10px color-mix(in srgb, var(--charcoal) 55%, transparent);
+}
+.finding {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 0;
+  width: var(--slip);
+  padding: 8px 20px 14px;
+}
+.field {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 0 8px;
+  padding: 8px 0 7px;
+  border-bottom: 1px solid color-mix(in srgb, var(--brown) 38%, var(--buff));
+}
+.field dt,
+.seeLabel,
+.slipSeries {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--brown-ink);
+}
+.tall {
+  grid-template-columns: minmax(0, 1fr);
+}
+.field dd {
+  font-family: var(--typed);
+  font-size: 13.5px;
+  line-height: 20px;
+}
+.seeLabel {
+  padding-top: 9px;
+}
+.arrangement a {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: baseline;
+  padding: 3px 0;
+  font-family: var(--typed);
+  font-size: 13.5px;
+  line-height: 22px;
+}
+.arrName {
+  text-decoration: underline;
+  text-decoration-color: var(--olive);
+  text-underline-offset: 4px;
+}
+.arrangement a:hover .arrName,
+.refs a:hover .refName {
+  text-decoration-thickness: 2px;
+}
+
+/* ---- series ---- */
+.series {
+  margin-top: 104px;
+}
+.seriesName {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  width: var(--col);
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--brown);
+  scroll-margin-top: 56px;
+  font-family: var(--caslon);
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--charcoal);
+}
+.numeral {
+  font-style: italic;
+  color: var(--brown);
+}
+.range {
+  margin-inline-start: auto;
+  font-family: var(--typed);
+  font-size: 14px;
+  color: var(--brown);
+}
+
+/* ---- an entry ---- */
+.entry,
+.group {
+  position: relative;
+  width: calc(var(--col) + var(--near) + var(--plate));
+}
+.entry {
+  display: grid;
+  grid-template-columns: var(--col) var(--plate);
+  grid-template-rows: auto 1fr;
+  column-gap: var(--near);
+  padding: 48px 0;
+}
+.entries > li + li .entry::before,
+.rest .entry::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: var(--col);
+  border-top: 1px solid var(--hair);
+}
+.meta {
+  grid-column: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-family: var(--typed);
+  font-size: 14px;
+  line-height: 20px;
+}
+.when {
+  margin-inline-start: auto;
+}
+.cited {
+  color: var(--olive-ink);
+  opacity: 0;
+}
+.cited::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  background: var(--olive);
+  vertical-align: 1px;
+}
+.body {
+  grid-column: 1;
+}
+.title {
+  margin-top: 8px;
+  font-family: var(--caslon);
+  font-size: 30px;
+  line-height: 1.26;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+.title.long {
+  font-size: 24px;
+  line-height: 1.34;
+}
+.sub {
+  margin-top: 5px;
+  font-family: var(--caslon);
+  font-style: italic;
+  font-size: 16px;
+}
+.text {
+  margin-top: 11px;
+  max-width: 510px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.result {
+  position: relative;
+  margin-top: 10px;
+  max-width: 510px;
+  padding-inline-start: 24px;
+  font-style: italic;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.result::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.8em;
+  width: 14px;
+  border-top: 1px solid var(--olive);
+}
+.plate {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: var(--plate);
+  height: var(--plate);
+  opacity: 0.56;
+}
+
+.group .plate {
+  position: absolute;
+  top: 40px;
+  inset-inline-end: 0;
+}
+
+/* coming forward and receding */
+.meta,
+.title,
+.sub,
+.text,
+.result,
+.name,
+.line,
+.groupName,
+.term {
+  transition: color 500ms linear;
+}
+.plate,
+.slip,
+.cited {
+  transition: opacity 500ms linear;
+}
+.entry[data-on] :is(.meta, .title, .sub, .text, .result),
+.group[data-on] .groupName,
+.term[data-on] {
+  color: var(--charcoal);
+  transition-duration: 300ms;
+}
+.entry[data-cited] :is(.meta, .title, .sub, .text, .result),
+.group[data-cited] .groupName,
+.term[data-cited] {
+  color: var(--between);
+  transition-duration: 300ms;
+}
+.page[data-active] :is(.name, .line) {
+  color: var(--brown);
+}
+.page[data-active] .plate {
+  opacity: 0.24;
+}
+.page :is(.entry, .group)[data-cited] > .plate {
+  opacity: 0.8;
+  transition-duration: 300ms;
+}
+.page :is(.entry, .group)[data-on] > .plate {
+  opacity: 1;
+  transition-duration: 300ms;
+}
+.entry[data-cited] .cited {
+  opacity: 1;
+  transition-duration: 300ms;
+}
+
+/* ---- drawings ---- */
+.drawing,
+.stamp {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--brown);
+}
+.plateMark {
+  stroke-width: 0.6;
+  opacity: 0.6;
+}
+.fine {
+  stroke-width: 0.75;
+}
+.bold {
+  stroke-width: 1.35;
+}
+.hole {
+  fill: var(--cream);
+  stroke-width: 1.35;
+}
+.dot {
+  fill: var(--brown);
+  stroke: none;
+}
+.letter {
+  fill: var(--brown);
+  stroke: none;
+  font-family: var(--caslon);
+  font-style: italic;
+  font-size: 10.5px;
+  text-anchor: middle;
+}
+.stamp {
+  stroke: var(--olive);
+}
+.stampRing {
+  stroke-width: 3;
+}
+.stampBar {
+  stroke-width: 1.6;
+}
+.stampDot {
+  fill: var(--olive);
+  stroke: none;
+}
+.stampText,
+.stampDate {
+  fill: var(--olive);
+  stroke: none;
+  text-anchor: middle;
+}
+.stampText {
+  font-family: var(--karla);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+.stampDate {
+  font-family: var(--typed);
+  stroke: var(--olive);
+  stroke-width: 0.6;
+  letter-spacing: -0.03em;
+}
+
+/* ---- the catalogue slip ---- */
+.slip {
+  position: absolute;
+  z-index: 3;
+  top: 48px;
+  inset-inline-end: calc(-1 * (var(--far) + var(--slip)));
+  width: var(--slip);
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 14px 20px 8px;
+  opacity: 0;
+  pointer-events: none;
+}
+.slip[data-shown] {
+  opacity: 1;
+  pointer-events: auto;
+  transition-duration: 300ms;
+}
+.slipHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 3px double color-mix(in srgb, var(--brown) 70%, var(--buff));
+}
+.slipNo {
+  font-family: var(--typed);
+  font-size: 22px;
+  line-height: 26px;
+}
+.slipTerm {
+  font-family: var(--caslon);
+  font-size: 18px;
+  line-height: 26px;
+}
+.slipSeries {
+  flex: none;
+}
+.points li + li {
+  margin-top: 7px;
+}
+.typedLink,
+.refName {
+  text-decoration: underline;
+  text-decoration-color: var(--olive);
+  text-underline-offset: 3px;
+}
+.refs a {
+  display: block;
+  padding: 2px 0;
+  font-family: var(--typed);
+  font-size: 13.5px;
+  line-height: 20px;
+}
+.see .refs a {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 8px;
+}
+.see {
+  padding-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--brown) 38%, var(--buff));
+}
+.hold {
+  display: block;
+  margin: 0 -8px;
+  padding: 8px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--brown-ink);
+  cursor: pointer;
+}
+.whenNarrow {
+  display: none;
+}
+
+.field .refs a {
+  padding: 0;
+}
+.slipTitle {
+  display: none;
+}
+/* one slip on the table at a time */
+.finding {
+  transition: opacity 500ms linear;
+}
+@media (min-width: 1100px) {
+  .page[data-active] .finding {
+    opacity: 0;
+    pointer-events: none;
+    transition-duration: 300ms;
+  }
+  .hold:hover {
+    color: var(--charcoal);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* ---- the index of terms ---- */
+.group {
+  min-height: 252px;
+  padding: 40px 0 40px;
+}
+.group + .group::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: var(--col);
+  border-top: 1px solid var(--hair);
+}
+.groupName {
+  font-family: var(--caslon);
+  font-size: 22px;
+  line-height: 1.4;
+}
+.terms {
+  width: var(--col);
+  margin-top: 12px;
+  columns: 2;
+  column-gap: 40px;
+}
+.term {
+  break-inside: avoid;
+}
+.term > a,
+.term > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 5px 0;
+}
+.term > a > span:first-child {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--olive) 70%, var(--cream));
+  text-underline-offset: 4px;
+}
+.termNos {
+  flex: none;
+  font-family: var(--typed);
+  font-size: 13px;
+}
+
+/* ---- the rest of a long series ---- */
+.rest summary {
+  width: var(--col);
+  padding: 20px 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  font-family: var(--caslon);
+  font-style: italic;
+  color: var(--charcoal);
+  text-decoration: underline;
+  text-decoration-color: var(--olive);
+  text-underline-offset: 5px;
+  list-style: none;
+  cursor: pointer;
+}
+.rest summary::-webkit-details-marker {
+  display: none;
+}
+.rest[open] .whenShut,
+.rest:not([open]) .whenOpen {
+  display: none;
+}
+.rest[open] > .entries {
+  animation: up 700ms linear;
+}
+.rest .entries > li:first-child .entry::before {
+  display: none;
+}
+
+/* ---- notes and enquiries ---- */
+.notes {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 26px 24px;
+  width: var(--col);
+  margin-top: 104px;
+  padding-top: 30px;
+  border-top: 1px solid var(--brown);
+}
+.notes p + p {
+  margin-top: 8px;
+}
+.enquiries {
+  width: var(--col);
+  margin-top: 104px;
+  padding: 28px 32px 30px;
+}
+.enquiries h2 {
+  padding-bottom: 14px;
+  border-bottom: 3px double color-mix(in srgb, var(--brown) 70%, var(--buff));
+  font-family: var(--caslon);
+  font-size: 26px;
+  line-height: 1.3;
+}
+.enquiries dl > div {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  align-items: baseline;
+  border-bottom: 1px solid color-mix(in srgb, var(--brown) 38%, var(--buff));
+}
+.enquiries dt {
+  font-size: 15px;
+  color: var(--brown-ink);
+}
+.enquiries dd {
+  font-family: var(--typed);
+  font-size: 17px;
+}
+.enquiries dd a {
+  display: block;
+  padding: 11px 0;
+  line-height: 24px;
+  text-decoration: underline;
+  text-decoration-color: var(--olive);
+  text-underline-offset: 5px;
+}
+.enquiries dd a:hover {
+  text-decoration-thickness: 2px;
+}
+[dir='rtl'] .enquiries dd a {
+  text-align: right;
+}
+
+/* ---- scripts and directions ---- */
+/* text of either direction keeps to the side the page starts from */
+.page [dir='auto'] {
+  text-align: left;
+}
+.page[dir='rtl'] [dir='auto'] {
+  text-align: right;
+}
+/* spacing would pull joined letters apart */
+.page[dir='rtl'] :is(.name, .title) {
+  letter-spacing: 0;
+}
+.when,
+.range,
+.stampDate,
+.arrangement a > span {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+@media (min-width: 800px) {
+  .page[dir='rtl'] :is(.when, .range) {
+    margin: 0 auto 0 0;
+  }
+}
+
+/* ---- arrival, and going from one entry to another ---- */
+@keyframes up {
+  from {
+    opacity: 0;
+  }
+}
+.name {
+  animation: up 1100ms linear 300ms backwards;
+}
+.after {
+  animation: up 900ms linear 1600ms backwards;
+}
+.sheet {
+  transition: opacity 300ms linear;
+}
+.page[data-turning] .sheet {
+  opacity: 0;
+  transition-duration: 220ms;
+}
+
+/* ---- before the page's script runs, plain hover and focus do the work ---- */
+@media (min-width: 1100px) {
+  .page:not([data-live]) .entry:is(:hover, :focus-within) :is(.meta, .title, .sub, .text, .result) {
+    color: var(--charcoal);
+  }
+  .page:not([data-live]) .entry:is(:hover, :focus-within) :is(.plate, .slip) {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* ---- tablet, and any narrower window: plates keep the margin, slips lie along the foot ---- */
+@media (max-width: 1099px) {
+  .page {
+    --plate: 156px;
+    --near: 32px;
+    font-size: 17px;
+  }
+  .sheet {
+    width: calc(var(--col) + var(--near) + var(--plate));
+    padding: 104px 0 240px;
+  }
+  .finding {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 40px;
+    width: 100%;
+    margin-top: 48px;
+    padding: 14px 28px 18px;
+  }
+  .field:not(.tall) {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+  .finding > :only-child {
+    grid-column: 1 / -1;
+  }
+  .finding .field:last-child {
+    border-bottom: 0;
+  }
+  .arrangement a {
+    padding: 11px 0;
+  }
+  .slip {
+    position: fixed;
+    z-index: 5;
+    top: auto;
+    bottom: 0;
+    inset-inline: 0;
+    width: auto;
+    max-height: 58vh;
+    max-height: 58svh;
+    padding: 14px max(34px, calc((100vw - 748px) / 2)) calc(14px + env(safe-area-inset-bottom));
+    box-shadow:
+      0 -1px 0 color-mix(in srgb, var(--brown) 42%, var(--buff)),
+      0 -10px 24px -14px color-mix(in srgb, var(--charcoal) 50%, transparent);
+  }
+  /* until it is held, the slip along the foot shows its number and what it cites */
+  .slip:not([data-held]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 20px;
+    align-items: center;
+    overflow: hidden;
+  }
+  .slip:not([data-held]) .slipHead {
+    justify-content: flex-start;
+    border: 0;
+    padding: 0;
+  }
+  .slip:not([data-held]) .fields {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .slip:not([data-held]) .see {
+    grid-column: 1;
+    display: flex;
+    gap: 14px;
+    height: 44px;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+  }
+  .slip:not([data-held]) .seeLabel {
+    flex: none;
+    padding: 0;
+    line-height: 44px;
+  }
+  .slip:not([data-held]) .refs {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 18px;
+  }
+  .slip:not([data-held]) .see .refs a {
+    display: block;
+    padding: 0;
+    line-height: 44px;
+    text-decoration: underline;
+    text-decoration-color: var(--olive);
+    text-underline-offset: 4px;
+  }
+  .slip:not([data-held]) .refNo + .refName {
+    display: none;
+  }
+  .hold {
+    justify-self: end;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 16px;
+    border: 1px solid var(--brown);
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--charcoal);
+  }
+  .slip:not([data-held]) .hold {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .slip:not([data-held], :has(> .see)) .hold {
+    grid-row: 1;
+  }
+  .slip[data-held] .hold {
+    margin-top: 14px;
+  }
+  .slip[data-held] .field:not(.tall) {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+  .field dt,
+  .field dd,
+  .seeLabel,
+  .slipSeries,
+  .refs a,
+  .arrangement a {
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .slip[data-held] .refs a,
+  .slip[data-held] .typedLink {
+    display: block;
+    padding: 11px 0;
+  }
+  .slip[data-held] .see .refs a {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+  .slip[data-held] .field:has(a) {
+    padding: 0;
+  }
+  .slip[data-held] .field:has(a) dt {
+    padding-top: 11px;
+  }
+  .slip[data-held] .slipTitle {
+    display: block;
+    padding: 11px 0 9px;
+    border-bottom: 1px solid color-mix(in srgb, var(--brown) 38%, var(--buff));
+    font-family: var(--caslon);
+    font-size: 20px;
+    line-height: 1.35;
+  }
+
+  .whenWide {
+    display: none;
+  }
+  .whenNarrow {
+    display: inline;
+  }
+  .title {
+    margin-bottom: -6px;
+  }
+  .title a {
+    display: inline-block;
+    min-height: 44px;
+  }
+  /* keeps an entry reached by keyboard clear of the strip along the foot */
+  .title a,
+  .groupName a,
+  .term > a,
+  .rest summary {
+    scroll-margin-bottom: 260px;
+  }
+  .groupName a {
+    display: inline-block;
+    padding: 7px 0;
+    margin: -7px 0;
+  }
+  .term > a {
+    min-height: 44px;
+    align-items: center;
+  }
+  .term > span {
+    padding: 8px 0;
+  }
+  .termNos {
+    font-size: 14px;
+  }
+}
+
+/* ---- phone: the plate stands beside the number, the text runs the full width ---- */
+@media (max-width: 799px) {
+  .page {
+    --col: 100%;
+    --plate: 108px;
+    font-size: 16.5px;
+  }
+  .sheet {
+    width: auto;
+    max-width: 608px;
+    padding: 72px 24px 220px;
+  }
+  .name {
+    font-size: 45px;
+  }
+  .nameMid {
+    font-size: 38px;
+  }
+  .nameLong {
+    font-size: 31px;
+  }
+  .line {
+    margin-top: 20px;
+    font-size: 18.5px;
+  }
+  .finding {
+    display: block;
+    margin-top: 40px;
+    padding: 10px 20px 14px;
+  }
+  .finding dl .field:last-child {
+    border-bottom: 1px solid color-mix(in srgb, var(--brown) 38%, var(--buff));
+  }
+  .field:not(.tall) {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+  .series,
+  .notes,
+  .enquiries {
+    margin-top: 80px;
+  }
+  .entry,
+  .group {
+    width: 100%;
+  }
+  .entry {
+    grid-template-columns: var(--plate) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 20px;
+    padding: 44px 0 48px;
+  }
+  .plate {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .meta {
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 3px;
+    padding-bottom: 2px;
+  }
+  .no {
+    order: 2;
+    font-size: 19px;
+    line-height: 24px;
+  }
+  .cited {
+    order: 1;
+  }
+  .when {
+    order: 3;
+    margin: 0;
+  }
+  .body {
+    grid-column: 1 / -1;
+    margin-top: 12px;
+  }
+  .title {
+    font-size: 27px;
+  }
+  .title.long {
+    font-size: 22px;
+  }
+  .fine {
+    stroke-width: 1;
+  }
+  .bold {
+    stroke-width: 1.8;
+  }
+  .plateMark {
+    stroke-width: 0.9;
+  }
+  .letter {
+    font-size: 13px;
+  }
+  .group {
+    display: grid;
+    grid-template-columns: var(--plate) minmax(0, 1fr);
+    column-gap: 20px;
+    min-height: 0;
+    padding: 44px 0 36px;
+  }
+  .group .plate {
+    position: static;
+  }
+  .groupName {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+  }
+  .terms {
+    grid-column: 1 / -1;
+    margin-top: 16px;
+    columns: 1;
+  }
+  .slip {
+    padding-inline: 24px;
+  }
+  .slip[data-held] .field:not(.tall),
+  .slip[data-held] .see .refs a {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+  .notes {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .notes h2:not(:first-child) {
+    margin-top: 26px;
+  }
+  .notes h2 + div {
+    margin-top: 4px;
+  }
+  .enquiries {
+    padding: 24px 22px 26px;
+  }
+  .enquiries dl > div {
+    grid-template-columns: 1fr;
+    padding: 10px 0 0;
+  }
+  .enquiries dd {
+    font-size: 16px;
+  }
+  .enquiries dd a {
+    padding: 8px 0 12px;
+  }
+}
+
+/* ---- reduced motion: nothing fades, all ink is full, and focus adds a rule in the margin ---- */
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .page :is(.meta, .title, .sub, .text, .result, .groupName, .term, .name, .line),
+  .page[data-active] :is(.name, .line) {
+    color: var(--charcoal);
+  }
+  .page .plate,
+  .page[data-active] .plate {
+    opacity: 1;
+  }
+  :is(.entry, .group)[data-on]::after {
+    content: '';
+    position: absolute;
+    inset-block: 48px;
+    inset-inline-start: -18px;
+    border-inline-start: 2px solid var(--charcoal);
+  }
+}
+
+/* ---- without scripts every slip is printed under its entry ---- */
+@media (scripting: none) {
+  .page .entry .slip {
+    position: static;
+    grid-column: 1 / -1;
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    max-height: none;
+    margin-top: 22px;
+    padding: 14px 20px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .page .entry .slip .fields {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  .page .group .slip,
+  .page .hold {
+    display: none;
+  }
+}
