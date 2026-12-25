@@ -1,0 +1,659 @@
+/* One cross is --p wide, and everything stitched is measured in it: 69 crosses across on a phone,
+   113 on a tablet, 209 on a desktop. The pictures and the border come in from linen.js. */
+.root {
+  --p: 5.5px;
+  position: relative;
+  min-height: 100vh;
+  padding: var(--p) 0 calc(3 * var(--p));
+  overflow-x: clip;
+  background: var(--linen) var(--weave) center top / calc(25 * var(--p)) calc(25 * var(--p));
+  color: var(--ink);
+  font: 400 18px/1.45 var(--cs-cardo), 'Noto Serif', 'Songti SC', 'Hiragino Mincho ProN', 'Geeza Pro', serif;
+  overflow-wrap: anywhere;
+  overflow-anchor: none; /* index.jsx keeps the page still when a card opens */
+}
+@supports (width: round(down, 1px, 1px)) {
+  .root {
+    --p: round(down, 100vw / 70, 0.5px);
+  }
+}
+.probe {
+  position: absolute;
+  width: calc(100 * var(--p));
+  height: 0;
+  visibility: hidden;
+  max-width: none;
+  inset-inline-start: 0;
+}
+.root[dir='rtl'] :is(.card, .paper) :is([dir], a) {
+  text-align: right;
+}
+.root[dir='rtl'] .contact a {
+  justify-self: start;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- the sheet and its border ---- */
+.sheet {
+  --b: 3;
+  --run: 63;
+  --tile: 9;
+  --repeat: 9 6;
+  position: relative;
+  width: calc((var(--run) + 2 * var(--b)) * var(--p));
+  margin: 0 auto;
+  padding: calc((var(--b) + 2) * var(--p)) calc(var(--b) * var(--p));
+  padding-bottom: calc((var(--b) + 2) * var(--p) + var(--snap, 0px));
+}
+.frame span {
+  position: absolute;
+  width: calc(var(--b) * var(--p));
+  height: calc(var(--b) * var(--p));
+}
+.frame .top,
+.frame .bottom {
+  left: calc(var(--b) * var(--p));
+  width: calc(var(--run) * var(--p));
+  background-size: calc(var(--tile) * var(--p)) 100%;
+}
+.frame .left,
+.frame .right {
+  top: calc(var(--b) * var(--p));
+  height: auto;
+  bottom: calc(var(--b) * var(--p));
+  background-size: 100% calc(var(--tile) * var(--p));
+}
+.frame .top { top: 0; background-image: var(--edge-top); }
+.frame .bottom { bottom: 0; background-image: var(--edge-bottom); }
+.frame .left { left: 0; background-image: var(--edge-left); }
+.frame .right { right: 0; background-image: var(--edge-right); }
+.frame .nw { left: 0; top: 0; background: var(--corner-nw) 0 0 / 100% 100%; }
+.frame .ne { right: 0; top: 0; background: var(--corner-ne) 0 0 / 100% 100%; }
+.frame .sw { left: 0; bottom: 0; background: var(--corner-sw) 0 0 / 100% 100%; }
+.frame .se { right: 0; bottom: 0; background: var(--corner-se) 0 0 / 100% 100%; }
+
+/* ---- the name ---- */
+.name {
+  display: block;
+}
+.setting {
+  position: relative;
+  display: none;
+  width: calc(var(--w) * var(--p));
+  height: calc(var(--h) * var(--p));
+  margin: calc(4 * var(--p)) auto calc(11 * var(--p));
+}
+.setting > svg {
+  width: 100%;
+  height: 100%;
+}
+.narrow {
+  display: block;
+}
+.parked {
+  position: absolute;
+  left: calc(var(--x) * var(--p));
+  top: calc(var(--y) * var(--p));
+}
+.needle {
+  width: calc(var(--w) * var(--p));
+  height: calc(var(--h) * var(--p));
+  overflow: visible;
+}
+.late {
+  visibility: hidden;
+}
+[data-done] .late {
+  visibility: visible;
+}
+@media (prefers-reduced-motion: reduce) {
+  .late {
+    visibility: visible;
+  }
+}
+/* a name the alphabet cannot spell: printed on a cotton label, sewn on along its edge */
+.label {
+  width: fit-content;
+  max-width: calc(100% - 4 * var(--p));
+  margin: calc(4 * var(--p)) auto calc(5 * var(--p));
+  padding: 7px;
+  background: #fbf7ec;
+  box-shadow: 0 1px 2px rgba(58, 44, 34, 0.35);
+  text-align: center;
+}
+.label span {
+  display: block;
+  padding: 0.3em 0.7em 0.36em;
+  outline: 2px dashed var(--red);
+  outline-offset: -1px;
+  font-size: clamp(30px, 5.4vw, 66px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ---- the tag and the notes about the person ---- */
+.about {
+  display: grid;
+  grid-template-columns: repeat(2, calc(31 * var(--p)));
+  grid-auto-flow: dense;
+  gap: calc(2 * var(--p)) var(--p);
+}
+.notes {
+  display: contents;
+}
+.tagBox {
+  grid-column: 1 / -1;
+  padding-bottom: calc(var(--p) + var(--snap, 0px));
+}
+.tag {
+  --cut: 20px;
+  position: relative;
+  padding: 34px 24px 18px;
+  background: #fffaf0;
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%, 0 var(--cut));
+  text-align: center;
+}
+.tagBox {
+  position: relative;
+  filter: drop-shadow(0 1px 1px rgba(58, 44, 34, 0.3)) drop-shadow(0 5px 7px rgba(58, 44, 34, 0.16));
+}
+.tagBox::before,
+.card::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff 0 9%, transparent 24%), radial-gradient(circle at 40% 36%, var(--gold) 30%, color-mix(in srgb, var(--gold), #000 45%) 100%);
+  box-shadow: 2px 4px 3px -1px rgba(58, 44, 34, 0.4);
+}
+.tagBox::before {
+  top: 11px;
+  left: calc(50% - 6.5px);
+}
+.role {
+  font: 600 15px/1.35 var(--cs-cabin), sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--indigo);
+}
+.line {
+  margin: 6px 0 8px;
+  font-size: 23px;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.fine {
+  font-size: 19px;
+}
+.where,
+.hint {
+  font: 400 14px/1.4 var(--cs-cabin), sans-serif;
+}
+.hint {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(58, 44, 34, 0.4);
+  text-wrap: balance;
+}
+.hint:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border: 0;
+}
+.mouse {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 600px) {
+  .mouse {
+    display: inline;
+  }
+  .touch {
+    display: none;
+  }
+}
+
+/* ---- a section: a stitched rule with its name on a piece of tape ---- */
+.tape {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: calc(7 * var(--p));
+  margin: calc(3 * var(--p)) 0;
+}
+.tape::before {
+  content: '';
+  position: absolute;
+  inset: calc(2 * var(--p)) calc(var(--short, 0) * var(--p)); /* whole repeats only: 63, 99, 189 or 81 crosses */
+  background: var(--rule) center / calc(9 * var(--p)) calc(3 * var(--p)) repeat-x;
+}
+.tape span {
+  position: relative;
+  padding: 3px 24px 4px;
+  background: #fbf7ec;
+  box-shadow: 0 1px 2px rgba(58, 44, 34, 0.35);
+  font: 600 16px/1.4 var(--cs-cabin), sans-serif;
+}
+.tape span::before,
+.tape span::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 8px;
+  border-left: 2px dashed var(--red);
+}
+.tape span::after {
+  left: auto;
+  right: 8px;
+}
+
+/* ---- cells ---- */
+.cells {
+  display: grid;
+  grid-template-columns: repeat(2, calc(31 * var(--p)));
+  grid-auto-flow: dense;
+  gap: calc(2 * var(--p)) var(--p);
+}
+.cell {
+  display: contents;
+}
+.cell > button {
+  position: relative;
+  display: block;
+  width: calc(31 * var(--p));
+  cursor: pointer;
+  text-align: center;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.cells .cell:last-child:nth-child(odd) > button,
+.notes .cell:last-child:nth-child(odd) > button {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+.cell > button:focus-visible,
+.root a:focus-visible,
+.card:focus-visible {
+  outline: 3px solid var(--indigo);
+  outline-offset: 2px;
+}
+.stitch {
+  position: relative;
+  display: block;
+  width: calc(var(--w) * var(--p));
+  height: calc(var(--h) * var(--p));
+}
+.stitch canvas {
+  position: absolute;
+  left: calc(-1 * var(--p));
+  top: calc(-1 * var(--p));
+  width: calc((var(--w) + 2) * var(--p));
+  height: calc((var(--h) + 2) * var(--p));
+  max-width: none;
+}
+.tail {
+  position: absolute;
+  width: calc(6 * var(--p));
+  height: calc(9 * var(--p));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.36;
+  stroke-linecap: round;
+}
+.tail .tailShade {
+  stroke: rgba(58, 44, 34, 0.35);
+}
+.caption {
+  display: grid;
+  place-content: start center;
+  height: calc(7 * var(--p));
+  padding: 7px 2px 0;
+  font: 500 14px/1.2 var(--cs-cabin), sans-serif;
+}
+.caption span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* ---- the pinned card. Closed, it is still there for a screen reader and for the Tab key ---- */
+.card {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.card.open {
+  z-index: 5;
+  position: relative;
+  grid-column: 1 / -1;
+  width: auto;
+  height: auto;
+  margin: 0 var(--p);
+  padding: 30px 22px 20px;
+  clip-path: none;
+  overflow: visible;
+  background: #fffaf0;
+  box-shadow: 0 1px 2px rgba(58, 44, 34, 0.35), 0 8px 18px -4px rgba(58, 44, 34, 0.35);
+}
+.card::before {
+  --gold: var(--red);
+  top: 10px;
+  left: calc(var(--pin, 24px) - 6.5px);
+}
+.card h3 {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.card > * + *,
+.rest li > * + * {
+  margin-top: 9px;
+}
+.when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  font: 500 15px/1.4 var(--cs-cabin), sans-serif;
+  color: var(--indigo);
+}
+.card .when {
+  margin-top: 4px;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 20px;
+}
+.points li + li {
+  margin-top: 5px;
+}
+.points li::before {
+  content: '×';
+  position: absolute;
+  inset-inline-start: 2px;
+  color: var(--red);
+  font-family: var(--cs-cabin), sans-serif;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  font: 400 15px/1.5 var(--cs-cabin), sans-serif;
+}
+.shelf li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 16px;
+}
+.shelf li + li {
+  margin-top: 5px;
+}
+.shelf small {
+  font: 400 14px/1.4 var(--cs-cabin), sans-serif;
+}
+.root a {
+  color: var(--indigo);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.root a:hover {
+  color: var(--red);
+}
+.card a {
+  display: inline-block;
+  padding: 9px 0;
+}
+.rest > li + li {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(58, 44, 34, 0.4);
+}
+.rest h4 {
+  font-weight: 700;
+}
+
+/* flowers in the bare linen beside a short row: only where there is any */
+.garden {
+  display: none;
+}
+
+/* ---- the alphabet ---- */
+.letters {
+  display: grid;
+  grid-template-columns: repeat(7, calc(8 * var(--p)));
+  grid-auto-flow: dense;
+  justify-content: center;
+  row-gap: var(--p);
+}
+.letter > button {
+  display: grid;
+  place-items: center;
+  width: calc(8 * var(--p));
+}
+.letter .card.open,
+.letter > .open {
+  margin: 0 calc(-2.5 * var(--p));
+}
+.idle > .stitch {
+  justify-self: center;
+}
+
+/* ---- paper that is always there: a plain list of skills, the addresses ---- */
+.listed {
+  padding-bottom: var(--snap, 0px);
+}
+.paper {
+  margin: 0 var(--p);
+  padding: 18px 22px;
+  background: #fffaf0;
+  box-shadow: 0 1px 2px rgba(58, 44, 34, 0.35), 0 6px 12px -6px rgba(58, 44, 34, 0.3);
+}
+.paper dt,
+.contact span {
+  font: 600 14px/1.4 var(--cs-cabin), sans-serif;
+  color: var(--indigo);
+}
+.paper div + div {
+  margin-top: 12px;
+}
+.contact li {
+  display: grid;
+}
+.contact a {
+  padding: 4px 0 16px;
+  font-size: 19px;
+}
+.contact li:last-child a {
+  padding-bottom: 6px;
+}
+.corner {
+  display: grid;
+  gap: calc(2 * var(--p));
+}
+.corner > .stitch {
+  justify-self: end;
+}
+
+/* ---- tablet: three cells to a row, cards pinned over the neighbours ---- */
+@media (min-width: 600px) {
+  .root {
+    --p: 5px;
+  }
+  @supports (width: round(down, 1px, 1px)) {
+    .root {
+      --p: min(8px, round(down, (100vw - 16px) / 113, 1px));
+    }
+  }
+  .root {
+    padding-top: calc(2 * var(--p));
+  }
+  .sheet {
+    --b: 7;
+    --run: 99;
+    --tile: 11;
+    --repeat: 11 14;
+    --short: -2;
+    padding: calc(9 * var(--p));
+    padding-bottom: calc(9 * var(--p) + var(--snap, 0px));
+  }
+  .narrow {
+    display: none;
+  }
+  .middle {
+    display: block;
+  }
+  .about {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .tagBox {
+    order: 1;
+    width: calc(63 * var(--p));
+    padding: calc(2 * var(--p)) var(--p) var(--snap, 0px);
+  }
+  .tagBox::before {
+    top: calc(2 * var(--p) + 13px);
+  }
+  .tag {
+    padding: 40px 30px 22px;
+  }
+  .cells,
+  .letters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .cell {
+    position: relative;
+    display: block;
+  }
+  .notes .cell {
+    order: var(--order3);
+  }
+  .card.open {
+    position: absolute;
+    width: 420px;
+    margin: 0;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    padding: 32px 26px 22px;
+  }
+  .letter .card.open {
+    width: 320px;
+    margin: 0;
+  }
+  .card.long {
+    width: 540px;
+  }
+  .plot {
+    position: relative;
+  }
+  .garden {
+    position: absolute;
+    bottom: calc(7 * var(--p));
+    display: flex;
+    width: calc(var(--three) * var(--p));
+    height: calc(24 * var(--p));
+    overflow: hidden;
+  }
+  .start {
+    left: 0;
+  }
+  .end {
+    right: 0;
+  }
+  .garden .loose {
+    flex: none;
+  }
+  .letters {
+    row-gap: var(--p);
+  }
+  .letter > button {
+    width: auto;
+  }
+  .corner {
+    grid-template-columns: 1fr calc(31 * var(--p));
+    gap: var(--p);
+    align-items: end;
+  }
+  .paper {
+    padding: 20px 28px;
+  }
+}
+
+/* ---- desktop: six to a row ---- */
+@media (min-width: 1100px) {
+  @supports (width: round(down, 1px, 1px)) {
+    .root {
+      --p: min(8px, round(down, (100vw - 16px) / 209, 1px));
+    }
+  }
+  .sheet {
+    --run: 195;
+    --tile: 13;
+    --repeat: 13 14;
+    --short: 1;
+  }
+  .middle {
+    display: none;
+  }
+  .wide {
+    display: block;
+  }
+  .notes .cell {
+    order: var(--order);
+  }
+  .garden {
+    width: calc(var(--six) * var(--p));
+  }
+  .pair {
+    display: flex;
+    gap: var(--p);
+    align-items: flex-start;
+  }
+  .half {
+    --short: 7;
+    width: calc(95 * var(--p));
+  }
+  section:not(.half) > .corner {
+    width: calc(95 * var(--p));
+    margin-inline-start: auto;
+  }
+  .contact a {
+    padding: 2px 0 8px;
+  }
+  .contact li:last-child a {
+    padding-bottom: 2px;
+  }
+  .card a {
+    padding: 2px 0;
+  }
+}
+
+/* a chosen card must not hide the next cell from a passing pointer; once it has been open a moment it can be entered */
+@media (hover: hover) and (min-width: 600px) {
+  .card.open:not(.solid) {
+    pointer-events: none;
+  }
+}
+@media (pointer: coarse) {
+  .card a,
+  .contact a {
+    padding: 9px 0;
+  }
+}

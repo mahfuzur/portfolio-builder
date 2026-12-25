@@ -1,0 +1,19 @@
+{
+  "slug": "cross-stitch",
+  "name": "Cross-Stitch",
+  "brief": "briefs/169-cross-stitch.md",
+  "summary": "A linen sampler in coloured thread.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "direction": "auto",
+    "colors": {
+      "linen": "#e7dec9",
+      "red": "#b2262b",
+      "indigo": "#2c3e72",
+      "moss": "#5e7a39",
+      "gold": "#c8942a",
+      "ink": "#3a2c22"
+    }
+  }
+}
