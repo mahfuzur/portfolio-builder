@@ -3,7 +3,7 @@
 import { OBJ, RISER, ROW } from './layout'
 
 const CROSSING = 12000 // ms for the beam to cross the cabinet
-const LEAN = Math.tan((13 * Math.PI) / 180)
+const LEAN = Math.tan((13 * Math.PI) / 180) // of the beam; less in a tall narrow cabinet
 const clamp = (v, a, b) => Math.min(Math.max(v, a), Math.max(a, b))
 const inOut = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2)
 const outBack = (t) => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2
@@ -22,7 +22,7 @@ export function extent(kind, spot, phone) {
 // make out, it keeps its size and the page scrolls.
 export function whole(a, vp) {
   const phone = a.most === 2
-  const over = phone ? 24 : a.lock ? 280 : 80
+  const over = phone ? 24 : a.lock ? 360 : 80
   const pad = phone ? { t: 14, b: 60 } : { t: Math.round(vp.h * 0.022), b: 46 }
   const across = vp.w / (a.W + over)
   let s = Math.min(across, (vp.h - pad.t - pad.b) / a.H, 0.5)
@@ -79,7 +79,7 @@ export class Rig {
   constructor(on) {
     this.on = on // what to move: { world, dark, light, shine, lens }
     this.cam = { x: 0, y: 0, s: 0.2 }
-    this.beam = { x: 0, y: 0, k: LEAN, dim: 0.7 }
+    this.beam = { x: 0, y: 0, k: LEAN, dim: 0.66 }
     this.run = null
     this.swing = null
     this.raf = 0
@@ -95,8 +95,14 @@ export class Rig {
     this.lit = beam && !still
     this.wide = Math.max(a.W * 0.2, 640)
     this.mid = (a.frame.top + a.bottom) / 2
-    // the light is on the calling card when the visitor arrives
-    if (first || !this.held) this.beam = { ...this.beam, x: Math.min(this.beam.x || a.spots.card.x - this.wide * 0.5, a.W), y: this.mid }
+    const tall = a.bottom - a.frame.top
+    this.lean = Math.min(LEAN, (a.W * 0.35) / tall)
+    // the light is coming up to the calling card when the visitor arrives
+    const { card } = a.spots
+    if (first) this.beam.x = card.x - this.wide * 0.6 - this.lean * (this.mid - card.y)
+    if (!this.held) this.beam = { ...this.beam, x: Math.min(this.beam.x, a.W), y: this.mid, k: this.lean, dim: 0.66 }
+    // far enough on either side for every shelf to be dark when the beam starts again
+    this.span = a.W + this.wide * 1.5 + this.lean * tall
     this.wake()
   }
 
@@ -118,7 +124,7 @@ export class Rig {
       const y = spot ? spot.y - 160 : this.mid
       const b = this.beam
       this.beam = { ...b, x: b.x + b.k * (b.y - y), y }
-      const to = spot ? { x: spot.x, k: -LEAN * 0.35, dim: 1 } : { x: null, k: LEAN, dim: 0.74 }
+      const to = spot ? { x: spot.x, k: -this.lean * 0.35, dim: 1 } : { x: null, k: this.lean, dim: 0.66 }
       if (cut) this.beam = { ...this.beam, ...to, x: to.x ?? this.beam.x }
       this.swing = cut ? null : { from: { ...this.beam }, to, t0: now, ms: first ? 1500 : 900 }
     }
@@ -175,10 +181,8 @@ export class Rig {
         if (t === 1) this.swing = null
       }
       if (!this.held) {
-        const lo = -this.wide * 0.7
-        const span = a.W + this.wide * 1.4
-        beam.x += (span * dt) / CROSSING
-        if (beam.x > lo + span) beam.x = lo
+        beam.x += (this.span * dt) / CROSSING
+        if (beam.x > (a.W + this.span) / 2) beam.x = (a.W - this.span) / 2
       }
     }
     this.paint()
