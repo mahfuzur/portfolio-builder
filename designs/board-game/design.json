@@ -1,0 +1,19 @@
+{
+  "slug": "board-game",
+  "name": "Board Game",
+  "brief": "briefs/096-board-game.md",
+  "summary": "A printed game board with a winding track.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "education", "work", "projects", "skills", "chance", "contact"],
+    "unfold": true,
+    "colors": {
+      "cream": "#f4ead5",
+      "teal": "#23867a",
+      "coral": "#de6a4a",
+      "mustard": "#e6bd5a",
+      "navy": "#21404f",
+      "rug": "#1b3440"
+    }
+  }
+}

@@ -1,0 +1,281 @@
+.board {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 34px;
+  background: var(--cream);
+  box-shadow:
+    0 9px 0 color-mix(in srgb, var(--cream) 62%, var(--navy)),
+    0 30px 60px rgb(4 14 20 / 0.55);
+}
+.print {
+  position: absolute;
+  inset: 0;
+}
+/* the colour plate is printed first, a little off; the line plate goes on top */
+.plate {
+  mix-blend-mode: multiply;
+  transform: translate(2.500px, 2px);
+}
+.multiply {
+  mix-blend-mode: multiply;
+}
+.key {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.500;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.squares button {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  cursor: inherit;
+}
+.star {
+  padding: 30px 29px;
+}
+.face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  text-align: center;
+}
+.face svg {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  margin-bottom: 3px;
+}
+.face b {
+  font: 600 17px/1.06 var(--letters);
+  max-width: 100%;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.face small {
+  font: 700 14px/1.2 var(--text);
+  margin-top: 3px;
+}
+.tealInk {
+  color: var(--teal);
+}
+.coralInk {
+  color: var(--coral);
+}
+.mustardInk {
+  color: color-mix(in srgb, var(--mustard) 78%, var(--navy));
+}
+.dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--cream);
+  opacity: 0.92;
+}
+.what {
+  font: 700 112px/1 var(--letters);
+  color: var(--mustard);
+}
+.end {
+  font: 700 34px/1 var(--letters);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.start .end {
+  transform: translateY(66px);
+}
+.home .end {
+  transform: translateY(78px);
+}
+@media (hover: hover) {
+  .squares button:hover {
+    background: rgb(255 255 255 / 0.26);
+  }
+}
+
+.centre {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+  pointer-events: none;
+}
+.title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.name svg {
+  overflow: visible;
+  font-family: var(--letters);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-anchor: middle;
+}
+.nameBase {
+  fill: var(--navy);
+  stroke: var(--navy);
+  stroke-width: 0.13em;
+  stroke-linejoin: round;
+}
+.nameFace {
+  fill: var(--coral);
+}
+.role,
+.sentence {
+  max-width: 34em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+.role {
+  font: 700 calc(var(--line) * 0.86) / 1.2 var(--letters);
+  -webkit-line-clamp: 2;
+}
+.sentence {
+  font: 500 var(--line) / 1.24 var(--letters);
+  -webkit-line-clamp: 3;
+  max-width: 27em;
+}
+.pic {
+  position: absolute;
+  overflow: visible;
+  width: 190px;
+  height: auto;
+}
+.tl {
+  left: 26px;
+  top: -6px;
+}
+.bl {
+  left: 0;
+  bottom: -6px;
+  width: 236px;
+}
+.tr {
+  right: 10px;
+  top: -4px;
+  width: 184px;
+}
+.br {
+  right: 22px;
+  bottom: -14px;
+  width: 184px;
+}
+.picRow {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 48px;
+}
+.picRow svg {
+  overflow: visible;
+  height: 128px;
+  width: auto;
+}
+
+.keyRow {
+  display: flex;
+  justify-content: center;
+  gap: 34px;
+  font: 600 25px/1 var(--letters);
+}
+.keyRow li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.keyRow i {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  border: 2.500px solid var(--navy);
+  font-style: normal;
+  color: var(--mustard);
+}
+.keyRow svg {
+  width: 24px;
+}
+.teal {
+  background: var(--teal);
+}
+.coral {
+  background: var(--coral);
+}
+.mustard {
+  background: var(--mustard);
+}
+.navy {
+  background: var(--navy);
+}
+
+.crease,
+.linen {
+  /* a fine weave turns to stripes when it is drawn small, so it shows only close up */
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 34px;
+}
+/* the fold: a dent with one lit side, and the print a little worn along it */
+.crease {
+  left: calc(50% - 26px);
+  right: auto;
+  width: 52px;
+  border-radius: 0;
+  background: linear-gradient(90deg, transparent, rgb(33 40 50 / 0.1) 38%, rgb(20 30 40 / 0.34) 48.500%, rgb(255 252 240 / 0.75) 51%, rgb(255 252 240 / 0.24) 58%, transparent);
+}
+.linen {
+  /* a fine weave turns to stripes when it is drawn small, so it shows only close up */
+  opacity: 0.42;
+  background:
+    repeating-linear-gradient(0deg, rgb(30 40 50 / 0.07) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.13) 0 1px, transparent 1px 4px);
+  box-shadow: inset 0 0 0 1.500px rgb(255 255 255 / 0.5);
+}
+[data-far] .linen {
+  opacity: 0;
+}
+[data-format='tablet'] .pic {
+  width: 150px;
+}
+[data-format='tablet'] .bl {
+  width: 178px;
+}

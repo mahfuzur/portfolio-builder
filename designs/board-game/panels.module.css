@@ -1,0 +1,350 @@
+.close {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+}
+.close svg {
+  width: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.close:hover {
+  background: color-mix(in srgb, var(--mustard) 60%, transparent);
+}
+
+/* the tray: a cardboard insert with a punched hole for every token */
+.tray {
+  justify-self: start;
+  max-width: 100%;
+  border-radius: 20px;
+  border: 3px solid var(--navy);
+  background: var(--pulp);
+  box-shadow: 0 5px 0 var(--navy), 0 16px 26px rgb(8 20 28 / 0.4);
+  overflow: hidden;
+}
+.tray h2,
+.trayPanel h2 {
+  font: 700 17px/1 var(--letters);
+}
+.tray h2 {
+  margin-inline-end: 8px;
+}
+.tray h2 span,
+.trayPanel h2 span {
+  font: 400 15px/1 var(--text);
+  margin-inline-start: 6px;
+}
+.tray .scroll {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 4px;
+  max-height: 158px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--navy) transparent;
+  padding: 9px 14px 11px;
+}
+.scroll:focus-visible {
+  outline-offset: -5px !important;
+}
+.areas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.tray .areas {
+  display: contents;
+}
+.area,
+.area ul {
+  display: contents;
+}
+.area h3 {
+  font: 700 14px/1.15 var(--text);
+  overflow-wrap: anywhere;
+}
+.area + .area h3 {
+  margin-inline-start: 5px;
+}
+.hole,
+.held {
+  max-width: 100%;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--pulp) 72%, var(--navy));
+  box-shadow: inset 0 2px 3px rgb(12 28 38 / 0.45);
+}
+.token {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 2px 9px 3px 6px;
+  border-radius: 9px;
+  font: 700 14px/1.25 var(--text);
+  overflow-wrap: anywhere;
+}
+.token svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  stroke-width: 2.200;
+}
+.hole .token {
+  visibility: hidden;
+}
+.held .token {
+  background: var(--mustard);
+  box-shadow: 0 0 0 1.500px var(--navy), 0 2px 0 1.500px var(--navy);
+  animation: drop 0.6s both;
+}
+.held:nth-child(2n) .token {
+  animation-delay: 0.09s;
+}
+.held:nth-child(3n) .token {
+  animation-delay: 0.17s;
+}
+@keyframes drop {
+  0% {
+    transform: translateY(-90px) rotate(-14deg);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  50% {
+    transform: none;
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  70% {
+    transform: translateY(-12px) rotate(3deg);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.trayGap {
+  min-width: 0;
+}
+.trayButton {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 56px;
+  padding: 0 16px 0 12px;
+  border-radius: 18px;
+  border: 3px solid var(--navy);
+  background: var(--pulp);
+  box-shadow: 0 4px 0 var(--navy), 0 12px 20px rgb(8 20 28 / 0.35);
+  font: 600 17px/1 var(--letters);
+  white-space: nowrap;
+}
+.trayButton[aria-expanded='true'] {
+  background: var(--mustard);
+}
+.trayButton svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.600;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-format='phone'] .trayButton {
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 76px;
+  height: 58px;
+  padding: 0;
+  font-size: 13px;
+}
+[data-format='phone'] .trayButton svg {
+  width: 23px;
+  height: 23px;
+}
+.trayPanel {
+  position: absolute;
+  inset-inline-start: 10px;
+  bottom: var(--dock);
+  width: min(520px, calc(100% - 20px));
+  border-radius: 24px;
+  border: 3px solid var(--navy);
+  background: var(--pulp);
+  box-shadow: 0 5px 0 var(--navy), 0 20px 40px rgb(8 20 28 / 0.5);
+  animation: rise 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.trayPanel h2 {
+  font-size: 22px;
+  padding: 18px 20px 6px;
+}
+.trayPanel .close {
+  position: absolute;
+  inset-inline-end: 6px;
+  top: 5px;
+}
+.trayPanel .scroll {
+  max-height: min(50vh, 420px);
+  overflow: auto;
+  padding: 8px 20px 16px;
+}
+.trayPanel .areas {
+  display: grid;
+  gap: 16px;
+}
+.trayPanel .area {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+.trayPanel .area h3 {
+  max-width: none;
+  font-size: 16px;
+}
+.trayPanel .area ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.trayPanel .token {
+  font-size: 16px;
+  padding: 5px 12px 6px 9px;
+}
+.trayPanel .note {
+  padding: 0 20px 16px;
+}
+@keyframes rise {
+  from {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+}
+.note {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* every square in order, for reading without rolling */
+.list {
+  position: absolute;
+  z-index: 25;
+  inset-inline-start: 24px;
+  top: 24px;
+  bottom: calc(var(--dock) + 62px);
+  width: 330px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  border: 3px solid var(--navy);
+  background: var(--card);
+  box-shadow: 0 6px 0 var(--navy), 0 26px 50px rgb(6 18 26 / 0.5);
+  animation: rise 0.42s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+[data-sheet] .list {
+  inset-inline: 10px;
+  top: 12px;
+  bottom: auto;
+  max-height: calc(100% - var(--dock) - 16px);
+  width: auto;
+  max-width: 560px;
+}
+.list header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 0 20px;
+}
+.list h2 {
+  font: 700 26px/1 var(--letters);
+}
+.list .note {
+  padding: 0 20px 14px;
+}
+.list ol {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 3px solid var(--navy);
+  padding: 8px;
+  border-radius: 0 0 20px 20px;
+}
+.list li button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 7px 10px;
+  border-radius: 14px;
+  text-align: start;
+}
+.list li button:hover,
+.list li button[aria-current] {
+  background: color-mix(in srgb, var(--mustard) 45%, var(--card));
+}
+.list li button:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--teal);
+  box-shadow: none;
+}
+.list i {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  border: 5px solid var(--ink);
+  box-shadow: 0 0 0 2px var(--navy);
+  background: var(--card);
+  font: 700 22px/1 var(--letters);
+}
+.list [data-seen] i {
+  background: color-mix(in srgb, var(--ink) 34%, var(--card));
+}
+.list [data-ink='navy'][data-seen] i {
+  background: var(--mustard);
+}
+.list i svg {
+  width: 22px;
+  height: 22px;
+}
+.list li span {
+  flex: 1;
+  min-width: 0;
+}
+.list b {
+  display: block;
+  font: 600 17px/1.2 var(--letters);
+  overflow-wrap: anywhere;
+}
+.list small {
+  display: block;
+  font-size: 15px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.list em {
+  flex: none;
+  max-width: 64px;
+  font: 700 14px/1.1 var(--text);
+  text-align: end;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .held .token,
+  .trayPanel,
+  .list {
+    animation: none;
+  }
+}
