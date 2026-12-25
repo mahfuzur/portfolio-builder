@@ -1,0 +1,69 @@
+/* The ring round the view. Its size comes from the box it stands in. */
+.ring,
+.svg,
+.light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.ring {
+  transform: rotate(var(--collar, 0deg));
+}
+.svg {
+  overflow: visible;
+  pointer-events: none;
+}
+.name {
+  font: 600 24px var(--ks-head), 'Century Gothic', Futura, sans-serif;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  fill: #b9b2c2;
+  transition: fill 0.4s;
+}
+.name[data-now] {
+  fill: var(--amber);
+}
+.tick {
+  stroke: #8a8394;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  transition: stroke 0.4s;
+}
+.tick[data-now] {
+  stroke: var(--amber);
+  stroke-width: 4;
+}
+.index {
+  fill: var(--amber);
+  stroke: #121016;
+  stroke-width: 3;
+}
+/* the lamp in the room does not turn with the collar */
+.light {
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    rgb(255 255 255 / 0.13),
+    rgb(255 255 255 / 0) 14%,
+    rgb(0 0 0 / 0.3) 30%,
+    rgb(0 0 0 / 0.12) 42%,
+    rgb(255 255 255 / 0.07) 52%,
+    rgb(0 0 0 / 0.26) 66%,
+    rgb(255 255 255 / 0.02) 80%,
+    rgb(255 255 255 / 0.2) 93%,
+    rgb(255 255 255 / 0.13)
+  );
+  -webkit-mask: radial-gradient(closest-side, transparent 80.2%, #000 80.6%, #000 96.6%, transparent 96.9%);
+  mask: radial-gradient(closest-side, transparent 80.2%, #000 80.6%, #000 96.6%, transparent 96.9%);
+}
+
+/* on a small circle the same letters have to be larger to be read */
+@media (max-width: 699px), (max-height: 599px), (max-height: 879px) and (max-aspect-ratio: 5/4) {
+  .name {
+    font-size: 31px;
+    letter-spacing: 0.07em;
+  }
+}

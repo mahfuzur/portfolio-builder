@@ -1,0 +1,12 @@
+{
+  "slug": "kaleidoscope",
+  "name": "Kaleidoscope",
+  "brief": "briefs/195-kaleidoscope.md",
+  "summary": "A symmetric pattern generated from the person's name.",
+  "license": "MIT",
+  "settings": {
+    "glass": ["#c2324b", "#2757c9", "#f0a830"],
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "letters": true
+  }
+}

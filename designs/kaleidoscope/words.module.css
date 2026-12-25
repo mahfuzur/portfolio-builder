@@ -1,0 +1,144 @@
+/* Text on the paper. Sizes are in ems, so the window can set one size for all of it. */
+.person,
+.title,
+.label {
+  font-family: var(--ks-head), 'Century Gothic', Futura, sans-serif;
+  overflow-wrap: anywhere;
+}
+.person {
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  /* Josefin stands high on its line */
+  padding-top: 0.12em;
+  margin-bottom: 0.2em;
+}
+.whole {
+  display: inline-block;
+  max-width: 100%;
+}
+.label {
+  font-weight: 600;
+  font-size: 1.02em;
+  line-height: 1.2;
+}
+.title {
+  font-weight: 600;
+  font-size: 1.24em;
+  line-height: 1.14;
+  letter-spacing: -0.008em;
+  padding-top: 0.1em;
+}
+p + .title,
+ul + .title {
+  margin-top: 0.55em;
+}
+.sub {
+  line-height: 1.25;
+}
+.meta {
+  font-style: italic;
+  color: #5d5762;
+  line-height: 1.25;
+}
+.line {
+  margin-top: 0.5em;
+  font-size: 1.08em;
+}
+.title + p:not(.sub, .meta),
+.sub + p:not(.meta),
+.meta + p {
+  margin-top: 0.4em;
+}
+.point {
+  margin-top: 0.3em;
+}
+.words {
+  margin-top: 0.35em;
+  font-size: 1.1em;
+}
+.run {
+  margin-top: 0.35em;
+}
+.run li {
+  display: inline;
+}
+.run li:not(:last-child)::after {
+  content: ', ';
+}
+.titles {
+  margin-top: 0.4em;
+}
+.titles li + li {
+  margin-top: 0.16em;
+}
+.titles small {
+  font-size: 0.94em;
+  font-style: italic;
+  color: #5d5762;
+}
+.links {
+  margin: 0.35em 0 0.3em;
+}
+.links li + li {
+  margin-top: 0.3em;
+}
+.links small {
+  display: block;
+  font-size: 0.86em;
+  font-style: italic;
+  line-height: 1.1;
+  color: #5d5762;
+}
+.link {
+  margin-top: 0.3em;
+}
+.person,
+.links a,
+.link a,
+.titles a {
+  overflow-wrap: anywhere;
+}
+.links a {
+  display: block;
+}
+.links a span,
+.link a,
+.titles a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--ruby);
+}
+.links a:hover span,
+.link a:hover,
+.titles a:hover {
+  text-decoration-thickness: 2px;
+}
+/* for a finger: every link is 44px tall */
+@media (pointer: coarse), (max-width: 699px) {
+  .links li + li {
+    margin-top: 0;
+  }
+  .links a {
+    min-height: 44px;
+    padding: 3px 0;
+  }
+  .link {
+    margin-top: 0;
+  }
+  .link a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+  /* a title may run on into what follows it, so it stays in the line and the room is made round it */
+  .titles a {
+    padding: 13px 0;
+  }
+  .titles li:has(a) {
+    padding: 12px 0;
+  }
+}

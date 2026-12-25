@@ -1,0 +1,150 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  background: #f6f2ea;
+  color: #1c1a20;
+  font: 400 19px/1.5 var(--ks-read), Georgia, serif;
+}
+/* kept for screen readers while the kaleidoscope is up */
+.tucked {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: normal;
+}
+.column {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+  overflow-wrap: anywhere;
+}
+.pattern {
+  width: min(78vw, 300px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin-bottom: 28px;
+}
+.column h1,
+.column h2,
+.column h3,
+.label {
+  font-family: var(--ks-head), 'Century Gothic', Futura, sans-serif;
+  font-weight: 600;
+}
+.column h1 {
+  font-size: clamp(34px, 7vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+.label {
+  font-size: 20px;
+  line-height: 1.25;
+}
+.column h2 {
+  font-size: 26px;
+  line-height: 1.1;
+}
+.column h3 {
+  font-size: 20px;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+.small {
+  font-style: italic;
+  color: #5d5762;
+}
+.column section {
+  margin-top: 48px;
+  padding-top: 22px;
+  border-top: 1px solid #cfc7b8;
+}
+.column section > div,
+.column section > p + p {
+  margin-top: 20px;
+}
+.column section h2 + div,
+.column section h2 + p {
+  margin-top: 14px;
+}
+.column section p + p {
+  margin-top: 6px;
+}
+.column section ul {
+  list-style: disc;
+  padding-inline-start: 1.1em;
+  margin-top: 6px;
+}
+.column section .links {
+  list-style: none;
+  padding: 0;
+  margin-top: 14px;
+}
+.links li {
+  padding: 6px 0;
+}
+.column a {
+  display: inline-block;
+  padding: 4px 0;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--ruby);
+}
+@media (pointer: coarse), (max-width: 699px) {
+  .column a {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 9px 0;
+  }
+  .links li {
+    padding: 0;
+  }
+}
+.back {
+  margin-top: 22px;
+  min-height: 44px;
+  padding: 4px 18px 0;
+  border: 1.5px solid #1c1a20;
+  border-radius: 22px;
+  font: 600 16px var(--ks-head), sans-serif;
+  cursor: pointer;
+}
+.back:hover {
+  background: #1c1a20;
+  color: #f6f2ea;
+}
+.page :is(a, button):focus-visible {
+  outline: 3px solid #2757c9;
+  outline-offset: 3px;
+}
+@media (min-width: 860px) {
+  .column {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    column-gap: 72px;
+    padding-top: 72px;
+  }
+  .column header {
+    grid-column: 1;
+    grid-row: 1 / span 9;
+    position: sticky;
+    top: 72px;
+    align-self: start;
+  }
+  .column section {
+    grid-column: 2;
+  }
+  .column header + section {
+    margin-top: 0;
+    border-top: 0;
+    padding-top: 0;
+  }
+  .column h1 {
+    font-size: 42px;
+  }
+}
