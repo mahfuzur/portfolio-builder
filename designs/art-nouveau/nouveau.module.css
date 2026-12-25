@@ -1,0 +1,826 @@
+.page {
+  --parchment: #f1e8d3;
+  --ink: #3a4028;
+  --sage: #8a9a6b;
+  --moss: #56683f;
+  --gold: #b8923a;
+  --rose: #c98f86;
+  --window: color-mix(in srgb, var(--parchment) 46%, #fffbf1);
+  --pale: color-mix(in srgb, var(--sage) 52%, var(--parchment));
+  --gold-soft: color-mix(in srgb, var(--gold) 80%, var(--parchment));
+  --blush: color-mix(in srgb, var(--rose) 52%, var(--parchment));
+  --petal-light: color-mix(in srgb, var(--rose) 26%, var(--parchment));
+  --body: var(--an-text), var(--an-noto), var(--an-arabic), var(--an-hebrew), var(--an-devanagari), var(--an-bengali), 'Songti SC', 'Noto Serif CJK SC', serif;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 3px solid var(--moss);
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+.lettered {
+  font-family: var(--an-title), var(--body);
+  font-weight: 400;
+  line-height: 1.08;
+}
+.other {
+  font-family: var(--body);
+  font-weight: 600;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.hall {
+  width: min(620px, 100%);
+  margin: 0 auto;
+  padding: 26px 0 96px;
+  display: grid;
+  gap: 132px;
+}
+
+/* ---- a panel ---- */
+.panel {
+  position: relative;
+  container-type: inline-size;
+  min-width: 0;
+  scroll-margin-top: 74px;
+  --tone: color-mix(in srgb, var(--sage) 42%, var(--parchment));
+}
+.panel:focus {
+  outline: none;
+}
+.panel[data-kind='about'] {
+  scroll-margin-top: 26px;
+}
+.panel[data-kind='experience'] {
+  --tone: color-mix(in srgb, var(--gold) 30%, var(--parchment));
+}
+.panel[data-kind='skills'] {
+  --tone: color-mix(in srgb, var(--rose) 34%, var(--parchment));
+}
+.panel[data-kind='education'] {
+  --tone: color-mix(in srgb, var(--moss) 42%, var(--parchment));
+}
+.panel[data-kind='contact'] {
+  --tone: color-mix(in srgb, var(--gold) 34%, var(--parchment));
+}
+.frame,
+.vine,
+.title {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+.frame {
+  --u: calc(100cqw / var(--w));
+}
+[dir='rtl'] .frame,
+[dir='rtl'] .vine,
+[dir='rtl'] .garland,
+[dir='rtl'] .laurels {
+  transform: scaleX(-1);
+}
+.frame svg {
+  position: absolute;
+  inset-inline: 0;
+  width: 100%;
+  overflow: visible;
+}
+.head {
+  top: 0;
+  height: calc(var(--head) * var(--u));
+}
+.foot {
+  bottom: 0;
+  height: calc(var(--foot) * var(--u));
+}
+/* the sides reach a hair under the head and the foot, so no seam shows */
+.body {
+  top: calc(var(--head) * var(--u) - 1px);
+  height: calc(100% - (var(--head) + var(--foot)) * var(--u) + 2px);
+}
+.tint {
+  fill: var(--tone);
+}
+.window {
+  fill: var(--window);
+}
+.edge,
+.sillInk,
+.sillGold {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.6px;
+  vector-effect: non-scaling-stroke;
+}
+.sillInk {
+  stroke-width: 8px;
+}
+.sillGold {
+  stroke: var(--gold);
+  stroke-width: 4.4px;
+}
+.band {
+  fill: var(--gold);
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.title {
+  height: auto;
+  bottom: auto;
+}
+.title text {
+  font-family: var(--an-title), var(--body);
+  fill: var(--ink);
+  text-anchor: middle;
+  letter-spacing: 0.04em;
+}
+.title text.other {
+  font-family: var(--body);
+}
+.frame[data-mode='wide'],
+.vine[data-mode='wide'],
+.title[data-mode='wide'] {
+  display: none;
+}
+@container (min-width: 600px) {
+  .frame[data-mode='wide'],
+  .vine[data-mode='wide'],
+  .title[data-mode='wide'] {
+    display: block;
+  }
+  .frame[data-mode='phone'],
+  .vine[data-mode='phone'],
+  .title[data-mode='phone'] {
+    display: none;
+  }
+}
+
+/* ---- what grows ---- */
+.vine,
+.garland,
+.laurels {
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.under {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 3.4;
+  stroke-linejoin: round;
+}
+.over {
+  fill: var(--moss);
+}
+.over .golden {
+  fill: var(--gold);
+}
+/* Until scripts take over, the finished borders wait out of sight for a moment, so that growth does not begin with
+   everything vanishing. Without scripts they simply appear. */
+.page:not([data-live]) .vine,
+.page:not([data-live]) .garland,
+.page:not([data-live]) .laurels {
+  animation: appear 0.6s 1.6s both;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+[data-live] .leaf {
+  transform: rotate(-46deg) scale(0);
+}
+[data-live] .leaf[data-on] {
+  transform: none;
+}
+[data-ready] .leaf {
+  transition: transform 0.6s cubic-bezier(0.25, 0.9, 0.35, 1.12);
+}
+
+/* ---- the first panel ---- */
+.inside {
+  position: relative;
+  padding: 246px 84px 226px;
+  min-height: 780px;
+  text-align: center;
+}
+[data-kind='about'] .inside {
+  padding: 12px 0 236px;
+}
+[data-bare] .inside {
+  min-height: 0;
+}
+.halo {
+  position: relative;
+  container-type: inline-size;
+  width: 584px;
+  aspect-ratio: var(--ratio);
+  margin: 0 auto;
+  display: grid;
+  place-content: center;
+}
+.disc,
+.garland {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.discFill {
+  fill: var(--window);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.discLine {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.6;
+}
+.halo h1 {
+  position: relative;
+  font-size: calc(var(--size) * 100cqw);
+  line-height: 0.94;
+  white-space: nowrap;
+}
+.halo h1 span {
+  display: block;
+}
+.words {
+  padding: 22px 116px 0;
+}
+.words > * + * {
+  margin-top: 16px;
+}
+.label {
+  font-size: 25px;
+  line-height: 1.25;
+}
+.label > * {
+  display: block;
+}
+.label em {
+  font-size: 21px;
+}
+.sentence {
+  font-style: italic;
+  font-size: 30px;
+  line-height: 1.24;
+}
+.sprig {
+  width: 128px;
+  height: 30px;
+  margin: 26px auto 22px;
+}
+.aside h2,
+.how h3 {
+  font-size: 25px;
+  margin-bottom: 4px;
+}
+.words > .aside {
+  margin-top: 26px;
+}
+
+[data-kind='education'] .inside {
+  min-height: 0;
+  padding-top: 208px;
+}
+[data-kind='experience'] .inside {
+  padding-top: 236px;
+}
+.words p,
+.job p,
+.job li,
+.how p {
+  text-wrap: pretty;
+}
+.words .sentence,
+.next,
+.halo + .words .label {
+  text-wrap: balance;
+}
+
+/* ---- work: ovals hung from the stem ---- */
+.span {
+  font-size: 25px;
+  margin: -48px 0 18px;
+}
+.jobs {
+  display: grid;
+  gap: 40px;
+  margin: 0 -14px;
+}
+.job {
+  position: relative;
+  padding: 50px 58px 54px;
+}
+.oval,
+.nicheShape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ovalInk,
+.nicheInk {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 9px;
+  vector-effect: non-scaling-stroke;
+}
+.ovalGold,
+.nicheGold {
+  fill: color-mix(in srgb, var(--parchment) 72%, #fffbf1);
+  stroke: var(--gold);
+  stroke-width: 5px;
+  vector-effect: non-scaling-stroke;
+}
+.job article,
+.niche article {
+  position: relative;
+}
+.job h3 {
+  font-size: 31px;
+}
+.job h3 a,
+.studies a,
+.niche a {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+}
+.when {
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.2;
+}
+.role {
+  font-weight: 600;
+}
+.job .role + p {
+  margin-top: 10px;
+}
+.job li {
+  margin-top: 10px;
+  line-height: 1.3;
+}
+.job li::before {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+  background: var(--rose);
+  box-shadow: 0 0 0 1.6px var(--ink);
+}
+.small {
+  width: 316px;
+  padding: 32px 40px 36px;
+  margin-inline-start: 10px;
+}
+.small:nth-child(even) {
+  margin-inline-start: 118px;
+}
+.small h3 {
+  font-size: 28px;
+}
+.small:only-child {
+  width: auto;
+  margin: 34px 0 0;
+  padding: 74px 56px 78px;
+}
+.small:only-child h3 {
+  font-size: 36px;
+}
+
+/* ---- projects: arched niches, three across ---- */
+[data-kind='projects'] .inside {
+  padding: 286px 72px 232px;
+}
+.niches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px 6px;
+  margin: 0 -2px;
+}
+.niche {
+  position: relative;
+  width: 152px;
+  min-height: 214px;
+  padding: 66px 11px 36px;
+  font-size: 18px;
+  line-height: 1.22;
+  container-type: inline-size;
+}
+.niche h3 {
+  font-size: min(23px, calc(100cqw / var(--long, 6)));
+  margin-bottom: 7px;
+}
+.niche .when {
+  font-size: 18px;
+  margin-bottom: 3px;
+}
+/* one or two have room to be larger */
+.niche:where(:not(.wide)):first-child:nth-last-child(-n + 2),
+.niche:first-child:nth-last-child(2) + .niche {
+  width: 212px;
+  min-height: 300px;
+  padding-inline: 20px;
+  font-size: 20px;
+}
+/* the middle one of the first three stands taller, up into the arch */
+.niche:nth-child(2):not(:last-child, .wide) {
+  margin-top: -58px;
+}
+.nicheFlower {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 84px;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+.niche a::after {
+  content: '';
+  position: absolute;
+  inset: -66px -11px -36px;
+}
+.wide {
+  width: 376px;
+  min-height: 0;
+  margin-top: 36px;
+  padding: 62px 56px 46px;
+}
+.wide a::after {
+  inset: -62px -56px -46px;
+}
+.more {
+  min-height: 48px;
+  margin-top: 26px;
+  padding: 8px 30px 10px;
+  border-radius: 50% / 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 2px var(--ink);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* ---- skills: one word to a medallion ---- */
+.group + .group {
+  margin-top: 40px;
+}
+.group h3 {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+.group ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 10px;
+  margin: 0 -10px;
+}
+.group li {
+  width: calc(var(--d) * 1px);
+  height: calc(var(--d) * 1px);
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--parchment) 60%, #fffbf1);
+  box-shadow: inset 0 0 0 1.8px var(--ink), inset 0 0 0 6.5px var(--gold), inset 0 0 0 8px var(--ink);
+  font-size: calc(var(--fs) * 1px);
+  font-weight: 600;
+  line-height: 1.08;
+  padding: 11px;
+}
+.low {
+  margin-top: 16px;
+}
+.how {
+  margin-top: 30px;
+  padding: 0 26px;
+}
+
+/* ---- study: a fan leaf, a line for each ---- */
+.fan {
+  width: 280px;
+  margin: 0 auto 18px;
+}
+.studies {
+  display: grid;
+  gap: 26px;
+}
+.studies h3 {
+  font-size: 29px;
+  margin-bottom: 4px;
+}
+
+/* ---- the last panel: a wreath ---- */
+.next {
+  margin: 0 0 30px;
+  padding: 0 46px;
+}
+.wreath {
+  position: relative;
+  margin: 0 -8px;
+  padding: 104px 96px 100px;
+  min-height: 440px;
+  display: grid;
+  align-content: center;
+}
+.laurels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wreath a {
+  position: relative;
+  display: block;
+  padding: 7px 4px 9px;
+  line-height: 1.2;
+}
+.wreath b {
+  display: block;
+  font-size: 26px;
+}
+.wreath a span {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.wreath a:hover span,
+.job a:hover,
+.studies a:hover,
+.niche a:hover {
+  text-decoration-color: var(--rose);
+}
+
+/* ---- the stem in the margin ---- */
+.progress {
+  position: fixed;
+  z-index: 2;
+  top: 50%;
+  inset-inline-start: calc(50% + 310px + 44px);
+  width: 44px;
+  height: calc(var(--n) * min(84px, 12vh));
+  transform: translateY(-50%);
+}
+.thread {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+[dir='rtl'] .thread {
+  transform: scaleX(-1);
+}
+.track {
+  fill: color-mix(in srgb, var(--sage) 78%, var(--parchment));
+}
+.threadInk {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 2.4px;
+  vector-effect: non-scaling-stroke;
+}
+.threadMoss {
+  fill: var(--moss);
+}
+.progress ul {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+.progress li {
+  display: grid;
+  align-content: center;
+  transform: translateX(8px);
+}
+.progress li:nth-child(even) {
+  transform: translateX(-8px);
+}
+[dir='rtl'] .progress li {
+  transform: translateX(-8px);
+}
+[dir='rtl'] .progress li:nth-child(even) {
+  transform: translateX(8px);
+}
+.progress a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.progress a svg {
+  --shut-x: 0.72;
+  --shut-y: 0.86;
+  width: 36px;
+  height: 36px;
+  overflow: visible;
+}
+.progress a span {
+  position: absolute;
+  inset-inline-start: 48px;
+  white-space: nowrap;
+  font-style: italic;
+  font-size: 20px;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.progress li:nth-child(even) a span {
+  inset-inline-start: 64px;
+}
+.progress a[aria-current] span {
+  font-weight: 600;
+}
+@media (max-width: 1099px) {
+  .progress {
+    inset-inline-start: auto;
+    inset-inline-end: 28px;
+  }
+  /* there is no room for names beside the buds: they show when asked for, over the page */
+  .progress a span,
+  .progress li:nth-child(even) a span {
+    inset-inline: auto 50px;
+    padding: 4px 16px 6px;
+    border-radius: 50% / 50%;
+    background: var(--window);
+    box-shadow: 0 0 0 2px var(--ink);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .progress a:hover span,
+  .progress a:focus-visible span {
+    opacity: 1;
+  }
+}
+
+/* ---- tablet held upright ---- */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .page {
+    font-size: 22px;
+  }
+  .hall {
+    padding-top: 44px;
+    gap: 148px;
+  }
+}
+
+/* ---- phone ---- */
+@container (max-width: 599px) {
+  .inside,
+  [data-kind='projects'] .inside {
+    padding: 35cqw 44px 42cqw 50px;
+    min-height: 620px;
+  }
+  [data-kind='about'] .inside {
+    padding: 2.6cqw 0 44cqw;
+  }
+  .halo {
+    width: 96.4cqw;
+  }
+  .words {
+    padding: 12px 48px 0 52px;
+  }
+}
+@container (max-width: 599px) {
+  .sentence {
+    font-size: 27px;
+  }
+  .job {
+    padding: 46px 36px 50px;
+  }
+  .small {
+    width: 238px;
+    padding: 30px 26px 34px;
+    margin-inline-start: 0;
+  }
+  .small:nth-child(even) {
+    margin-inline-start: auto;
+  }
+  .small:only-child {
+    width: auto;
+    margin: 0;
+    padding: 54px 40px 58px;
+  }
+  .small:only-child h3 {
+    font-size: 31px;
+  }
+  /* two niches abreast; an odd one stands alone at the top, where the arch is narrow */
+  .niche,
+  .niche:first-child:nth-last-child(2),
+  .niche:first-child:nth-last-child(2) + .niche {
+    width: calc(50% - 4px);
+    min-height: 214px;
+    padding-inline: 11px;
+    font-size: 17px;
+  }
+  .niche:nth-child(2):not(:last-child, .wide) {
+    margin-top: 0;
+  }
+  .niche:first-child:nth-last-child(odd) {
+    margin-inline: 25%;
+  }
+  .niche:first-child:nth-last-child(even),
+  .niche:first-child:nth-last-child(even) + .niche {
+    margin-top: 27cqw;
+  }
+  .niches .niche:only-child {
+    width: 212px;
+    margin-inline: 0;
+  }
+  .niches .wide:only-child {
+    width: 100%;
+    min-height: 0;
+    font-size: 18px;
+    padding-inline: 40px;
+    margin-inline: 0;
+    padding: 60px 40px 46px;
+  }
+  .how {
+    padding: 0 10px;
+  }
+  .next {
+    margin-top: 6cqw;
+    padding: 0 30px;
+  }
+  .wreath {
+    margin: 0 -10px;
+    padding: 84px 54px 82px;
+    min-height: 330px;
+  }
+  .wreath:first-child {
+    margin-top: 20cqw;
+  }
+  .fan {
+    width: 200px;
+  }
+}
+@media (max-width: 599px) {
+  .page {
+    font-size: 19px;
+    line-height: 1.36;
+  }
+  .hall {
+    padding: 10px 0 60px;
+    gap: 84px;
+  }
+  .panel {
+    scroll-margin-top: 48px;
+  }
+  .panel[data-kind='about'] {
+    scroll-margin-top: 10px;
+  }
+  .edge {
+    stroke-width: 2px;
+  }
+  .sillInk {
+    stroke-width: 5.6px;
+  }
+  .sillGold {
+    stroke-width: 2.8px;
+  }
+  .progress {
+    inset-inline-end: 0;
+    height: calc(var(--n) * 58px);
+  }
+  .progress a svg {
+    width: 27px;
+    height: 27px;
+  }
+}
+
+/* a title that is a link is tall enough for a finger */
+.job h3 a,
+.studies h3 a {
+  display: inline-block;
+  padding: 7px 4px;
+}

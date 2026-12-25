@@ -1,0 +1,26 @@
+{
+  "slug": "art-nouveau",
+  "name": "Art Nouveau",
+  "brief": "briefs/052-art-nouveau.md",
+  "summary": "Flowing botanical lines, muted greens and golds, hand-drawn lettering.",
+  "license": "MIT",
+  "settings": {
+    "growth": "scroll",
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "titles": {
+      "experience": "Experience",
+      "projects": "Projects",
+      "skills": "Skills",
+      "education": "Education",
+      "contact": "Contact"
+    },
+    "colors": {
+      "parchment": "#f1e8d3",
+      "ink": "#3a4028",
+      "sage": "#8a9a6b",
+      "moss": "#56683f",
+      "gold": "#b8923a",
+      "rose": "#c98f86"
+    }
+  }
+}
