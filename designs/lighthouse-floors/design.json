@@ -1,0 +1,14 @@
+{
+  "slug": "lighthouse-floors",
+  "name": "Lighthouse Floors",
+  "brief": "briefs/106-lighthouse-floors.md",
+  "summary": "A lighthouse in cross-section.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["education", "about", "experience", "projects", "skills", "contact"],
+    "lamp": "unlit",
+    "notes": true,
+    "colors": { "signal": "#c43d2b", "brass": "#c79a3b" },
+    "walls": { "store": "#8fa3a3", "living": "#dfae98", "work": "#e3cc98", "chart": "#aac3c0", "watch": "#486876" }
+  }
+}
