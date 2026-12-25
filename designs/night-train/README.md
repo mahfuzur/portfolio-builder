@@ -51,7 +51,7 @@ Fonts: Oswald, Spectral, Courier Prime, and Noto Sans (with its Arabic and Hebre
 ## How it works
 
 - `journey.js` is the arithmetic: the speed over a leg, the place of the train at each scroll position, and how long each platform holds.
-- `country.js` works out the five silhouettes, and `Country.jsx` draws them and the station buildings.
+- `terrain.js` works out the five silhouettes, and `Scenery.jsx` draws them and the station buildings.
 - `useJourney.js` reads the scroll and places everything from that one number. No clock moves anything outside the window. Only a press on a stop's name glides there by itself, and any key, wheel or touch ends that.
 - `Furniture.jsx` holds all the words, once, as ordinary headings, lists and links.
 
