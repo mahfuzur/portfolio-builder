@@ -1,0 +1,23 @@
+{
+  "slug": "aquarium",
+  "name": "Aquarium",
+  "brief": "briefs/157-aquarium.md",
+  "summary": "One large tank.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "skills", "education", "contact"],
+    "labels": {},
+    "swimmers": { "wide": 14, "phone": 8 },
+    "hold": 300,
+    "opening": true,
+    "colors": {
+      "deep": "#0e4a5a",
+      "surface": "#57b6b2",
+      "sand": "#e7d6ad",
+      "coral": "#f2785c",
+      "placard": "#f7f1e1",
+      "ink": "#17323a",
+      "wood": "#74482c"
+    }
+  }
+}
