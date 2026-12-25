@@ -1,0 +1,20 @@
+{
+  "slug": "sticky-wall",
+  "name": "Sticky Wall",
+  "brief": "briefs/030-sticky-wall.md",
+  "summary": "A wall of square sticky notes in a few colours.",
+  "license": "MIT",
+  "settings": {
+    "sort": "kind",
+    "sections": ["about", "work", "projects", "skills", "education", "contact"],
+    "from": {},
+    "colors": {
+      "wall": "#eef0ec",
+      "cream": "#fffaea",
+      "yellow": "#ffe066",
+      "pink": "#ff9ebb",
+      "blue": "#8ecdf0",
+      "green": "#b5e48c"
+    }
+  }
+}
