@@ -1,0 +1,1378 @@
+/* Garden Beds. One unit, --u, sets every size: about a pixel on a 1280x800 screen and more on a larger one,
+   so a plan that fits the first fits the others. */
+.garden {
+  --u: clamp(0.92px, min(0.0745vw, 0.1056vh), 1.4px);
+  --pitch: calc(49 * var(--u));
+  --path: calc(12 * var(--u));
+  --hedge: calc(19 * var(--u));
+  --plank: calc(10 * var(--u));
+  --margin: calc(6 * var(--u));
+  --text: calc(13.5 * var(--u));
+  --hand: var(--gb-gochi), var(--gb-patrick), var(--gb-neucha), system-ui, sans-serif;
+  /* pencils that no setting changes */
+  --stalk: #7fa85c;
+  --vein: rgba(24, 54, 32, 0.42);
+  --rib: rgba(244, 246, 214, 0.62);
+  --redrib: #c4483f;
+  --rim: #6e2a1c;
+  --shine: rgba(255, 246, 224, 0.75);
+  --eye: #9c5a17;
+  --petal: #fbf6e6;
+  --mar: var(--marigold);
+  --red: var(--tomato);
+  --cane: #dcb983;
+  --cane-dark: #7b5730;
+  --twig: #a98662;
+  --fruit: var(--tomato);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: var(--margin);
+  background: var(--paper) var(--tile-squares);
+  color: var(--deep);
+  font: 400 var(--text) / 1.35 var(--gb-bitter), Georgia, serif;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- the plot */
+.plot {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: var(--path);
+  padding: var(--path);
+  border: var(--hedge) solid transparent;
+  border-image: var(--edge-hedge) 28 / var(--hedge) round;
+  background: var(--tile-gravel) 0 0 / calc(220 * var(--u)) padding-box, linear-gradient(var(--paper), var(--paper)) padding-box;
+}
+.left {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--path);
+  min-width: 0;
+}
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--path);
+  width: calc(306 * var(--u));
+}
+.right > .house {
+  order: -1;
+}
+.right .shed {
+  flex: 0.4 0 auto;
+}
+.plot[data-clumps='some'] .right {
+  width: 31%;
+}
+.plot[data-clumps='many'] .right {
+  width: 38%;
+}
+.middle {
+  display: flex;
+  flex: 1;
+  gap: var(--path);
+}
+.colA,
+.colB {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--path);
+  min-width: 0;
+}
+.colA {
+  flex: 1.24;
+}
+.end {
+  display: flex;
+  gap: var(--path);
+}
+.end > .border {
+  flex: 1;
+  min-width: 0;
+}
+.end > .shed {
+  flex: none;
+  width: calc(330 * var(--u));
+  margin-inline-start: auto;
+}
+.door:empty::after {
+  content: '';
+  position: absolute;
+  bottom: calc(24 * var(--u));
+  inset-inline-end: calc(28 * var(--u));
+  width: calc(5 * var(--u));
+  height: calc(13 * var(--u));
+  border-radius: 2px;
+  background: #c9a56a;
+}
+.gateway {
+  position: absolute;
+  z-index: 0;
+  top: calc(-1 * var(--hedge) - 2 * var(--u));
+  inset-inline-start: calc(4 * var(--u));
+  width: calc(72 * var(--u));
+  height: auto;
+  pointer-events: none;
+}
+.garden[dir='rtl'] .gateway {
+  transform: scaleX(-1);
+}
+
+/* ---------- the gate: sign, note, can */
+.gate {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: calc(18 * var(--u));
+  align-items: flex-start;
+}
+.signs {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(4 * var(--u)) calc(8 * var(--u));
+  flex: 0 0 calc(414 * var(--u));
+  min-width: 0;
+}
+.gate:not(:has(.note)) .signs {
+  flex: 1;
+}
+.sign {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: calc(11 * var(--u)) calc(18 * var(--u)) calc(10 * var(--u));
+  border-image: var(--edge-sign) 10 fill / calc(10 * var(--u)) / 0 stretch;
+  color: var(--chalk);
+  position: relative;
+}
+.sign h1 {
+  font: 400 calc(52 * var(--u) * var(--long, 1)) / 0.98 var(--hand);
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+.role {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(12 * var(--u));
+  margin-top: calc(4 * var(--u));
+  font: 400 calc(16.5 * var(--u)) / 1.15 var(--hand);
+  color: var(--marigold);
+}
+.line {
+  margin-top: calc(6 * var(--u));
+  font-size: calc(14 * var(--u));
+  line-height: 1.4;
+}
+.pots {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: calc(5 * var(--u));
+}
+.pots span {
+  display: block;
+  padding: calc(4 * var(--u));
+  border: calc(2 * var(--u)) solid #7c3a26;
+  border-radius: 50%;
+  background: #c67350;
+  box-shadow: inset 0 0 0 calc(3 * var(--u)) #d98c68;
+}
+.signs:not(:has(.role)):not(:has(.line)) .pots span + span {
+  display: none;
+}
+.pots .plant {
+  --p: 1;
+  width: calc(42 * var(--u));
+  height: calc(42 * var(--u));
+  margin: calc(-3 * var(--u));
+}
+.note {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: calc(7 * var(--u)) calc(15 * var(--u)) calc(9 * var(--u));
+  border-image: var(--edge-slip) 10 fill / calc(10 * var(--u)) / 0 stretch;
+}
+.note::before {
+  content: '';
+  position: absolute;
+  top: calc(-5 * var(--u));
+  left: 50%;
+  width: calc(13 * var(--u));
+  height: calc(13 * var(--u));
+  border: calc(1.4 * var(--u)) solid #6e2a1c;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #fbe3d2 0 16%, var(--tomato) 20%);
+}
+.note h2 {
+  font: 400 calc(22 * var(--u)) / 1 var(--hand);
+}
+.note p {
+  margin-top: calc(4 * var(--u));
+}
+.hint {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  min-height: calc(38 * var(--u));
+  font: 400 calc(19 * var(--u)) / 1.1 var(--hand);
+}
+.hint p {
+  transition: transform 0.2s;
+}
+.hint[data-nudge] p {
+  transform: scale(1.06);
+  color: #a5331f;
+}
+.byTouch {
+  display: none;
+}
+.rest {
+  flex: none;
+  width: calc(50 * var(--u));
+  transition: opacity 0.15s;
+}
+.garden[data-can] .rest {
+  opacity: 0;
+}
+.canArt {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.all {
+  margin-inline-start: auto;
+  flex: none;
+  padding: calc(6 * var(--u)) calc(16 * var(--u)) calc(7 * var(--u));
+  border-image: var(--edge-sign) 10 fill / calc(8 * var(--u)) / 0 stretch;
+  color: var(--chalk);
+  cursor: pointer;
+}
+.all:hover {
+  color: var(--marigold);
+}
+
+/* ---------- a bed */
+.bed {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  padding: calc(3 * var(--u)) calc(11 * var(--u)) calc(8 * var(--u));
+  border: var(--plank) solid #d3a86c;
+  border-image: var(--edge-timber) 14 / var(--plank) stretch;
+  background: var(--soil) var(--tile-soil) 0 0 / calc(280 * var(--u));
+  -webkit-touch-callout: none;
+  touch-action: pan-y pinch-zoom;
+}
+/* the tooth of the paper lies over all that is drawn, and under all that is written */
+.bed::after,
+.sign::after,
+.roof::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: calc(-1 * var(--plank));
+  background: var(--tile-tooth);
+  pointer-events: none;
+}
+.sign::after,
+.roof::after {
+  inset: 0;
+  opacity: 0.55;
+}
+.sign > * {
+  position: relative;
+  z-index: 2;
+}
+.head,
+.mark,
+.slip,
+.tag,
+.group h3 {
+  position: relative;
+  z-index: 2;
+}
+.wet {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: #2a1a10;
+  opacity: calc(var(--wet, 0) * 0.3);
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0 calc(11 * var(--u));
+  min-height: calc(32 * var(--u));
+  color: var(--chalk);
+  font-family: var(--hand);
+}
+.head h2 {
+  font-size: calc(26 * var(--u));
+  line-height: 1.05;
+}
+.head h2:not(:has(small)) {
+  flex: none;
+}
+.head small {
+  font-size: calc(17 * var(--u));
+}
+.key {
+  font-size: calc(16 * var(--u));
+  line-height: 1;
+  opacity: 0.9;
+}
+.grow {
+  display: flex;
+  align-items: center;
+  gap: calc(9 * var(--u));
+  margin-inline-start: auto;
+  min-height: calc(30 * var(--u));
+  font-size: calc(16 * var(--u));
+  line-height: 1;
+  cursor: pointer;
+}
+.season {
+  color: var(--marigold);
+  white-space: nowrap;
+}
+.growWord {
+  padding: calc(3 * var(--u)) calc(11 * var(--u)) calc(4 * var(--u));
+  border: calc(1.4 * var(--u)) solid currentColor;
+  border-radius: 14px 11px 15px 10px / 11px 15px 10px 14px;
+}
+.grow:hover .growWord {
+  background: var(--chalk);
+  color: var(--soil);
+}
+.grow[aria-disabled='true'] {
+  cursor: default;
+}
+.grow[aria-disabled='true'] .growWord {
+  display: none;
+}
+
+/* ---------- a row: marker, drill, slip */
+.rows {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: calc(5 * var(--u));
+}
+.row {
+  display: grid;
+  grid-template-columns: calc(130 * var(--u)) minmax(0, 1fr);
+  gap: calc(3 * var(--u)) calc(9 * var(--u));
+  align-items: center;
+}
+.row .slip {
+  grid-column: 1 / -1;
+  margin-inline-start: calc(24 * var(--u));
+}
+.row[data-short] {
+  grid-template-columns: calc(130 * var(--u)) minmax(0, max-content) minmax(calc(150 * var(--u)), 1fr);
+}
+.row[data-short] .slip {
+  grid-column: 3;
+  margin: 0;
+}
+.mark button {
+  display: block;
+  width: 100%;
+  padding: calc(6 * var(--u)) calc(9 * var(--u)) calc(7 * var(--u)) calc(16 * var(--u));
+  border-image: var(--mark) 10 10 10 16 fill / calc(8 * var(--u)) calc(8 * var(--u)) calc(8 * var(--u)) calc(14 * var(--u)) / 0 stretch;
+  color: #3a2716;
+  font: 400 calc(16.5 * var(--u)) / 1.02 var(--hand);
+  text-align: start;
+  cursor: pointer;
+}
+.garden[dir='rtl'] .mark button {
+  padding-inline: calc(16 * var(--u)) calc(9 * var(--u));
+  border-image-source: var(--mark-flip);
+  border-image-slice: 10 16 10 10 fill;
+  border-image-width: calc(8 * var(--u)) calc(14 * var(--u)) calc(8 * var(--u)) calc(8 * var(--u));
+}
+.mark button:hover {
+  color: #a5331f;
+}
+.markText {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.markSub {
+  display: block;
+  margin-top: calc(1 * var(--u));
+  font-size: calc(14.5 * var(--u));
+  opacity: 0.86;
+}
+.drill {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  background: linear-gradient(transparent 45%, rgba(38, 24, 14, 0.5) 46% 54%, transparent 55%) 0 0 / 100% var(--pitch);
+}
+.row[data-undated] .drill {
+  height: calc(var(--pitch) + 12 * var(--u));
+  margin-block: calc(-6 * var(--u));
+  padding-block: calc(6 * var(--u));
+  row-gap: calc(60 * var(--u));
+  overflow: hidden;
+  padding-inline-start: calc(6 * var(--u));
+  background-position: 0 calc(6 * var(--u));
+  background-repeat: repeat-x;
+}
+/* only a phone folds a closed slip away; elsewhere its room is kept in the soil */
+.fold {
+  display: contents;
+}
+/* sown thickly and in no number: nobody should count these as years */
+.row[data-undated] .plant {
+  margin-inline: calc(var(--pitch) * -0.3);
+}
+.slip {
+  padding: calc(4 * var(--u)) calc(11 * var(--u)) calc(6 * var(--u));
+  border-image: var(--edge-slip) 10 fill / calc(10 * var(--u)) / 0 stretch;
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+  justify-self: start;
+  max-width: 100%;
+  pointer-events: none;
+  transition: clip-path 0.5s cubic-bezier(0.3, 0.7, 0.3, 1), opacity 0.12s;
+}
+.garden[dir='rtl'] .slip {
+  clip-path: inset(0 0 0 100%);
+}
+.row[data-open='true'] .slip {
+  clip-path: inset(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.title {
+  font-weight: 700;
+}
+.slip p + p,
+.points {
+  margin-top: calc(2 * var(--u));
+}
+.points li {
+  position: relative;
+  padding-inline-start: calc(13 * var(--u));
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(1 * var(--u));
+  top: 0.5em;
+  width: calc(6 * var(--u));
+  height: calc(6 * var(--u));
+  border-radius: 50%;
+  background: var(--tomato);
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(14 * var(--u));
+}
+.link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--tomato);
+  text-decoration-thickness: calc(1.5 * var(--u));
+  text-underline-offset: 0.18em;
+}
+.link:hover {
+  color: #a5331f;
+}
+
+/* ---------- the fruit bed and the border */
+.fruits .row,
+.fruits .row[data-short] {
+  grid-template-columns: calc(118 * var(--u)) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 0 calc(12 * var(--u));
+}
+.fruits .slip,
+.fruits .row[data-short] .slip {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin: 0;
+}
+.fruits .drill {
+  grid-column: 1;
+  justify-content: center;
+  align-self: start;
+  background: none;
+}
+/* little to say about many: marker, bush and words in one line */
+.fruits:not([data-rows='1'], [data-rows='2'], [data-rows='3']) .row[data-short] {
+  grid-template-columns: calc(118 * var(--u)) auto minmax(0, 1fr);
+  align-items: center;
+}
+.fruits:not([data-rows='1'], [data-rows='2'], [data-rows='3']) .row[data-short] .drill {
+  grid-column: 2;
+}
+.fruits:not([data-rows='1'], [data-rows='2'], [data-rows='3']) .row[data-short] .slip {
+  grid-column: 3;
+}
+.fruits:not([data-rows='1'], [data-rows='2'], [data-rows='3']) .row[data-short] .bush {
+  --size: calc(76 * var(--u));
+}
+.border {
+  flex-grow: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: calc(9 * var(--u));
+  padding-block: calc(7 * var(--u));
+}
+.border .head {
+  flex: 0 0 calc(82 * var(--u));
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(5 * var(--u));
+}
+.border .grow {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(5 * var(--u));
+  margin: 0;
+}
+.border .rows {
+  flex-direction: row;
+  align-self: stretch;
+  gap: calc(10 * var(--u));
+}
+.border .row,
+.border .row[data-short] {
+  flex: var(--say, 1) 1 calc(97 * var(--u));
+  grid-template-columns: calc(90 * var(--u)) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 0 calc(7 * var(--u));
+}
+.border .drill {
+  grid-column: 1;
+  justify-content: center;
+  background: none;
+}
+.border .slip,
+.border .row[data-short] .slip {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin: 0;
+}
+
+/* ---------- herbs */
+.group h3 {
+  color: var(--chalk);
+  font: 400 calc(18 * var(--u)) / 1.2 var(--hand);
+}
+.group h3 button {
+  text-align: start;
+  cursor: pointer;
+}
+.group h3 button:hover {
+  color: var(--marigold);
+}
+.group ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(114 * var(--u)), 1fr));
+  gap: calc(5 * var(--u)) calc(6 * var(--u));
+}
+.group li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.group .plant {
+  --size: calc(44 * var(--u));
+  margin: calc(-3 * var(--u)) calc(-6 * var(--u)) calc(-3 * var(--u)) calc(-3 * var(--u));
+}
+.tag {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-inline-start: calc(-1 * var(--u));
+  padding: calc(5 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)) calc(11 * var(--u));
+  border-image: var(--mark) 10 10 10 16 fill / calc(6 * var(--u)) calc(6 * var(--u)) calc(6 * var(--u)) calc(11 * var(--u)) / 0 stretch;
+  color: #3a2716;
+  font: 400 calc(15 * var(--u)) / 1 var(--hand);
+}
+.garden[dir='rtl'] .tag {
+  padding-inline: calc(13 * var(--u)) calc(7 * var(--u));
+  border-image-source: var(--mark-flip);
+  border-image-slice: 10 16 10 10 fill;
+  border-image-width: calc(6 * var(--u)) calc(11 * var(--u)) calc(6 * var(--u)) calc(6 * var(--u));
+}
+
+/* ---------- the greenhouse */
+.house {
+  flex-grow: 0.4;
+  border-image: var(--edge-glass) 12 / var(--plank) stretch;
+  background: var(--tile-glass) 0 0 / calc(84 * var(--u));
+}
+.right:not(:has(.herbs)) .house {
+  flex-grow: 1;
+}
+.house .wet {
+  display: none;
+}
+.house .head {
+  color: var(--deep);
+}
+.house .season {
+  display: none;
+}
+.house[data-done] .season {
+  display: block;
+  color: #8a3a1c;
+}
+.house .grow:hover .growWord {
+  background: var(--deep);
+}
+.house .row,
+.house .row[data-short] {
+  grid-template-columns: calc(122 * var(--u)) minmax(0, 1fr);
+}
+.house .slip,
+.house .row[data-short] .slip {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.house .drill {
+  justify-self: start;
+  gap: calc(3 * var(--u));
+  padding: calc(4 * var(--u));
+  border: calc(1.6 * var(--u)) solid #6d3522;
+  border-radius: calc(4 * var(--u));
+  background: #b9694a;
+}
+.house .plant {
+  --size: calc(28 * var(--u));
+  margin: 0;
+  background: var(--soil);
+  border-radius: calc(3 * var(--u));
+}
+
+/* no years to count: one undivided tray, sown thickly */
+.house .row[data-undated] .drill {
+  gap: calc(60 * var(--u)) 0;
+  width: calc(124 * var(--u));
+  height: calc(40 * var(--u));
+  margin: 0;
+  background: var(--soil);
+  border-width: calc(4 * var(--u));
+  border-color: #b9694a;
+  outline: calc(1.4 * var(--u)) solid #6d3522;
+}
+.house .row[data-undated] .plant {
+  margin: 0 calc(-5 * var(--u));
+  background: none;
+}
+
+/* ---------- the shed */
+.shed {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.roof {
+  position: relative;
+  height: calc(36 * var(--u));
+  border: calc(1.8 * var(--u)) solid #5a2b1d;
+  border-radius: 3px 5px 2px 4px;
+  background: var(--tile-roof) 0 0 / calc(88 * var(--u)) calc(36 * var(--u));
+}
+.door {
+  flex: 1;
+  margin-inline: calc(14 * var(--u));
+  padding: calc(8 * var(--u)) calc(16 * var(--u)) calc(10 * var(--u));
+  min-height: calc(40 * var(--u));
+  border: calc(2.4 * var(--u)) solid #1f1712;
+  border-top: 0;
+  border-radius: 0 0 4px 3px;
+  background: var(--tile-boards) 0 0 / calc(66 * var(--u)) calc(200 * var(--u));
+  color: #f7f1e1;
+  font-family: var(--hand);
+}
+.door h2 {
+  font-size: calc(24 * var(--u));
+  line-height: 1.1;
+}
+.door a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(9 * var(--u));
+  padding-block: calc(2 * var(--u));
+  font-size: calc(17.5 * var(--u));
+  line-height: 1.15;
+}
+.door a span {
+  color: var(--marigold);
+}
+.door a b {
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-color: rgba(247, 241, 225, 0.5);
+  text-underline-offset: 0.16em;
+}
+.door a:hover b {
+  color: var(--marigold);
+}
+
+/* ---------- how a plant grows
+   --p runs from 0 to 1: seed leaves, then a rosette drawn in outline that widens from the middle,
+   then its colour, then flowers, then green fruit, and last of all the red. */
+.plant {
+  --p: 0;
+  --size: calc(var(--pitch) * 1.24);
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--pitch) * -0.12);
+  overflow: visible;
+  pointer-events: none;
+}
+.bush {
+  --size: calc(94 * var(--u));
+  margin: calc(-9 * var(--u)) 0 calc(-8 * var(--u));
+}
+.seed {
+  transform: scale(clamp(0, var(--p) * 7, 1));
+  opacity: clamp(0, (0.6 - var(--p)) * 8, 1);
+}
+.sketch,
+.leaves {
+  --open: clamp(0, (var(--p) - 0.12) * 2.5, 1);
+  transform: rotate(calc((1 - var(--open)) * -35deg)) scale(var(--open));
+}
+.sketch {
+  --g1: rgba(233, 223, 201, 0.1);
+  --g2: #d9dfb4;
+  --g3: rgba(233, 223, 201, 0.14);
+  --g4: rgba(233, 223, 201, 0.08);
+  --g5: rgba(233, 223, 201, 0.18);
+  --ink: #d9dfb4;
+  --vein: rgba(217, 223, 180, 0.5);
+  --rib: rgba(217, 223, 180, 0.5);
+  --redrib: rgba(217, 223, 180, 0.6);
+  --stalk: #d9dfb4;
+}
+.leaves {
+  opacity: clamp(0, (var(--p) - 0.34) * 4, 1);
+}
+.flowers {
+  transform: scale(clamp(0, (var(--p) - 0.54) * 7, 1));
+  opacity: clamp(0, (0.9 - var(--p)) * 9, 1);
+}
+.fruit,
+.ripe {
+  transform: scale(clamp(0, (var(--p) - 0.68) * 6, 1));
+}
+.fruit {
+  --fruit: var(--unripe);
+  --rim: var(--ink);
+  --eye: var(--g2);
+}
+.ripe {
+  --fruit: var(--tomato);
+  opacity: clamp(0, (var(--p) - 0.85) * 8, 1);
+}
+.plant[data-crop='squash'] .ripe,
+.plant[data-crop='carrot'] .ripe,
+.plant[data-crop='marigold'] .ripe,
+.plant[data-crop='goldberry'] .ripe,
+.plant[data-crop='thyme'] .ripe,
+.plant[data-crop='plug'] .ripe {
+  --fruit: var(--marigold);
+  --rim: #8a5212;
+}
+.plant[data-crop='carrot'] .ripe {
+  --fruit: #ea8a3c;
+}
+.plant[data-crop='cherry'] .ripe,
+.plant[data-crop='beet'] .ripe {
+  --fruit: #a92f3c;
+}
+.plant[data-crop='cabbage'] .ripe {
+  --fruit: #c55a63;
+}
+.plant[data-crop='sage'] .ripe,
+.plant[data-crop='parsley'] .ripe {
+  --fruit: var(--petal);
+  --rim: #7a6a48;
+  --eye: var(--marigold);
+}
+.plant[data-crop='lavender'] .ripe {
+  --fruit: #e58a78;
+}
+.house .plant {
+  --p: 0.42;
+}
+.garden[data-calm] .plant,
+.garden[data-calm] .pots .plant {
+  --p: 1;
+}
+.garden[data-calm] .bed {
+  --wet: 1;
+}
+
+/* closer planting for long careers, the same for every row */
+.plot[data-dense='1'] .veg {
+  --pitch: calc(39 * var(--u));
+}
+.plot[data-dense='2'] .veg {
+  --pitch: calc(33 * var(--u));
+}
+.plot[data-dense='3'] .veg {
+  --pitch: calc(27 * var(--u));
+}
+.veg[data-rows='7'],
+.veg[data-rows='8'] {
+  --pitch: calc(40 * var(--u));
+}
+.veg[data-rows='7'] .rows,
+.veg[data-rows='8'] .rows {
+  gap: calc(4 * var(--u));
+}
+
+/* ---------- the watering can in the hand */
+.can {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+}
+.can[data-state='near'],
+.can[data-state='pour'] {
+  opacity: 1;
+}
+.can canvas {
+  position: absolute;
+  top: calc(-80 * var(--u));
+  left: calc(-80 * var(--u));
+  width: calc(160 * var(--u));
+  height: calc(160 * var(--u));
+}
+.can .canArt {
+  position: absolute;
+  top: calc(-12 * var(--u));
+  left: calc(-12 * var(--u));
+  width: calc(106 * var(--u));
+  height: calc(106 * var(--u));
+  transform-origin: calc(12 * var(--u)) calc(12 * var(--u));
+  transition: transform 0.18s;
+}
+.can[data-state='pour'] .canArt {
+  transform: rotate(-9deg) scale(1.05);
+}
+@media (hover: hover) and (pointer: fine) {
+  .garden[data-can] .bed:not([data-done]),
+  .garden[data-can] .bed:not([data-done]) button {
+    cursor: none;
+  }
+  .garden[data-can] .bed .row[data-open='true'] .slip {
+    cursor: auto;
+  }
+}
+.bed {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.row[data-open='true'] .slip {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.garden :focus-visible {
+  outline: calc(3 * var(--u)) solid var(--tomato);
+  outline-offset: calc(2 * var(--u));
+}
+.bed :focus-visible,
+.door :focus-visible {
+  outline-color: var(--marigold);
+}
+.slip :focus-visible,
+.house :focus-visible {
+  outline-color: #a5331f;
+}
+
+/* ---------- arrangements for less than a whole résumé, wide screens */
+@media (min-width: 1000px) {
+  /* a long name takes the whole width of the gate */
+  .plot[data-long]:not([data-idle]) .role {
+    font-size: calc(19 * var(--u));
+  }
+  .plot[data-long] .gate {
+    flex-direction: column;
+    align-items: stretch;
+    gap: calc(10 * var(--u));
+  }
+  .plot[data-long] .signs {
+    flex: none;
+  }
+  .plot[data-long] .note {
+    flex: 1;
+    columns: 2;
+    column-gap: calc(26 * var(--u));
+  }
+}
+
+/* little to plant: a small plot in the middle of the sheet */
+.plot[data-small] {
+  flex: none;
+  margin-block: auto;
+}
+.plot[data-small] .bed {
+  min-height: calc(180 * var(--u));
+}
+/* one job and nothing else: a single long row down the middle of its bed */
+.plot[data-lone] .bed {
+  --pitch: calc(62 * var(--u));
+  min-height: calc(330 * var(--u));
+}
+.plot[data-lone] .row,
+.plot[data-lone] .row[data-short] {
+  grid-template-columns: calc(150 * var(--u)) minmax(0, 1fr);
+}
+.plot[data-lone] .row .slip,
+.plot[data-lone] .row[data-short] .slip {
+  grid-column: 2;
+  margin: calc(8 * var(--u)) 0 0;
+}
+@media (min-width: 600px) {
+  .plot[data-idle] .end .shed {
+    position: absolute;
+    top: var(--path);
+    inset-inline-end: var(--path);
+    width: calc(210 * var(--u));
+  }
+  .plot[data-idle] .gate {
+    min-height: calc(130 * var(--u));
+  }
+  .plot[data-idle] .signs {
+    flex: 0 1 auto;
+    margin-inline-end: calc(240 * var(--u));
+  }
+  .plot[data-idle] .shed .door {
+    min-height: calc(80 * var(--u));
+  }
+}
+
+/* no work and no projects: the beds that are left lie side by side */
+@media (min-width: 1000px) {
+  .plot[data-aside] {
+    flex-direction: column;
+  }
+  .plot[data-aside] .left {
+    flex: none;
+  }
+  .plot[data-aside] .right,
+  .plot[data-aside][data-clumps] .right {
+    flex: 1;
+    flex-direction: row;
+    width: auto;
+  }
+  .plot[data-aside] .right > * {
+    flex: 1 1 0;
+    order: 0;
+    min-width: 0;
+  }
+  .plot[data-aside] .right > .shed {
+    flex: 0 0 calc(330 * var(--u));
+    align-self: flex-start;
+  }
+}
+
+/* ---------- touch: a finger instead of a pointer */
+@media (hover: none), (pointer: coarse) {
+  .byMouse {
+    display: none;
+  }
+  .byTouch {
+    display: inline;
+  }
+}
+
+/* ---------- tablet, held upright: gate and vegetables across, then two columns */
+@media (max-width: 999px) {
+  .garden {
+    --u: 1.02px;
+    --text: 14.5px;
+  }
+  .plot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(318 * var(--u));
+    grid-auto-rows: auto;
+    grid-template-rows: min-content;
+  }
+  .left,
+  .middle {
+    display: contents;
+  }
+  .gate,
+  .colA {
+    grid-column: 1 / -1;
+  }
+  .signs {
+    flex: 0 0 calc(390 * var(--u));
+  }
+  .colB {
+    grid-column: 1;
+  }
+  .end {
+    grid-column: 1;
+    align-items: stretch;
+  }
+  .right,
+  .plot[data-clumps] .right {
+    grid-row: 3;
+    grid-column: 2;
+    width: auto;
+  }
+  .plot:has(.colB):has(.end) .right {
+    grid-row: 3 / span 2;
+  }
+  .plot:not([data-work]) .right {
+    grid-row: 2;
+  }
+  .plot:not([data-work]):has(.colB):has(.end) .right {
+    grid-row: 2 / span 2;
+  }
+  /* no right-hand column: everything goes across, and the shed stands at the end of the border */
+  .plot:not([data-right]) .colB,
+  .plot:not([data-right]) .end {
+    grid-column: 1 / -1;
+  }
+  .plot:not([data-middle]) .right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-column: 1 / -1;
+  }
+  .plot:not([data-middle]) .right > :only-child,
+  .plot:not([data-middle]) .right > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .right > .house {
+    order: 0;
+  }
+  .veg {
+    --pitch: calc(56 * var(--u));
+  }
+  /* long names and long notes go one above the other */
+  .plot[data-long] .gate {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .plot[data-long] .signs {
+    flex: none;
+  }
+  .border {
+    flex-direction: column;
+    align-items: stretch;
+    gap: calc(4 * var(--u));
+    padding-block: calc(3 * var(--u)) calc(9 * var(--u));
+  }
+  .border .head,
+  .border .grow {
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    gap: calc(11 * var(--u));
+  }
+  .border .grow {
+    margin-inline-start: auto;
+  }
+  .border .rows {
+    flex-direction: column;
+    gap: calc(8 * var(--u));
+  }
+  .border .row,
+  .border .row[data-short] {
+    flex: none;
+    grid-template-columns: calc(118 * var(--u)) minmax(0, 1fr);
+  }
+  .end > .shed {
+    width: calc(290 * var(--u));
+  }
+  .shed {
+    align-self: start;
+  }
+  .right > .shed {
+    align-self: stretch;
+  }
+  .plot:not([data-middle]) .right > .shed,
+  .plot[data-two] .right > .shed {
+    align-self: start;
+    justify-self: end;
+    width: min(100%, calc(360 * var(--u)));
+  }
+  .grow,
+  .all,
+  .mark button,
+  .group h3 button {
+    min-height: 44px;
+  }
+  .group h3 button {
+    min-width: 44px;
+  }
+  .foot .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: -6px;
+  }
+  .foot {
+    align-items: center;
+  }
+  .door a {
+    align-items: center;
+    min-height: 44px;
+    font-size: 19px;
+  }
+  .rows {
+    gap: calc(9 * var(--u));
+  }
+}
+
+@media (min-width: 600px) and (max-width: 999px) {
+  .veg[data-sparse] .rows,
+  .plot:not([data-right]) .fruits[data-sparse] .rows {
+    display: grid;
+    grid-template-rows: repeat(var(--half), auto);
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    column-gap: calc(18 * var(--u));
+  }
+}
+
+/* ---------- phone: one column, a row's parts one under another, small beds two abreast */
+@media (max-width: 599px) {
+  .garden {
+    --u: 1px;
+    --text: 15px;
+    --path: 9px;
+    --hedge: 14px;
+    --plank: 9px;
+    --margin: 3px;
+  }
+  .plot,
+  .left,
+  .end,
+  .right,
+  .plot[data-clumps] .right,
+  .plot:not([data-middle]) .right {
+    display: flex;
+    flex-direction: column;
+    gap: var(--path);
+    width: auto;
+  }
+  .middle {
+    display: contents;
+  }
+  .gate,
+  .plot[data-long] .gate {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .signs {
+    flex: none;
+  }
+  .sign h1 {
+    font-size: calc(46px * var(--word, 1));
+  }
+  .role {
+    font-size: 18px;
+  }
+  .line {
+    font-size: 15px;
+  }
+  .hint {
+    min-height: 48px;
+    font-size: 18px;
+  }
+  .note {
+    padding-block: 10px 12px;
+  }
+  .bed {
+    padding: 2px 10px 11px;
+  }
+  .rows {
+    gap: 15px;
+  }
+  .row,
+  .row[data-short],
+  .plot[data-lone] .row,
+  .plot[data-lone] .row[data-short],
+  .fruits:not([data-rows='1'], [data-rows='2'], [data-rows='3']) .row[data-short] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .veg {
+    --pitch: 47px;
+  }
+  .plot[data-lone] .bed {
+    --pitch: 47px;
+  }
+  .plot[data-small]:not([data-lone]) .bed {
+    min-height: 0;
+  }
+  .left {
+    flex: none;
+  }
+  .veg .mark button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .veg .mark {
+    justify-self: start;
+    max-width: 100%;
+    min-width: 150px;
+  }
+  .row .slip,
+  .row[data-short] .slip,
+  .plot[data-lone] .row[data-short] .slip {
+    grid-column: 1;
+    margin: 0;
+  }
+  .fold {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-rows: 0fr;
+    justify-items: start;
+    transition: grid-template-rows 0.45s cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+  .row[data-open='true'] .fold {
+    grid-template-rows: 1fr;
+  }
+  .fold .slip {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .veg .drill {
+    padding-inline-start: 6px;
+  }
+  .fruits .row,
+  .fruits .row[data-short],
+  .fruits:not([data-rows='1'], [data-rows='2'], [data-rows='3']) .row[data-short],
+  .border .row,
+  .border .row[data-short] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto;
+    align-items: center;
+  }
+  .fruits .slip,
+  .fruits .row[data-short] .slip,
+  .fruits:not([data-rows='1'], [data-rows='2'], [data-rows='3']) .row[data-short] .slip,
+  .border .slip,
+  .border .row[data-short] .slip {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .fruits .drill,
+  .border .drill {
+    grid-column: 2;
+    align-self: center;
+  }
+  .markText {
+    font-size: 18px;
+  }
+  .head {
+    flex-wrap: wrap;
+    min-height: 46px;
+  }
+  .key {
+    order: 3;
+    flex-basis: 100%;
+    margin: -4px 0 8px;
+  }
+  .end > .shed {
+    width: auto;
+    margin: 0;
+  }
+  .plot[data-idle] .end .shed {
+    width: 62%;
+    margin-inline-start: auto;
+  }
+  .veg .season {
+    display: none;
+  }
+  .veg[data-done] .season {
+    display: block;
+  }
+  /* no room for it beside "north bed" */
+  .head:has(small) .season,
+  .bed[data-done] .head:has(small) .season {
+    display: none;
+  }
+  /* two abreast */
+  .plot[data-two] .house .grow {
+    justify-content: flex-end;
+    flex-basis: 100%;
+  }
+  .plot[data-two] .right {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .shed,
+  .right > .shed,
+  .plot:not([data-middle]) .right > .shed,
+  .plot[data-two] .right > .shed {
+    align-self: stretch;
+    justify-self: stretch;
+    width: auto;
+  }
+  .plot[data-two] .herbs {
+    grid-column: 1 / -1;
+  }
+  .plot[data-two] .house .row,
+  .plot[data-two] .house .row[data-short] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plot[data-two] .house .rows {
+    justify-content: flex-start;
+  }
+  .plot[data-two] .house .head h2 {
+    font-size: 23px;
+  }
+  .plot[data-two] .house .slip {
+    padding-inline: 8px;
+  }
+  .plot[data-two] .door {
+    margin-inline: 3px;
+    padding-inline: 8px;
+  }
+  .plot[data-two] .door a {
+    display: block;
+    padding-block: 4px;
+    font-size: 15.5px;
+  }
+  .plot[data-two] .door a span,
+  .plot[data-two] .door a b {
+    display: block;
+  }
+  .veg[data-sparse] .row {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+}

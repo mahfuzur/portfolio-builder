@@ -1,0 +1,19 @@
+{
+  "slug": "garden-beds",
+  "name": "Garden Beds",
+  "brief": "briefs/140-garden-beds.md",
+  "summary": "A kitchen-garden plan seen from above.",
+  "license": "MIT",
+  "settings": {
+    "season": "spring",
+    "sections": ["about", "work", "projects", "skills", "education", "more", "contact"],
+    "colors": {
+      "paper": "#e9dfc9",
+      "soil": "#5b4636",
+      "leaf": "#5f9a4a",
+      "deep": "#2f5d3a",
+      "tomato": "#d9503f",
+      "marigold": "#f0b23e"
+    }
+  }
+}
