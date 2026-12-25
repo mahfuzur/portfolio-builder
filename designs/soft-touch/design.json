@@ -1,0 +1,21 @@
+{
+  "slug": "soft-touch",
+  "name": "Soft Touch",
+  "brief": "briefs/063-soft-touch.md",
+  "summary": "One pale surface with pillowed shapes and inset wells made only from light and shadow.",
+  "license": "MIT",
+  "settings": {
+    "latch": "hold",
+    "sound": false,
+    "sections": ["about", "work", "projects", "skills", "education", "more", "contact"],
+    "labels": {},
+    "colors": {
+      "surface": "#e6e9ef",
+      "light": "#ffffff",
+      "shade": "#b9c0cc",
+      "text": "#3b4252",
+      "quiet": "#5a6275",
+      "lamp": "#f08a4b"
+    }
+  }
+}
