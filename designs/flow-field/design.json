@@ -1,0 +1,21 @@
+{
+  "slug": "flow-field",
+  "name": "Flow Field",
+  "brief": "briefs/191-flow-field.md",
+  "summary": "Thousands of fine particles follow invisible currents behind quiet type.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "names": {},
+    "particles": 6000,
+    "dwell": 600,
+    "colors": {
+      "ground": "#0c0e12",
+      "text": "#e6e2d8",
+      "edge": "#8d93a1",
+      "unlit": "#3b4252",
+      "warm": "#f3d9a4",
+      "cool": "#8fc7d9"
+    }
+  }
+}
