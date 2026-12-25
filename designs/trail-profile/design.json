@@ -1,0 +1,22 @@
+{
+  "slug": "trail-profile",
+  "name": "Trail Profile",
+  "brief": "briefs/153-trail-profile.md",
+  "summary": "A long-distance walking route shown as an elevation profile.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "extras", "contact"],
+    "opening": true,
+    "direction": "auto",
+    "belongs": {},
+    "packed": {},
+    "colors": {
+      "paper": "#f2eee3",
+      "ridge": "#7a4b2a",
+      "slope": "#cfdcb8",
+      "water": "#5b8fb0",
+      "marker": "#d1402c",
+      "text": "#2a2a26"
+    }
+  }
+}

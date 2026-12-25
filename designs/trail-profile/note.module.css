@@ -1,0 +1,388 @@
+/* The words: the card under the marker, the pack list, and the same route as a plain list. */
+.eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--ridge);
+  min-width: 0;
+}
+.eyebrow span:first-child {
+  font-weight: 700;
+}
+.title,
+.label,
+.lead,
+.sub,
+.name {
+  font-family: var(--sans);
+}
+.title {
+  font-weight: 800;
+  font-size: 29px;
+  line-height: 1.1;
+}
+.sub {
+  font-weight: 500;
+  font-size: 19px;
+  line-height: 1.25;
+  margin-top: 3px;
+}
+.name {
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.lead {
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.28;
+}
+.label {
+  font-weight: 800;
+  font-size: 25px;
+  line-height: 1.15;
+}
+.lead + .label {
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+/* on the drawing the signpost already says it */
+.onSign {
+  display: none;
+}
+.onSign + .label {
+  margin-top: 0;
+  font-size: 25px;
+  font-weight: 800;
+}
+.title a,
+.sub a,
+.projects a,
+.links a {
+  text-decoration: underline;
+  text-decoration-color: var(--marker);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.title a:hover,
+.sub a:hover,
+.projects a:hover,
+.links a:hover {
+  text-decoration-thickness: 3px;
+}
+p.tags {
+  font-family: var(--sans);
+  font-size: 16px;
+  color: var(--soft);
+}
+.points {
+  margin-top: 8px;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 20px;
+  margin-top: 5px;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 0.62em;
+  width: 9px;
+  border-top: 2px solid var(--ridge);
+}
+
+/* scripts that reach higher and lower than Latin letters */
+[data-tall] :is(.title, .name, .label) {
+  line-height: 1.42;
+}
+
+/* body text: every paragraph of a note */
+.points,
+.projects,
+.title ~ p,
+.label ~ p,
+.lead ~ p,
+.name ~ p {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.42;
+}
+.title ~ .sub,
+.name ~ .lead {
+  font-family: var(--sans);
+}
+.title ~ .sub {
+  font-size: 19px;
+  line-height: 1.25;
+}
+.name ~ .lead {
+  font-size: 21px;
+  line-height: 1.28;
+}
+.title ~ p:not(.sub),
+.label ~ p,
+.lead ~ p,
+.projects p {
+  margin-top: 9px;
+  max-width: 62ch;
+}
+.title ~ p.tags,
+.projects p.tags {
+  font-family: var(--sans);
+  font-size: 16px;
+}
+
+.projects > li {
+  margin-top: 16px;
+}
+.projects h3 {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 20px;
+}
+.when {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 13.5px;
+  margin-inline-start: 12px;
+  white-space: nowrap;
+}
+.links {
+  margin-top: 8px;
+}
+.links li {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  align-items: baseline;
+  border-top: 1px solid color-mix(in srgb, var(--rule) 55%, transparent);
+}
+.links span {
+  color: var(--soft);
+}
+.links a {
+  font-weight: 700;
+  font-size: 19px;
+  padding: 9px 0;
+}
+.branch.branch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 9px;
+  margin-top: 10px;
+  font-family: var(--sans);
+  font-size: 17px;
+  color: var(--soft);
+}
+.jump {
+  font-family: var(--sans);
+  font-weight: 700;
+  color: var(--text);
+  min-height: 32px;
+  text-align: start;
+  text-decoration: underline dashed var(--ridge) 1.4px;
+  text-underline-offset: 4px;
+}
+.jump:hover {
+  text-decoration-style: solid;
+}
+
+/* ---- key ---- */
+.key {
+  margin-top: 14px;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--soft);
+}
+.key ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 6px;
+}
+.key li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.key svg {
+  width: 28px;
+  height: 27px;
+  overflow: visible;
+}
+
+/* ---- pack list ---- */
+.pack {
+  font-size: 16px;
+  line-height: 1.32;
+}
+.pack h2 {
+  font-weight: 800;
+  font-size: 20px;
+}
+.pack h2 span {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--ridge);
+  margin: 0 8px;
+}
+.group {
+  margin-top: 7px;
+}
+.group h3 {
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--ridge);
+}
+.group ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 16px;
+  margin-top: 1px;
+}
+.group li {
+  position: relative;
+  padding-inline-start: 17px;
+  font-weight: 700;
+  transition: color 0.3s;
+}
+.group li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 1px;
+  top: 0.36em;
+  width: 9px;
+  height: 9px;
+  border: 1.6px solid var(--ridge);
+  border-radius: 2px;
+  background: var(--ridge);
+}
+.group li[data-in='false'] {
+  font-weight: 500;
+  color: color-mix(in srgb, var(--text) 66%, var(--paper));
+}
+.group li[data-in='false']::before {
+  background: none;
+}
+.group li[data-here]::before {
+  background: var(--marker);
+  border-color: var(--marker);
+}
+.group em {
+  font-family: var(--mono);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12.5px;
+  margin-inline-start: 8px;
+  white-space: nowrap;
+}
+.packNote {
+  margin-top: 8px;
+  font-size: 14.5px;
+  color: var(--soft);
+}
+
+/* ---- the whole route as a list ---- */
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 0 56px;
+  align-items: start;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 12px 28px 80px;
+}
+.list ol {
+  border-inline-start: 3px solid var(--ridge);
+}
+.list ol > li {
+  position: relative;
+  padding: 18px 0 18px 32px;
+  padding-inline: 32px 0;
+}
+.list ol > li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -9px;
+  top: 22px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 2.4px solid var(--marker);
+}
+.list .onSign {
+  display: block;
+}
+.list .onSign + .label {
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.list .eyebrow {
+  margin-bottom: 4px;
+}
+.list .pack {
+  position: sticky;
+  top: 20px;
+  background: var(--card);
+  border: 1.4px solid var(--ridge);
+  border-radius: 3px;
+  padding: 16px 20px 20px;
+}
+.walkTo {
+  margin-top: 8px;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--ridge);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 999px) {
+  .jump {
+    min-height: 44px;
+  }
+}
+@media (max-width: 760px) {
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px 20px 60px;
+  }
+  .list ol > li {
+    padding-inline-start: 24px;
+  }
+  .list .pack {
+    position: static;
+    margin-top: 24px;
+  }
+}
+@media (max-width: 599px) {
+  .title {
+    font-size: 27px;
+  }
+  .title ~ .sub {
+    font-size: 18px;
+  }
+  .links li {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+  .links a {
+    padding: 11px 0;
+  }
+}

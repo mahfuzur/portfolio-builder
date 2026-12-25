@@ -1,0 +1,493 @@
+/* The page: one screen with the drawing above and the card below. Before the scripts arrive, and without them,
+   it is a plain page: the drawing as one picture, then the route as a list. */
+.root {
+  --paper: #f2eee3;
+  --ridge: #7a4b2a;
+  --slope: #cfdcb8;
+  --water: #5b8fb0;
+  --marker: #d1402c;
+  --text: #2a2a26;
+  --card: color-mix(in srgb, var(--paper) 45%, #fffdf6);
+  --soft: color-mix(in srgb, var(--text) 74%, var(--paper));
+  --rule: color-mix(in srgb, var(--ridge) 42%, var(--paper));
+  --deepwater: color-mix(in srgb, var(--water) 52%, var(--text));
+  --noto: var(--tp-noto), var(--tp-arabic), var(--tp-hebrew), var(--tp-devanagari), var(--tp-bengali), sans-serif;
+  --sans: var(--tp-sans), var(--noto);
+  --serif: var(--tp-text), var(--noto);
+  --mono: var(--tp-mono), var(--noto);
+  position: relative;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.root button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.root :focus-visible {
+  outline: 3px solid var(--marker);
+  outline-offset: 3px;
+}
+
+/* ---- before the scripts, and without them ---- */
+.printed {
+  width: 100%;
+  height: auto;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 28px;
+  min-height: 64px;
+}
+.header h1 {
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.1;
+  min-width: 0;
+}
+@media (scripting: enabled) {
+  /* no flash of the plain page while the drawing gets ready, but it does come if nothing else does */
+  .root:not([data-ready]) > * {
+    animation: late 0.01s 3.5s both;
+  }
+}
+@keyframes late {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---- the trail ---- */
+.root[data-ready][data-view='trail'] {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.root[data-ready][data-view='trail'] main {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.root[data-ready][data-view='trail'] .header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  pointer-events: none;
+}
+.root[data-ready] .header h1 {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.root[data-ready] .header h1[data-on] {
+  opacity: 1;
+}
+.root[data-tall] .header h1 {
+  line-height: 1.5;
+}
+.header h1 > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.tools {
+  display: flex;
+  gap: 8px;
+  flex: none;
+  margin-inline-start: auto;
+}
+.tools button {
+  pointer-events: auto;
+  min-height: 44px;
+  padding: 0 14px;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ridge);
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  border: 1.2px solid var(--rule);
+  border-radius: 3px;
+}
+.tools button:hover {
+  border-color: var(--ridge);
+}
+.tools button[data-off] {
+  opacity: 0;
+  pointer-events: none;
+}
+.tools button[data-off]:focus-visible {
+  opacity: 1;
+}
+
+.root[data-ready] .scene {
+  position: relative;
+  flex: none;
+  height: 54%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.root[data-ready] .scene:active {
+  cursor: grabbing;
+}
+
+.pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+}
+.walker {
+  position: absolute;
+  left: -24px;
+  top: -52px;
+  width: 48px;
+  height: 56px;
+  border-radius: 24px 24px 24px 24px;
+}
+.root .walker:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+.pinArt {
+  width: 48px;
+  height: 60px;
+  overflow: visible;
+}
+.pinBody {
+  fill: var(--marker);
+  stroke: var(--paper);
+  stroke-width: 1.6;
+}
+.pinMan {
+  fill: none;
+  stroke: #fffdf6;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pinMan circle,
+.pack {
+  fill: #fffdf6;
+  stroke: none;
+}
+.pole {
+  stroke-width: 1.1;
+}
+.hint {
+  position: absolute;
+  left: 30px;
+  top: -38px;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--text);
+  background: var(--card);
+  border: 1.2px solid var(--marker);
+  border-radius: 3px;
+  padding: 7px 10px;
+  pointer-events: none;
+}
+/* under a tall signpost the first names are near: the hint goes above the marker, or into the ground */
+.hint[data-at='above'] {
+  left: -16px;
+  top: -88px;
+}
+.hint[data-at='below'] {
+  left: 10px;
+  top: 12px;
+}
+[dir='rtl'] .hint {
+  left: auto;
+  right: 30px;
+}
+
+/* on a route that runs right to left, a sentence keeps its own direction but stands at the right */
+[dir='rtl'] :is(p, h2, h3, li, button) {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+
+/* ---- the card ---- */
+.under {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  padding: 14px 0 18px;
+}
+.card {
+  --tip: 40px;
+  position: relative;
+  width: min(960px, calc(100% - 56px));
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1.4px solid var(--ridge);
+  border-radius: 3px;
+}
+.card:not([data-pack]) {
+  width: min(640px, calc(100% - 56px));
+}
+[dir='rtl'] .card {
+  position: absolute;
+  left: 0;
+  max-height: calc(100% - 36px);
+}
+/* the point of the card, under the marker */
+.card::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--tip) - 8px);
+  top: -9px;
+  width: 16px;
+  height: 16px;
+  background: var(--card);
+  border: solid var(--ridge);
+  border-width: 1.4px 0 0 1.4px;
+  transform: rotate(45deg);
+}
+.top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 8px 0 24px;
+  padding-inline: 24px 8px;
+  flex: none;
+}
+.steps {
+  display: flex;
+  flex: none;
+}
+.steps button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--ridge);
+  border-radius: 3px;
+}
+.steps button:hover {
+  background: color-mix(in srgb, var(--slope) 55%, transparent);
+}
+.steps button[aria-disabled='true'] {
+  opacity: 0.3;
+  cursor: default;
+}
+.body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.card[data-pack] .body {
+  grid-template-columns: minmax(0, 1fr) 340px;
+}
+.note,
+.pack.pack {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+  /* a shade at the foot while there is more to read */
+  background: linear-gradient(transparent, var(--card) 60%) 0 100% / 100% 34px no-repeat local, linear-gradient(transparent, color-mix(in srgb, var(--ridge) 26%, transparent)) 0 100% / 100% 12px no-repeat scroll;
+}
+.note {
+  padding: 0 24px 20px;
+  transition: opacity 0.18s;
+  animation: open 0.28s ease-out;
+}
+.pack.pack {
+  padding: 2px 20px 16px;
+  border-inline-start: 1.2px dashed var(--rule);
+}
+@keyframes open {
+  from {
+    opacity: 0;
+  }
+}
+/* dragged quickly, only the names pass by */
+.card[data-fast] .note {
+  animation: none;
+}
+.card[data-fast] .note > :not(h2, :first-child) {
+  opacity: 0;
+}
+
+@media (min-width: 600px) {
+  /* without a pack list the notes are short, and the drawing takes the room */
+  .root[data-ready][data-light] .scene {
+    height: 62%;
+  }
+  .root[data-ready][data-bare] .scene {
+    height: 86%;
+  }
+}
+
+@media (max-width: 999px) {
+  .root[data-ready]:not([data-light]) .scene {
+    height: 56%;
+  }
+  .card,
+  .card:not([data-pack]),
+  [dir='rtl'] .card {
+    position: relative;
+    width: auto;
+    margin: 0 28px;
+    max-height: 100%;
+  }
+}
+
+@media (max-width: 599px) {
+  .header {
+    padding: 0 16px;
+    min-height: 56px;
+  }
+  .header h1 {
+    font-size: 20px;
+  }
+  .header h1[data-long] {
+    font-size: 15.5px;
+  }
+  .header h1[data-long] > span {
+    -webkit-line-clamp: 3;
+  }
+  .tools {
+    gap: 6px;
+  }
+  .tools button {
+    padding: 0 10px;
+    font-size: 15px;
+  }
+  .tools button[data-off] {
+    display: none;
+  }
+  .root[data-ready][data-view] .scene {
+    height: 37%;
+  }
+  .pinArt {
+    width: 40px;
+    height: 50px;
+    margin: 6px 0 0 4px;
+  }
+  .hint {
+    left: -14px;
+    top: 5px;
+    padding: 6px 9px;
+    font-size: 14px;
+  }
+  .under {
+    padding: 0;
+  }
+  .card,
+  .card:not([data-pack]),
+  [dir='rtl'] .card {
+    margin: 0;
+    height: 100%;
+    border-width: 1.4px 0 0;
+    border-radius: 0;
+  }
+  .top {
+    padding-bottom: 5px;
+    padding-inline: 20px 6px;
+  }
+  .card .body,
+  .card[data-pack] .body {
+    display: block;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .note,
+  .pack.pack {
+    overflow: visible;
+    background: none;
+  }
+  .note {
+    padding: 0 20px 22px;
+  }
+  .pack.pack {
+    margin: 0 20px;
+    padding: 18px 0 32px;
+    border-inline-start: 0;
+    border-top: 1.2px dashed var(--rule);
+  }
+}
+
+/* a phone on its side: drawing and note next to each other */
+@media (max-height: 520px) and (min-width: 600px) {
+  .root[data-ready][data-view='trail'] main {
+    flex-direction: row;
+  }
+  .root[data-ready][data-view][data-view] .scene {
+    width: 56%;
+    height: 100%;
+  }
+  .under {
+    min-width: 0;
+    padding: 62px 12px 12px 0;
+  }
+  .card,
+  .card:not([data-pack]),
+  [dir='rtl'] .card {
+    position: relative;
+    width: auto;
+    height: 100%;
+    margin: 0;
+    transform: none !important;
+  }
+  .card::before {
+    display: none;
+  }
+  .card[data-pack] .body {
+    display: block;
+    overflow-y: auto;
+  }
+  .note,
+  .pack.pack {
+    overflow: visible;
+    background: none;
+  }
+  .pack.pack {
+    border-inline-start: 0;
+    border-top: 1.2px dashed var(--rule);
+    margin: 0 22px;
+    padding: 16px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  .root[data-ready][data-view='trail'] {
+    height: auto;
+    overflow: visible;
+  }
+}
