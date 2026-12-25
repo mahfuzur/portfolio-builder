@@ -1,0 +1,45 @@
+{
+  "slug": "nineties-homepage",
+  "name": "Nineties Homepage",
+  "brief": "briefs/069-nineties-homepage.md",
+  "summary": "An early personal home page: tiled background, bevelled buttons, a visitor counter, blinking new labels, a guestbook and an under-construction sign.",
+  "license": "MIT",
+  "settings": {
+    "pages": ["home", "work", "made", "know", "school", "mail"],
+    "emptyPages": "hide",
+    "updated": "",
+    "construction": true,
+    "badges": true,
+    "guestbook": [
+      {
+        "name": "Odalys Finch",
+        "from": "Marrow Bay",
+        "date": "2024-05-30",
+        "text": "Hello from the other side of the water! I followed a link, meant to stay a minute, and read every page.",
+        "sample": true
+      },
+      {
+        "name": "Bram Tolliver",
+        "from": "Upper Quill",
+        "date": "2024-04-11",
+        "text": "Nice stars. I am making a page of my own now and will put a link to yours on it.",
+        "sample": true
+      },
+      {
+        "name": "Ines Corvane",
+        "date": "2024-02-02",
+        "text": "First! Greetings and good luck with the site.",
+        "sample": true
+      }
+    ],
+    "colors": {
+      "night": "#000033",
+      "heading": "#ffee33",
+      "cell": "#c0c0c0",
+      "text": "#000000",
+      "link": "#0000ee",
+      "visited": "#551a8b"
+    },
+    "words": {}
+  }
+}
