@@ -1,0 +1,17 @@
+{
+  "slug": "raw-brutalist",
+  "name": "Raw Brutalist",
+  "brief": "briefs/049-raw-brutalist.md",
+  "summary": "Unstyled on purpose: default-looking type, hard borders, visible structure, blue links.",
+  "license": "MIT",
+  "settings": {
+    "open": "job",
+    "sections": ["about", "job", "project", "skills", "study", "contact"],
+    "colors": {
+      "link": "#0000ee",
+      "visited": "#551a8b",
+      "mark": "#ffff00",
+      "header": "#c0c0c0"
+    }
+  }
+}

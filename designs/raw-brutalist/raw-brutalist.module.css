@@ -1,0 +1,282 @@
+/* What a browser does to a page nobody has styled, put back after the shared reset, plus the borders of one table.
+   No font is loaded, and nothing here may move: no transition, no animation, no smooth scrolling. */
+
+.page {
+  --link: #0000ee;
+  --visited: #551a8b;
+  --mark: #ffff00;
+  --header: #c0c0c0;
+  color-scheme: only light;
+  padding: 8px;
+  background: #ffffff;
+  color: #000000;
+  font-family: serif;
+  font-size: 16px;
+  line-height: normal;
+  overflow-wrap: anywhere;
+}
+
+/* the browser's own sizes and margins */
+.page h1 {
+  margin: 0.67em 0;
+  font-size: 2em;
+  font-weight: bold;
+}
+.page p,
+.page ul {
+  max-width: 70ch;
+  margin: 1em 0;
+}
+.page ul {
+  padding-inline-start: 40px;
+  list-style: disc;
+}
+.page hr {
+  margin: 0.5em 0;
+  border-top: 1px solid #000000;
+}
+.page a {
+  color: var(--link);
+  text-decoration: underline;
+}
+.page a:visited,
+.page a.seen {
+  color: var(--visited);
+}
+.page mark {
+  background: var(--mark);
+  color: #000000;
+}
+.all a {
+  margin-inline-end: 1em;
+}
+
+/* the table: 1px between cells, 2px around. The left edge is 1px of table and 1px of row. */
+.table {
+  width: 100%;
+  max-width: 900px;
+  margin-block: 1em;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: solid #000000;
+  border-block-width: 2px 1px;
+  border-inline-width: 1px;
+}
+.all + .table {
+  margin-block-start: 0;
+}
+.table caption {
+  padding-block-end: 4px;
+  text-align: start;
+}
+.table th,
+.table td {
+  padding: 4px 7px;
+  border: solid #000000;
+  border-width: 0;
+  border-block-end-width: 1px;
+  border-inline-end-width: 1px;
+  text-align: start;
+  font-weight: normal;
+}
+.table thead th {
+  background: var(--header);
+  font-weight: bold;
+  white-space: nowrap;
+}
+.table tr > :first-child {
+  border-inline-start-width: 1px;
+  padding-inline-start: 11px;
+}
+.table .no {
+  width: 48px;
+}
+.table .kind {
+  width: 66px;
+}
+.table .where {
+  width: 27%;
+}
+.table .when {
+  width: 104px;
+  font-family: monospace, monospace;
+  white-space: nowrap;
+}
+.table thead .when {
+  font-family: inherit;
+}
+.dates {
+  font-family: monospace, monospace;
+}
+
+/* a title: blue when it opens or leads somewhere, black when there is nothing more to say */
+.row summary {
+  display: block;
+  color: var(--link);
+  cursor: pointer;
+}
+.row summary.seen {
+  color: var(--visited);
+}
+.row summary .title,
+.row th > a .title {
+  text-decoration: underline;
+}
+.row th > a {
+  display: block;
+  text-decoration: none;
+}
+.fold {
+  display: none;
+  color: #000000;
+}
+
+/* A detail is the row under its title. The second selector opens it when no script is running:
+   the title is a native disclosure, and its state shows the next row. */
+.detail {
+  display: none;
+}
+.detail[data-open] {
+  display: table-row;
+}
+.row:has(details[open]) + .detail {
+  display: table-row;
+}
+.page:not([data-live]) .row:target + .detail,
+.page:target:not([data-live]) .detail {
+  display: table-row;
+}
+/* a browser that cannot do that shows everything */
+@supports not selector(:has(a)) {
+  .page:not([data-live]) .detail {
+    display: table-row;
+  }
+}
+
+/* the one event on this page: the left border of an open row, 1px to 8px, at once */
+.table .row[data-open] > :first-child,
+.table .detail > :first-child {
+  border-inline-start-width: 8px;
+  padding-inline-start: 4px;
+}
+.table .row:has(details[open]) > :first-child {
+  border-inline-start-width: 8px;
+  padding-inline-start: 4px;
+}
+.table .detail > td {
+  padding: 0 7px;
+}
+/* the detail starts under the title, not under the number */
+.table .detail > :first-child {
+  padding-inline-start: 113px;
+}
+
+.table .row[data-mark] > * {
+  background: var(--mark);
+}
+.page:not([data-live]) .row:target > * {
+  background: var(--mark);
+}
+
+/* tablet, and anything used with a finger: every row and every link is 44px high */
+@media screen and (max-width: 900px), screen and (pointer: coarse) {
+  .table .row > * {
+    padding-block: 0;
+  }
+  .row summary,
+  .row th > a,
+  .row th > div {
+    min-height: 43px;
+    align-content: center;
+    padding-block: 2px;
+  }
+  .table thead th {
+    padding-block: 6px;
+  }
+  .bracket {
+    display: inline-block;
+    max-width: 100%;
+  }
+  .page .all a {
+    text-align: start;
+  }
+  .all a,
+  .links a {
+    display: inline-block;
+    min-width: 44px;
+    text-align: center;
+    padding-block: 13px;
+  }
+  .page .all,
+  .page .links {
+    margin-block: 0;
+  }
+}
+
+/* phone: Where moves under the title. Its column stays in the grid, one pixel wide,
+   so that a detail still spans exactly the columns there are. */
+@media screen and (max-width: 600px) {
+  .table .no {
+    width: 41px;
+  }
+  .table .kind {
+    width: 58px;
+  }
+  .table .when {
+    width: 96px;
+  }
+  .table th,
+  .table td {
+    padding-inline: 4px;
+  }
+  .table .row > :first-child,
+  .table thead th:first-child {
+    padding-inline-start: 9px;
+  }
+  .table .row[data-open] > :first-child {
+    padding-inline-start: 2px;
+  }
+  .table .row:has(details[open]) > :first-child {
+    padding-inline-start: 2px;
+  }
+  .table .where {
+    width: 1px;
+    padding: 0;
+    border-inline-end-width: 0;
+  }
+  /* no When column: Where is the last one and carries the table's edge */
+  .table .where:last-child {
+    border-inline-end-width: 1px;
+  }
+  .table th:has(+ .where:last-child) {
+    border-inline-end-width: 0;
+  }
+  .where > span {
+    display: none;
+  }
+  .fold {
+    display: block;
+  }
+  .table .detail > :first-child {
+    padding-inline: 11px 8px;
+  }
+}
+
+/* what is open is what is printed */
+@media print {
+  .all {
+    display: none;
+  }
+  .table .row,
+  .table thead th {
+    break-inside: avoid;
+    print-color-adjust: exact;
+  }
+  .row {
+    break-after: auto;
+  }
+  .row[data-open] {
+    break-after: avoid;
+  }
+}
