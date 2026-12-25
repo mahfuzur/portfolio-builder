@@ -1,0 +1,22 @@
+{
+  "slug": "fantasy-codex",
+  "name": "Fantasy Codex",
+  "brief": "briefs/093-fantasy-codex.md",
+  "summary": "An illuminated book of lore: painted backdrops, gilded frames and a hero profile with abilities, origin story and allies under separate tabs.",
+  "license": "MIT",
+  "settings": {
+    "titles": "legend",
+    "opening": true,
+    "sections": ["hero", "work", "projects", "skills", "education", "contact"],
+    "shield": { "charges": [], "reasons": [] },
+    "allies": [],
+    "colors": {
+      "vellum": "#f0e3c4",
+      "ink": "#3a2a1c",
+      "gold": "#c9a13b",
+      "lapis": "#2c4a8a",
+      "vermilion": "#b5402d",
+      "forest": "#2f5d46"
+    }
+  }
+}
