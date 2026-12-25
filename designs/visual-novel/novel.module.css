@@ -1,0 +1,933 @@
+.novel {
+  --voice: var(--vn-voice), var(--vn-arabic), var(--vn-hebrew), 'Noto Serif', 'Songti SC', 'Hiragino Mincho ProN', serif;
+  --names: var(--vn-tag), var(--vn-arabic), var(--vn-hebrew), 'Noto Sans', sans-serif;
+  --mono: var(--vn-mono), ui-monospace, monospace;
+  --edge: 28px;
+  --low: max(30svh, 226px);
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  color: var(--text);
+  background: var(--box);
+  font-family: var(--voice);
+  overflow-wrap: anywhere;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.novel button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.novel :is(a, button):focus-visible {
+  outline: 3px solid var(--light);
+  outline-offset: 3px;
+}
+
+.strip {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--slab, var(--box));
+  transition: fill 0.14s;
+}
+
+/* ---------- the scene ---------- */
+
+.stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 340px;
+  overflow: hidden;
+  background: linear-gradient(var(--dusk), var(--box));
+  isolation: isolate;
+}
+
+.backdrop,
+.backdrop canvas,
+.veil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.veil {
+  background: var(--dusk);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-in-out;
+}
+.veil[data-down] {
+  opacity: 1;
+}
+
+/* the numbers in front of the things on the work table */
+.mark {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  translate: -50% -50%;
+  animation: appear 0.3s both;
+}
+.mark span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 24px;
+  color: var(--on-text);
+  background: var(--text);
+  font: 600 14px/1 var(--mono);
+  rotate: -3deg;
+}
+.mark:nth-of-type(even) span {
+  rotate: 2deg;
+}
+.mark:hover span,
+.mark[data-hot] span {
+  color: var(--on-coral);
+  background: var(--coral);
+}
+
+/* ---------- top corners ---------- */
+
+.top {
+  position: absolute;
+  z-index: 2;
+  inset: 20px var(--edge) auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  pointer-events: none;
+}
+.top > * {
+  pointer-events: auto;
+}
+
+.corner {
+  position: relative;
+  z-index: 0;
+  max-width: 560px;
+  padding: 13px 20px;
+  font: 400 14px/20px var(--mono);
+}
+.corner span + span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: var(--say-light);
+}
+
+.buttons {
+  flex: none;
+  display: flex;
+  gap: 8px;
+}
+.buttons button {
+  position: relative;
+  z-index: 0;
+  min-width: 48px;
+  height: 48px;
+  padding: 0 18px;
+  white-space: nowrap;
+  font: 400 14px/1 var(--mono);
+}
+.buttons span::first-letter {
+  text-transform: uppercase;
+  text-decoration: underline;
+}
+.buttons span {
+  display: inline-block;
+}
+.buttons button:hover {
+  --slab: var(--coral);
+  color: var(--on-coral);
+}
+
+/* ---------- the text box ---------- */
+
+.lower {
+  position: absolute;
+  z-index: 1;
+  inset: 78px 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.box {
+  position: relative;
+  z-index: 0;
+  flex: none;
+  order: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 32px;
+  min-height: calc(var(--low) - 22px);
+  margin: 0 var(--edge) 22px;
+  grid-template-rows: auto 1fr;
+  padding: 0 40px 20px;
+  pointer-events: auto;
+}
+
+.tag {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  justify-self: start;
+  align-self: flex-start;
+  margin: -29px -14px 14px;
+  padding: 7px 26px 10px;
+  color: var(--on-light);
+  font: 700 31px/1.05 var(--names);
+  letter-spacing: 0.02em;
+  --slab: var(--light);
+}
+
+.tag[data-long] {
+  font-size: 25px;
+}
+
+.words {
+  align-self: start;
+  width: 100%;
+  max-width: 960px;
+}
+
+.put {
+  margin-bottom: 4px;
+  color: var(--say-coral);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 26px;
+}
+
+.said {
+  animation: appear 0.4s both;
+}
+
+.line {
+  font-size: 32px;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+.line a {
+  color: var(--say-light);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.line a:hover {
+  color: var(--say-coral);
+}
+
+.rows {
+  display: grid;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 21px;
+  line-height: 1.32;
+}
+.rows div {
+  display: grid;
+  grid-template-columns: minmax(110px, 210px) minmax(0, 1fr);
+  gap: 16px;
+}
+.rows dt {
+  color: var(--say-light);
+}
+
+.foot {
+  align-self: end;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+}
+.count {
+  padding-inline-end: 8px;
+  color: color-mix(in srgb, var(--text) 74%, var(--box));
+  font: 400 14px/1 var(--mono);
+}
+.foot button {
+  height: 48px;
+  padding: 0 14px;
+  font: 400 15px/1 var(--mono);
+}
+.foot button:focus-visible {
+  outline-offset: -3px;
+}
+.foot button:hover {
+  color: var(--say-coral);
+}
+.next {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* a small lit window: there is more to hear */
+.next svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--light);
+}
+.next:hover svg {
+  fill: var(--coral);
+}
+
+/* ---------- the questions ---------- */
+
+.ask {
+  order: 1;
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  width: min(536px, 100%);
+  margin-inline-start: calc(var(--edge) - 8px);
+  padding-bottom: 44px;
+  outline: none;
+  pointer-events: auto;
+}
+.ask ol {
+  flex: 0 1 auto;
+  min-height: 0;
+  padding: 8px 8px 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--light) transparent;
+}
+.ask li + li {
+  margin-top: 7px;
+}
+
+.question,
+.nav button {
+  position: relative;
+  z-index: 0;
+  --slab: var(--text);
+  color: var(--on-text);
+  animation: appear 0.3s calc(0.15s + var(--i) * 80ms) both;
+}
+.ask li .question {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 50px;
+  padding: 7px 20px 8px;
+  text-align: start;
+  font-size: 21px;
+  line-height: 1.2;
+  animation-delay: calc(0.15s + var(--i) * 80ms);
+}
+.ask li {
+  --i: 0;
+}
+.question kbd {
+  flex: none;
+  min-width: 9px;
+  font: 400 14px/1 var(--mono);
+  opacity: 0.72;
+}
+.question span[dir] {
+  flex: 1;
+  min-width: 0;
+}
+.question small {
+  flex: none;
+  max-width: 40%;
+  font: 400 14px/1.2 var(--mono);
+}
+.question span[dir='ltr'] {
+  text-align: end;
+}
+.question:is(:hover, [data-picked]),
+.nav button:is(:hover, [data-picked]) {
+  --slab: var(--coral);
+  color: var(--on-coral);
+}
+.question[data-last] {
+  --slab: var(--light);
+  color: var(--on-light);
+}
+
+.tick {
+  flex: none;
+  width: 18px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.nav {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  padding: 7px 8px 0;
+}
+.nav button {
+  flex: 0 1 auto;
+  min-height: 48px;
+  padding: 6px 20px 8px;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.15;
+  --slab: var(--box);
+  color: var(--text);
+}
+
+/* what was not chosen goes first */
+.lower[data-picked] :is(.question, .nav button):not([data-picked]) {
+  opacity: 0;
+  animation: none;
+  transition: opacity 0.14s;
+}
+.lower[data-picked] .ask {
+  animation: leave 0.25s 0.2s both;
+}
+.lower[data-picked] .said {
+  animation: leave 0.25s 0.15s both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+
+/* A résumé read from the right: everything keeps to that side, also the English words of the design. */
+.novel[dir='rtl'] :is(.words, .entry) :is(p, dt, dd, h2, h3),
+.novel[dir='rtl'] :is(.question, .contents button) span[dir='auto'],
+.novel[dir='rtl'] .transcript :is(p, h1, h2, h3) {
+  text-align: right;
+}
+.novel[dir='rtl'] .question span[dir='ltr'] {
+  text-align: left;
+}
+
+/* ---------- the opening: black, the window, the name, the first line ---------- */
+
+.novel[data-opening] .veil {
+  background: #000;
+  animation: lift 0.8s 1.15s both ease-in-out;
+}
+.novel[data-opening] .glow {
+  z-index: 1;
+  animation: kindle 1.95s both linear;
+}
+.novel[data-opening] .backdrop {
+  z-index: auto;
+}
+.novel[data-opening] .top {
+  animation: appear 0.5s 1.5s both;
+}
+.novel[data-opening] .box {
+  animation: appear 0.45s 1.35s both;
+}
+.novel[data-opening] .tag {
+  animation: appear 0.4s 1.85s both;
+}
+.novel[data-opening] .words,
+.novel[data-opening] .foot {
+  animation: appear 0.45s 2.35s both;
+}
+@keyframes lift {
+  from {
+    opacity: 1;
+  }
+}
+@keyframes kindle {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  27% {
+    opacity: 0.55;
+  }
+  31% {
+    opacity: 0.35;
+  }
+  42%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- panels ---------- */
+
+.panel {
+  width: min(640px, calc(100% - 32px));
+  max-width: none;
+  height: fit-content;
+  max-height: calc(100% - 48px);
+  margin: auto;
+  color: var(--text);
+  background: none;
+  overflow: visible;
+}
+.panel::backdrop {
+  background: color-mix(in srgb, var(--dusk) 78%, transparent);
+}
+.panel[open] {
+  display: flex;
+  animation: appear 0.2s both;
+}
+.sheet {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  min-height: 0;
+}
+.sheet > .strip {
+  inset: -4px -8px;
+  width: calc(100% + 16px);
+  height: calc(100% + 8px);
+}
+.sheet header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px 10px 30px;
+}
+.novel[dir='rtl'] .sheet header {
+  padding: 14px 30px 10px 16px;
+}
+.sheet h2 {
+  color: var(--say-light);
+  font: 700 27px/1.2 var(--names);
+}
+.sheet .close,
+.sheet footer button {
+  min-height: 48px;
+  padding: 0 14px;
+  font: 400 15px/1.3 var(--mono);
+}
+.sheet .close:hover,
+.sheet footer button:hover {
+  color: var(--say-coral);
+}
+.sheet footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 16px 12px;
+  border-top: 1px solid color-mix(in srgb, var(--text) 22%, var(--box));
+}
+.scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 0 30px 22px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: color-mix(in srgb, var(--text) 40%, var(--box)) transparent;
+}
+.scroll:focus-visible {
+  outline: 2px solid var(--light);
+  outline-offset: -2px;
+}
+
+.entry + .entry {
+  margin-top: 26px;
+}
+.place {
+  color: color-mix(in srgb, var(--text) 74%, var(--box));
+  font: 400 13px/1.5 var(--mono);
+}
+.entry h3 {
+  color: var(--say-coral);
+  font-size: 19px;
+  font-style: italic;
+}
+.entry .line {
+  margin-top: 6px;
+  font-size: 20px;
+  line-height: 1.4;
+}
+.entry .rows {
+  font-size: 18px;
+}
+
+.contents button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 0;
+  text-align: start;
+  font-size: 21px;
+  line-height: 1.25;
+}
+.contents button > span[dir] {
+  flex: 1;
+  min-width: 0;
+}
+.contents small {
+  flex: 0 1 auto;
+  max-width: 46%;
+  color: color-mix(in srgb, var(--text) 74%, var(--box));
+  text-align: end;
+  font: 400 13px/1.35 var(--mono);
+}
+.contents .tick {
+  color: var(--say-light);
+}
+.contents button:hover {
+  color: var(--say-coral);
+}
+.contents > li + li {
+  border-top: 1px solid color-mix(in srgb, var(--text) 16%, var(--box));
+}
+.contents ul {
+  padding: 0 0 10px;
+  padding-inline-start: 24px;
+}
+.contents ul button {
+  min-height: 44px;
+  font-size: 19px;
+}
+
+/* ---------- the transcript: without scripts, on paper, or on request ---------- */
+
+.transcript {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 24px 88px;
+  font-size: 20px;
+  line-height: 1.5;
+  /* scripts put the story in its place; if they never come, it shows itself */
+  visibility: hidden;
+  animation: unveil 0s 5s forwards;
+}
+@keyframes unveil {
+  to {
+    visibility: visible;
+  }
+}
+.novel[data-live] .transcript {
+  display: none;
+}
+.novel[data-text] .transcript {
+  display: block;
+  visibility: visible;
+  animation: none;
+}
+.transcript h1 {
+  margin-bottom: 14px;
+  color: var(--say-light);
+  font: 700 clamp(34px, 7vw, 52px) / 1.05 var(--names);
+}
+.transcript section {
+  margin-top: 34px;
+}
+.transcript section section {
+  margin-top: 18px;
+}
+.transcript h2 {
+  color: var(--say-coral);
+  font-size: 27px;
+  font-style: italic;
+  line-height: 1.25;
+}
+.transcript h3 {
+  color: var(--say-light);
+  font-size: 21px;
+  font-style: italic;
+}
+.transcript p,
+.transcript li {
+  margin-top: 6px;
+}
+.transcript a {
+  display: inline-block;
+  padding: 3px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.transcript b {
+  font-weight: 500;
+  color: var(--say-light);
+}
+.tools {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+.tools button {
+  min-height: 48px;
+  color: var(--say-light);
+  font: 400 15px/1 var(--mono);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* ---------- a tablet held upright ---------- */
+
+@media (max-width: 1023px) {
+  .novel {
+    --edge: 24px;
+  }
+  .box {
+    display: flex;
+    flex-direction: column;
+    padding: 0 38px 16px;
+  }
+  .words {
+    flex: 1;
+  }
+  .line {
+    font-size: 35px;
+  }
+  .rows {
+    font-size: 24px;
+  }
+  .foot {
+    align-self: stretch;
+    justify-content: flex-end;
+    margin-top: 8px;
+    margin-inline-end: -14px;
+  }
+  .count {
+    margin-inline-end: auto;
+  }
+  .ask {
+    width: min(600px, 100%);
+  }
+  .ask li .question {
+    min-height: 54px;
+    font-size: 23px;
+  }
+  .tag {
+    font-size: 34px;
+  }
+  .tag[data-long] {
+    font-size: 27px;
+  }
+}
+
+/* ---------- a phone: the box is the foot of the screen, the questions as wide as it ---------- */
+
+@media (max-width: 599px) {
+  .novel {
+    --edge: 14px;
+    --low: max(42svh, 300px);
+  }
+  .top {
+    top: 12px;
+    gap: 8px;
+  }
+  .corner {
+    padding: 8px 14px;
+    font-size: 13px;
+    line-height: 17px;
+  }
+  .corner span + span {
+    -webkit-line-clamp: 3;
+  }
+  .buttons {
+    gap: 4px;
+  }
+  .buttons button {
+    height: 48px;
+    padding: 0 11px;
+    font-size: 13px;
+  }
+  .lower {
+    top: 66px;
+  }
+  .box {
+    min-height: var(--low);
+    margin: 0;
+    padding: 0 20px 6px;
+  }
+  .box > .strip {
+    inset: 0 -14px -12px;
+    width: calc(100% + 28px);
+    height: calc(100% + 12px);
+  }
+  .tag {
+    margin: -24px -10px 10px;
+    padding: 6px 18px 8px;
+    font-size: 25px;
+  }
+  .tag[data-long] {
+    font-size: 21px;
+  }
+  .put {
+    font-size: 17px;
+    line-height: 22px;
+  }
+  .line {
+    font-size: 25px;
+    line-height: 1.3;
+  }
+  .rows {
+    gap: 7px;
+    font-size: 18px;
+    line-height: 1.25;
+  }
+  .rows div {
+    display: block;
+  }
+  .foot {
+    margin-top: 0;
+  }
+  .ask {
+    width: 100%;
+    margin: 0;
+    padding: 0 0 32px;
+  }
+  .ask ol {
+    padding: 6px 12px 0;
+  }
+  .ask li + li {
+    margin-top: 6px;
+  }
+  .ask li .question {
+    min-height: 48px;
+    padding: 5px 16px 6px;
+    font-size: 19px;
+    line-height: 1.15;
+  }
+  .nav {
+    gap: 6px;
+    padding: 6px 12px 0;
+  }
+  .nav button {
+    flex: 1 1 0;
+    padding: 4px 12px 6px;
+    font-size: 17px;
+  }
+  .panel {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+  }
+  .sheet {
+    background: var(--box);
+  }
+  .sheet header {
+    padding-inline: 20px 6px;
+  }
+  .novel[dir='rtl'] .sheet header {
+    padding: 14px 20px 10px 6px;
+  }
+  .scroll {
+    padding-inline: 20px;
+  }
+  .contents button {
+    font-size: 19px;
+  }
+}
+
+/* a low window, such as a phone on its side */
+@media (max-height: 520px) {
+  .novel {
+    --low: 150px;
+  }
+  .lower {
+    top: 60px;
+  }
+  .top {
+    top: 6px;
+  }
+  .box {
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+  }
+  .line {
+    font-size: 21px;
+  }
+  .rows {
+    font-size: 16px;
+  }
+  .tag {
+    margin-top: -20px;
+    margin-bottom: 4px;
+    font-size: 22px;
+  }
+  .tag[data-long] {
+    font-size: 17px;
+  }
+  /* no height to stack them in: the questions stand two by two */
+  .ask {
+    width: calc(100% - 2 * var(--edge) + 16px);
+    padding-bottom: 28px;
+  }
+  .ask ol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .ask li + li {
+    margin-top: 0;
+  }
+  .ask li .question {
+    min-height: 48px;
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .novel * {
+    transition: none !important;
+  }
+  .novel :not(.transcript) {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .novel {
+    color: #000;
+    background: none;
+  }
+  .stage,
+  .tools,
+  .panel {
+    display: none;
+  }
+  .novel .transcript {
+    display: block;
+    visibility: visible;
+    padding: 0;
+    font-size: 11pt;
+    animation: none;
+  }
+  .transcript :is(h1, h2, h3, b) {
+    color: #000;
+  }
+  .transcript section {
+    break-inside: avoid-page;
+  }
+}

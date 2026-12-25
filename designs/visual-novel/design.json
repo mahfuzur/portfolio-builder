@@ -1,0 +1,23 @@
+{
+  "slug": "visual-novel",
+  "name": "Visual Novel",
+  "brief": "briefs/104-visual-novel.md",
+  "summary": "Illustrated backdrops with a text box at the bottom.",
+  "license": "MIT",
+  "settings": {
+    "opening": true,
+    "sections": ["work", "study", "made", "why", "skills", "how", "side", "outside", "next"],
+    "places": {
+      "why": "street gold",
+      "how": "study day"
+    },
+    "colors": {
+      "dusk": "#2b2d5b",
+      "light": "#f2b866",
+      "box": "#1a1a2e",
+      "text": "#f5f1e8",
+      "coral": "#ef7d6b",
+      "sage": "#7fa58d"
+    }
+  }
+}
