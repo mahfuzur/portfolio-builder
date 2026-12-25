@@ -76,7 +76,7 @@ Fonts: Bricolage Grotesque and Source Serif 4 (SIL Open Font License), loaded at
 
 ## Widths
 
-- **Desktop (1280px):** a field eleven cells wide, 116px each. They grow with the window up to 150px, and the outline goes on to both edges.
+- **Desktop (1280px):** a field eleven cells wide, 115px each. They grow with the window up to 150px, and the outline goes on to both edges.
 - **Tablet (820px):** seven cells wide, with a plan of its own: skills and education go round and below the work.
 - **Phone (390px):** three cells across, 124px each, in rows of three and two. There is no room for a spiral, so a cluster is wound to and fro down the strip with the newest first, and a project still touches its job where it can.
 
@@ -88,9 +88,10 @@ Every cell is a few references to one set of shapes: a wall, six irregular openi
 
 - The notes about the person (why, how, outside, next) are cells against the cap. The brief has only the summary there, and these texts would otherwise have no place.
 - A skill too long for a small cell gets a whole one, so that all of it can be read without a card.
-- An address too long for a contact cell is cut there. It is given in full on a slip under the cell on hover or keyboard focus, and to screen readers. Tapping follows the link.
+- An address too long for a contact cell is cut there. It is given in full to screen readers and, from 700px up, on a slip under the cell on hover or keyboard focus. Tapping follows the link.
 
 ## Not done yet
 
+- On a phone an address that is cut in its contact cell has no place where it can be seen whole; the link itself is complete.
 - What has been read is not remembered once the page is closed.
 - The design's own words ("Rest on a cell to read it", "Why this work", "more") are in English. Only the captions can be changed.
