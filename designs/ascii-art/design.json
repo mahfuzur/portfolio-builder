@@ -1,0 +1,21 @@
+{
+  "slug": "ascii-art",
+  "name": "ASCII Art",
+  "brief": "briefs/197-ascii-art.md",
+  "summary": "Pictures made only of typed characters.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "idle": true,
+    "direction": "auto",
+    "colors": {
+      "ground": "#0f1a2b",
+      "text": "#c8d3e0",
+      "dim": "#56657a",
+      "soft": "#93a3b8",
+      "highlight": "#ffd866",
+      "accent": "#ff8f70",
+      "window": "#162338"
+    }
+  }
+}
