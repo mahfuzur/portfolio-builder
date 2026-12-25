@@ -1,0 +1,951 @@
+/* Two flat inks and yellow on off-white, like a figure in a textbook.
+   One grid holds everything: margin | skill | spine | work. The strands are drawn over it by helix.js. */
+
+.root {
+  --page: #f6f4ef;
+  --text: #1d2230;
+  --skill: #2d3a8c;
+  --work: #e0654f;
+  --rung: #c9cedb;
+  --facing: #f2c94c;
+  --soft: color-mix(in srgb, var(--text) 76%, var(--page));
+  --coral: color-mix(in srgb, var(--work) 62%, var(--text));
+  --spine: 220px;
+  --margin: 232px;
+  --side: 48px;
+  position: relative;
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-figtree), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+.root h1,
+.root h2,
+.root h3 {
+  font-family: var(--font-bricolage), var(--font-figtree), system-ui, sans-serif;
+}
+.root :focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.root section:focus,
+.root footer:focus {
+  outline: none;
+}
+.root a {
+  text-decoration: underline;
+  text-decoration-color: var(--work);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.root a:hover {
+  text-decoration-color: currentColor;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------ drawing */
+
+.field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.root main {
+  position: relative;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: var(--side);
+}
+.strandA {
+  fill: var(--skill);
+}
+.strandB {
+  fill: var(--work);
+}
+.gap {
+  fill: var(--page);
+}
+.teeth {
+  stroke: var(--rung);
+  stroke-width: 7;
+}
+.bar {
+  stroke: var(--rung);
+}
+.inner {
+  stroke: var(--page);
+}
+.endA {
+  fill: var(--skill);
+}
+.endB {
+  fill: var(--work);
+}
+.endOpen {
+  fill: var(--page);
+  stroke: color-mix(in srgb, var(--rung) 60%, var(--text));
+  stroke-width: 2;
+}
+.rung[data-facing] .bar,
+.rung[data-chosen] .bar {
+  stroke: var(--facing);
+}
+/* while a skill is followed, yellow belongs to it alone */
+.root[data-picked] .rung[data-facing]:not([data-chosen]) .bar {
+  stroke: color-mix(in srgb, var(--rung) 65%, var(--text));
+}
+.root:not([data-live]) .field {
+  visibility: hidden;
+}
+
+/* ------------------------------------------------------------ the open top */
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: clamp(600px, 100vh, 860px);
+  min-height: clamp(600px, 100svh, 860px);
+  padding-top: clamp(64px, 11vh, 120px);
+  container-type: inline-size;
+}
+/* room for the strands to come together under the words */
+.top::after {
+  content: '';
+  flex: none;
+  height: 190px;
+}
+.open {
+  max-width: min(760px, 100% - 150px);
+  text-align: center;
+}
+.top h1 {
+  font-size: clamp(2.5rem, min(9.25rem, 132cqi / var(--longest), 1180px / var(--longest)), 9.25rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 22px;
+  margin-top: 26px;
+  font-weight: 600;
+  color: var(--soft);
+}
+.meta span:first-child {
+  color: var(--coral);
+}
+.lead {
+  max-width: 27em;
+  margin: 14px auto 0;
+  font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem);
+  line-height: 1.32;
+  text-wrap: balance;
+}
+.about {
+  max-width: 34em;
+  margin: 18px auto 0;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+.about p + p {
+  margin-top: 0.7em;
+}
+.key {
+  display: grid;
+  grid-template-columns: 1fr var(--spine) 1fr;
+  width: 100%;
+  padding-block: 6px 10px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.key span:first-child {
+  text-align: end;
+  color: var(--skill);
+}
+.key span:last-child {
+  grid-column: 3;
+  color: var(--coral);
+}
+
+/* ------------------------------------------------------------ genes */
+
+.gene {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--margin) minmax(0, 1fr) var(--spine) calc((100% - var(--spine)) / 2);
+  padding-bottom: 64px;
+  scroll-margin-top: 30vh;
+}
+.root[data-bare] {
+  --margin: calc((100% - var(--spine)) / 2 - 28px);
+}
+/* with no skills on the page, a gene's name stands next to its bracket */
+.root[data-bare] .gene {
+  padding-bottom: 34px;
+}
+.root[data-bare] .head {
+  text-align: end;
+}
+.root .gene.probe.probe {
+  padding-bottom: 0;
+}
+.probe span {
+  grid-column: 3;
+}
+.head {
+  grid-column: 1;
+  position: sticky;
+  top: 72px;
+  align-self: start;
+  padding-inline-end: 20px;
+}
+.gene h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.role {
+  margin-top: 8px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.when {
+  color: var(--soft);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.keep {
+  white-space: nowrap;
+}
+.said {
+  margin-top: 12px;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.pairs {
+  position: relative;
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-content: start;
+}
+/* the bracket that marks a gene off */
+.pairs::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 10px;
+  border: 2px solid var(--text);
+  border-inline-end: 0;
+  pointer-events: none;
+}
+.pair {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-height: 84px;
+  padding-block: 12px;
+}
+.left {
+  grid-column: 1;
+  padding-inline: 26px 4px;
+  text-align: end;
+}
+.right {
+  grid-column: 3;
+  max-width: 27em;
+  padding-inline-start: 14px;
+  color: var(--soft);
+}
+.step {
+  position: relative;
+  grid-column: 2;
+  align-self: stretch;
+  margin-block: -12px;
+}
+.step i {
+  position: absolute;
+  top: 50%;
+  inset-inline: 0;
+  height: 0;
+}
+.pick {
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: end;
+  color: var(--skill);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--skill) 35%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.pick:hover {
+  text-decoration-color: currentColor;
+}
+.none {
+  color: color-mix(in srgb, var(--text) 64%, var(--page));
+}
+.left .none {
+  padding-inline-end: 10px;
+  font-size: 0.875rem;
+}
+.course,
+.title {
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+}
+.course,
+.left .when {
+  padding-inline-end: 10px;
+}
+.of {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--coral);
+}
+.tags {
+  margin-top: 2px;
+  font-size: 0.875rem;
+  color: var(--coral);
+}
+.root[data-live] .pair[data-facing] .right,
+.pair[data-chosen] .right {
+  color: var(--text);
+}
+.root:not([data-picked]) .pair[data-facing] .pick,
+.root:not([data-picked]) .pair[data-facing] .course,
+.pick[aria-pressed='true'] {
+  background: var(--facing);
+  color: var(--text);
+  text-decoration-color: transparent;
+}
+.root:not([data-picked]) .pair[data-facing] .course {
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-block;
+}
+.more {
+  grid-column: 4;
+  justify-self: start;
+  min-height: 44px;
+  margin-inline-start: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.root[data-live] .gene:not([data-full]) .over {
+  display: none;
+}
+.root:not([data-live]) .more {
+  display: none;
+}
+
+/* ------------------------------------------------------------ the flat ladder */
+
+.ladder {
+  padding-top: 48px;
+  padding-bottom: 32px;
+  scroll-margin-top: 0;
+}
+.ladder .gene {
+  padding-bottom: 20px;
+}
+.ladderHead h2 {
+  grid-column: 1 / 3;
+  font-size: 2.4rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.ladder h3 {
+  padding-top: 11px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.ladder .pairs::before {
+  display: none;
+}
+.ladder .pair {
+  min-height: 44px;
+  padding-block: 5px;
+}
+.ladder .step {
+  margin-block: -5px;
+}
+
+/* ------------------------------------------------------------ the loose ends */
+
+.foot {
+  display: flex;
+  justify-content: center;
+  padding-top: 290px;
+  padding-bottom: 110px;
+  scroll-margin-top: -160px;
+}
+.foot .open {
+  width: 100%;
+  min-height: 160px;
+  text-align: start;
+}
+.notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px 48px;
+  padding-inline: 64px;
+}
+.notes[data-count='1'] {
+  grid-template-columns: 1fr;
+}
+.notes .long {
+  grid-column: 1 / -1;
+}
+.notes dt {
+  font-family: var(--font-bricolage), var(--font-figtree), system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.notes dd {
+  margin-top: 4px;
+  color: var(--soft);
+}
+.foot h2 {
+  margin-block: 72px 20px;
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-align: center;
+}
+.foot h2:first-child {
+  margin-top: 0;
+}
+.links {
+  display: grid;
+  gap: 6px;
+}
+.links li {
+  justify-self: start;
+  max-width: 80%;
+}
+.links li[data-link='b'] {
+  justify-self: end;
+  text-align: end;
+}
+.root .links a {
+  display: block;
+  padding: 8px 4px;
+  text-decoration: none;
+}
+.links span {
+  display: block;
+  font-weight: 700;
+  color: var(--skill);
+}
+.links [data-link='b'] span {
+  color: var(--coral);
+}
+.links bdi {
+  font-size: 1.2rem;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--rung);
+  text-underline-offset: 4px;
+}
+.links a:hover bdi {
+  text-decoration-color: currentColor;
+}
+
+/* ------------------------------------------------------------ the strip, the skip list, the followed skill */
+
+.strip {
+  position: fixed;
+  inset-block: 20px;
+  inset-inline-end: 8px;
+  width: 30px;
+  height: calc(100% - 40px);
+  overflow: visible;
+  cursor: pointer;
+  touch-action: none;
+}
+.root:not([data-live]) .strip {
+  display: none;
+}
+.lineA,
+.lineB {
+  fill: none;
+  stroke: var(--skill);
+  stroke-width: 1.6;
+}
+.lineB {
+  stroke: var(--work);
+}
+.ticks {
+  stroke: var(--rung);
+  stroke-width: 1.4;
+}
+.here {
+  fill: color-mix(in srgb, var(--text) 9%, transparent);
+}
+.mark {
+  stroke: var(--facing);
+  stroke-width: 4;
+}
+.markline {
+  stroke: var(--text);
+  stroke-width: 7;
+}
+.skip {
+  position: fixed;
+  z-index: 3;
+  top: 12px;
+  inset-inline-start: 12px;
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  padding: 10px;
+  border: 2px solid var(--text);
+  border-radius: 8px;
+  background: var(--page);
+}
+.skip:not(:focus-within) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.skip a {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding-inline: 10px;
+  font-weight: 600;
+}
+.follow {
+  position: fixed;
+  z-index: 2;
+  inset-inline: 48px;
+  bottom: 18px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.follow > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 760px;
+  padding: 8px 8px 8px 20px;
+  border-radius: 12px;
+  background: var(--text);
+  color: var(--page);
+  pointer-events: auto;
+}
+.root[dir='rtl'] .follow > div {
+  padding: 8px 20px 8px 8px;
+}
+.follow p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin-inline-end: 12px;
+}
+.follow b {
+  color: var(--facing);
+}
+.follow button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.follow button:hover {
+  background: color-mix(in srgb, var(--page) 16%, transparent);
+}
+.follow .clear {
+  padding-inline: 12px;
+  font-weight: 700;
+}
+.follow button:focus-visible {
+  outline-color: var(--facing);
+  outline-offset: -3px;
+}
+.root[data-picked] .foot {
+  padding-bottom: 180px;
+}
+
+/* ------------------------------------------------------------ tablet: the margin folds into a band over each gene */
+
+@media (max-width: 1023px) {
+  .root {
+    --spine: 150px;
+    --side: 44px;
+  }
+  .gene,
+  .root[data-bare] .gene {
+    grid-template-columns: minmax(0, 1fr) var(--spine) minmax(0, 1.3fr);
+    padding-inline-start: 22px;
+  }
+  .root main {
+    padding-inline-start: 18px;
+  }
+  .key {
+    grid-template-columns: minmax(0, 1fr) var(--spine) minmax(0, 1.3fr);
+    padding-inline-start: 22px;
+  }
+  .probe span {
+    grid-column: 2;
+  }
+  .head {
+    position: static;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    padding: 0 0 18px;
+  }
+  .said {
+    grid-column: 3;
+    margin-top: 4px;
+    padding-inline-start: 14px;
+  }
+  .pairs {
+    grid-column: 1 / -1;
+    position: static;
+  }
+  .pairs::before {
+    inset-block: 0 64px;
+  }
+  .left {
+    padding-inline-start: 0;
+  }
+  /* the empty side of the rungs is free for the gene's name */
+  .root[data-bare] .head,
+  .root[data-bare] .pairs {
+    grid-row: 1;
+  }
+  .root[data-bare] .head {
+    position: relative;
+    top: 0;
+    z-index: 1;
+    align-self: start;
+    padding-top: 24px;
+    pointer-events: none;
+  }
+  .root[data-bare] .head a {
+    pointer-events: auto;
+  }
+  .root[data-bare] .head .who {
+    text-align: start;
+  }
+  .root[data-bare] .pairs::before {
+    inset-block: 0 34px;
+  }
+  .notes {
+    padding-inline: 12px;
+  }
+  .pick,
+  .root .title a,
+  .root .course a,
+  .root .gene h2 a {
+    min-height: 44px;
+  }
+  .root .title a,
+  .root .course a,
+  .root .gene h2 a {
+    display: inline-flex;
+    align-items: center;
+  }
+  .more {
+    grid-column: 3;
+  }
+  .ladder .gene {
+    grid-template-columns: minmax(0, 1fr) var(--spine) minmax(0, 1.3fr);
+  }
+  .ladder .head {
+    padding-bottom: 0;
+  }
+  .ladder h3 {
+    text-align: end;
+    padding-inline-end: 14px;
+  }
+  .ladder .pair {
+    min-height: 54px;
+  }
+  .ladderHead h2 {
+    grid-column: 1;
+    text-align: end;
+    padding-inline-end: 14px;
+  }
+  .skip a {
+    min-height: 44px;
+  }
+}
+
+/* ------------------------------------------------------------ phone: a narrow spine at the edge, pairs stacked beside it */
+
+@media (max-width: 599px) {
+  .root {
+    --spine: 72px;
+    --side: 0px;
+  }
+  .root main {
+    padding-inline: 0 26px;
+  }
+  .top,
+  .foot {
+    margin-inline-end: -26px;
+  }
+  .gene,
+  .root[data-bare] .gene,
+  .ladder .gene {
+    grid-template-columns: var(--spine) minmax(0, 1fr);
+    padding-inline-start: 0;
+    padding-bottom: 52px;
+  }
+  .probe span {
+    grid-column: 1;
+  }
+  .top {
+    min-height: 0;
+  }
+  .top::after {
+    height: 170px;
+  }
+  .open {
+    max-width: calc(100% - 92px);
+  }
+  .top h1 {
+    font-size: clamp(2.1rem, min(5rem, 128cqi / var(--longest)), 5rem);
+  }
+  .meta {
+    margin-top: 18px;
+    flex-direction: column;
+    align-items: center;
+  }
+  .lead {
+    text-wrap: pretty;
+  }
+  .key {
+    display: none;
+  }
+  .head,
+  .root[data-bare] .head {
+    position: static;
+    grid-column: 2;
+    grid-row: auto;
+    display: block;
+    padding: 0 0 14px;
+    padding-inline-start: 6px;
+    text-align: start;
+  }
+  .root[data-bare] .pairs {
+    grid-row: auto;
+  }
+  .said {
+    padding: 0;
+    margin-top: 8px;
+  }
+  .pairs {
+    grid-column: 1 / -1;
+    position: relative;
+  }
+  .pairs::before {
+    display: none;
+  }
+  /* on a phone the bracket is a cap over the gene's name */
+  .head::before {
+    content: '';
+    display: block;
+    height: 10px;
+    margin-bottom: 12px;
+    border: 2px solid var(--text);
+    border-bottom: 0;
+  }
+  .ladder .head::before {
+    display: none;
+  }
+  .pair {
+    display: block;
+    min-height: 0;
+    padding-block: 6px 16px;
+    padding-inline-start: calc(var(--spine) + 6px);
+  }
+  .left {
+    padding: 0;
+    text-align: start;
+  }
+  .right {
+    padding: 0;
+  }
+  .pick {
+    margin-inline-start: -8px;
+    padding-inline: 8px;
+    text-align: start;
+  }
+  .left .none,
+  .course,
+  .left .when {
+    padding: 0;
+  }
+  .left .none {
+    line-height: 44px;
+  }
+  .step,
+  .ladder .step {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: var(--spine);
+    margin: 0;
+  }
+  .step i {
+    top: 28px;
+  }
+  .root[data-bare] .step i {
+    top: 18px;
+  }
+  .more {
+    grid-column: 2;
+    margin-inline-start: 6px;
+    text-align: start;
+  }
+  .ladderHead h2 {
+    grid-column: 2;
+    padding: 0;
+    padding-inline-start: 6px;
+    text-align: start;
+    font-size: 2rem;
+  }
+  .ladder .gene {
+    padding-bottom: 26px;
+  }
+  .ladder h3 {
+    padding: 0 0 4px;
+    text-align: start;
+  }
+  .foot {
+    padding-top: 170px;
+    padding-bottom: 80px;
+  }
+  .foot .open {
+    max-width: calc(100% - 84px);
+  }
+  .notes {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-inline: 8px;
+  }
+  .foot h2 {
+    margin-block: 56px 14px;
+    font-size: 2.6rem;
+  }
+  .links li {
+    max-width: 92%;
+  }
+  .links bdi {
+    font-size: 1.0625rem;
+  }
+  .strip {
+    inset-inline-end: 4px;
+    width: 14px;
+    pointer-events: none;
+  }
+  .teeth {
+    stroke-width: 4.5;
+  }
+  .follow {
+    inset-inline: 10px 22px;
+    bottom: 10px;
+  }
+  .follow > div {
+    width: 100%;
+    padding-inline-start: 14px;
+  }
+  .follow p {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+  .follow b {
+    display: block;
+  }
+}
+
+/* ------------------------------------------------------------ without scripts, and on paper: a plain ladder */
+
+.root:not([data-live]) .step {
+  margin-inline: 14px;
+  border: solid;
+  border-width: 0 6px;
+  border-inline-start-color: var(--skill);
+  border-inline-end-color: var(--work);
+}
+.root:not([data-live]) .step i {
+  height: 8px;
+  margin-top: -4px;
+  background: var(--rung);
+}
+.root:not([data-live]) .step .openA {
+  inset-inline-start: 46%;
+}
+.root:not([data-live]) .step .openB {
+  inset-inline-end: 46%;
+}
+@media (max-width: 599px) {
+  .root:not([data-live]) .step {
+    margin-inline: 8px;
+    width: calc(var(--spine) - 16px);
+    border-width: 0 4px;
+  }
+}
+@media print {
+  .field,
+  .strip,
+  .skip,
+  .follow,
+  .more {
+    display: none;
+  }
+  .step i {
+    height: 6px;
+    background: var(--rung);
+  }
+  .top {
+    min-height: 0;
+  }
+  .foot {
+    padding-block: 40px 0;
+  }
+}

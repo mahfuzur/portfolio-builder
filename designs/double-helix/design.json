@@ -1,0 +1,32 @@
+{
+  "slug": "double-helix",
+  "name": "Double Helix",
+  "brief": "briefs/133-double-helix.md",
+  "summary": "A turning double helix down the page.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["work", "projects", "education", "skills", "more", "contact"],
+    "pairs": {
+      "Won the Saltmarsh Boardwalk commission": ["Planning hearings"],
+      "Set up a planting trial yard": ["Planting design"],
+      "The deck sits on screw piles": ["Site supervision"],
+      "Rebuilt nine schoolyards": ["Community workshops"],
+      "Cut summer watering": ["Planting design"],
+      "Every brick on site": ["Site supervision"],
+      "Pupils measure the water level": ["Play spaces"],
+      "Drawings, models and site surveys": ["Physical models", "Hand sketching"],
+      "The Puddle Atlas": ["Hand sketching"]
+    },
+    "genes": {},
+    "keywords": "match",
+    "direction": "auto",
+    "colors": {
+      "page": "#f6f4ef",
+      "text": "#1d2230",
+      "skill": "#2d3a8c",
+      "work": "#e0654f",
+      "rung": "#c9cedb",
+      "facing": "#f2c94c"
+    }
+  }
+}
