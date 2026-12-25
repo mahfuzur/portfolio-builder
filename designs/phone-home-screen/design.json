@@ -1,0 +1,23 @@
+{
+  "slug": "phone-home-screen",
+  "name": "Phone Home Screen",
+  "brief": "briefs/076-phone-home-screen.md",
+  "summary": "A phone's home screen.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education"],
+    "intro": true,
+    "colors": {
+      "wallpaper": "#1f2a44",
+      "text": "#f6efe4",
+      "handset": "#14161c",
+      "desk": "#d79a6b",
+      "about": "#f6efe4",
+      "experience": "#ef7b5a",
+      "projects": "#7fd1b9",
+      "skills": "#7fd1b9",
+      "education": "#e9b949",
+      "dock": "#e9b949"
+    }
+  }
+}
