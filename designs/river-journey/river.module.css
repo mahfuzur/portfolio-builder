@@ -1,0 +1,924 @@
+.root {
+  --paper-text: var(--rj-text), 'Iowan Old Style', Georgia, 'Noto Serif', serif;
+  --label-text: var(--rj-label), 'Gill Sans', 'Noto Sans', system-ui, sans-serif;
+  --system: system-ui, 'Noto Sans', sans-serif;
+  --col: min(760px, 100vw - 56px);
+  --soft: color-mix(in srgb, var(--ink) 78%, var(--bank));
+  --pale: color-mix(in srgb, var(--land) 82%, #fff);
+  --ribbon: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--land);
+  color: var(--ink);
+  font: 400 1.1875rem/1.5 var(--paper-text);
+  overflow-wrap: break-word;
+}
+
+/* ---------- the sheet: land, water, and what stands over it ---------- */
+
+.sheet,
+.water,
+.leaf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.sheet {
+  z-index: 0;
+}
+.water {
+  z-index: 0;
+  visibility: hidden;
+}
+.water[data-on] {
+  visibility: visible;
+}
+.over {
+  z-index: 0;
+}
+.over text {
+  font-family: var(--label-text);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  fill: var(--pale);
+  stroke: color-mix(in srgb, var(--deep) 55%, var(--river));
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.leaf {
+  z-index: 0;
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  visibility: hidden;
+  filter: drop-shadow(2px 3px 1px color-mix(in srgb, var(--ink) 45%, transparent));
+}
+.leaf[data-on] {
+  visibility: visible;
+}
+.leaf path:first-child {
+  fill: color-mix(in srgb, var(--sand) 72%, #c98a2e);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.leaf path:last-child {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+
+/* ---------- one column, the words on the inside of each bend ---------- */
+
+.column {
+  position: relative;
+  z-index: 1;
+  width: var(--col);
+  margin-inline: auto;
+}
+.run,
+.delta,
+.sea {
+  position: relative;
+  outline: none;
+}
+.run {
+  /* the reach between two bends is as long as the water is broad: the same sum as in course.js */
+  --pad: calc((24px + var(--f1) * (var(--col) * 0.385 - 24px)) * 1.62 + 132px);
+  padding-top: var(--pad);
+  scroll-margin-top: calc(96px - var(--pad));
+}
+.text {
+  position: relative;
+  width: 56%;
+  /* a bend with little to say is still a bend */
+  min-height: 200px;
+}
+.run[data-side='end'] > .text {
+  margin-inline-start: 44%;
+}
+.run:focus-visible > .text,
+.delta:focus-visible > .fan,
+.sea:focus-visible > .quay {
+  outline: 2px solid var(--deep);
+  outline-offset: 10px;
+}
+
+/* ---------- lettering ---------- */
+
+.label {
+  font-family: var(--label-text);
+  letter-spacing: 0.085em;
+}
+.label[data-plain] {
+  font-family: var(--system);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.title {
+  margin-bottom: 1.5rem;
+  color: var(--deep);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.title .label {
+  letter-spacing: 0.26em;
+}
+.title .label[data-plain] {
+  letter-spacing: 0;
+}
+.small {
+  margin-bottom: 0.25rem;
+  color: var(--deep);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--river) 70%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.link:hover {
+  color: var(--deep);
+  text-decoration-color: currentColor;
+}
+.root a:focus-visible {
+  outline: 3px solid var(--deep);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- the spring ---------- */
+
+.spring {
+  padding-top: 0;
+  scroll-margin-top: 0;
+}
+.spring > .text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: clamp(620px, 94svh, 880px);
+  padding-top: clamp(72px, 13svh, 128px);
+  container-type: inline-size;
+}
+.name {
+  max-width: 100%;
+  font-size: min(7.25rem, calc(100cqi / (var(--n) * 0.53)));
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.018em;
+  overflow-wrap: anywhere;
+}
+.name[data-long] {
+  font-size: min(4.5rem, calc(100cqi / (var(--n) * 0.53)));
+  line-height: 0.98;
+}
+.role {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.375rem;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.role > :first-child {
+  color: var(--deep);
+  font-weight: 700;
+}
+.line {
+  margin-top: auto;
+  margin-bottom: 64px;
+  padding-top: 2.5rem;
+  max-width: 100%;
+  font-size: 1.75rem;
+  line-height: 1.28;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- a stage of the story ---------- */
+
+.prose p + p,
+.quiet p + p,
+.next p + p {
+  margin-top: 0.75rem;
+}
+.prose p + h3 {
+  margin-top: 1.75rem;
+}
+.prose,
+.quiet,
+.entry,
+.stream,
+.kind {
+  overflow-wrap: anywhere;
+}
+.entry + .entry {
+  margin-top: 3.25rem;
+}
+.entry[data-kind='school'] {
+  min-height: 116px;
+}
+.place {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.12;
+}
+.place .label {
+  letter-spacing: 0.05em;
+}
+.place .label[data-plain] {
+  letter-spacing: 0;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.875rem;
+  margin-top: 0.375rem;
+  line-height: 1.35;
+}
+.position {
+  font-style: italic;
+  font-size: 1.25rem;
+}
+.when {
+  color: var(--deep);
+  font-weight: 600;
+  line-height: 1.6875rem;
+  font-variant-numeric: lining-nums;
+}
+.facts + p,
+.facts + .points {
+  margin-top: 0.875rem;
+}
+.points {
+  margin-top: 0.625rem;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 1.375rem;
+}
+.points li + li {
+  margin-top: 0.375rem;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.72em;
+  width: 0.8125rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--river);
+}
+
+/* a side stream runs through the gap above its project */
+.gap {
+  height: 104px;
+}
+.meet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  color: var(--deep);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.meet .when {
+  line-height: inherit;
+}
+.project {
+  margin-bottom: 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.18;
+}
+.tags {
+  margin-top: 0.625rem;
+  color: var(--soft);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.claim,
+.note {
+  margin-top: 0.375rem;
+  color: var(--soft);
+  font-style: italic;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.note {
+  margin-top: -0.75rem;
+}
+.quiet + .quiet {
+  margin-top: 1.75rem;
+}
+.pond {
+  height: 148px;
+}
+.sideName {
+  margin-bottom: 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+/* ---------- the delta ---------- */
+
+.fan {
+  height: calc((24px + var(--f1) * (var(--col) * 0.385 - 24px)) * 1.5 + 300px);
+}
+.delta .title {
+  position: absolute;
+  top: calc((24px + var(--f1) * (var(--col) * 0.385 - 24px)) * 1.1 + 120px);
+  inset-inline-start: 0;
+  max-width: 25%;
+}
+.delta {
+  scroll-margin-top: calc(-1 * ((24px + var(--f1) * (var(--col) * 0.385 - 24px)) * 1.1 + 20px));
+}
+.groups {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 2.75rem 0;
+  padding-bottom: 72px;
+}
+.group {
+  padding-inline: 56px 10px;
+}
+.branch {
+  display: none;
+}
+.kind h3 {
+  margin-bottom: 0.375rem;
+  color: var(--deep);
+  font-size: 1.3125rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.kind li {
+  padding-block: 0.125rem;
+  line-height: 1.3;
+}
+
+/* ---------- the sea ---------- */
+
+.reach {
+  height: calc((24px + var(--f1) * (var(--col) * 0.385 - 24px)) * 1.1 + 150px);
+}
+
+.sea {
+  display: flex;
+  flex-direction: column;
+  min-height: max(760px, 100svh);
+  padding: 210px 0 40px;
+  color: var(--pale);
+  scroll-margin-top: -60px;
+}
+.sea[data-open] {
+  min-height: 560px;
+}
+.quay {
+  position: relative;
+  width: 68%;
+  margin-inline-start: auto;
+  padding: 1.5rem 0 1.375rem;
+  padding-inline-start: 96px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--sand) 42%, var(--land));
+  border-block: 2px solid var(--ink);
+  border-start-start-radius: 34px;
+  border-end-start-radius: 34px;
+  box-shadow:
+    -2px 0 0 var(--ink),
+    0 14px 0 -2px color-mix(in srgb, var(--sand) 62%, var(--ink)),
+    0 16px 0 -2px var(--ink),
+    -8px 26px 0 color-mix(in srgb, var(--deep) 45%, transparent);
+}
+.root[dir='rtl'] .quay {
+  box-shadow:
+    2px 0 0 var(--ink),
+    0 14px 0 -2px color-mix(in srgb, var(--sand) 62%, var(--ink)),
+    0 16px 0 -2px var(--ink),
+    8px 26px 0 color-mix(in srgb, var(--deep) 45%, transparent);
+}
+/* the harbour light, on the free end of the wall */
+.light {
+  position: absolute;
+  top: -62px;
+  inset-inline-start: 6px;
+  overflow: visible;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.light [data-fill='stone'] {
+  fill: color-mix(in srgb, var(--sand) 72%, #fff);
+}
+.light [data-fill='land'] {
+  fill: var(--land);
+}
+.light [data-fill='river'] {
+  fill: var(--river);
+}
+.light [data-fill='deep'] {
+  fill: var(--deep);
+}
+.light [data-fill='lamp'] {
+  fill: color-mix(in srgb, var(--sand) 40%, #fff6cf);
+}
+.light [data-fill='none'] {
+  fill: none;
+  stroke-width: 1;
+}
+/* the wall runs on to the edge of the sheet */
+.quay::after {
+  content: '';
+  position: absolute;
+  inset-block: -2px;
+  inset-inline-start: calc(100% - 6px);
+  width: 60vw;
+  background: inherit;
+  border-block: 2px solid var(--ink);
+  box-shadow:
+    0 14px 0 -2px color-mix(in srgb, var(--sand) 62%, var(--ink)),
+    0 16px 0 -2px var(--ink);
+}
+.quay .title {
+  margin-bottom: 0.5rem;
+}
+.quay a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.875rem;
+  min-height: 44px;
+  padding-block: 0.4375rem;
+  line-height: 1.4;
+}
+.quay a .label {
+  min-width: 5.75rem;
+  color: var(--deep);
+  font-weight: 700;
+}
+.quay bdi {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--river) 70%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.quay a:hover bdi {
+  text-decoration-color: currentColor;
+}
+.next {
+  width: 62%;
+  margin-block: 116px 64px;
+  font-size: 1.75rem;
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+}
+.next .small {
+  color: inherit;
+  font-size: 1.25rem;
+}
+.key {
+  max-width: 34rem;
+  margin-top: auto;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+.touch {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-live] .touch {
+    display: inline;
+  }
+}
+
+/* ---------- the whole river in small; below 1100px only a list of skip links ---------- */
+
+.inset {
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  inset-inline-start: 0;
+}
+.map {
+  display: none;
+}
+.inset ol:not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.inset ol:focus-within {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  width: min(320px, 100vw - 24px);
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  padding: 0.5rem;
+  background: var(--land);
+  border: 2px solid var(--ink);
+}
+.inset a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.25rem 0.75rem;
+  font-size: 1.0625rem;
+  line-height: 1.25;
+}
+.inset a:focus-visible {
+  outline-offset: -3px;
+}
+.inset a[aria-current] {
+  font-weight: 700;
+}
+
+@media (min-width: 1100px) {
+  .inset {
+    top: 50%;
+    inset-inline: auto 28px;
+    width: 86px;
+    height: min(74vh, 640px);
+    translate: 0 -50%;
+  }
+  .root[data-live] .inset {
+    background: var(--land);
+    border: 1px solid var(--ink);
+    outline: 1px solid var(--ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 4px var(--land);
+  }
+  .map {
+    position: absolute;
+    inset: 0;
+    display: none;
+    overflow: hidden;
+  }
+  .root[data-live] .map {
+    display: block;
+  }
+  .map svg {
+    width: 100%;
+    height: 100%;
+  }
+  .map path {
+    fill: var(--river);
+  }
+  .map i {
+    position: absolute;
+    inset-inline: 4px;
+    top: var(--at, 0%);
+    height: max(14px, var(--part, 8%));
+    background: color-mix(in srgb, var(--sand) 42%, transparent);
+    border: 2px solid var(--ink);
+  }
+  .inset ol,
+  .inset ol:focus-within,
+  .inset ol:not(:focus-within) {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+    clip-path: none;
+    background: none;
+    border: 0;
+  }
+  .inset a {
+    position: absolute;
+    top: var(--y);
+    inset-inline: 0;
+    min-height: 0;
+    height: 24px;
+    margin-top: -12px;
+    padding: 0;
+  }
+  /* a stop is a tick at the edge of the small sheet; its name comes out beside it */
+  .inset a::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    width: 9px;
+    height: 2px;
+    background: var(--ink);
+  }
+  .inset a[aria-current]::before {
+    width: 16px;
+    height: 4px;
+  }
+  .inset a span {
+    position: absolute;
+    inset-inline-end: calc(100% + 10px);
+    width: max-content;
+    max-width: 220px;
+    padding: 0.25rem 0.625rem;
+    background: var(--ink);
+    color: var(--land);
+    font-size: 1rem;
+    font-weight: 400;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .inset a:hover span,
+  .inset a:focus-visible span {
+    opacity: 1;
+  }
+}
+
+/* ---------- the plain river that stands there until a script draws the other ---------- */
+
+.band {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.root[data-live] .band {
+  display: none;
+}
+.band svg {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: visible;
+}
+.band path {
+  fill: var(--river);
+  vector-effect: non-scaling-stroke;
+}
+.along {
+  top: var(--pad, 0);
+  height: calc(100% - var(--pad, 0px));
+}
+.spring .along {
+  top: 220px;
+  height: calc(100% - 220px);
+}
+.cross {
+  top: 0;
+  height: var(--pad);
+}
+.band .strip {
+  display: none;
+  height: 100%;
+}
+.band[data-side='start'],
+.root[dir='rtl'] .band[data-side='end'] {
+  transform: scaleX(-1);
+}
+.root[dir='rtl'] .band[data-side='start'] {
+  transform: none;
+}
+.band .mouths {
+  height: calc((24px + var(--f1) * (var(--col) * 0.385 - 24px)) * 1.5 + 300px);
+}
+.band .mouths path {
+  fill: none;
+  stroke: var(--river);
+}
+.root:not([data-live]) .groups {
+  background: repeating-linear-gradient(90deg, transparent 0 8px, var(--river) 8px 26px, transparent 26px calc(100% / var(--n)));
+}
+.root[dir='rtl']:not([data-live]) .groups {
+  background: repeating-linear-gradient(270deg, transparent 0 8px, var(--river) 8px 26px, transparent 26px calc(100% / var(--n)));
+}
+.root:not([data-live]) .sea::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  background: linear-gradient(var(--river), var(--deep) 620px);
+}
+.spring .band::before {
+  content: '';
+  position: absolute;
+  top: 150px;
+  left: calc(44% - 126px);
+  width: 148px;
+  height: 126px;
+  border-radius: 50%;
+  background: var(--river);
+}
+
+/* ---------- tablet: the river has the whole sheet to swing across ---------- */
+
+@media (min-width: 720px) and (max-width: 1099px) {
+  .root {
+    font-size: 1.1875rem;
+  }
+  .quay {
+    width: 74%;
+  }
+}
+
+/* room for a finger, without moving the lines apart */
+@media (max-width: 1099px) {
+  .place a,
+  .project a,
+  .sideName a {
+    display: inline-block;
+    padding-block: 0.6875rem;
+    margin-block: -0.6875rem;
+  }
+}
+
+/* ---------- phone: a ribbon down one edge, side streams from the other ---------- */
+
+@media (max-width: 719px) {
+  .root {
+    --ribbon: 1;
+    --lane: clamp(88px, 26vw, 118px);
+    font-size: 1.125rem;
+  }
+  .column {
+    width: 100%;
+  }
+  .run {
+    --pad: 72px;
+    scroll-margin-top: -16px;
+  }
+  .text,
+  .run[data-side='end'] > .text {
+    width: auto;
+    min-height: 0;
+    max-width: 560px;
+    margin-inline: var(--lane) 18px;
+  }
+  .spring {
+    padding-top: 250px;
+    scroll-margin-top: 0;
+  }
+  .spring > .text {
+    min-height: 0;
+    padding-top: 0;
+  }
+  .name {
+    font-size: min(4.25rem, calc(100cqi / (var(--n) * 0.53)));
+  }
+  .name[data-long] {
+    font-size: min(2.75rem, calc(100cqi / (var(--n) * 0.53)));
+  }
+  .role {
+    margin-top: 1rem;
+    font-size: 1.1875rem;
+  }
+  .line {
+    margin-block: 0 8px;
+    padding-top: 1.75rem;
+    font-size: 1.4375rem;
+  }
+  .title {
+    margin-bottom: 1.125rem;
+    font-size: 1.0625rem;
+  }
+  .place {
+    font-size: 1.5rem;
+  }
+  .project,
+  .sideName {
+    font-size: 1.3125rem;
+  }
+  .position {
+    font-size: 1.1875rem;
+  }
+  .entry + .entry {
+    margin-top: 2.75rem;
+  }
+  .entry[data-kind='school'] {
+    min-height: 64px;
+  }
+  .gap {
+    height: 76px;
+  }
+  .pond {
+    height: 116px;
+  }
+
+  .fan {
+    height: auto;
+    padding-top: 72px;
+    margin-inline: var(--lane) 18px;
+  }
+  .delta {
+    scroll-margin-top: -16px;
+  }
+  .delta .title {
+    position: static;
+    max-width: none;
+    margin-bottom: 0;
+  }
+  .groups {
+    display: block;
+    margin-inline: var(--lane) 18px;
+    padding-bottom: 56px;
+  }
+  .group {
+    padding: 0;
+  }
+  .branch {
+    display: block;
+    height: 72px;
+  }
+  .kind h3 {
+    font-size: 1.3125rem;
+  }
+  .kind li {
+    padding-block: 0.1875rem;
+  }
+
+  .reach {
+    height: 56px;
+  }
+  .sea {
+    min-height: max(640px, 100svh);
+    padding: 168px 0 28px;
+  }
+  .quay {
+    width: auto;
+    margin-inline: 22px 0;
+    padding-block: 1.125rem 1rem;
+    padding-inline: 72px 14px;
+  }
+  .light {
+    top: -50px;
+    inset-inline-start: 2px;
+    width: 64px;
+    height: auto;
+  }
+  .quay a {
+    display: block;
+    padding-block: 0.375rem;
+  }
+  .quay a .label {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+  .next {
+    width: auto;
+    margin: 84px 26px 48px;
+    font-size: 1.4375rem;
+  }
+  .key {
+    margin-inline: 26px;
+    font-size: 1rem;
+  }
+  .along,
+  .cross,
+  .band .mouths {
+    display: none;
+  }
+  .band .strip {
+    display: block;
+    width: 90px;
+  }
+  .band[data-side] {
+    transform: none;
+  }
+  .root[dir='rtl'] .band[data-side] {
+    transform: scaleX(-1);
+  }
+  .spring .strip {
+    top: 160px;
+    height: calc(100% - 160px);
+  }
+  .root:not([data-live]) .groups,
+  .root[dir='rtl']:not([data-live]) .groups {
+    background: none;
+  }
+  .spring .band::before {
+    top: 104px;
+    left: 6px;
+    width: 84px;
+    height: 72px;
+  }
+}
+
+@media print {
+  .inset,
+  .water,
+  .leaf {
+    display: none;
+  }
+}

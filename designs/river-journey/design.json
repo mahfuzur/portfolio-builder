@@ -1,0 +1,21 @@
+{
+  "slug": "river-journey",
+  "name": "River Journey",
+  "brief": "briefs/182-river-journey.md",
+  "summary": "A river followed from spring to sea.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "education", "experience", "projects", "notes", "skills", "contact"],
+    "direction": "auto",
+    "leaf": true,
+    "colors": {
+      "land": "#eef0e4",
+      "river": "#3d7ea6",
+      "deep": "#1f4f6e",
+      "bank": "#7d9b6a",
+      "sand": "#d8c7a0",
+      "ink": "#22302d"
+    },
+    "words": {}
+  }
+}
