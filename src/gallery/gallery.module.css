@@ -573,7 +573,7 @@
   font-size: 12px;
   font-weight: 600;
 }
-/* the short way to a live demo, shown when the card is pointed at or reached by keyboard */
+/* the short way to a live demo, shown when the card is pointed at */
 .demo {
   position: absolute;
   top: 10px;
@@ -593,8 +593,7 @@
   transform: translateY(-3px);
   transition: opacity 0.15s ease-out, transform 0.15s ease-out;
 }
-.card:hover .demo,
-.demo:focus-visible {
+.card:hover .demo {
   opacity: 1;
   transform: none;
 }

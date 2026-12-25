@@ -1,5 +1,6 @@
-// One design as a card: its picture, name, number and one line. The whole card opens the design's page;
-// a built design also offers its live demo directly.
+// One design as a card: its picture, name, number and one line. The whole card opens the design's page.
+// Pointing at a built design also offers its live demo directly; the keyboard reaches the demo from the design's page,
+// so a page of two hundred cards has two hundred tab stops and not four hundred.
 import Link from 'next/link'
 import Chip from './Chip'
 import { Out } from './Icons'
@@ -22,7 +23,7 @@ export default function Card({ card, preview, built, as: Heading = 'h3' }) {
       </div>
       <p className={s.line}>{card.line}</p>
       {built && (
-        <a className={s.demo} href={`/demo/${card.slug}`} aria-label={`Open the live demo of ${card.name}`}>
+        <a className={s.demo} href={`/demo/${card.slug}`} tabIndex={-1} aria-label={`Open the live demo of ${card.name}`}>
           Live demo <Out />
         </a>
       )}
