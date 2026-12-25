@@ -1,0 +1,976 @@
+.root {
+  --pitch: 3px;
+  --gap: 28px; /* between the cloth and an upright */
+  --post: 34px;
+  --pad: 56px;
+  --serif: var(--lt-text), var(--lt-noto), var(--lt-arabic), var(--lt-hebrew), var(--lt-devanagari), var(--lt-bengali), Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  --caps: var(--lt-title), var(--lt-noto), var(--lt-arabic), var(--lt-hebrew), var(--lt-devanagari), var(--lt-bengali), Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: radial-gradient(1100px 760px at 50% -80px, rgb(255 226 180 / 0.13), transparent) no-repeat, var(--wall);
+  color: var(--walnut);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.55;
+}
+.root ::selection {
+  background: var(--weld);
+  color: var(--walnut);
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---- the loom */
+
+.loom {
+  position: relative;
+  width: calc(720px + 2 * var(--gap) + 2 * var(--post));
+  margin: 0 auto;
+  padding: 0 calc(var(--gap) + var(--post));
+}
+/* the dark behind the warp */
+.loom::before {
+  content: '';
+  position: absolute;
+  inset: 60px var(--post) 90px;
+  background: var(--well);
+}
+.post {
+  position: absolute;
+  top: 0;
+  bottom: 44px;
+  left: 0;
+  width: var(--post);
+  background: linear-gradient(90deg, rgb(255 225 180 / 0.24), transparent 22%, transparent 62%, rgb(20 10 4 / 0.55)), var(--grain-y), #93683c;
+  box-shadow: 4px 0 14px -2px rgb(0 0 0 / 0.5);
+}
+.postB {
+  left: auto;
+  right: 0;
+}
+/* peg holes, for moving the beams */
+.post::after {
+  content: '';
+  position: absolute;
+  inset: 150px 0 120px;
+  background: radial-gradient(circle at 50% 50%, #26160a 0 4.5px, rgb(255 220 170 / 0.32) 5px 6px, transparent 6.500px) center top / 100% 132px repeat-y;
+}
+.beam {
+  position: relative;
+  z-index: 3;
+  height: 100px;
+  margin: 0 calc(-1 * var(--gap) - var(--post) - 30px);
+}
+.beam::before {
+  content: '';
+  position: absolute;
+  inset: 26px 0 16px;
+  border-radius: 9px;
+  background: linear-gradient(rgb(255 230 190 / 0.35), transparent 30%, rgb(25 12 4 / 0.62)), var(--grain-x), #a37444;
+  box-shadow: 0 12px 22px -6px rgb(0 0 0 / 0.6);
+}
+/* the warp, wound over the beam and hanging down behind it */
+.beam i {
+  position: absolute;
+  top: 23px;
+  bottom: 0;
+  left: calc(var(--gap) + var(--post) + 30px);
+  right: calc(var(--gap) + var(--post) + 30px);
+  background: linear-gradient(rgb(255 240 215 / 0.25), transparent 26%, rgb(25 14 6 / 0.55) 74%, rgb(25 14 6 / 0.72) 78%, transparent 79%), var(--w-warp) 0 0 / calc(2 * var(--pitch)) 8px, linear-gradient(#7d6a4c 78%, var(--well) 78%);
+}
+.foot {
+  position: relative;
+  z-index: 4;
+  height: 118px;
+}
+.foot::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  height: 52px;
+  left: calc(-1 * var(--gap) - var(--post) - 30px);
+  right: calc(-1 * var(--gap) - var(--post) - 30px);
+  border-radius: 8px;
+  background: linear-gradient(rgb(255 230 190 / 0.35), transparent 30%, rgb(25 12 4 / 0.6)), var(--grain-x), #a37444;
+  box-shadow: 0 14px 24px -6px rgb(0 0 0 / 0.6);
+}
+.tools {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  margin-left: -72px;
+  transition: opacity 0.6s;
+}
+
+/* ---- the cloth */
+
+.cloth {
+  position: relative;
+  outline: 0;
+}
+.cloth section:focus,
+.cloth header:focus {
+  outline: 0;
+}
+.strip,
+.field {
+  position: relative;
+}
+.strip {
+  background-position: center top;
+  background-repeat: repeat-x;
+}
+.field {
+  --c: var(--wool);
+  --ink: var(--walnut);
+  padding: 0 var(--pad);
+  background: var(--w-wool);
+  color: var(--ink);
+}
+/* the selvedges */
+.strip::before,
+.strip::after,
+.field::before,
+.field::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -7px;
+  width: 8px;
+  background: linear-gradient(90deg, rgb(20 10 4 / 0.28), transparent), var(--c);
+  -webkit-mask: var(--w-edge) 0 0 / 8px 184px;
+  mask: var(--w-edge) 0 0 / 8px 184px;
+}
+.strip::after,
+.field::after {
+  left: auto;
+  right: -7px;
+  transform: scaleX(-1);
+}
+.gap {
+  height: 16px;
+}
+
+/* ---- the heading band */
+
+.heading {
+  container-type: inline-size;
+  padding: 0;
+  text-align: center;
+}
+.name {
+  /* as large as the longest word of the name allows */
+  font: 400 min(84px, calc((100cqw - 2 * var(--pad)) / (var(--n) * 0.64))) / 1.06 var(--caps);
+  padding: 44px var(--pad) 0;
+  color: var(--walnut);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.name[data-long] {
+  font-size: min(56px, calc((100cqw - 2 * var(--pad)) / (var(--n) * 0.64)));
+}
+/* the letters are dark wool: the same stitches as the ground, in walnut */
+.name span {
+  background: var(--w-name);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0.08em 0;
+}
+.role {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 30px;
+  margin-top: 16px;
+  padding: 0 var(--pad);
+  font: 400 19px/1.45 var(--caps);
+  overflow-wrap: anywhere;
+}
+.role span + span {
+  position: relative;
+}
+.role span + span::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -19px;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  transform: rotate(45deg) scale(0.8);
+}
+.lead {
+  max-width: 34em;
+  margin: 0 auto;
+  padding: 18px var(--pad) 0;
+  font-size: 22px;
+  line-height: 1.45;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.heading > :last-child {
+  padding-bottom: 42px;
+}
+
+/* ---- plain weave with words */
+
+.about {
+  padding-block: 38px 34px;
+  font-size: 20px;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.about p {
+  max-width: 30em;
+  margin-inline: auto;
+}
+.about p + p {
+  margin-top: 0.8em;
+}
+.opener {
+  padding-block: 20px 22px;
+  text-align: center;
+}
+.opener h2 {
+  font: 400 38px/1.2 var(--caps);
+  overflow-wrap: anywhere;
+}
+.band + .band {
+  margin-top: 0;
+}
+.words {
+  padding-block: 32px 34px;
+  overflow-wrap: anywhere;
+}
+.title {
+  font: 400 29px/1.2 var(--caps);
+  text-wrap: balance;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 18px;
+  margin-top: 6px;
+}
+.org {
+  font-weight: 600;
+}
+.when {
+  white-space: nowrap;
+  font-variant-numeric: lining-nums;
+}
+.told {
+  text-wrap: pretty;
+}
+.told p + p {
+  margin-top: 0.6em;
+}
+.points {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.points:first-child {
+  margin-top: 0;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 24px;
+}
+/* two stitches in the section's yarn */
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.55em;
+  width: 13px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--madder);
+}
+.tags {
+  margin-top: 12px;
+  font-size: 16px;
+}
+.told > .tags:first-child {
+  margin-top: 0;
+}
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--madder);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.link:hover {
+  text-decoration-thickness: 4px;
+}
+.link:focus-visible,
+.fringe a:focus-visible,
+.stripe summary:focus-visible {
+  outline: 3px solid var(--indigo);
+  outline-offset: 4px;
+}
+
+/* a job: who and when beside what was done */
+.band[data-kind='experience'] .words:has(.told) {
+  display: grid;
+  grid-template-columns: 158px 1fr;
+  gap: 14px 30px;
+}
+.band[data-kind='experience'] .title {
+  grid-column: 1 / -1;
+}
+.band[data-kind='experience'] .words:has(.told) .facts {
+  flex-direction: column;
+  margin-top: 0;
+}
+.band[data-kind='experience'] .words:has(.told) .when {
+  white-space: normal;
+}
+.band[data-kind='experience'] .words:not(:has(.facts)) {
+  display: block;
+}
+
+/* a project: framed on all four sides, so its ground is narrower */
+.band[data-kind='projects'] .words {
+  padding-inline: calc(var(--side-w) + 34px);
+  background: var(--side) left top / var(--side-w) var(--side-h) repeat-y, var(--side) right top / var(--side-w) var(--side-h) repeat-y, var(--w-wool);
+}
+.band[data-kind='projects'] .facts {
+  margin-top: 2px;
+}
+.band[data-kind='projects'] .told {
+  margin-top: 12px;
+}
+.band[data-kind='projects'] .points li::before {
+  background: var(--indigo);
+}
+.band[data-kind='projects'] .link {
+  text-decoration-color: var(--indigo);
+}
+
+.band[data-kind='education'] .words {
+  text-align: center;
+}
+.band[data-kind='education'] .facts {
+  justify-content: center;
+}
+.band[data-kind='education'] .link {
+  text-decoration-color: var(--weld);
+}
+
+/* skills: one stripe of colour for each group */
+.skill {
+  display: grid;
+  grid-template-columns: 158px 1fr;
+  gap: 4px 30px;
+  align-items: baseline;
+  padding-block: 21px 22px;
+  overflow-wrap: anywhere;
+}
+.skill:not(:has(ul)) {
+  display: block;
+  text-align: center;
+}
+/* one pick of undyed wool between two stripes */
+.skill + .skill {
+  box-shadow: inset 0 4px 0 var(--wool);
+  padding-top: 25px;
+}
+.skill h3 {
+  font: 400 22px/1.25 var(--caps);
+}
+.skill ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 30px;
+  overflow: clip; /* a dot never starts a line */
+}
+.skill li {
+  position: relative;
+  font-size: 19px;
+}
+.skill li + li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -19px;
+  top: 0.62em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.notes {
+  padding-block: 34px 36px;
+}
+.note {
+  display: grid;
+  grid-template-columns: 158px 1fr;
+  gap: 4px 30px;
+  align-items: baseline;
+  overflow-wrap: anywhere;
+}
+.note + .note {
+  margin-top: 26px;
+}
+.note h3 {
+  font: 400 22px/1.3 var(--caps);
+}
+.note p + p {
+  margin-top: 0.5em;
+}
+.side {
+  font-weight: 600;
+}
+
+/* the earliest of a long section */
+.stripe summary {
+  cursor: pointer;
+  list-style: none;
+}
+.stripe summary::-webkit-details-marker {
+  display: none;
+}
+.stripeLine {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 18px;
+  min-height: 48px;
+  padding-block: 10px;
+  box-shadow: inset 0 4px 0 var(--wool);
+  overflow-wrap: anywhere;
+}
+.stripeTitle {
+  position: relative;
+  flex: 1;
+  padding-inline-start: 24px;
+}
+.stripeTitle::before {
+  content: '+';
+  position: absolute;
+  inset-inline-start: 0;
+  font-size: 22px;
+  line-height: 1;
+}
+.stripe[open] .stripeTitle::before {
+  content: '\2212';
+}
+
+/* ---- the fringe: a flight of cords, each link hanging lower than the one before it */
+
+.fringe {
+  position: relative;
+  min-height: 170px;
+  padding-bottom: 96px;
+  background: var(--w-fringe) left top repeat-x;
+  color: var(--wool);
+}
+.fringe ul {
+  --step: min(52px, 340px / var(--n));
+  padding-top: 26px;
+  overflow: clip;
+}
+.fringe li {
+  position: relative;
+  padding-inline-start: calc(var(--n) * var(--step) + 16px);
+}
+.fringe li::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - 6px);
+  inset-inline-start: calc((var(--n) - 1 - var(--i)) * var(--step) + 14.5px);
+  width: 3px;
+  height: 3000px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--warp), #8d7d5c);
+}
+.fringe a {
+  display: block;
+  min-height: 88px;
+  padding: 10px 4px 14px 0;
+  text-align: start;
+}
+.tassel {
+  position: absolute;
+  top: 0;
+  inset-inline-start: calc((var(--n) - 1 - var(--i)) * var(--step));
+  width: 32px;
+  height: 67px;
+  transform-origin: 50% 0;
+}
+.tag {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.tag b {
+  display: block;
+  font: 400 20px/1.3 var(--caps);
+}
+.tag > span {
+  font-size: 16px;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-color: var(--weld);
+  text-underline-offset: 0.2em;
+}
+.fringe a:hover .tag > span {
+  text-decoration-thickness: 3px;
+}
+.fringe a:hover .tassel {
+  transform: rotate(5deg);
+}
+.root .fringe a:focus-visible {
+  outline-color: var(--weld);
+  outline-offset: -2px;
+}
+/* up to four links on a wide cloth: a column for each */
+@media (min-width: 640px) {
+  .fringe:not([data-many]) ul {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 0;
+    overflow: visible;
+  }
+  .fringe:not([data-many]) li {
+    padding: 0;
+  }
+  .fringe:not([data-many]) li::before {
+    display: none;
+  }
+  .fringe:not([data-many]) a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 0 4px 12px;
+    text-align: center;
+  }
+  .fringe:not([data-many]) .tassel {
+    position: relative;
+    inset: auto;
+    flex: none;
+    width: 48px;
+    height: 100px;
+  }
+  .fringe:not([data-many]) .tag {
+    max-width: 100%;
+  }
+}
+
+/* ---- what is not woven yet. Only shown where weaving can happen. */
+
+.rest {
+  position: relative;
+  overflow-x: visible;
+  overflow-y: clip;
+}
+.bare,
+.canvas {
+  display: none;
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.bare {
+  z-index: 2;
+  left: -8px;
+  right: -8px;
+  height: 200vh;
+  background: linear-gradient(var(--well), var(--well)) 0 0 / 8px 100% no-repeat, linear-gradient(var(--well), var(--well)) 100% 0 / 8px 100% no-repeat, var(--w-warp) 8px 0 / calc(2 * var(--pitch)) 8px repeat, var(--well);
+}
+.canvas {
+  z-index: 3;
+  left: calc(-1 * var(--gap));
+  width: calc(100% + 2 * var(--gap));
+  height: 380px;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .rest .bare,
+  .rest .canvas {
+    display: block;
+  }
+  /* if the script never starts, the cover goes by itself */
+  .rest .bare {
+    animation: give-up 0s 8s forwards;
+  }
+  .rest[data-state='weaving'] .bare {
+    animation: none;
+  }
+  .rest[data-state='cut'] .bare {
+    animation: fall 0.9s cubic-bezier(0.5, 0, 0.9, 0.6) forwards;
+  }
+  .rest[data-state='cut'] .canvas {
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .rest[data-state='done'] .bare,
+  .rest[data-state='done'] .canvas {
+    display: none;
+  }
+  .rest[data-state='cut'] .tassel,
+  .rest[data-state='done'] .tassel {
+    animation: swing 1.9s ease-out;
+  }
+  .loom:has([data-state='weaving']) .tools {
+    opacity: 0;
+  }
+}
+@keyframes give-up {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes fall {
+  to {
+    translate: 0 110px;
+    opacity: 0;
+  }
+}
+@keyframes swing {
+  0% {
+    transform: rotate(7deg);
+  }
+  28% {
+    transform: rotate(-5deg);
+  }
+  52% {
+    transform: rotate(3deg);
+  }
+  76% {
+    transform: rotate(-1.500deg);
+  }
+}
+
+/* ---- the ribbon */
+
+.ribbon {
+  position: fixed;
+  z-index: 6;
+  top: 0;
+  left: 30px;
+  width: 128px;
+  filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.4));
+}
+.ribbon ul {
+  padding-top: min(15vh, 128px);
+  background: repeating-linear-gradient(var(--madder) 0 10px, var(--wool) 10px 14px, var(--indigo) 14px 24px, var(--wool) 24px 28px) 0 0 / 100% min(15vh, 128px) no-repeat;
+}
+.ribbon ul::after {
+  content: '';
+  display: block;
+  height: 38px;
+  background: var(--w-fringe) left top repeat-x;
+}
+.ribbon a,
+.pull {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  font: 400 16px/1.15 var(--caps);
+  text-align: center;
+}
+.ribbon a {
+  position: relative;
+  min-height: min(56px, 9vh);
+  padding: 4px 10px;
+  border-top: 4px solid var(--wool);
+  overflow-wrap: anywhere;
+}
+.ribbon li:first-child a {
+  border-top-color: var(--walnut);
+}
+.ribbon a span {
+  border-bottom: 2px solid transparent;
+}
+.ribbon a:hover span,
+.ribbon a[aria-current] span {
+  border-color: currentColor;
+}
+/* a pin beside the band being read */
+.ribbon a[aria-current]::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 24px;
+  height: 12px;
+  margin-top: -6px;
+  background: var(--warp);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.ribbon a:focus-visible,
+.pull:focus-visible {
+  outline: 3px solid var(--weld);
+  outline-offset: 2px;
+  z-index: 1;
+}
+.pull {
+  display: none;
+}
+
+/* ---- the dyed yarns, on pegs: the one in the shuttle hangs forward */
+
+.skeins {
+  position: fixed;
+  top: 44px;
+  right: 34px;
+  display: grid;
+  grid-template-columns: repeat(2, 64px);
+  gap: 26px 0;
+  width: 128px;
+}
+.skeins span:nth-child(even) {
+  margin-top: 74px;
+}
+.skeins span:nth-child(odd):not(:first-child) {
+  margin-top: -48px;
+}
+.skeins span {
+  filter: brightness(0.62) drop-shadow(0 6px 6px rgb(0 0 0 / 0.35));
+  transform-origin: 50% 12px;
+  transition: filter 0.5s, transform 0.5s;
+}
+.skeins span[data-used] {
+  filter: brightness(1) drop-shadow(0 12px 10px rgb(0 0 0 / 0.5));
+  transform: scale(1.06);
+}
+
+/* ---- tablet: the ribbon is a narrow band with its names set upright */
+
+@media (max-width: 1179px) {
+  .root {
+    --gap: 24px;
+    --post: 24px;
+    --pad: 48px;
+    padding: 0 14px 0 58px;
+  }
+  .skeins {
+    display: none;
+  }
+  .loom {
+    width: 100%;
+    max-width: calc(720px + 2 * var(--gap) + 2 * var(--post));
+  }
+  .beam {
+    margin-inline: calc(-1 * var(--gap) - var(--post) - 10px);
+  }
+  .beam i {
+    left: calc(var(--gap) + var(--post) + 10px);
+    right: calc(var(--gap) + var(--post) + 10px);
+  }
+  .foot::before {
+    left: calc(-1 * var(--gap) - var(--post) - 10px);
+    right: calc(-1 * var(--gap) - var(--post) - 10px);
+  }
+  .ribbon {
+    left: 0;
+    width: 46px;
+    top: 0;
+  }
+  .ribbon ul {
+    padding-top: min(9vh, 100px);
+    background-size: 100% min(9vh, 100px);
+  }
+  .ribbon a {
+    min-height: min(118px, 12vh);
+    padding: 8px 0;
+  }
+  .ribbon a span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    border: 0;
+    border-inline-start: 0;
+    border-right: 2px solid transparent;
+    max-height: 104px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ribbon a[aria-current]::after {
+    width: 12px;
+  }
+  .words .link,
+  .side .link {
+    display: inline-block;
+    padding-block: 10px;
+    margin-block: -10px;
+    min-width: 44px;
+  }
+}
+
+/* ---- phone: the cloth fills the width; the uprights go, and the ribbon folds up over the bare warp */
+
+@media (max-width: 639px) {
+  .root {
+    --pitch: 4px;
+    --gap: 7px;
+    --post: 0px;
+    --pad: 22px;
+    padding: 0;
+    font-size: 17px;
+  }
+  .post {
+    display: none;
+  }
+  .loom {
+    max-width: none;
+  }
+  .beam {
+    height: 70px;
+    margin-inline: -7px;
+  }
+  .beam::before {
+    inset: 14px -8px 14px;
+  }
+  .beam i {
+    top: 11px;
+    left: 7px;
+    right: 7px;
+    background-image: linear-gradient(rgb(255 240 215 / 0.25), transparent 26%, rgb(25 14 6 / 0.55) 74%, rgb(25 14 6 / 0.72) 78%, transparent 79%), var(--w-warp-wide), linear-gradient(#7d6a4c 78%, var(--well) 78%);
+  }
+  .foot {
+    height: 124px;
+  }
+  .foot::before {
+    left: -20px;
+    right: -20px;
+    height: 44px;
+  }
+  .bare {
+    background: linear-gradient(var(--well), var(--well)) 0 0 / 8px 100% no-repeat, linear-gradient(var(--well), var(--well)) 100% 0 / 8px 100% no-repeat, var(--w-warp-wide) 8px 0 / 8px 8px repeat, var(--well);
+  }
+  .fringe {
+    background-image: var(--w-fringe-wide);
+  }
+  .fringe ul {
+    --step: min(34px, 132px / var(--n));
+  }
+
+  .name {
+    padding-top: 34px;
+    line-height: 1.1;
+  }
+  .role {
+    flex-direction: column;
+    font-size: 18px;
+  }
+  .role span + span::before {
+    display: none;
+  }
+  .lead {
+    font-size: 19px;
+  }
+  .heading > :last-child {
+    padding-bottom: 32px;
+  }
+  .about {
+    font-size: 18px;
+    padding-block: 28px;
+  }
+  .opener h2 {
+    font-size: 32px;
+  }
+  .title {
+    font-size: 25px;
+  }
+  .words {
+    padding-block: 26px 28px;
+  }
+  .band[data-kind='experience'] .words:has(.told) {
+    display: block;
+  }
+  .band[data-kind='experience'] .words:has(.told) .facts {
+    flex-direction: row;
+    margin: 6px 0 12px;
+  }
+  /* half a ring at each side leaves the words their width */
+  .band[data-kind='projects'] .words {
+    padding-inline: calc(var(--side-w) / 2 + 16px);
+    background-position: calc(var(--side-w) / -2) 0, calc(100% + var(--side-w) / 2) 0, 0 0;
+  }
+  .skill,
+  .note {
+    display: block;
+  }
+  .skill ul {
+    margin-top: 4px;
+  }
+  .skill li {
+    font-size: 17px;
+  }
+  .tags {
+    font-size: 15px;
+  }
+
+  .ribbon {
+    top: auto;
+    bottom: 14px;
+    left: 12px;
+    width: auto;
+  }
+  .pull {
+    display: flex;
+    min-height: 46px;
+    min-width: 104px;
+    padding: 6px 16px;
+    border-block: 4px solid var(--wool);
+    outline: 1px solid rgb(20 10 4 / 0.4);
+    cursor: pointer;
+  }
+  .ribbon ul {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 190px;
+    padding: 0;
+    margin-bottom: 8px;
+    background: none;
+  }
+  .ribbon ul::after {
+    display: none;
+  }
+  .ribbon[data-open='true'] ul {
+    display: block;
+  }
+  .ribbon a {
+    min-height: 50px;
+    font-size: 18px;
+  }
+  .ribbon a span {
+    writing-mode: horizontal-tb;
+    transform: none;
+    border-right: 0;
+    border-bottom: 2px solid transparent;
+    max-height: none;
+  }
+}
+@media (scripting: none) {
+  .ribbon .pull {
+    display: none;
+  }
+}
+
+@media print {
+  .rest .bare,
+  .rest .canvas,
+  .ribbon,
+  .skeins {
+    display: none;
+  }
+}

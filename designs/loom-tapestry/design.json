@@ -1,0 +1,21 @@
+{
+  "slug": "loom-tapestry",
+  "name": "Loom Tapestry",
+  "brief": "briefs/170-loom-tapestry.md",
+  "summary": "A weaving on the loom.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "notes", "contact"],
+    "direction": "auto",
+    "colors": {
+      "wool": "#ece3d0",
+      "warp": "#cbbd9c",
+      "madder": "#a63f2c",
+      "indigo": "#263f6a",
+      "weld": "#c5982d",
+      "walnut": "#2d251f",
+      "wall": "#39302a"
+    },
+    "words": {}
+  }
+}
