@@ -1,0 +1,21 @@
+{
+  "slug": "storyboard",
+  "name": "Storyboard",
+  "brief": "briefs/121-storyboard.md",
+  "summary": "A film storyboard pinned to a wall.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "from": {},
+    "drawings": {},
+    "boil": true,
+    "colors": {
+      "cork": "#b98a5e",
+      "sheet": "#fbfaf5",
+      "pencil": "#3c3c3e",
+      "construction": "#8fb4d9",
+      "marker": "#d43d2f",
+      "pin": "#c9a23f"
+    }
+  }
+}
