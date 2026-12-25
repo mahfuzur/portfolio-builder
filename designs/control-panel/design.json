@@ -1,0 +1,20 @@
+{
+  "slug": "control-panel",
+  "name": "Control Panel",
+  "brief": "briefs/067-control-panel.md",
+  "summary": "A personal dashboard: panels for experience, projects, skills and current activity with small charts and counters that respond to filters.",
+  "license": "MIT",
+  "settings": {
+    "status": "auto",
+    "sections": ["work", "projects", "skills", "currently", "education", "contact"],
+    "cites": {},
+    "colors": {
+      "ground": "#eef1f5",
+      "panel": "#ffffff",
+      "ink": "#1c2430",
+      "muted": "#667085",
+      "blue": "#2f6fed",
+      "green": "#12a150"
+    }
+  }
+}
