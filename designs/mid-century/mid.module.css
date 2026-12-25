@@ -522,13 +522,13 @@
   box-shadow: 0 0 0 2.5px var(--ink);
   border-radius: 2px;
 }
-.frames li:nth-child(even) {
+.frames > li:nth-child(even) {
   margin-top: 28px;
 }
-.frames li:nth-child(4n + 2) .framed {
+.frames > li:nth-child(4n + 2) .framed {
   border-color: var(--teal);
 }
-.frames li:nth-child(4n + 3) .framed {
+.frames > li:nth-child(4n + 3) .framed {
   border-color: var(--mustard);
 }
 .frames h3 {
@@ -539,6 +539,45 @@
 .frames .sub {
   margin-top: 2px;
   font-size: 18px;
+}
+
+/* With scripts a framed job keeps its story on a card laid over the page, so a closed one leaves no gap. */
+.root[data-live] .frames > li[data-card] {
+  position: relative;
+  padding-bottom: 34px;
+}
+.root[data-live] .frames .story {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% - 30px);
+  inset-inline-start: 0;
+  width: 150%;
+  margin: 0;
+}
+.root[data-live] .frames > li:nth-child(4n + 3) .story,
+.root[data-live] .frames > li:nth-child(4n) .story {
+  inset-inline: auto 0;
+}
+.root[data-live] .frames > li:nth-child(4n + 3) .cue,
+.root[data-live] .frames > li:nth-child(4n) .cue {
+  inset-inline-start: 33.4%;
+}
+.root[data-live] .frames .told {
+  position: relative;
+  padding: 16px 20px 18px;
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 3px 6px 4px 7px;
+  box-shadow: 7px 7px 0 var(--mustard);
+  font-size: 17px;
+}
+.root[data-live] .frames > li[data-open] .story {
+  z-index: 4;
+}
+.frames [data-held] .told::before {
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: 0;
 }
 
 /* ---------- projects: a wall-hung shelf unit ---------- */
@@ -975,6 +1014,16 @@
   }
 }
 
+@media (max-width: 1099px) {
+  .root[data-live] .frames .story {
+    width: calc(200% + 20px);
+  }
+  .root[data-live] .frames > li:nth-child(4n + 3) .cue,
+  .root[data-live] .frames > li:nth-child(4n) .cue {
+    inset-inline-start: calc(50% + 10px);
+  }
+}
+
 /* ---------- phone ---------- */
 @media (max-width: 640px) {
   .root {
@@ -1138,6 +1187,19 @@
   .framed {
     border-width: 9px;
     outline-offset: -10px;
+  }
+  .root[data-live] .frames .story.story {
+    width: calc(200% + 20px);
+    inset-inline: 0 auto;
+  }
+  .root[data-live] .frames > li:nth-child(even) .story.story {
+    inset-inline: auto 0;
+  }
+  .root[data-live] .frames > li:nth-child(n) .cue {
+    inset-inline-start: 0;
+  }
+  .root[data-live] .frames > li:nth-child(even) .cue.cue {
+    inset-inline-start: calc(50% + 10px);
   }
   .frames h3 {
     font-size: 19px;

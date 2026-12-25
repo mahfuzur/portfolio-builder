@@ -152,7 +152,7 @@ function Frames({ items }) {
       {items.map((j, i) => {
         const id = j.story ? `mc-${j.key}` : undefined
         return (
-          <li key={j.key} data-host="" data-wide="">
+          <li key={j.key} data-host="" data-wide="" data-card={j.story ? '' : undefined}>
             <Picture object={j.object} n={i + 9} name={[j.title, j.sub].filter(Boolean).join(', ')} story={id} className={s.framed} />
             <h3 dir="auto">{j.title}</h3>
             <Sub item={j} />

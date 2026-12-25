@@ -51,7 +51,7 @@ export default function Clock() {
       turn('--m', 3600)
       if (!still.matches) turn('--s', 60)
       setTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }))
-      timer = setTimeout(set, still.matches ? 5000 : 1000 - (Date.now() % 1000))
+      timer = setTimeout(set, still.matches || document.hidden || box.current?.closest('[data-away]') ? 5000 : 1000 - (Date.now() % 1000))
     }
     // one frame with the hands at twelve, then they set themselves
     const first = setTimeout(set, 350)

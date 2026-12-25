@@ -1,6 +1,8 @@
 // The one thing a visitor does here: bring a picture into register by coming near it.
 //   data-host    a part of the page with a picture and, often, a story
 //   data-wide    a small part that opens from anywhere inside it, not only from its picture
+//   data-card    a small framed picture: its story is a card laid over the page, so only one is open at a time,
+//                and without a pointer it waits for a tap
 //   data-door    a cabinet door over a story; pressing it is the same as pressing the picture
 //   data-pic     the picture in it; it carries --slip (1 apart, 0 aligned) and the lean toward the pointer
 // Everything is written straight to the elements, so moving the pointer never renders the page again.
@@ -15,6 +17,7 @@ export function register(root) {
     pic: el.matches('[data-pic]') ? el : el.querySelector('[data-pic]'),
     press: el.querySelector('[data-press]'),
     wide: 'wide' in el.dataset,
+    card: 'card' in el.dataset,
     near: false,
     timer: 0,
   }))
@@ -27,7 +30,15 @@ export function register(root) {
     h.el.dataset.seen = ''
     h.pic.style.setProperty('--slip', 0)
   }
+  const shut = (h) => {
+    clearTimeout(h.timer)
+    h.timer = 0
+    delete h.el.dataset.held
+    delete h.el.dataset.open
+    h.press?.setAttribute('aria-pressed', 'false')
+  }
   const open = (h) => {
+    if (h.card) for (const x of hosts) if (x.card && x !== h) shut(x)
     clearTimeout(h.timer)
     h.timer = 0
     h.el.dataset.open = ''
@@ -102,7 +113,8 @@ export function register(root) {
       const on = gap <= best + 1
       if (on === h.near) continue
       h.near = on
-      if (on) open(h)
+      if (on && h.card) finish(h)
+      else if (on) open(h)
       if (!quiet.matches) lean(h, 0, on ? -4 : 0, on ? (hosts.indexOf(h) % 2 ? 2.5 : -2.5) : 0)
     }
   }
@@ -144,12 +156,14 @@ export function register(root) {
   const click = (e) => {
     const at = e.target.closest?.('[data-press], [data-door]')
     const h = at && of.get(at.closest('[data-host]'))
-    if (h) hold(h, !('held' in h.el.dataset))
+    if (!h) return
+    if (h.card && 'held' in h.el.dataset) shut(h)
+    else hold(h, !('held' in h.el.dataset))
   }
   const key = (e) => {
     if (e.key !== 'Escape') return
-    for (const h of hosts) if ('held' in h.el.dataset) hold(h, false)
-    ask()
+    // everything lets go, wherever the pointer or the focus is; coming near opens a story again
+    for (const h of hosts) if ('open' in h.el.dataset) shut(h)
   }
 
   // what is off the screen rests: nothing drifts there, and its story closes unless it is held

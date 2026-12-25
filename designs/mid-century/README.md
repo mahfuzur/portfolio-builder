@@ -6,10 +6,10 @@ A living room from about 1958, taken apart and laid on a cream page. Every pictu
 
 - **Reads the clock.** Coloured shapes float in from the edges and the hands of a starburst clock turn from twelve to the visitor's own local time.
 - **Brings pictures into register.** As the pointer comes near a picture, its colour slides the last six pixels under the line. The picture leans toward the pointer, and lamps light, coffee steams and the telephone rings. It stays aligned afterwards, so what has been looked at is crisp and the rest is still slipped.
-- **Reads the story.** At the picture, its story appears in the text beside it and closes when the pointer leaves. A click holds it open (a red bar marks it), and Escape lets go of everything held.
+- **Reads the story.** At the picture, its story appears in the text beside it and closes when the pointer leaves. A click holds it open (a red bar marks it), and Escape closes every open story.
 - **Opens the shelf unit.** Each project stands on a shelf over a cabinet. Pointing at it lifts the object and slides the door away from its story and link.
 
-With no pointer, the part that crosses the middle of the screen behaves as pointed at, and a tap holds it. Tab moves from picture to picture and opens each one.
+With no pointer, the part that crosses the middle of the screen behaves as pointed at, and a tap holds it. A framed picture waits for the tap before its card opens. Tab moves from picture to picture and opens each one.
 
 ## What it shows
 
@@ -17,7 +17,7 @@ With no pointer, the part that crosses the middle of the screen behaves as point
 | :--- | :--- | :--- |
 | First screen | `basics.name`, the first sentence of `basics.summary` (36 words at most), `label`, `location` | never; each line when it is empty |
 | hello | An armchair and lamp with the rest of the summary; `extras.why` is its story. A plant on thin legs with `extras.how` | there is nothing left to say |
-| worked | `work`: role, employer and years always shown, `summary` and `highlights` as the story. Eight jobs get a full picture, or nine when there are exactly nine; later ones are small framed pictures, four across | there are no jobs |
+| worked | `work`: role, employer and years always shown, `summary` and `highlights` as the story. Eight jobs get a full picture, or nine when there are exactly nine; later ones are small framed pictures, four across, with the story on a card | there are no jobs |
 | made | `projects`, one to a shelf, with description, highlights, keywords and link behind the door | there are no projects |
 | handy | `skills` as a hanging mobile: an arm for each group, five shapes at most, then another arm. Groups with no keywords share one arm | there are no skills |
 | learned | `education`: a pennant and a framed certificate, with course, place and years | there are no schools |
@@ -74,5 +74,8 @@ With reduced motion nothing floats, every picture is in register from the start 
 ## Not done yet
 
 - On a phone the framed pictures are two across, not four: at four, the text under them would be too small to read.
+- Objects on the shelves stand still: they lift when pointed at, but do not drift as the other pictures do.
+- On touch screens a story stays until it has left the screen, not only while it is nearest the middle, so that it is not taken away while being read.
+- The first screen has a row of plain links to the sections. The brief's only navigation is hover, which does not help on a long page.
 - On touch screens, shelves or frames that sit side by side come into register together, since they reach the middle together.
 - The section names, headings such as "How I work" and the hint are in English whatever language the résumé is in. Only the script words can be changed.
