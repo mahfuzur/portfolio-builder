@@ -61,6 +61,8 @@ A phone on its side gets a 190px band and scrolls a little. Right-to-left résum
 
 ## Not done yet
 
+- The brief has skills sorted by where they were learned. A résumé does not say, so only skills that a stage's own words name are placed by it.
+- The brief gathers the oldest jobs on the early roads from fifteen jobs on. Here it happens from eleven, so the rail stays readable.
 - Stage names, buttons and hints are in English, whatever language the résumé is in.
 - The words on signs and crates are painted, and long ones are shortened there. The caption and the reading page have them in full.
 - The gamepad was tried with a simulated pad in Chrome, not with a real one.
