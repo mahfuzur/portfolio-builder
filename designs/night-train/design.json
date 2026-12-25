@@ -1,0 +1,15 @@
+{
+  "slug": "night-train",
+  "name": "Night Train",
+  "brief": "briefs/156-night-train.md",
+  "summary": "The view from a sleeper carriage window.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "colors": {
+      "lamp": "#ffbf69",
+      "enamel": "#1f6f5b",
+      "ticket": "#f3ead7"
+    }
+  }
+}
