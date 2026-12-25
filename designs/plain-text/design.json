@@ -1,0 +1,20 @@
+{
+  "slug": "plain-text",
+  "name": "Plain Text",
+  "brief": "briefs/087-plain-text.md",
+  "summary": "A single text column with a serif face and a list of notes.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "how", "experience", "projects", "skills", "education", "outside", "next", "contact"],
+    "colors": {
+      "paper": "#fbfaf7",
+      "ink": "#1a1a18",
+      "quiet": "#8a877f",
+      "tint": "#f1eee6",
+      "read": "#5b5a55"
+    },
+    "direction": "auto",
+    "language": "en",
+    "words": {}
+  }
+}
