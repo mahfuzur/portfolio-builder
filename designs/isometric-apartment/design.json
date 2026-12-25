@@ -1,0 +1,18 @@
+{
+  "slug": "isometric-apartment",
+  "name": "Isometric Apartment",
+  "brief": "briefs/151-isometric-apartment.md",
+  "summary": "A bright cutaway apartment seen from a corner.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "arrival": true,
+    "colors": {
+      "table": "#f3ede2",
+      "wall": "#fbf8f1",
+      "floor": "#e2b877",
+      "armchair": "#2f8f8a",
+      "accent": "#ef6f5a"
+    }
+  }
+}
