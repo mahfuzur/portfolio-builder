@@ -1,0 +1,19 @@
+{
+  "slug": "origami",
+  "name": "Origami",
+  "brief": "briefs/035-origami.md",
+  "summary": "A single square of paper.",
+  "license": "MIT",
+  "settings": {
+    "start": "folded",
+    "sections": ["about", "work", "projects", "skills", "education", "contact"],
+    "colors": {
+      "ground": "#e9e7e2",
+      "paper": "#fbfaf6",
+      "vermilion": "#d9452b",
+      "indigo": "#2e4a7d",
+      "moss": "#6d8f4e",
+      "ink": "#33312e"
+    }
+  }
+}

@@ -1,0 +1,643 @@
+/* One square of paper on a pale ground. --side is the sheet, --top where it begins; the canvas that paints the
+   paper and the page that carries the writing both hang on these two. */
+.root {
+  --side: min(660px, 100vw - 160px, 100svh - 270px);
+  --below: 170px;
+  --top: max(84px, (100svh - var(--side) - var(--below)) / 2 + 14px);
+  --title: var(--og-title), 'Hiragino Mincho ProN', 'Noto Serif CJK JP', var(--og-noto), var(--og-arabic), var(--og-hebrew), var(--og-bengali), serif;
+  --print: var(--og-body), 'Hiragino Sans', 'Noto Sans CJK JP', var(--og-noto), var(--og-arabic), var(--og-hebrew), var(--og-bengali), sans-serif;
+  position: relative;
+  min-height: 100svh;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--print);
+  font-size: 17px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+}
+.root :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---- the words along the top ---- */
+.bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 68px;
+  pointer-events: none;
+}
+.root[data-live] .bar {
+  position: fixed;
+}
+.bar > * {
+  pointer-events: auto;
+}
+.bar ul {
+  display: flex;
+  gap: 10px;
+}
+.bar a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 10px;
+}
+.bar a::after {
+  content: '';
+  position: absolute;
+  inset: auto 10px 7px;
+  height: 3px;
+  background: var(--dye);
+  transform: scaleX(0);
+  transition: transform 0.35s;
+}
+.bar a:hover::after,
+.bar a[aria-current]::after {
+  transform: none;
+}
+.every {
+  position: absolute;
+  inset-inline-end: 28px;
+  height: 44px;
+  padding: 0 4px;
+  cursor: pointer;
+}
+.every:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* ---- one scene ---- */
+.scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  padding: var(--top) 16px 40px;
+}
+.root:not([data-live]) .scene + .scene {
+  min-height: 0;
+}
+.root[data-live] .track {
+  height: calc(100svh * (1 + (var(--scenes) - 1) * var(--travel)));
+}
+.root[data-live] .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.root[data-live] .scene {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  padding-bottom: 0;
+  pointer-events: none;
+}
+.canvas {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--top) + var(--side) / 2);
+  width: calc(var(--side) * 1.5);
+  height: calc(var(--side) * 1.5);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.caption {
+  order: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px 40px;
+  width: max(var(--side), 760px);
+  max-width: 100%;
+  margin-top: 26px;
+}
+.root[data-live] .caption {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.root[data-live] .scene[data-near='yes'] .caption {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.words {
+  flex: 1;
+  min-width: 0;
+}
+.person,
+.title {
+  font-family: var(--title);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.person {
+  font-size: 46px;
+}
+.person[data-long] {
+  font-size: 31px;
+}
+.title {
+  font-size: 38px;
+}
+.sub {
+  margin-top: 6px;
+  line-height: 1.35;
+}
+.acts {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+.main,
+.quiet {
+  min-height: 46px;
+  padding: 0 18px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.main {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+.main:hover {
+  background: color-mix(in srgb, var(--ink), var(--dye) 45%);
+}
+.left {
+  margin-inline-start: 10px;
+  font-weight: 400;
+  opacity: 0.82;
+}
+.quiet {
+  padding: 0 0 0 14px;
+}
+.quiet:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* ---- the open sheet ---- */
+.sheet {
+  order: 1;
+  position: relative;
+  flex: none;
+  width: var(--side);
+  height: var(--side);
+  background: var(--paper);
+  box-shadow: 0 2px 8px rgb(51 49 46 / 0.2);
+}
+.root[data-live] .sheet {
+  background: none;
+  box-shadow: none;
+}
+.creases {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.print {
+  position: absolute;
+  inset: 0;
+}
+.root:not([data-live]) [data-print='name'] ~ [data-print='main'] {
+  display: none;
+}
+.root[data-live] .print {
+  opacity: 0;
+}
+.root[data-live] .scene[data-flat='name'] [data-print='name'],
+.root[data-live] .scene[data-flat='main'] [data-print='main'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.region {
+  position: absolute;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-size: 16px;
+  line-height: 1.28;
+  overflow-wrap: break-word;
+}
+.region:has(:focus-visible) {
+  overflow: visible;
+}
+.low {
+  justify-content: flex-end;
+}
+.end {
+  text-align: end;
+}
+.middle {
+  justify-content: center;
+  text-align: center;
+}
+.low.middle {
+  justify-content: flex-end;
+}
+.name {
+  font-weight: 600;
+  font-size: 1.1em;
+  line-height: 1.18;
+}
+.when {
+  font-size: max(15px, 0.92em);
+}
+.text {
+  margin-top: 0.15em;
+}
+.list {
+  margin-top: 0.25em;
+}
+.body,
+.link {
+  position: relative;
+}
+
+/* a band of the boat: employer and years on one line, the post under it */
+.row {
+  justify-content: center;
+}
+.row .body {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 14px;
+  align-items: baseline;
+}
+.row .role,
+.row .text {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.row .name {
+  font-size: 1.06em;
+}
+.upper {
+  justify-content: center;
+}
+
+/* the diamond in the middle of the crane: the writing takes its shape */
+.diamond {
+  display: block;
+  text-align: center;
+  line-height: 1.3;
+  overflow-wrap: normal;
+}
+.region[data-break] {
+  overflow-wrap: anywhere;
+}
+.slopeA,
+.slopeB {
+  width: 50%;
+  height: 100%;
+  shape-margin: 4px;
+}
+.slopeA {
+  float: left;
+  shape-outside: polygon(0 0, 100% 0, 100% 15%, 70% 15%, 0 50%, 70% 85%, 100% 85%, 100% 100%, 0 100%);
+}
+.slopeB {
+  float: right;
+  shape-outside: polygon(100% 0, 0 0, 0 15%, 30% 15%, 100% 50%, 30% 85%, 0 85%, 0 100%, 100% 100%);
+}
+.diamond .body {
+  position: static;
+}
+.diamond .text {
+  margin: 0;
+}
+.sole {
+  font-family: var(--title);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* floors of the house, when there are several schools */
+.floor {
+  justify-content: center;
+  text-align: center;
+}
+.floor .body {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.7em;
+}
+.floor .name {
+  flex-basis: 100%;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  min-height: 44px;
+}
+.link .name,
+.link .role {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.link:hover .name,
+.link:hover .role {
+  text-decoration-thickness: 2px;
+}
+.root .link:focus-visible {
+  outline-offset: -3px;
+}
+
+.nameplate {
+  position: absolute;
+  inset: 24% 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  font-size: calc(var(--side) * 0.1);
+}
+.bigname {
+  font-family: var(--title);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.line {
+  max-width: 30em;
+  margin: 14px auto 0;
+  font-size: clamp(16px, calc(var(--side) * 0.033), 21px);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+/* turning the sheet over: the whole region answers, a corner of the coloured face after its last
+   word says that it does. Room for it is kept while the writing is
+   fitted, so that it never pushes a line out */
+.turn {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.root .turn:focus-visible {
+  outline-offset: -2px;
+}
+
+.region:is([data-more='room'], [data-more='yes']) .body > :nth-last-child(1 of :not([hidden]))::after,
+.region:is([data-more='room'], [data-more='yes']) .list > :nth-last-child(1 of :not([hidden]))::after {
+  content: '';
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin-inline-start: 0.4em;
+  background: linear-gradient(135deg, var(--dye) 50%, transparent 50%);
+  visibility: hidden;
+  transition: transform 0.2s;
+}
+.region:is([data-more='room'], [data-more='yes']) .body > .list:last-child::after {
+  display: none;
+}
+.region[data-more='yes'] .body > :nth-last-child(1 of :not([hidden]))::after,
+.region[data-more='yes'] .list > :nth-last-child(1 of :not([hidden]))::after {
+  visibility: visible;
+}
+.region:has(.turn:hover) .body *::after {
+  transform: scale(1.35);
+}
+
+/* the model itself, to be pressed or pulled */
+.hit {
+  position: absolute;
+  inset: 0;
+  display: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.hit:active {
+  cursor: grabbing;
+}
+.scene[data-folded='yes'] .hit {
+  display: block;
+  pointer-events: auto;
+}
+
+.reverse {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 7.5%;
+  cursor: pointer;
+  color: var(--paper);
+  font-size: clamp(16px, calc(var(--side) * 0.031), 19px);
+  opacity: 0;
+}
+.scene[data-back='yes'] .reverse {
+  opacity: 1;
+  pointer-events: auto;
+}
+.root .reverse :focus-visible {
+  outline-color: var(--paper);
+}
+.scroll {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.scroll[data-long] {
+  padding-bottom: 1.6em;
+  mask-image: linear-gradient(#000 calc(100% - 2.2em), transparent);
+}
+.scroll > * + *,
+.overleaf section > * + * {
+  margin-top: 0.7em;
+}
+.backTitle {
+  font-family: var(--title);
+  font-weight: 700;
+  font-size: 1.6em;
+  line-height: 1.15;
+}
+.scroll .backSub,
+.overleaf .backSub {
+  margin-top: 0.3em;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 1.1em;
+}
+.points li + li {
+  margin-top: 0.4em;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.5em;
+  width: 0.45em;
+  height: 0.45em;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.out {
+  display: inline-block;
+  padding: 12px 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.overleaf {
+  order: 3;
+  width: min(660px, 100%);
+  margin: 36px auto 60px;
+}
+.overleaf section + section {
+  margin-top: 1.8em;
+}
+
+/* writing that runs from right to left: everything starts at the right, Latin lines too */
+.root[dir='rtl'] :is(.words, .region:not(.middle, .diamond, .floor, .end), .scroll) :is(h1, h2, h3, p, li) {
+  text-align: right;
+}
+.root[dir='rtl'] .end :is(h3, p) {
+  text-align: left;
+}
+
+/* ---- a tablet held upright ---- */
+@media (max-width: 1023px) {
+  .root {
+    --side: min(700px, 100vw - 96px, 100svh - 300px);
+    --below: 190px;
+    font-size: 18px;
+  }
+  .bar {
+    height: 84px;
+  }
+  .bar ul {
+    gap: 14px;
+  }
+  .bar a {
+    height: 48px;
+    padding: 0 12px;
+  }
+  .every {
+    display: none;
+  }
+  .caption {
+    width: var(--side);
+    margin-top: 34px;
+    column-gap: 20px;
+  }
+  .main,
+  .quiet {
+    min-height: 48px;
+    font-size: 17px;
+  }
+  .main {
+    padding: 0 15px;
+  }
+  .left {
+    margin-inline-start: 8px;
+  }
+  .person {
+    font-size: 50px;
+  }
+  .person[data-long] {
+    font-size: 34px;
+  }
+  .title {
+    font-size: 38px;
+  }
+}
+
+/* ---- a phone: title and controls centred under the sheet ---- */
+@media (max-width: 599px) {
+  .root {
+    --side: min(358px, 100vw - 32px, 100svh - 262px);
+    --below: 230px;
+    --top: max(66px, (100svh - var(--side) - var(--below)) / 2 + 20px);
+    font-size: 16px;
+  }
+  .bar {
+    height: 60px;
+  }
+  .bar ul {
+    gap: 0;
+  }
+  .bar a {
+    height: 44px;
+    min-width: 44px;
+    padding: 0 5px;
+    font-size: 16px;
+  }
+  .bar a::after {
+    inset-inline: 5px;
+  }
+  .caption {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 22px;
+    text-align: center;
+  }
+  .root[dir='rtl'] .words :is(h1, h2, p) {
+    text-align: center;
+  }
+  .words {
+    flex: none;
+    max-width: 100%;
+  }
+  .person {
+    font-size: 38px;
+  }
+  .person[data-long] {
+    font-size: 27px;
+  }
+  .title {
+    font-size: 32px;
+  }
+  .main,
+  .quiet {
+    font-size: 16px;
+  }
+  .main {
+    padding: 0 18px;
+  }
+  .quiet {
+    padding: 0 10px;
+  }
+  .reverse {
+    padding: 20px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::after {
+    transition: none !important;
+  }
+}
