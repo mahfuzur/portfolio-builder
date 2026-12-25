@@ -1,0 +1,22 @@
+{
+  "slug": "infinite-canvas",
+  "name": "Infinite Canvas",
+  "brief": "briefs/192-infinite-canvas.md",
+  "summary": "One endless whiteboard.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["work", "projects", "skills", "education", "also", "contact"],
+    "opening": true,
+    "direction": "auto",
+    "notes": {},
+    "links": {},
+    "colors": {
+      "board": "#f7f6f2",
+      "dots": "#d8d6cf",
+      "ink": "#1f2328",
+      "blue": "#2f6fde",
+      "red": "#e5484d",
+      "highlighter": "#ffe066"
+    }
+  }
+}
