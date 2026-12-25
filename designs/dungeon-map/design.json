@@ -1,0 +1,28 @@
+{
+  "slug": "dungeon-map",
+  "name": "Dungeon Map",
+  "brief": "briefs/105-dungeon-map.md",
+  "summary": "A hand-drawn dungeon on graph paper.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "education", "skills", "work", "projects", "outside", "contact"],
+    "names": {
+      "entrance": "Entrance",
+      "library": "The library",
+      "workshop": "The workshop",
+      "gallery": "The long gallery",
+      "cellars": "The old cellars",
+      "court": "The well court",
+      "gate": "The far gate"
+    },
+    "seed": "",
+    "colors": {
+      "paper": "#eef3f5",
+      "grid": "#b9d3e0",
+      "ink": "#1d1d1f",
+      "pencil": "#9aa1a6",
+      "marker": "#c8402f",
+      "floor": "#d9c9a3"
+    }
+  }
+}
