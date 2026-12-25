@@ -47,7 +47,7 @@ Edit `design.json` in this folder.
 | `sections` | any of `education`, `about`, `experience`, `projects`, `skills`, `contact` | Which rooms are built. Their order is the order of the tower and does not change. Without `about` the slate at the foot goes too; without `contact` the lamp room has no boats. |
 | `lamp` | `"unlit"` or `"lit"` | Whether the lamp is already burning when the visitor arrives. |
 | `notes` | `true` or `false` | The handwritten hints. |
-| `colors.signal` | a six-digit hex colour | The door, the stair rail, the current plaque and the focus ring. |
+| `colors.signal` | a six-digit hex colour | The door, the stair rail, the current plaque and the focus ring. Links on the notices use a deeper shade of it, so keep it strong: a pale colour makes them faint. |
 | `colors.brass` | a six-digit hex colour | The plate, plaques, dials and lamp. Keep it pale enough for dark lettering. |
 | `walls.store`, `.living`, `.work`, `.chart`, `.watch` | a six-digit hex colour | The wall of each room. Keep `watch` dark and the others light: room names are painted to suit. |
 
