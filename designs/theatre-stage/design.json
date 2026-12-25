@@ -1,0 +1,19 @@
+{
+  "slug": "theatre-stage",
+  "name": "Theatre Stage",
+  "brief": "briefs/113-theatre-stage.md",
+  "summary": "A proscenium with red curtains.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["education", "about", "work", "projects", "skills", "contact"],
+    "order": "newest",
+    "colors": {
+      "house": "#17101a",
+      "curtain": "#9c1f2b",
+      "gilt": "#d1a94a",
+      "spot": "#fff4d2",
+      "scenery": "#3f6f73",
+      "paper": "#f5eedd"
+    }
+  }
+}
