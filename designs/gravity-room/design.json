@@ -1,0 +1,19 @@
+{
+  "slug": "gravity-room",
+  "name": "Gravity Room",
+  "brief": "briefs/196-gravity-room.md",
+  "summary": "Every word and object on the page has weight.",
+  "license": "MIT",
+  "settings": {
+    "start": "drop",
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "colors": {
+      "wall": "#efece6",
+      "ink": "#17171a",
+      "heading": "#ff5a36",
+      "job": "#2d5bff",
+      "project": "#12a57a",
+      "skill": "#f4b400"
+    }
+  }
+}

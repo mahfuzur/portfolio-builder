@@ -1,0 +1,223 @@
+/* The room as a list: the same blocks standing one under another, with their text beside them. */
+
+.page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 40px 32px 72px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.page h1,
+.page h2,
+.item h3 {
+  font-family: var(--block);
+  font-weight: 400;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.page h1 {
+  font-size: clamp(2.6rem, 9vw, 6rem);
+  line-height: 1.06;
+}
+
+.page .system {
+  font-family: var(--heavy);
+  font-weight: 900;
+  text-transform: none;
+}
+
+.page header > p {
+  max-width: 36rem;
+  margin-top: 12px;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.page header > button {
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 0 18px;
+  background: var(--ink);
+  color: var(--wall);
+  cursor: pointer;
+}
+
+.section {
+  margin-top: 44px;
+  border-top: 4px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* a heading hangs from its line like a block from a hand */
+.section h2 {
+  width: fit-content;
+  padding: 10px 22px 12px;
+  background: var(--heading);
+  color: var(--on-heading);
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.about,
+.items,
+.skills,
+.links {
+  margin-top: 24px;
+}
+
+.about {
+  display: grid;
+  gap: 14px;
+  max-width: 40rem;
+}
+
+.about h3 {
+  font-weight: 600;
+}
+
+.items {
+  display: grid;
+  gap: 28px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.item h3 {
+  padding: 12px 16px 14px;
+  background: var(--fill);
+  color: var(--on);
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.item[data-kind='job'] {
+  --fill: var(--job);
+  --on: var(--on-job);
+}
+
+.item[data-kind='project'] {
+  --fill: var(--project);
+  --on: var(--on-project);
+}
+
+.item[data-kind='school'] {
+  --fill: var(--ink);
+  --on: var(--wall);
+}
+
+.item p + p,
+.item p + ul,
+.item ul + p {
+  margin-top: 8px;
+}
+
+.facts {
+  font-weight: 600;
+}
+
+.points {
+  padding-inline-start: 1.1rem;
+  list-style: square;
+}
+
+.points li + li {
+  margin-top: 4px;
+}
+
+.skills {
+  display: grid;
+  gap: 20px;
+}
+
+.skills h3 {
+  font-weight: 600;
+}
+
+.skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.skills ul li {
+  max-width: 100%;
+  padding: 7px 16px;
+  border-radius: 14px;
+  background: var(--skill);
+  color: var(--on-skill);
+}
+
+.links li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 16px;
+}
+
+.page a {
+  display: inline-block;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.links span {
+  font-weight: 600;
+}
+
+.links li a {
+  min-height: 44px;
+  padding: 10px 0;
+}
+
+.links li span {
+  padding: 10px 0;
+}
+
+.page :is(a, button):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 28px 18px 56px;
+  }
+
+  .item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .item h3 {
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .links li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .links li span {
+    padding: 8px 0 0;
+  }
+}
+
+/* for screen readers only */
+.quiet {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

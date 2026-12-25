@@ -1,0 +1,540 @@
+/* An empty room in four lines. Everything flat, square and unshaded. */
+
+.root {
+  --block: var(--gr-anton), system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', sans-serif;
+  --heavy: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', sans-serif;
+  min-height: 100vh;
+  background: var(--wall);
+  color: var(--ink);
+  font-family: var(--gr-lexend), system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* With scripts on, the list sent by the server waits a moment for the room to take its place.
+   If the scripts never arrive it shows itself. */
+@media (scripting: enabled) {
+  .root[data-first] > * {
+    animation: arrive 1ms 1.6s both;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+.room {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 540px;
+  overflow: hidden;
+}
+
+.frame,
+.floor,
+.ledge,
+.bolt,
+.name,
+.sentence,
+.wall,
+.under {
+  position: absolute;
+}
+
+.frame {
+  border: solid var(--ink);
+  pointer-events: none;
+}
+
+.floor {
+  left: 0;
+  right: 0;
+  background: var(--ink);
+}
+
+.ledge {
+  background: var(--ink);
+}
+
+.ledge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--heading);
+  opacity: 0;
+}
+
+.room[data-aim] .ledge::after {
+  opacity: 1;
+}
+
+/* ---- the two lines that never move */
+.name {
+  font-weight: 400;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.name > span {
+  display: block;
+}
+
+.name[data-face='block'] {
+  font-family: var(--block);
+}
+
+.name[data-face='system'] {
+  font-family: var(--heavy);
+  font-weight: 900;
+  text-transform: none;
+}
+
+.bolt {
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.sentence {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* ---- blocks */
+.blocks {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.block {
+  --fill: var(--heading);
+  --on: var(--on-heading);
+  --edge: color-mix(in srgb, var(--ink) 78%, var(--fill));
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  /* a hairline all round, so that two blocks of one colour do not run together */
+  border: 1px solid transparent;
+  background: var(--fill);
+  background-clip: padding-box;
+  color: var(--on);
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.block:active {
+  cursor: grabbing;
+}
+
+.block[data-kind='job'] {
+  --fill: var(--job);
+  --on: var(--on-job);
+}
+
+.block[data-kind='project'] {
+  --fill: var(--project);
+  --on: var(--on-project);
+}
+
+.block[data-kind='skill'] {
+  --fill: var(--skill);
+  --on: var(--on-skill);
+  border-radius: 14px;
+}
+
+.block[data-kind='school'] {
+  --fill: var(--ink);
+  --on: var(--wall);
+  --edge: color-mix(in srgb, var(--wall) 45%, var(--ink));
+}
+
+.block[data-kind='crate'] {
+  --fill: var(--wall);
+  --on: var(--ink);
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+}
+
+/* a thin dark line under whatever rests on something */
+.block[data-down='0'] {
+  box-shadow: inset 0 -3px var(--edge);
+}
+
+.block[data-down='1'] {
+  box-shadow: inset -3px 0 var(--edge);
+}
+
+.block[data-down='2'] {
+  box-shadow: inset 0 3px var(--edge);
+}
+
+.block[data-down='3'] {
+  box-shadow: inset 3px 0 var(--edge);
+}
+
+/* an emptied heading has lost its lower half along a break */
+.block[data-opened] {
+  background: linear-gradient(var(--fill), var(--fill)) top / 100% calc(100% - 9px) no-repeat padding-box;
+  box-shadow: none;
+}
+
+.block[data-opened]::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 10px;
+  background: var(--fill);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 94% 30%, 87% 100%, 81% 45%, 73% 100%, 66% 20%, 58% 100%, 51% 50%, 44% 100%, 36% 25%, 29% 100%, 21% 45%, 14% 100%, 7% 30%, 0 100%);
+}
+
+.block:focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.crack {
+  position: absolute;
+  top: 0;
+  right: 0.13em;
+  width: 0.34em;
+  height: 48%;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+.label[data-face='block'] {
+  font-family: var(--block);
+  text-transform: uppercase;
+}
+
+.label[data-face='system'] {
+  font-family: var(--heavy);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.label[data-face='text'] {
+  font-weight: 500;
+}
+
+.block[data-kind='school'] .label {
+  flex-direction: row;
+  gap: 14px;
+}
+
+.label small {
+  font-family: var(--gr-lexend), var(--heavy);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* lettering is never upside down: it turns once its block has landed */
+.label[data-turn='1'] {
+  rotate: -90deg;
+}
+
+.label[data-turn='2'] {
+  rotate: 180deg;
+}
+
+.label[data-turn='3'] {
+  rotate: 90deg;
+}
+
+/* ---- the wall text */
+.wall {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) transparent;
+}
+
+.wall:focus,
+.wall h2:focus {
+  outline: none;
+}
+
+.wall[data-more] {
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 30px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 30px), transparent);
+}
+
+.wall > div {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  margin-top: auto;
+  padding: 2px 0 4px;
+}
+
+.wall h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.wall h3,
+.wall b {
+  font-weight: 600;
+}
+
+.wall .sub {
+  font-weight: 600;
+}
+
+.wall .sub + .when {
+  margin-top: -8px;
+}
+
+.points {
+  display: grid;
+  gap: 6px;
+  padding-inline-start: 1.1rem;
+  list-style: square;
+}
+
+.wall a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.hint {
+  overflow: hidden;
+  font-size: 1.0625rem;
+}
+
+.hint > div {
+  max-width: 25rem;
+}
+
+.coarse {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .fine {
+    display: none;
+  }
+
+  .coarse {
+    display: inline;
+  }
+}
+
+.act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.break {
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--heading);
+  color: var(--on-heading);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.back {
+  justify-self: start;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.index li + li {
+  border-top: 1px solid var(--ink);
+}
+
+.index button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 0;
+  text-align: start;
+  cursor: pointer;
+}
+
+.index small {
+  flex: none;
+  max-width: 50%;
+  font-size: 0.9375rem;
+}
+
+.contact a {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  min-height: 44px;
+  padding: 9px 0;
+  text-decoration: none;
+}
+
+.contact small {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.contact span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.wall :is(a, button):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .index button:hover span,
+  .under :is(a, button):hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+}
+
+/* right to left: English words of the design itself keep their own order */
+.root[dir='rtl'] :is(.wall p, .wall li, .wall h2, .label span, .label small, .under a, .under button) {
+  unicode-bidi: plaintext;
+}
+
+.root[dir='rtl'] :is(.wall p, .wall li, .wall h2) {
+  text-align: right;
+}
+
+/* ---- under the floor: the links and the controls, where nothing can fall on them */
+.under {
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.under ul,
+.under > div {
+  display: flex;
+  gap: 6px;
+}
+
+.under > div {
+  margin-inline-start: auto;
+}
+
+.under :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+.under > div button:first-of-type:not(:only-of-type) {
+  border: 3px solid var(--ink);
+}
+
+.under :is(a, button):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -5px;
+}
+
+.keys kbd {
+  padding: 2px 8px;
+  border: 2px solid var(--ink);
+  font: inherit;
+}
+
+.room[data-mode='phone'] .under {
+  gap: 4px;
+  font-size: 0.875rem;
+}
+
+.room[data-mode='phone'] .under :is(ul, div) {
+  gap: 0;
+}
+
+.room[data-mode='phone'] .under :is(a, button) {
+  padding: 0 8px;
+}
+
+.room[data-mode='phone'] .keys {
+  display: none;
+}
+
+.room[data-mode='phone'] .bolt {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+}
+
+.room[data-mode='phone'] .wall {
+  font-size: 0.9375rem;
+}
+
+.room[data-mode='phone'] .wall h2 {
+  font-size: 1.3rem;
+}
+
+.room[data-mode='phone'] .wall > div {
+  gap: 7px;
+}
+
+.said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
