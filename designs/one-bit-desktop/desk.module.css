@@ -1,0 +1,436 @@
+.desk {
+  --bar: 32px;
+  --hit: 38px;
+  --row: 30px;
+  --gutter: 28px;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.desk[data-touch] {
+  --bar: 44px;
+  --hit: 48px;
+  --row: 46px;
+  --gutter: 32px;
+}
+.desk[data-compact] {
+  --gutter: 28px;
+}
+.pattern {
+  position: absolute;
+  inset: 0;
+  background-size: 8px 8px;
+  image-rendering: pixelated;
+}
+.desk[data-stage='wait'] .pattern {
+  visibility: hidden;
+}
+/* the weave comes down the screen in eight bands */
+.desk[data-stage='bands'] .pattern {
+  animation: bands 560ms steps(8, start) both;
+}
+@keyframes bands {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.hid {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.skip {
+  position: absolute;
+  z-index: 40;
+  top: 6px;
+  left: 50%;
+  padding: 6px 16px;
+  background: var(--black);
+  color: var(--white);
+  transform: translate(-50%, -80px);
+}
+.skip:focus-visible {
+  transform: translate(-50%, 0);
+  outline: 2px solid var(--white);
+  outline-offset: -5px;
+}
+
+.top {
+  position: relative;
+  z-index: 30;
+  flex: none;
+  height: calc(var(--bar) + 4px);
+  background: var(--white);
+  border-bottom: 2px solid var(--black);
+  padding-inline: 6px;
+}
+.desk[data-stage='wait'] .top,
+.desk[data-stage='bands'] .top {
+  visibility: hidden;
+}
+.clock {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+  padding-inline: 14px;
+  font: 400 16px/20px var(--small);
+  letter-spacing: -0.125em;
+  word-spacing: 0;
+}
+.clock b {
+  max-width: 360px;
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.field {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.floor {
+  position: absolute;
+  inset: 0;
+}
+
+/* icons */
+.icon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 136px;
+  cursor: default;
+  outline: 0;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.icons > .icon {
+  position: absolute;
+  touch-action: none;
+}
+.label {
+  max-width: 100%;
+  padding: 0 4px;
+  background: var(--white);
+  font: 400 16px/16px var(--small);
+  letter-spacing: -0.125em;
+  word-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+.icon[data-on],
+.icon[data-lit] {
+  --white: var(--dark);
+  --black: var(--lite);
+}
+.icon[data-on] .label,
+.icon[data-lit] .label {
+  color: var(--black);
+}
+.icon:focus-visible .label {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--white);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 152px);
+  justify-content: space-evenly;
+  gap: 16px 4px;
+  padding: 18px 6px 20px;
+}
+.grid .icon {
+  width: 152px;
+}
+.empty {
+  padding: 24px;
+}
+
+.list {
+  padding: 4px 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 64px;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 14px;
+  text-align: start;
+  cursor: default;
+  outline: 0;
+  touch-action: manipulation;
+}
+.list[data-three] .row {
+  grid-template-columns: 1fr 1fr 64px;
+}
+.row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row span:last-child {
+  text-align: end;
+}
+.row[data-on],
+.row:focus-visible {
+  background: var(--black);
+  color: var(--white);
+}
+.desk[data-touch] .row {
+  min-height: 48px;
+  border-bottom: 2px solid var(--black);
+}
+
+/* the printer's window */
+.jobs {
+  padding: 18px 20px 20px;
+}
+.jobs ul {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.jobs button {
+  width: 100%;
+  min-height: 36px;
+  border: 2px solid var(--black);
+  border-image: var(--pill) 5 / 10px;
+  clip-path: var(--cut);
+}
+.desk[data-touch] .jobs button {
+  min-height: 48px;
+}
+.jobs button:is(:active, :focus-visible) {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* what is carried, and the outlines a window opens with */
+.ghost {
+  display: none;
+  position: absolute;
+  z-index: 9000;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, var(--black) 0 4px, var(--white) 4px 8px) 0 0 / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--white) 0 4px, var(--black) 4px 8px) 0 100% / 100% 2px no-repeat,
+    repeating-linear-gradient(var(--black) 0 4px, var(--white) 4px 8px) 0 0 / 2px 100% no-repeat,
+    repeating-linear-gradient(var(--white) 0 4px, var(--black) 4px 8px) 100% 0 / 2px 100% no-repeat;
+}
+.zoom {
+  position: absolute;
+  inset: 0;
+  z-index: 8000;
+  pointer-events: none;
+}
+.zoom i {
+  position: absolute;
+  border: 2px solid var(--black);
+  outline: 2px solid var(--white);
+  visibility: hidden;
+  animation: jump 0s forwards;
+}
+@keyframes jump {
+  to {
+    visibility: visible;
+  }
+}
+.carry {
+  position: absolute;
+  z-index: 9100;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 16px;
+  white-space: nowrap;
+  background: var(--white);
+  border: 2px solid var(--black);
+  box-shadow: 4px 4px 0 var(--black);
+}
+.carry:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
+}
+.carry button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 2px solid var(--black);
+  border-image: var(--pill) 5 / 10px;
+  clip-path: var(--cut);
+}
+.desk[data-touch] .carry button {
+  min-height: 44px;
+}
+.carry button:is(:active, :focus-visible) {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* the printer at work */
+.printing {
+  position: absolute;
+  z-index: 9200;
+  inset: 0;
+  margin: auto;
+  width: min(336px, 90%);
+  height: 240px;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 10px;
+  padding: 16px;
+  text-align: center;
+  background: var(--white);
+  border: 2px solid var(--black);
+  box-shadow: inset 0 0 0 4px var(--white), inset 0 0 0 6px var(--black), 4px 4px 0 var(--black);
+}
+.printing p {
+  max-width: 100%;
+}
+.printing span {
+  display: block;
+  font: 400 16px/18px var(--small);
+  letter-spacing: -0.125em;
+  word-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.slot {
+  position: relative;
+  width: 176px;
+  height: 120px;
+  overflow: hidden;
+  border-top: 10px solid var(--black);
+}
+.slot i {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 100%;
+  height: 112px;
+  display: grid;
+  align-content: end;
+  gap: 8px;
+  padding: 14px;
+  border: 2px solid var(--black);
+  border-top: 0;
+  animation: feed 900ms steps(9, end) forwards;
+}
+.slot b {
+  height: 6px;
+  background: var(--tone-medium) 0 0 / 8px 8px;
+  image-rendering: pixelated;
+}
+.slot b:last-child {
+  width: 60%;
+}
+@keyframes feed {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* one paper after another, on a phone */
+.foot {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 48px;
+  border-top: 2px solid var(--black);
+}
+.foot button {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 100%;
+}
+.foot button:first-child {
+  border-right: 2px solid var(--black);
+}
+.foot button:last-child {
+  border-left: 2px solid var(--black);
+}
+.foot button:is(:active, :focus-visible) {
+  background: var(--black);
+  color: var(--white);
+}
+.foot button:disabled i {
+  visibility: hidden;
+}
+.foot i {
+  width: 14px;
+  height: 20px;
+  background: currentColor;
+  clip-path: polygon(0 0, 15% 0, 15% 10%, 29% 10%, 29% 20%, 43% 20%, 43% 30%, 57% 30%, 57% 40%, 71% 40%, 71% 45%, 100% 45%, 100% 55%, 71% 55%, 71% 60%, 57% 60%, 57% 70%, 43% 70%, 43% 80%, 29% 80%, 29% 90%, 15% 90%, 15% 100%, 0 100%);
+}
+.foot i[data-way='back'] {
+  transform: scaleX(-1);
+}
+
+/* the phone: the note above, three icons to a row below it */
+.desk[data-compact] .floor {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 10px 14px 10px 10px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.desk[data-compact] .icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  justify-items: center;
+  gap: 10px 0;
+}
+.desk[data-compact] .icons .label {
+  padding: 0 2px;
+}
+.desk[data-compact] .icons > .icon {
+  position: relative;
+  width: 118px;
+  touch-action: manipulation;
+}
+
+/* a phone on its side: the note at one end, the icons at the other */
+@media (min-width: 640px) {
+  .desk[data-compact] .floor {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .desk[data-compact] .floor > section {
+    width: 380px;
+  }
+  .desk[data-compact] .icons {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot i {
+    animation: none;
+    transform: translateY(100%);
+  }
+}

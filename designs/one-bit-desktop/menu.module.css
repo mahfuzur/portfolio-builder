@@ -1,0 +1,128 @@
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  height: 100%;
+}
+.heads {
+  display: flex;
+}
+.heads > li {
+  position: relative;
+}
+.head {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-width: var(--hit);
+  justify-content: center;
+  padding: 0 12px;
+  cursor: default;
+  user-select: none;
+  touch-action: manipulation;
+}
+.head[aria-expanded='true'] {
+  background: var(--black);
+  color: var(--white);
+}
+.head:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: -6px;
+}
+.head[aria-expanded='true']:focus-visible {
+  outline-color: var(--white);
+}
+.mark {
+  padding: 0 12px 0 14px;
+}
+.mark span {
+  display: block;
+  padding: 0 4px 0 6px;
+  border: 2px solid currentColor;
+  font-size: 16px;
+  line-height: 18px;
+  font-family: var(--small);
+  letter-spacing: -0.125em;
+  word-spacing: 0;
+}
+.menu {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  inset-inline-start: 0;
+  min-width: 208px;
+  max-width: min(340px, 86vw);
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: var(--white);
+  border: 2px solid var(--black);
+  box-shadow: 4px 4px 0 var(--black);
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--row);
+  padding: 2px 20px 2px 8px;
+  text-align: start;
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+  touch-action: manipulation;
+  outline: 0;
+}
+.item > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.item:focus {
+  background: var(--black);
+  color: var(--white);
+}
+.item[aria-disabled] {
+  color: var(--black);
+  background: none;
+}
+/* what cannot be chosen now is half rubbed out by the weave */
+.item[aria-disabled] > span {
+  -webkit-mask: var(--weave) 0 0 / 4px 4px;
+  mask: var(--weave) 0 0 / 4px 4px;
+}
+.item[data-flash] {
+  animation: flash 80ms steps(1) 2;
+}
+@keyframes flash {
+  0% {
+    background: var(--white);
+    color: var(--black);
+  }
+  50% {
+    background: var(--black);
+    color: var(--white);
+  }
+}
+.tick {
+  flex: none;
+  width: 14px;
+  height: 12px;
+}
+.tick[data-on] {
+  background: currentColor;
+  clip-path: polygon(0 50%, 14% 50%, 14% 67%, 29% 67%, 29% 84%, 43% 84%, 43% 67%, 57% 67%, 57% 50%, 71% 50%, 71% 33%, 86% 33%, 86% 17%, 100% 17%, 100% 0, 86% 0, 86% 17%, 71% 17%, 71% 33%, 57% 33%, 57% 50%, 43% 50%, 43% 67%, 29% 67%, 29% 50%, 14% 50%, 14% 33%, 0 33%);
+}
+.swatch {
+  flex: none;
+  width: 36px;
+  height: 20px;
+  border: 2px solid currentColor;
+  background-color: var(--white);
+  background-size: 8px 8px;
+  image-rendering: pixelated;
+}
+.rule {
+  height: 2px;
+  margin: 5px 0;
+  background: repeating-linear-gradient(90deg, var(--black) 0 2px, transparent 2px 4px);
+}

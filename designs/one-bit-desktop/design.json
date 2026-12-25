@@ -1,0 +1,19 @@
+{
+  "slug": "one-bit-desktop",
+  "name": "One-Bit Desktop",
+  "brief": "briefs/068-one-bit-desktop.md",
+  "summary": "A 1980s black-and-white desktop: a menu bar, draggable windows with striped title bars, folders and documents that open on double-click.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "pattern": "medium",
+    "openWith": "double",
+    "startUp": true,
+    "colors": {
+      "white": "#f5f5ee",
+      "black": "#121212",
+      "page": "#2b2b2e",
+      "frame": "#6a6a70"
+    }
+  }
+}

@@ -1,0 +1,110 @@
+/* One point of the screen is 2px everywhere. Pixelify Sans is drawn on eleven points to the em,
+   so 22px puts it on that grid; Silkscreen has eight, so 16px does. The small letter spacings
+   take out the fraction of a point the faces carry in their side bearings. */
+.root {
+  --sans: 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
+  --text: var(--font-obd-text), var(--sans);
+  --small: var(--font-obd-small), var(--sans);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--page);
+  color: var(--black);
+  font: 400 22px/28px var(--text);
+  letter-spacing: -0.0403em;
+  word-spacing: 0.112em;
+  font-kerning: none;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  text-rendering: optimizeSpeed;
+}
+.root button {
+  letter-spacing: inherit;
+  word-spacing: inherit;
+}
+.root ::selection {
+  background: var(--black);
+  color: var(--white);
+}
+.screen {
+  position: fixed;
+  inset: 20px;
+  overflow: hidden;
+  background: var(--white);
+  border: 3px solid var(--frame);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 2px var(--black);
+}
+.pages {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .screen {
+    inset: 14px;
+  }
+}
+@media (max-width: 639px), (max-height: 460px) {
+  .screen {
+    inset: 5px;
+    border-width: 2px;
+    border-radius: 10px;
+  }
+}
+
+/* No scripts, or scripts that never arrive: the files stand open one below the other. */
+@media (scripting: none) {
+  .screen {
+    display: none;
+  }
+  .pages {
+    display: block;
+  }
+}
+.root:not([data-live]) .screen {
+  animation: leave 0s 6s forwards;
+}
+.root:not([data-live]) .pages {
+  display: block;
+  visibility: hidden;
+  height: 0;
+  overflow: hidden;
+  animation: arrive 0s 6s forwards;
+}
+@media (scripting: none) {
+  .root:not([data-live]) .pages {
+    visibility: visible;
+    height: auto;
+    overflow: visible;
+    animation: none;
+  }
+}
+@keyframes leave {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes arrive {
+  to {
+    visibility: visible;
+    height: auto;
+    overflow: visible;
+  }
+}
+
+@media print {
+  .root {
+    min-height: 0;
+    background: none;
+  }
+  .screen {
+    display: none;
+  }
+  .root .pages,
+  .root:not([data-live]) .pages {
+    display: block;
+    visibility: visible;
+    height: auto;
+    overflow: visible;
+    animation: none;
+  }
+}

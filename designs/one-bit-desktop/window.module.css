@@ -1,0 +1,224 @@
+.window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  direction: ltr;
+  background: var(--white);
+  border: 2px solid var(--black);
+  box-shadow: 4px 4px 0 var(--black);
+  color: var(--black);
+}
+.window[data-phase='measure'],
+.window[data-phase='zoom'] {
+  visibility: hidden;
+}
+.window[data-compact] {
+  inset: 0;
+  border: 0;
+  box-shadow: none;
+}
+.window[data-inline] {
+  position: relative;
+  flex: none;
+}
+
+.bar {
+  flex: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--bar);
+  border-bottom: 2px solid var(--black);
+  touch-action: none;
+  user-select: none;
+  cursor: default;
+}
+.window[data-active] .bar {
+  --lines: calc(var(--bar) - 14px);
+  background: repeating-linear-gradient(var(--black) 0 2px, transparent 2px 4px) 0 6px / 100% calc(var(--bar) - 16px) no-repeat;
+}
+.close {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--hit);
+  height: 100%;
+}
+.close i {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--black);
+  background: var(--white);
+  box-shadow: 0 0 0 4px var(--white);
+}
+.close:active i {
+  background:
+    linear-gradient(var(--black), var(--black)) center / 2px 100% no-repeat,
+    linear-gradient(var(--black), var(--black)) center / 100% 2px no-repeat,
+    var(--white);
+}
+.close:focus-visible {
+  outline: 0;
+}
+.close:focus-visible i {
+  background: var(--black);
+}
+.window:not([data-active]) .close i {
+  opacity: 0;
+}
+.window:not([data-active]) .close:is(:hover, :focus-visible) i {
+  opacity: 1;
+}
+.title {
+  position: absolute;
+  inset: 0 var(--hit);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+.title b {
+  max-width: 100%;
+  padding: 0 10px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: var(--white);
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.strip {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 12px;
+  border-bottom: 2px solid var(--black);
+  font: 400 16px/20px var(--small);
+  letter-spacing: -0.125em;
+  word-spacing: 0;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.well {
+  flex: 1;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.well::-webkit-scrollbar {
+  display: none;
+}
+.window[data-phase='measure'] .well {
+  overflow: visible;
+}
+.well:focus-visible {
+  outline: 2px dotted var(--black);
+  outline-offset: -6px;
+}
+
+.scroll {
+  flex: none;
+  width: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  border-left: 2px solid var(--black);
+  user-select: none;
+  touch-action: none;
+}
+.scroll > i {
+  position: relative;
+  flex: none;
+  height: var(--gutter);
+  background: var(--white);
+}
+.up {
+  border-bottom: 2px solid var(--black);
+}
+.down {
+  border-top: 2px solid var(--black);
+}
+.window:not([data-compact]) .down {
+  margin-bottom: calc(var(--gutter) - 2px);
+  border-bottom: 2px solid var(--black);
+}
+.up::before,
+.down::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 16px;
+  height: 14px;
+  background: var(--black);
+  clip-path: polygon(44% 0, 57% 0, 57% 15%, 70% 15%, 70% 29%, 82% 29%, 82% 43%, 100% 43%, 100% 58%, 70% 58%, 70% 100%, 30% 100%, 30% 58%, 0 58%, 0 43%, 18% 43%, 18% 29%, 30% 29%, 30% 15%, 44% 15%);
+}
+.down::before {
+  transform: scaleY(-1);
+}
+.up:active,
+.down:active {
+  background: var(--black);
+}
+.up:active::before,
+.down:active::before {
+  background: var(--white);
+}
+.track {
+  position: relative;
+  flex: 1;
+  background: var(--tone-light) 0 0 / 8px 8px;
+  image-rendering: pixelated;
+}
+.thumb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: var(--white);
+  border: 2px solid var(--black);
+  border-inline: 0;
+}
+.thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 12px;
+  height: 10px;
+  background: repeating-linear-gradient(var(--black) 0 2px, transparent 2px 4px);
+}
+.scroll[data-still='yes'] .track {
+  background: none;
+}
+.scroll[data-still='yes'] .thumb,
+.scroll[data-still='yes'] > i::before {
+  display: none;
+}
+
+.size {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(var(--gutter) - 2px);
+  height: calc(var(--gutter) - 2px);
+  touch-action: none;
+  cursor: default;
+  background:
+    linear-gradient(var(--white), var(--white)) 6px 6px / 6px 6px no-repeat,
+    linear-gradient(var(--black), var(--black)) 4px 4px / 10px 10px no-repeat,
+    linear-gradient(var(--white), var(--white)) 10px 10px / 10px 10px no-repeat,
+    linear-gradient(var(--black), var(--black)) 8px 8px / 14px 14px no-repeat,
+    var(--white);
+}
+.window:not([data-active]) .size {
+  background: none;
+}
