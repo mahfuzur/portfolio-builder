@@ -1,0 +1,26 @@
+{
+  "slug": "de-stijl-cells",
+  "name": "De Stijl Cells",
+  "brief": "briefs/053-de-stijl-cells.md",
+  "summary": "A composition of black lines with red, blue and yellow rectangles.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "labels": {
+      "about": "About",
+      "experience": "Experience",
+      "projects": "Projects",
+      "skills": "Skills",
+      "education": "Education",
+      "contact": "Contact"
+    },
+    "colors": {
+      "field": "#f7f5ee",
+      "line": "#111111",
+      "red": "#d62a1e",
+      "blue": "#1b4a9c",
+      "yellow": "#f3c613",
+      "rest": "#dcdcd6"
+    }
+  }
+}

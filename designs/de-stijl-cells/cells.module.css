@@ -1,0 +1,447 @@
+/* The field, its cells and its lines. What opens inside a cell is in parts.module.css. */
+
+.root {
+  --L: 10px; /* line */
+  --pad: 26px;
+  --cap: 176px;
+  --head: 60px;
+  --caps: var(--jost), var(--noto), var(--noto-arabic), var(--noto-hebrew), 'Noto Sans CJK SC', 'PingFang SC', 'Hiragino Sans', 'Yu Gothic', 'Microsoft YaHei', 'Malgun Gothic', sans-serif;
+  --text: var(--public), var(--noto), var(--noto-arabic), var(--noto-hebrew), 'Noto Sans CJK SC', 'PingFang SC', 'Hiragino Sans', 'Yu Gothic', 'Microsoft YaHei', 'Malgun Gothic', sans-serif;
+  background: var(--field);
+  color: var(--on-field);
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.field {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 320px;
+  overflow: hidden;
+  background: var(--field);
+}
+
+/* Every cell sits between four lines and draws its half of them, so neighbours share one line.
+   A side on the edge of the field pushes its line out of sight. */
+.cell {
+  --x: var(--dx);
+  --y: var(--dy);
+  --w: var(--dw);
+  --h: var(--dh);
+  --l: var(--dl);
+  --r: var(--dr);
+  --t: var(--dt);
+  --b: var(--db);
+  position: absolute;
+  inset-inline-start: calc(var(--x) - var(--l) * var(--L));
+  top: calc(var(--y) - var(--t) * var(--L));
+  width: calc(var(--w) + (var(--l) + var(--r)) * var(--L));
+  height: calc(var(--h) + (var(--t) + var(--b)) * var(--L));
+  border: var(--L) solid var(--line);
+  background: var(--field);
+  color: var(--ink);
+  container-type: size;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /* three hard jumps of 60ms */
+  transition: inset-inline-start 180ms steps(3, end), top 180ms steps(3, end), width 180ms steps(3, end), height 180ms steps(3, end);
+}
+.field[data-nudge] .cell {
+  transition: none;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--tone);
+}
+
+/* labels */
+.head {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: calc(var(--pad) * 0.72) var(--pad);
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.button:focus-visible,
+.panel:focus-visible {
+  outline: 4px solid currentColor;
+  outline-offset: -10px;
+}
+.label {
+  --room: calc(100cqw - 2 * var(--pad));
+  font-family: var(--caps);
+  font-weight: 700;
+  font-size: clamp(10px, calc(var(--room) / var(--n)), 21px);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.cell[data-state='sliver'] .button {
+  padding: 10px;
+}
+.cell[data-state='sliver'] .label {
+  --room: calc(100cqw - 20px);
+  font-size: clamp(10px, calc(var(--room) / var(--n)), 18px);
+}
+@container (max-width: 135px) and (max-aspect-ratio: 9/10) {
+  .label {
+    writing-mode: vertical-rl;
+    --room: calc(100cqh - 2 * var(--pad));
+  }
+  .cell[data-state='sliver'] .label {
+    --room: calc(100cqh - 20px);
+  }
+}
+@media (hover: hover) {
+  .cell[data-state='sliver'] .button:hover .label,
+  .button:hover .close {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+}
+.close {
+  font-family: var(--caps);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* the person */
+.person {
+  position: relative;
+  margin-top: auto;
+  padding: var(--pad);
+  padding-top: 0;
+}
+.name {
+  --lead: 0.92;
+  --W: calc(100cqw - 2 * var(--pad));
+  --H: calc(100cqh - 2 * var(--pad) - var(--keep, 128px));
+  /* the largest size at which the name fits in one, two or three lines */
+  font-size: clamp(
+    20px,
+    max(
+      min(calc(var(--W) / var(--fit1)), calc(var(--H) / var(--lead))),
+      min(calc(var(--W) / var(--fit2)), calc(var(--H) / var(--lead) / 2)),
+      min(calc(var(--W) / var(--fit3)), calc(var(--H) / var(--lead) / 3))
+    ),
+    var(--cap)
+  );
+  font-family: var(--caps);
+  font-weight: 700;
+  line-height: var(--lead);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+/* Arabic and Hebrew letters reach further below the line than capitals do */
+.root[dir='rtl'] .name {
+  --lead: 1.28;
+}
+.line {
+  margin-top: 0.9em;
+  max-width: 34em;
+  font-size: 20px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+/* an open cell */
+.cell[data-state='open'] {
+  z-index: 1;
+}
+.cell[data-state='open'] .head {
+  position: relative;
+  inset: auto;
+  flex: none;
+  height: var(--head);
+  order: 0;
+}
+.cell[data-state='open'] .button {
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 0;
+}
+.cell[data-state='open'] .label {
+  font-size: 21px;
+}
+.cell[data-state='open'] .person {
+  order: 1;
+  margin: 0;
+  padding-bottom: 0;
+}
+.cell[data-state='open'] .name {
+  --H: 26cqh;
+  --cap: 92px;
+}
+.cell[data-state='open'] .line,
+.cell[data-state='sliver'] .line {
+  display: none;
+}
+.panel {
+  position: relative;
+  order: 2;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: currentColor transparent;
+  container: part / inline-size;
+}
+
+/* the name in a sliver: set like a label, at the far end, only where there is room for both */
+.cell[data-state='sliver'] .person {
+  position: absolute;
+  inset-inline-end: 10px;
+  top: 10px;
+  padding: 0;
+}
+.cell[data-state='sliver'] .name {
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+@container (max-width: 480px) {
+  .cell[data-state='sliver'] .person {
+    clip-path: inset(50%);
+  }
+}
+
+/* Text comes back only when the lines have landed. One name per state, so a change of state plays it. */
+.cell[data-state='open'] .panel,
+.cell[data-state='open'] .label,
+.cell[data-state='open'] .close,
+.cell[data-state='open'] .name {
+  animation: landed-open 1ms 180ms backwards;
+}
+.cell[data-state='sliver'] .label,
+.cell[data-state='sliver'] .name {
+  animation: landed-sliver 1ms 180ms backwards;
+}
+.field[data-moved] .cell[data-state='rest'] .label,
+.field[data-moved] .cell[data-state='rest'] .person {
+  animation: landed-rest 1ms 180ms backwards;
+}
+@keyframes landed-open {
+  from { visibility: hidden; }
+}
+@keyframes landed-sliver {
+  from { visibility: hidden; }
+}
+@keyframes landed-rest {
+  from { visibility: hidden; }
+}
+
+/* The first paint: lines one at a time, verticals first; red, blue, yellow; then the words.
+   Styles alone play it, so it also ends well without scripts. */
+.strokes {
+  display: none;
+}
+.strokes i {
+  position: absolute;
+  z-index: 3;
+  inset-inline-start: calc(var(--x) * 100% - var(--L) / 2);
+  top: calc(var(--y) * 100%);
+  width: var(--L);
+  height: calc(var(--len) * 100%);
+  background: var(--line);
+  transform-origin: top;
+  visibility: hidden; /* once the cells are there they draw the same lines themselves */
+  animation: down 70ms calc(var(--n) * 75ms) steps(2, end) backwards, there 700ms;
+}
+.strokes i[data-axis='h'] {
+  inset-inline-start: calc(var(--x) * 100%);
+  top: calc(var(--y) * 100% - var(--L) / 2);
+  width: calc(var(--len) * 100%);
+  height: var(--L);
+  transform-origin: left;
+  animation-name: across, there;
+}
+.root[dir='rtl'] .strokes i[data-axis='h'] {
+  transform-origin: right;
+}
+@keyframes down {
+  from { transform: scaleY(0); }
+}
+@keyframes across {
+  from { transform: scaleX(0); }
+}
+@keyframes there {
+  from, to { visibility: visible; }
+}
+.field:not([data-moved]) .cell {
+  animation: landed-rest 1ms 690ms backwards;
+}
+.field:not([data-moved]) .fill {
+  animation: drop 150ms 690ms steps(3, end) backwards;
+}
+.field:not([data-moved]) .cell[data-tone='red'] .fill {
+  animation-delay: 760ms;
+}
+.field:not([data-moved]) .cell[data-tone='blue'] .fill {
+  animation-delay: 910ms;
+}
+.field:not([data-moved]) .cell[data-tone='yellow'] .fill {
+  animation-delay: 1060ms;
+}
+.field:not([data-moved]) .label {
+  animation: landed-rest 1ms 1240ms backwards;
+}
+.field:not([data-moved]) .person {
+  animation: landed-rest 1ms 1360ms backwards;
+}
+@keyframes drop {
+  from { bottom: 100%; }
+  to { bottom: 0; }
+}
+
+/* the parts as plain blocks, for when scripts do not run */
+.plain {
+  container: part / inline-size;
+  border-top: var(--L) solid var(--line);
+}
+.plain > section {
+  border-bottom: var(--L) solid var(--line);
+  --ink: var(--on-field);
+  --tone: var(--field);
+}
+.plainHead {
+  padding: var(--pad) var(--pad) 0;
+  font-family: var(--caps);
+  font-weight: 700;
+  font-size: 28px;
+  text-transform: uppercase;
+}
+
+@media (min-width: 601px) and (min-aspect-ratio: 1/1) {
+  .field:not([data-moved]) .strokes[data-format='d'] {
+    display: block;
+  }
+  @media (max-height: 640px) {
+    .root {
+      --L: 6px;
+      --pad: 14px;
+      --head: 48px;
+    }
+    .name {
+      --keep: 80px;
+    }
+    .line {
+      font-size: 15px;
+      -webkit-line-clamp: 2;
+    }
+  }
+}
+
+@media (min-width: 601px) and (max-aspect-ratio: 999/1000) {
+  .root {
+    --L: 8px;
+    --pad: 22px;
+    --cap: 150px;
+  }
+  .cell {
+    --x: var(--tx);
+    --y: var(--ty);
+    --w: var(--tw);
+    --h: var(--th);
+    --l: var(--tl);
+    --r: var(--tr);
+    --t: var(--tt);
+    --b: var(--tb);
+  }
+  .field:not([data-moved]) .strokes[data-format='t'] {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .root {
+    --L: 6px;
+    --pad: 14px;
+    --cap: 96px;
+    --head: 50px;
+    font-size: 16px;
+  }
+  .cell {
+    --x: var(--px);
+    --y: var(--py);
+    --w: var(--pw);
+    --h: var(--ph);
+    --l: var(--pl);
+    --r: var(--pr);
+    --t: var(--pt);
+    --b: var(--pb);
+  }
+  .field:not([data-moved]) .strokes[data-format='p'] {
+    display: block;
+  }
+  /* The strip has another order than the resting picture, so here only one cell travels:
+     the others are in their new place at once and it grows, or shrinks, over them. */
+  .cell:not([data-state='open'], [data-closing]) {
+    transition: none;
+  }
+  .cell[data-closing] {
+    z-index: 1;
+  }
+  .cell[data-gone] {
+    visibility: hidden;
+  }
+  .name {
+    --keep: 104px;
+  }
+  .line {
+    font-size: 16px;
+  }
+  .label {
+    font-size: clamp(10px, calc(var(--room) / var(--n)), 17px);
+  }
+  .cell[data-state='open'] .label {
+    font-size: 18px;
+  }
+  .cell[data-state='open'] .name {
+    --cap: 56px;
+  }
+  .cell[data-state='sliver'] .button {
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+  }
+  .cell[data-state='sliver'] .label {
+    --room: calc(100cqw - 10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell {
+    transition: none;
+  }
+  .root .field *,
+  .root .field[data-moved] * {
+    animation: none !important;
+  }
+  .root .field .strokes {
+    display: none;
+  }
+}

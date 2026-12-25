@@ -1,0 +1,342 @@
+/* Inside an open cell. Sizes follow the width of the cell, not of the window. */
+
+.small,
+.years,
+.title,
+.big,
+.boxes li,
+.facts {
+  font-family: var(--caps);
+}
+.strong {
+  font-size: 1.24em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.small {
+  margin-bottom: 0.5em;
+  font-size: 0.94em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.title {
+  font-size: 1.6em;
+  font-weight: 700;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+.years {
+  font-size: 1.06em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.about,
+.jobs,
+.projects,
+.skills,
+.schools,
+.links {
+  overflow-wrap: anywhere;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.inline {
+  display: inline-block;
+  padding-block: 0.6em;
+  margin-block: -0.6em;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.link:hover,
+.inline:hover {
+  text-decoration-thickness: 4px;
+}
+.link:focus-visible,
+.inline:focus-visible {
+  outline: 4px solid currentColor;
+  outline-offset: 2px;
+}
+.points {
+  margin-top: 0.6em;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 1.3em;
+}
+.points li + li {
+  margin-top: 0.35em;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.72em;
+  width: 0.75em;
+  height: 2px;
+  background: currentColor;
+}
+
+/* about */
+.about {
+  padding: 16px var(--pad) var(--pad);
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2em;
+  font-size: 1.24em;
+  font-weight: 600;
+}
+.columns {
+  margin-top: 1.2em;
+  font-size: 1.12em;
+}
+.columns p + p {
+  margin-top: 0.8em;
+}
+.notes {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 1.8em;
+  padding: 0 2px 2px 0;
+}
+.note {
+  flex: 1 1 270px;
+  margin: 0 -2px -2px 0;
+  padding: 16px 18px 18px;
+  border: 2px solid var(--line);
+}
+/* a long answer gets a row of its own, in columns where there is room */
+.note[data-long] {
+  flex-basis: 100%;
+}
+.note p + p {
+  margin-top: 0.5em;
+}
+
+/* experience */
+.jobs {
+  padding: 0 var(--pad) var(--pad);
+}
+.job {
+  display: grid;
+  gap: 4px 28px;
+  padding: 18px 0 22px;
+  border-top: 2px solid var(--line);
+}
+
+/* jobs without any text are set larger, and a few of them larger still */
+.jobs[data-told='false'] .strong {
+  font-size: 1.5em;
+}
+.jobs[data-told='false'][data-few='true'] .strong {
+  font-size: clamp(1.9em, 7.4cqi, 4.4em);
+  line-height: 1.02;
+}
+.jobs[data-told='false'][data-few='true'] .role p {
+  margin-top: 6px;
+  font-size: 1.12em;
+}
+
+/* projects: smaller rectangles in the same black lines */
+.projects {
+  --gap: 6px;
+  display: grid;
+  gap: var(--gap);
+  min-height: 100%;
+  background: var(--line);
+  border-top: var(--gap) solid var(--line);
+}
+.project {
+  min-width: 0;
+  padding: 18px var(--pad) 20px;
+  background: var(--tone);
+}
+.project .title {
+  margin-bottom: 0.45em;
+}
+.project[data-tall] .title {
+  font-size: clamp(1.6em, 4.6cqi, 2.6em);
+}
+.words {
+  margin-top: 0.8em;
+  font-size: 0.94em;
+  font-weight: 700;
+}
+.blank {
+  display: none;
+  background: var(--rest);
+}
+.rows li {
+  display: flex;
+  gap: 20px;
+  padding: 10px 0;
+  border-top: 2px solid var(--line);
+}
+.rows .years:not(:empty) {
+  min-width: 6em;
+}
+.rows .years:empty {
+  display: none;
+}
+
+/* skills */
+.skills {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 0 var(--pad) var(--pad);
+}
+.area {
+  flex: 1 0 auto;
+  display: grid;
+  gap: 0 24px;
+  padding-top: 14px;
+}
+.area + .area {
+  margin-top: 18px;
+}
+.boxes {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 2px 2px 0;
+}
+.boxes li {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  max-width: calc(100% + 2px);
+  min-height: 60px;
+  margin: 0 -2px -2px 0;
+  padding: 10px 18px;
+  border: 2px solid var(--line);
+  font-size: 1.24em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* education: the fewer the entries, the larger they stand */
+.schools .title {
+  font-size: clamp(1.6em, 5cqi, 2.3em);
+}
+.schools[data-few='true'] .title {
+  font-size: clamp(1.9em, 7.4cqi, 4.4em);
+}
+.schools {
+  padding: 0 var(--pad) var(--pad);
+}
+.schools > li {
+  padding: 18px 0 22px;
+  border-top: 2px solid var(--line);
+}
+.schools p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.6em;
+  margin-top: 6px;
+  font-size: 1.12em;
+}
+
+/* contact */
+.links {
+  padding: 0 var(--pad) var(--pad);
+}
+.links li {
+  border-top: 2px solid var(--line);
+}
+.links a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 28px;
+  padding: 14px 0 16px;
+}
+.big {
+  font-size: clamp(2.3em, 8cqi, 4.8em);
+  font-weight: 700;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+.address {
+  font-size: 1.06em;
+}
+.links a:hover .big {
+  text-decoration: underline;
+  text-decoration-thickness: 5px;
+  text-underline-offset: 6px;
+}
+.links a:focus-visible {
+  outline: 4px solid currentColor;
+  outline-offset: -4px;
+}
+
+@container part (min-width: 560px) {
+  .columns {
+    columns: 2;
+    column-gap: 36px;
+  }
+  .columns p {
+    orphans: 2;
+    widows: 2;
+  }
+  .jobs[data-dated='true'] .job {
+    grid-template-columns: 7em 1fr;
+  }
+  .jobs[data-dated='true'] .told {
+    grid-column: 2;
+  }
+  .projects {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .project {
+    grid-column: span var(--w);
+    grid-row: span var(--h);
+  }
+  .blank {
+    display: block;
+    grid-column: span 4;
+  }
+  .area {
+    grid-template-columns: 9.5em 1fr;
+  }
+  .area > .boxes:only-child {
+    grid-column: 1 / -1;
+  }
+}
+@container part (min-width: 700px) {
+  .note[data-long] {
+    columns: 2;
+    column-gap: 36px;
+  }
+  .jobs[data-told='false'][data-few='false'] .job {
+    align-items: baseline;
+  }
+  .jobs[data-told='false'][data-few='false'] .role {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+    align-items: baseline;
+  }
+}
+@container part (min-width: 820px) {
+  .jobs[data-told='true'] .job {
+    grid-template-columns: 1fr 1.35fr;
+  }
+  .jobs[data-dated='true'][data-told='true'] .job {
+    grid-template-columns: 7em 1fr 1.35fr;
+  }
+  .jobs[data-dated='true'] .told {
+    grid-column: 3;
+  }
+}
