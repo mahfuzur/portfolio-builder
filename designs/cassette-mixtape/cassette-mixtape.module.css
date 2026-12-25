@@ -1,0 +1,517 @@
+/* Sizes are written in --u, one pixel of the desktop drawing, which grows with the window. */
+.scene {
+  --from: 90deg;
+  --u: max(1px, min(100vw / 1280, 100svh / 800));
+  --title: var(--cm-title), 'Bradley Hand', system-ui, sans-serif;
+  --hand: var(--cm-hand), 'Bradley Hand', system-ui, sans-serif;
+  --print: var(--cm-print), system-ui, sans-serif;
+  position: relative;
+  min-height: 100svh;
+  color: #2b2c30;
+  font-family: var(--print);
+  background-position: 50% 0;
+  isolation: isolate;
+}
+.scene[dir='rtl'] {
+  --from: -90deg;
+}
+.scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(120% 90% at 30% 20%, transparent 40%, rgb(4 8 30 / 0.5));
+  pointer-events: none;
+}
+.stage {
+  display: grid;
+  grid-template: 'crate card' 1fr 'crate dock' auto / calc(424 * var(--u)) minmax(0, 1fr);
+  gap: calc(16 * var(--u)) calc(24 * var(--u));
+  width: min(100%, calc(1290 * var(--u)));
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: calc(18 * var(--u)) calc(22 * var(--u));
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.scene :focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+.cardBox {
+  grid-area: card;
+  display: flex;
+  min-width: 0;
+}
+.toBox {
+  display: none;
+}
+.scrap {
+  align-self: center;
+  margin: auto;
+  padding: calc(22 * var(--u)) calc(34 * var(--u));
+  background: var(--card);
+  color: var(--ink);
+  font: calc(38 * var(--u)) / 1 var(--title);
+  rotate: -1.5deg;
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.4);
+}
+.dock {
+  grid-area: dock;
+  position: sticky;
+  bottom: calc(14 * var(--u));
+  z-index: 5;
+}
+
+/* ---- the lid, half under the box, with a sheet of lined paper in it ---- */
+.crate {
+  grid-area: crate;
+  position: sticky;
+  top: calc(18 * var(--u));
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - 38 * var(--u));
+  min-height: calc(700 * var(--u));
+}
+.lid {
+  position: relative;
+  /* a tall window shows more of the paper */
+  height: calc(124 * var(--u) + max(0px, 100svh - 800 * var(--u)) * 0.55);
+  margin: 0 calc(14 * var(--u)) calc(-30 * var(--u));
+  rotate: 1.6deg;
+  border: solid;
+  border-width: calc(13 * var(--u)) calc(13 * var(--u)) 0;
+  border-color: color-mix(in srgb, var(--box), #000 30%) color-mix(in srgb, var(--box), #000 14%) transparent color-mix(in srgb, var(--box), #000 24%);
+  background: color-mix(in srgb, var(--box), #fff 12%);
+  box-shadow: 0 0 0 calc(3 * var(--u)) color-mix(in srgb, var(--box), #fff 26%), 0 10px 22px rgb(0 0 0 / 0.45);
+}
+.peek {
+  position: absolute;
+  overflow: hidden;
+  inset: calc(9 * var(--u)) calc(16 * var(--u)) 0;
+  padding-block: calc(6 * var(--u)) 0;
+  padding-inline: calc(46 * var(--u)) calc(14 * var(--u));
+  text-align: start;
+  cursor: pointer;
+  color: var(--ink);
+  background:
+    linear-gradient(var(--from), transparent calc(34 * var(--u)), rgb(213 64 43 / 0.5) calc(34 * var(--u)) calc(35.4 * var(--u)), transparent calc(35.4 * var(--u))),
+    repeating-linear-gradient(transparent 0 calc(24 * var(--u)), rgb(39 67 166 / 0.25) calc(24 * var(--u)) calc(25 * var(--u))) 0 calc(8 * var(--u)),
+    #fffdf6;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 0.35);
+  transition: translate 0.16s cubic-bezier(0.1, 0.8, 0.3, 1);
+}
+.peek:hover {
+  translate: 0 calc(-7 * var(--u));
+}
+.peek b {
+  display: block;
+  font: calc(36 * var(--u)) / calc(32 * var(--u)) var(--title);
+  -webkit-text-stroke: 0.02em currentColor;
+}
+.peek span {
+  display: block;
+  color: #33343a;
+  font: calc(19 * var(--u)) / calc(25 * var(--u)) var(--hand);
+}
+.scrawl {
+  position: absolute;
+  left: 34%;
+  top: calc(6 * var(--u));
+  rotate: -5deg;
+  color: #33343a;
+  font: calc(74 * var(--u)) / 1 var(--title);
+  -webkit-text-stroke: 0.04em currentColor;
+}
+
+/* ---- the box, seen from straight above: four walls, a floor ---- */
+.box {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+  border: calc(24 * var(--u)) solid;
+  border-color: color-mix(in srgb, var(--box), #000 36%) color-mix(in srgb, var(--box), #000 12%) color-mix(in srgb, var(--box), #fff 6%) color-mix(in srgb, var(--box), #000 26%);
+  background:
+    linear-gradient(rgb(0 0 0 / 0.42), transparent 22%),
+    linear-gradient(90deg, rgb(0 0 0 / 0.36), transparent 18% 90%, rgb(0 0 0 / 0.2)),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.06) 0 2px, transparent 2px 7px),
+    color-mix(in srgb, var(--box), #000 34%);
+  box-shadow: 0 0 0 calc(5 * var(--u)) color-mix(in srgb, var(--box), #fff 32%), 0 0 0 calc(6 * var(--u)) rgb(0 0 0 / 0.3), 0 22px 44px 6px rgb(0 0 0 / 0.55);
+}
+.wallNote {
+  position: absolute;
+  left: 0;
+  bottom: calc(-24 * var(--u));
+  color: rgb(43 36 28 / 0.85);
+  font: calc(27 * var(--u)) / calc(24 * var(--u)) var(--title);
+  -webkit-text-stroke: 0.02em currentColor;
+}
+.pile,
+.hits,
+.layer {
+  position: absolute;
+  inset: 0;
+}
+.hits {
+  z-index: 40;
+  cursor: pointer;
+}
+.layer {
+  transition: transform 0.34s cubic-bezier(0.5, 0, 0.9, 0.5), opacity 0.34s, visibility 0s 0.34s;
+}
+.layer[data-at='top'] {
+  z-index: 2;
+  transition-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1);
+  transition-delay: 0s;
+}
+.layer[data-at='under'] {
+  z-index: 1;
+  filter: brightness(0.62);
+}
+.layer[data-at='lifted'] {
+  z-index: 3;
+  transform: translateY(-34%) scale(1.3);
+  opacity: 0;
+  visibility: hidden;
+}
+.spot {
+  --turn: var(--r);
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: var(--z);
+  width: clamp(calc(234 * var(--u)), 37cqh, calc(270 * var(--u)));
+  aspect-ratio: 300 / 194;
+  transform: translate(-50%, -50%) rotate(var(--turn));
+}
+.topmost {
+  width: clamp(calc(284 * var(--u)), 45cqh, calc(320 * var(--u)));
+  z-index: 20;
+}
+.roomy {
+  width: calc(256 * var(--u));
+}
+.spot[data-form='edge'] {
+  aspect-ratio: 300 / 50;
+}
+.pile .spot {
+  transition: transform 0.15s cubic-bezier(0.1, 0.9, 0.3, 1);
+  filter: drop-shadow(0 calc(5 * var(--u)) calc(5 * var(--u)) rgb(20 10 0 / 0.5));
+}
+.pile .spot[data-hot] {
+  z-index: 30;
+  transform: translate(-50%, -50%) translateY(calc(-14 * var(--u))) rotate(calc(var(--turn) * 0.12)) scale(1.09);
+  filter: drop-shadow(0 calc(16 * var(--u)) calc(11 * var(--u)) rgb(20 10 0 / 0.55));
+}
+.hits:focus-visible {
+  outline-offset: calc(18 * var(--u));
+}
+.dig {
+  position: absolute;
+  z-index: 45;
+  right: 0;
+  bottom: calc(-32 * var(--u));
+  padding: calc(4 * var(--u)) calc(16 * var(--u)) calc(6 * var(--u));
+  background: var(--red);
+  color: #fff;
+  cursor: pointer;
+  font: calc(20 * var(--u)) / 1.2 var(--hand);
+  rotate: -1.5deg;
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.4);
+}
+.dig:hover {
+  translate: 0 -2px;
+}
+
+/* ---- the sheet, out of the lid ---- */
+.sheet {
+  --row: calc(30 * var(--u));
+  position: absolute;
+  z-index: 60;
+  inset: calc(8 * var(--u)) calc(2 * var(--u));
+  overflow: auto;
+  padding-block: calc(20 * var(--u)) calc(70 * var(--u));
+  padding-inline: calc(62 * var(--u)) calc(24 * var(--u));
+  color: #33343a;
+  background:
+    linear-gradient(var(--from), transparent calc(48 * var(--u)), rgb(213 64 43 / 0.5) calc(48 * var(--u)) calc(49.5 * var(--u)), transparent calc(49.5 * var(--u))),
+    repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), rgb(39 67 166 / 0.22) calc(var(--row) - 1px) var(--row)) 0 calc(20 * var(--u)) local,
+    #fffdf6;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.6);
+  font: calc(23 * var(--u)) / var(--row) var(--hand);
+  visibility: hidden;
+  transform: translateY(-14%) rotate(2deg) scaleY(0.3);
+  transform-origin: 50% 0;
+  opacity: 0;
+  transition: transform 0.16s cubic-bezier(0.5, 0, 0.9, 0.6), opacity 0.1s 0.06s, visibility 0s 0.16s;
+}
+.sheet[data-open] {
+  visibility: visible;
+  transform: none;
+  opacity: 1;
+  transition: transform 0.26s cubic-bezier(0.1, 0.8, 0.25, 1), opacity 0.05s;
+}
+.sheet:focus {
+  outline: none;
+}
+.sheet h2 {
+  color: var(--ink);
+  font: calc(46 * var(--u)) / calc(2 * var(--row)) var(--title);
+  -webkit-text-stroke: 0.02em currentColor;
+}
+.key {
+  font: calc(14 * var(--u)) / var(--row) var(--print);
+}
+.sheet h3 {
+  color: var(--red);
+}
+.group {
+  padding-bottom: var(--row);
+}
+.group li,
+.group h3 {
+  overflow-wrap: anywhere;
+}
+.group li > span {
+  margin-inline-end: calc(8 * var(--u));
+}
+.ref {
+  min-width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+  margin-inline-end: calc(5 * var(--u));
+  border-radius: calc(12 * var(--u));
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+  vertical-align: middle;
+  font: 700 calc(13 * var(--u)) / 1 var(--print);
+}
+.ref:hover {
+  background: var(--red);
+}
+.tuck {
+  position: sticky;
+  bottom: calc(-52 * var(--u));
+  float: inline-end;
+  padding: calc(5 * var(--u)) calc(18 * var(--u)) calc(7 * var(--u));
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+  font: calc(22 * var(--u)) / 1.2 var(--hand);
+}
+.flight {
+  position: fixed;
+  z-index: 100;
+  left: 0;
+  top: 0;
+  width: 220px;
+  height: 140px;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 14px rgb(0 0 0 / 0.45));
+}
+
+/* ---- a tablet held upright: the box turns on its side above the card ---- */
+@media (max-width: 1000px) {
+  .scene {
+    --u: max(1px, min(100vw / 820, 100svh / 1180));
+  }
+  .stage {
+    grid-template: 'crate' auto 'card' 1fr 'dock' auto / minmax(0, 1fr);
+    width: min(100%, calc(820 * var(--u)));
+    gap: calc(18 * var(--u));
+  }
+  .crate {
+    position: relative;
+    top: auto;
+    height: calc(396 * var(--u));
+    min-height: 0;
+  }
+  .lid {
+    height: calc(100 * var(--u));
+    margin-inline: calc(40 * var(--u));
+    rotate: 0.8deg;
+  }
+  .spot {
+    --turn: var(--r2);
+    left: var(--x2);
+    top: var(--y2);
+    width: calc(222 * var(--u));
+  }
+  .topmost {
+    width: calc(290 * var(--u));
+  }
+  .dig {
+    padding-block: calc(10 * var(--u));
+  }
+  .sheet {
+    --row: calc(44 * var(--u));
+    bottom: auto;
+    min-height: calc(100% - 16 * var(--u));
+    columns: 2;
+    column-gap: calc(24 * var(--u));
+  }
+  .sheet h2,
+  .key,
+  .tuck {
+    column-span: all;
+  }
+  .group {
+    break-inside: avoid;
+  }
+  .ref {
+    min-width: calc(44 * var(--u));
+    height: calc(44 * var(--u));
+    border: calc(8 * var(--u)) solid transparent;
+    background-clip: padding-box;
+    border-radius: calc(22 * var(--u));
+    margin: 0;
+  }
+  .tuck {
+    position: relative;
+    bottom: auto;
+    float: none;
+    display: block;
+    margin-inline-start: auto;
+    padding-block: calc(10 * var(--u));
+  }
+}
+
+/* ---- a phone: the card, then the tapes fanned down the box, and the player docked under the thumb ---- */
+@media (max-width: 640px) {
+  .scene {
+    --u: 1px;
+  }
+  .stage {
+    grid-template: 'card' auto 'crate' 1fr / minmax(0, 1fr);
+    padding: 12px 12px 190px;
+    gap: 22px;
+  }
+  .cardBox {
+    position: relative;
+    scroll-margin-top: 12px;
+  }
+  .toBox {
+    display: block;
+    position: absolute;
+    z-index: 6;
+    top: 0;
+    inset-inline-end: 0;
+    height: 44px;
+    padding: 0 14px 2px;
+    background: var(--red);
+    color: #fff;
+    cursor: pointer;
+    font: 21px/1 var(--hand);
+  }
+  .hits {
+    scroll-margin-top: 40px;
+  }
+  .scrap {
+    margin: 56px 20px 20px;
+  }
+  .dock {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 70;
+  }
+  .crate {
+    height: auto;
+    align-self: start;
+    gap: 22px;
+  }
+  .lid {
+    display: none;
+  }
+  .box {
+    container-type: normal;
+    flex: none;
+    margin: 5px;
+    border-width: 18px;
+    padding: 14px 0 16px;
+    display: grid;
+  }
+  .wallNote {
+    bottom: -21px;
+    left: 4px;
+    font-size: 24px;
+  }
+  .pile,
+  .hits {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1;
+  }
+  .layer {
+    position: relative;
+    display: none;
+  }
+  .layer[data-at='top'] {
+    display: block;
+  }
+  .spot,
+  .topmost,
+  .roomy {
+    position: relative;
+    left: var(--slip);
+    top: auto;
+    z-index: var(--i);
+    width: min(88%, 320px);
+    margin: 0 auto;
+    transform: rotate(var(--fan));
+  }
+  .spot + .spot {
+    margin-top: -40%;
+  }
+  .roomy + .roomy {
+    margin-top: 12px;
+  }
+  .pile .spot[data-hot] {
+    z-index: var(--i);
+    transform: rotate(0deg) translateY(-8px);
+  }
+  .dig {
+    position: relative;
+    grid-row: 2;
+    right: auto;
+    bottom: auto;
+    justify-self: center;
+    margin-top: 20px;
+    min-height: 44px;
+  }
+  .sheet,
+  .sheet[data-open] {
+    position: relative;
+    inset: auto;
+    columns: 1;
+    margin: 0 5px;
+    padding-block: 12px 20px;
+    padding-inline: 50px 14px;
+    visibility: visible;
+    opacity: 1;
+    flex: none;
+    transform: none;
+    transition: none;
+    box-shadow: 0 10px 24px rgb(0 0 0 / 0.5);
+    background:
+      linear-gradient(var(--from), transparent 38px, rgb(213 64 43 / 0.5) 38px 39.5px, transparent 39.5px),
+      repeating-linear-gradient(transparent 0 43px, rgb(39 67 166 / 0.22) 43px 44px) 0 12px,
+      #fffdf6;
+  }
+  .tuck {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene *,
+  .scene *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}

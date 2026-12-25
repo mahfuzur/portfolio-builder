@@ -1,0 +1,22 @@
+{
+  "slug": "cassette-mixtape",
+  "name": "Cassette Mixtape",
+  "brief": "briefs/116-cassette-mixtape.md",
+  "summary": "A shoebox of tapes with handwritten inlay cards.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "skills", "education", "contact"],
+    "autoplay": true,
+    "sound": true,
+    "pace": 1,
+    "colors": {
+      "blanket": "#1f2f6e",
+      "box": "#b58a5a",
+      "card": "#f7f3e8",
+      "player": "#e4dcc8",
+      "shell": "#3a3c40",
+      "red": "#d5402b",
+      "ink": "#2743a6"
+    }
+  }
+}

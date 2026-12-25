@@ -1,0 +1,408 @@
+.card {
+  --crease: rgb(60 50 30 / 0.3);
+  position: relative;
+  display: flex;
+  width: 100%;
+  color: var(--pen);
+  perspective: calc(1600 * var(--u));
+  filter: drop-shadow(0 calc(9 * var(--u)) calc(11 * var(--u)) rgb(0 0 0 / 0.5));
+}
+.card[data-pen='ink'] {
+  --pen: var(--ink);
+}
+.card[data-pen='red'] {
+  --pen: #bb3420;
+}
+.card[data-pen='dark'] {
+  --pen: #33343a;
+}
+.card[data-kind='school'] {
+  --card: #f0e2b8;
+}
+.card > * {
+  background-color: var(--card);
+}
+
+/* ---- the spine ---- */
+.spine {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--u));
+  width: calc(42 * var(--u));
+  padding: calc(14 * var(--u)) 0;
+  writing-mode: vertical-rl;
+  background-image: linear-gradient(90deg, transparent 78%, rgb(60 50 30 / 0.2));
+  border-inline-end: 1px dashed var(--crease);
+}
+.no {
+  writing-mode: horizontal-tb;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+  border-radius: 50%;
+  background: var(--pen);
+  color: #fff;
+  font: 700 calc(15 * var(--u)) / 1 var(--print);
+}
+.spineText {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: calc(27 * var(--u)) / 1.1 var(--title);
+  -webkit-text-stroke: 0.02em currentColor;
+}
+
+/* ---- the front ---- */
+.front {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  container-type: inline-size;
+  width: calc(182 * var(--u));
+  padding: calc(18 * var(--u)) calc(14 * var(--u)) calc(110 * var(--u));
+  background-image: linear-gradient(90deg, rgb(255 255 255 / 0.5), transparent 12% 88%, rgb(60 50 30 / 0.16));
+  border-inline-end: 1px dashed var(--crease);
+  transform-origin: 0 50%;
+  animation: open 0.24s 0.05s cubic-bezier(0.2, 0.7, 0.4, 1) backwards;
+}
+.title {
+  font: calc(var(--f) * 1cqw) / 0.78 var(--title);
+  -webkit-text-stroke: 0.022em currentColor;
+  overflow-wrap: anywhere;
+}
+.role {
+  margin-top: calc(18 * var(--u));
+  font: calc(23 * var(--u)) / 1.1 var(--hand);
+  color: #33343a;
+  overflow-wrap: anywhere;
+}
+.role[data-long] {
+  font-size: calc(19 * var(--u));
+}
+.years {
+  margin-top: calc(8 * var(--u));
+  font: calc(29 * var(--u)) / 1 var(--hand);
+}
+
+.front .doodle {
+  inset-inline: 6cqw;
+  bottom: 7cqw;
+  width: 88cqw;
+  stroke-width: 1.2;
+}
+
+/* ---- the track list ---- */
+.lists {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  padding: calc(10 * var(--u)) 0;
+  background-image: linear-gradient(90deg, rgb(60 50 30 / 0.12), transparent 5%);
+  transform-origin: 0 50%;
+  animation: unfold 0.24s 0.2s cubic-bezier(0.2, 0.7, 0.4, 1) backwards;
+}
+@keyframes open {
+  from { transform: rotateY(-92deg); }
+}
+@keyframes unfold {
+  from { transform: rotateY(92deg); opacity: 0; }
+}
+.card[dir='rtl'] .front,
+.card[dir='rtl'] .lists {
+  transform-origin: 100% 50%;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 calc(12 * var(--u)) 0 calc(10 * var(--u));
+}
+.side:first-child:not(:last-child) {
+  flex: 0 0 var(--share);
+}
+.side + .side {
+  border-inline-start: 1px solid rgb(39 67 166 / 0.25);
+}
+.side h3 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(9 * var(--u));
+  min-height: calc(38 * var(--u));
+  margin-bottom: calc(4 * var(--u));
+  font: calc(20 * var(--u)) / 1 var(--hand);
+}
+.side h3 b {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(36 * var(--u));
+  height: calc(36 * var(--u));
+  border: 2px solid currentColor;
+  border-radius: 48% 52% 55% 45% / 52% 46% 54% 48%;
+  font: calc(35 * var(--u)) / 0.8 var(--title);
+  -webkit-text-stroke: 0.03em currentColor;
+}
+.side[data-up] h3 b {
+  background: var(--pen);
+  color: var(--card);
+}
+.side h3 em {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(2 * var(--u));
+  padding: calc(5 * var(--u)) calc(11 * var(--u)) calc(5 * var(--u));
+  background: #ffd65c;
+  color: #33343a;
+  font-style: normal;
+  white-space: nowrap;
+  rotate: 3deg;
+}
+.side li {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(28 * var(--u)) minmax(0, 1fr);
+  padding: calc(3 * var(--u)) 0;
+  cursor: pointer;
+}
+.num {
+  align-self: start;
+  height: calc(22 * var(--u));
+  text-align: start;
+  cursor: pointer;
+  font: calc(19 * var(--u)) / calc(21.5 * var(--u)) var(--hand);
+}
+.num::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(28 * var(--u));
+}
+.hand {
+  font: calc(19.5 * var(--u)) / calc(21.5 * var(--u)) var(--hand);
+  overflow-wrap: anywhere;
+}
+.tag {
+  margin-inline-end: calc(8 * var(--u));
+  padding: 0 calc(7 * var(--u)) 1px;
+  border: 1.5px solid currentColor;
+  border-radius: 40% 60% 50% 50% / 60% 50% 60% 50%;
+  font-size: 0.78em;
+  white-space: nowrap;
+}
+/* the red line grows under the words as the track plays, from line to line */
+.line {
+  background: linear-gradient(var(--red), var(--red)) 0 calc(100% - 0.02em) / 0 2.5px no-repeat;
+}
+[data-now] .line {
+  background-size: calc(var(--run, 0) * 100%) 2.5px;
+}
+.hand a {
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+}
+.hand a:hover .line,
+.side li:hover .num {
+  color: var(--red);
+}
+.print {
+  color: #3f3d3a;
+  font: calc(13.6 * var(--u)) / 1.32 var(--print);
+  overflow-wrap: anywhere;
+}
+.link {
+  display: inline-block;
+  color: var(--ink);
+  font: calc(14 * var(--u)) / 1.45 var(--print);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+/* the lines nobody has written on yet */
+.rest {
+  flex: 1;
+  margin: calc(10 * var(--u)) 0 0 calc(28 * var(--u));
+  background: repeating-linear-gradient(transparent 0 calc(31 * var(--u) - 1px), rgb(39 67 166 / 0.2) calc(31 * var(--u) - 1px) calc(31 * var(--u)));
+}
+
+/* a tall window has room for larger writing */
+@media (min-width: 1001px) and (max-aspect-ratio: 29/20) {
+  .hand,
+  .num {
+    font-size: calc(22.5 * var(--u));
+    line-height: calc(25 * var(--u));
+  }
+  .print {
+    font-size: calc(15.5 * var(--u));
+    line-height: 1.38;
+  }
+  .link {
+    font-size: calc(15.5 * var(--u));
+  }
+  .side li {
+    padding-block: calc(5 * var(--u));
+  }
+}
+
+/* a tape with little on it is written large */
+.card[data-few] .hand,
+.card[data-few] .num {
+  font-size: calc(34 * var(--u));
+  line-height: calc(37 * var(--u));
+}
+.card[data-few] .print,
+.card[data-few] .link {
+  font-size: calc(18 * var(--u));
+}
+.card[data-few] .side li {
+  padding-block: calc(9 * var(--u));
+}
+
+/* side A has run out: the card gives a nudge */
+.card[data-turn] {
+  animation: nudge 0.5s cubic-bezier(0.1, 0.8, 0.3, 1);
+}
+@keyframes nudge {
+  20% { transform: rotate(-1.2deg) translateX(-7px); }
+  45% { transform: rotate(0.8deg) translateX(5px); }
+  70% { transform: rotate(-0.4deg); }
+}
+
+@media (max-width: 1000px) {
+  .side li {
+    padding-block: calc(4 * var(--u));
+    min-height: 44px;
+  }
+  .num::after {
+    width: 44px;
+    inset-inline-start: calc(-10 * var(--u));
+  }
+  .link {
+    padding-block: 11px;
+    margin-block: -4px;
+  }
+}
+
+/* a phone: the same three panels, folded the other way, so the card opens downwards */
+@media (max-width: 640px) {
+  .card {
+    flex-direction: column;
+  }
+  .spine {
+    width: auto;
+    height: 44px;
+    padding: 0 14px;
+    padding-inline-end: 116px;
+    writing-mode: horizontal-tb;
+    background-image: linear-gradient(transparent 70%, rgb(60 50 30 / 0.18));
+    border: 0;
+    border-bottom: 1px dashed var(--crease);
+  }
+  .front {
+    width: auto;
+    min-height: 128px;
+    padding: 16px 16px 18px;
+    border: 0;
+    border-bottom: 1px dashed var(--crease);
+    background-image: linear-gradient(rgb(255 255 255 / 0.5), transparent 20% 80%, rgb(60 50 30 / 0.14));
+    transform-origin: 50% 0;
+    animation-name: drop;
+  }
+  .title {
+    font-size: calc(min(var(--f) * 0.72, 20) * 1cqw);
+    line-height: 0.82;
+  }
+  .front .doodle {
+    inset-inline: auto 8px;
+    bottom: 10px;
+    width: 100px;
+    stroke-width: 1.8;
+  }
+  .role,
+  .years {
+    margin-top: 8px;
+    max-width: 62%;
+  }
+  .lists {
+    flex-direction: column;
+    gap: 14px;
+    background-image: linear-gradient(rgb(60 50 30 / 0.12), transparent 20px);
+    transform-origin: 50% 0;
+    animation-name: drop;
+  }
+  .side + .side {
+    border: 0;
+    border-top: 1px dashed var(--crease);
+    padding-top: 12px;
+  }
+  .side:first-child:not(:last-child) {
+    flex-basis: auto;
+  }
+  .hand,
+  .num {
+    font-size: 21px;
+    line-height: 23px;
+  }
+  .print,
+  .link {
+    font-size: 15px;
+  }
+  .card[data-few] .hand,
+  .card[data-few] .num {
+    font-size: 28px;
+    line-height: 30px;
+  }
+  .rest {
+    display: none;
+  }
+  @keyframes drop {
+    from { transform: rotateX(-92deg); opacity: 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card * {
+    animation: none !important;
+  }
+}
+
+/* ---- scripts off: every card laid flat, in order ---- */
+.flat {
+  display: grid;
+  gap: 18px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 14px;
+}
+.flat article {
+  padding: 18px 24px;
+  background: var(--card);
+  color: #2b2c30;
+  font: 16px/1.5 var(--print);
+  overflow-wrap: anywhere;
+}
+.flat h1,
+.flat h2 {
+  color: var(--ink);
+  font: 46px/1 var(--title);
+}
+.flat h3 {
+  margin-top: 12px;
+  color: #bb3420;
+  font: 22px/1.2 var(--hand);
+}
+.flat ol {
+  padding-inline-start: 24px;
+  list-style: decimal;
+}
+.flat a {
+  color: var(--ink);
+  text-decoration: underline;
+}
