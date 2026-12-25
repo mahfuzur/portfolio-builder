@@ -1,0 +1,20 @@
+{
+  "slug": "dark-premium",
+  "name": "Dark Premium",
+  "brief": "briefs/058-dark-premium.md",
+  "summary": "Deep charcoal, thin borders and precise spacing.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["experience", "projects", "skills", "education", "contact"],
+    "featured": [],
+    "scenes": 6,
+    "colors": {
+      "ground": "#121315",
+      "panel": "#1b1d20",
+      "border": "#2e3136",
+      "text": "#e9e6df",
+      "muted": "#8f9299",
+      "lamp": "#f2d7a6"
+    }
+  }
+}
