@@ -1,0 +1,20 @@
+{
+  "slug": "boot-screen",
+  "name": "Boot Screen",
+  "brief": "briefs/082-boot-screen.md",
+  "summary": "A firmware setup screen on a cathode-ray monitor.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["main", "career", "works", "abilities", "training"],
+    "selfTest": true,
+    "autoStart": 8,
+    "colors": {
+      "screen": "#10309a",
+      "panel": "#aeb3bd",
+      "text": "#f3f5f9",
+      "highlight": "#f2d34b",
+      "bezel": "#0b0c10",
+      "dim": "#7f95d6"
+    }
+  }
+}
