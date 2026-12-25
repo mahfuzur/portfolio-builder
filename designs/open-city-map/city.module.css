@@ -1,0 +1,1004 @@
+/* Panels are paper laid on the map: they carry the same thin shadow, on the same side, as the buildings. */
+.root {
+  --shade: color-mix(in srgb, var(--ink) 20%, transparent);
+  --rule: color-mix(in srgb, var(--ink) 22%, transparent);
+  --soft: color-mix(in srgb, var(--ink) 74%, var(--streets));
+  --read: var(--ocm-text), var(--ocm-noto), var(--ocm-arabic), var(--ocm-hebrew), system-ui, sans-serif;
+  --sign: var(--ocm-cond), var(--ocm-noto), var(--ocm-arabic), var(--ocm-hebrew), system-ui, sans-serif;
+  --edge: 24px;
+  position: relative;
+  color: var(--ink);
+  background: var(--land);
+  font-family: var(--read);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.stage {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overflow: clip;
+}
+.caps {
+  text-transform: uppercase;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.root :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.root button {
+  cursor: pointer;
+}
+
+/* ---------- the map ---------- */
+
+.map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.map[data-held] {
+  cursor: grabbing;
+}
+.root:not([data-live]) .map {
+  visibility: hidden;
+}
+.poster {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, 100vh);
+  height: max(100vw, 100vh);
+  max-width: none;
+  transform: translate(-50%, -50%);
+}
+@media (max-aspect-ratio: 85/100) {
+  .turned {
+    transform: rotate(90deg);
+  }
+}
+
+/* ---------- pins ---------- */
+
+.pins {
+  --size: 1;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  overflow: clip;
+  pointer-events: none;
+  direction: ltr;
+  isolation: isolate;
+}
+.pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: auto;
+  will-change: transform;
+}
+.root .pin:focus-visible {
+  outline: none;
+}
+.head {
+  position: absolute;
+  left: 0;
+  bottom: calc(13px * var(--size));
+  display: grid;
+  place-items: center;
+  width: max-content;
+  min-width: 38px;
+  height: 38px;
+  padding: 6px;
+  border-radius: 19px;
+  background: var(--pin);
+  transform: translateX(-50%) scale(var(--size));
+  transform-origin: 50% 100%;
+  transition: translate 0.32s cubic-bezier(0.3, 0, 0.3, 1), background-color 0.3s;
+}
+/* the whole hit area, also when the head is drawn small */
+.head::before {
+  content: '';
+  position: absolute;
+  inset: calc((38px - 44px / var(--size)) / 2) calc((100% - max(44px / var(--size), 100%)) / 2);
+  border-radius: 24px;
+}
+.head > span {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 5px;
+  border-radius: 13px;
+  background: var(--streets);
+  font: 700 16px/1 var(--sign);
+  white-space: nowrap;
+}
+.pin[data-many] .head > span {
+  padding: 0 9px;
+}
+.stem {
+  position: absolute;
+  left: -1.5px;
+  bottom: 0;
+  width: 3px;
+  height: calc(15px * var(--size));
+  background: var(--ink);
+  transition: translate 0.32s cubic-bezier(0.3, 0, 0.3, 1);
+}
+/* too close together to read: plain studs until the view comes down */
+.pins [data-tight] .pin:not([data-chosen], :hover, :focus-visible) .head {
+  scale: 0.5;
+}
+.pins [data-tight] .pin:not([data-chosen], :hover, :focus-visible) .head > span {
+  min-width: 26px;
+  width: 26px;
+  overflow: hidden;
+  color: transparent;
+}
+/* where the pin meets the ground */
+.pin::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: -3px;
+  width: calc(17px * var(--size));
+  height: 5px;
+  border-radius: 3px;
+  background: var(--shade);
+  transform: rotate(38deg);
+  transform-origin: 0 50%;
+}
+.root[data-aloft] :is(.head, .stem) {
+  translate: 0 -9px;
+}
+.pin[data-read] .head {
+  background: var(--ink);
+}
+.pin[data-chosen] {
+  z-index: 3;
+}
+.pin[data-chosen] .head {
+  background: var(--pin);
+}
+.pin[data-chosen] .head > span {
+  background: var(--ink);
+  color: var(--streets);
+}
+.pin:is(:hover, :focus-visible) {
+  z-index: 4;
+}
+.pin:focus-visible .head {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.tag {
+  position: absolute;
+  bottom: calc(56px * var(--size) + 4px);
+  left: 0;
+  width: max-content;
+  max-width: 230px;
+  padding: 5px 10px;
+  background: var(--ink);
+  color: var(--streets);
+  font: 500 14px/1.3 var(--read);
+  overflow-wrap: anywhere;
+  transform: translateX(-50%);
+  visibility: hidden;
+}
+.pin:focus-visible .tag {
+  visibility: visible;
+}
+@media (hover: hover) {
+  .pin:hover .tag {
+    visibility: visible;
+  }
+  .pin:hover .head {
+    translate: 0 -3px;
+  }
+}
+.pin[data-chosen] .tag {
+  visibility: hidden;
+}
+
+/* panels lie over the pins */
+.side,
+.card,
+.corner,
+.legend,
+.start {
+  z-index: 1;
+}
+
+/* ---------- title plate and index ---------- */
+
+.side {
+  position: absolute;
+  top: var(--edge);
+  inset-inline-start: var(--edge);
+  width: 352px;
+  max-height: calc(100% - var(--edge) * 2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+.plate,
+.drawer,
+.card,
+.mini,
+.tools {
+  background: var(--streets);
+  box-shadow: 4px 5px 0 var(--shade);
+  pointer-events: auto;
+}
+.plate {
+  flex: none;
+  padding: 20px 22px 12px;
+}
+.plate h1 {
+  font: 700 38px/1 var(--sign);
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.plate h1[data-long] {
+  font-size: 29px;
+  line-height: 1.05;
+}
+.label {
+  margin-top: 8px;
+  font: 600 17px/1.3 var(--sign);
+  overflow-wrap: anywhere;
+}
+.sentence {
+  margin-top: 8px;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.index,
+.below {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% + 20px);
+  min-height: 44px;
+  margin: 10px -10px 0;
+  padding: 0 10px;
+  font-weight: 600;
+  text-align: start;
+}
+.index:hover {
+  background: color-mix(in srgb, var(--land) 55%, var(--streets));
+}
+.index small {
+  margin-inline-start: auto;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.root svg:not(.poster):not(.compass) {
+  overflow: hidden;
+}
+:is(.index, .close, .quiet, .tools) svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.drawer {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 12px 14px;
+}
+.drawer h2 {
+  padding: 14px 10px 4px;
+  font: 700 15px/1.2 var(--sign);
+  letter-spacing: 0.08em;
+}
+.list button {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  text-align: start;
+}
+.list button:hover,
+.list button[aria-current] {
+  background: color-mix(in srgb, var(--land) 60%, var(--streets));
+}
+.list button:focus-visible {
+  outline-offset: -3px;
+}
+.list span {
+  overflow-wrap: anywhere;
+}
+.list small {
+  font-size: 14px;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.list b,
+.badge,
+.refs b,
+.next b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 6px;
+  border: 3px solid var(--pin);
+  border-radius: 12px;
+  background: var(--streets);
+  color: var(--ink);
+  font: 700 14px/1 var(--sign);
+  white-space: nowrap;
+}
+.list [data-seen] b {
+  border-color: var(--ink);
+}
+
+/* ---------- the briefing ---------- */
+
+.card {
+  position: absolute;
+  top: var(--edge);
+  inset-inline-end: var(--edge);
+  width: 428px;
+  max-height: calc(100% - 290px);
+  display: flex;
+  flex-direction: column;
+  animation: arrive 0.45s 0.5s cubic-bezier(0.2, 0, 0.2, 1) backwards;
+}
+.card[data-late] {
+  animation-delay: 1.75s;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+.cardTop {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline-start: 22px;
+  border-bottom: 1px solid var(--rule);
+  font: 700 15px/1.2 var(--sign);
+  letter-spacing: 0.08em;
+}
+.badge {
+  letter-spacing: 0;
+}
+.close {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-inline-start: auto;
+}
+.close:hover,
+.quiet:hover:not(:disabled),
+.tools button:hover {
+  background: color-mix(in srgb, var(--land) 70%, var(--streets));
+}
+.fresh {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  animation: fresh 0.35s 0.15s backwards;
+}
+@keyframes fresh {
+  from {
+    opacity: 0;
+  }
+}
+.card h2 {
+  flex: none;
+  padding: 16px 22px 12px;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+/* the title takes the focus only so that reading starts there: it is not a control */
+.root .card h2:focus-visible {
+  outline: none;
+}
+.back {
+  flex: none;
+  align-self: start;
+  min-height: 44px;
+  margin: -12px 22px 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--pin);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+/* The headings share a narrow column. Each one stops short of its neighbours at both ends of the
+   scrolled area, so all of them stay in sight however long the text is. */
+.body {
+  --row: 24px;
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 22px 0;
+  margin-bottom: 18px;
+}
+.root .body:focus-visible {
+  outline-offset: -3px;
+}
+.body > h3 {
+  position: sticky;
+  top: calc(var(--i) * var(--row));
+  bottom: calc((var(--n) - 1 - var(--i)) * var(--row));
+  width: 106px;
+  height: var(--row);
+  margin-bottom: calc(var(--row) * -1);
+  font: 600 15px/24px var(--sign);
+  color: var(--soft);
+  white-space: nowrap;
+}
+/* a heading waiting at the edge, away from its text */
+.body > h3[data-away] {
+  color: color-mix(in srgb, var(--ink) 62%, var(--streets));
+  font-weight: 500;
+}
+.body > h3[data-away]::after {
+  content: ' \2193' / '';
+}
+.body > h3[data-away='up']::after {
+  content: ' \2191' / '';
+}
+.part {
+  min-height: 24px;
+  overflow-wrap: anywhere;
+}
+.body > .part {
+  margin-inline-start: 118px;
+  padding-bottom: 13px;
+}
+.body > .part:last-child {
+  padding-bottom: 2px;
+}
+.part > * + * {
+  margin-top: 8px;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 16px;
+}
+.points li + li {
+  margin-top: 5px;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  background: var(--pin);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.tags li {
+  max-width: 100%;
+  padding: 1px 9px;
+  background: color-mix(in srgb, var(--land) 75%, var(--streets));
+}
+.links li {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 10px;
+}
+.links span {
+  color: var(--soft);
+}
+.links a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--pin);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.links a:hover {
+  text-decoration-thickness: 4px;
+}
+.refs {
+  margin-top: 4px;
+}
+.refs button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+  font-weight: 600;
+  text-align: start;
+}
+.refs button:hover span {
+  text-decoration: underline;
+  text-decoration-color: var(--pin);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.body .list {
+  margin: 0 -10px;
+}
+.cardEnd {
+  flex: none;
+  display: flex;
+  border-top: 1px solid var(--rule);
+}
+.quiet {
+  display: grid;
+  place-items: center;
+  width: 56px;
+}
+.root .quiet:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+.next {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 22px;
+  background: var(--ink);
+  color: var(--streets);
+  font-weight: 600;
+}
+.next:hover {
+  background: color-mix(in srgb, var(--ink) 86%, var(--streets));
+}
+.root .next:focus-visible {
+  outline-color: var(--pin);
+}
+.root[dir='rtl'] :is(h2, h3, p, li, span) {
+  text-align: right;
+}
+.root[dir='rtl'] :is(.head, .scale) span,
+.root[dir='rtl'] .left {
+  text-align: center;
+}
+.root[dir='rtl'] .quiet svg {
+  transform: scaleX(-1);
+}
+.start {
+  position: absolute;
+  bottom: var(--edge);
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 4px 5px 0 var(--shade);
+}
+
+/* ---------- minimap, tools, legend ---------- */
+
+.corner {
+  position: absolute;
+  inset-inline-end: var(--edge);
+  bottom: calc(var(--edge) + var(--sheet, 0px));
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.tools {
+  display: flex;
+  flex-direction: column;
+}
+.tools button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.tools button + button {
+  border-top: 1px solid var(--rule);
+}
+.mini {
+  --most-w: 236;
+  --most-h: 176;
+  /* as large as the box allows in the city's own proportions */
+  width: calc(min(var(--most-w), var(--most-h) * var(--w) / var(--h)) * 1px);
+  padding: 6px;
+}
+.mini svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--w) / var(--h);
+  background: var(--land);
+  cursor: crosshair;
+  touch-action: none;
+}
+.frame {
+  fill: color-mix(in srgb, var(--ink) 9%, transparent);
+  stroke: var(--ink);
+  stroke-width: 2.2px;
+  vector-effect: non-scaling-stroke;
+}
+.left {
+  padding: 6px 4px 1px;
+  font: 600 14px/1.2 var(--sign);
+}
+.legend {
+  position: absolute;
+  inset-inline-start: var(--edge);
+  bottom: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+}
+.compass {
+  width: 58px;
+  height: 58px;
+}
+.compass circle {
+  fill: var(--streets);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+.compass path {
+  fill: color-mix(in srgb, var(--ink) 30%, var(--streets));
+}
+.compass .north {
+  fill: var(--ink);
+}
+.compass text {
+  font: 700 7px var(--sign);
+  fill: var(--ink);
+}
+.scale {
+  height: 9px;
+  border: 2px solid var(--ink);
+  border-top: 0;
+}
+.scale span {
+  position: relative;
+  top: -15px;
+  display: block;
+  text-align: center;
+  font: 600 14px/1 var(--sign);
+  white-space: nowrap;
+  text-shadow: 0 0 3px var(--land), 0 0 3px var(--land), 0 0 3px var(--land);
+}
+
+/* ---------- the same briefings as a plain page ---------- */
+
+.doc {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  background: var(--streets);
+}
+.doc section + section {
+  margin-top: 48px;
+}
+.doc h2 {
+  font: 700 26px/1.2 var(--sign);
+  letter-spacing: 0.06em;
+}
+.doc article {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.doc h3 {
+  margin: 8px 0 10px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.docPart {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  margin-top: 6px;
+}
+.docPart h4 {
+  font: 600 15px/24px var(--sign);
+  color: var(--soft);
+}
+.docPart .part {
+  min-width: 0;
+}
+
+/* ---------- a short desktop window ---------- */
+
+@media (min-width: 1000px) and (max-height: 700px) {
+  .mini {
+    --most-w: 170;
+    --most-h: 110;
+  }
+  .card {
+    max-height: calc(100% - 210px);
+  }
+}
+
+/* ---------- tablet: the briefing lies across the foot of the sheet ---------- */
+
+@media (max-width: 999px) {
+  .root {
+    --edge: 20px;
+    font-size: 16px;
+  }
+  .side {
+    width: min(400px, 100% - var(--edge) * 2);
+  }
+  .card {
+    top: auto;
+    bottom: var(--edge);
+    inset-inline: var(--edge);
+    width: auto;
+    max-height: 42%;
+  }
+  .card h2 {
+    font-size: 28px;
+  }
+  .body {
+    padding-inline: 26px;
+  }
+  .body > .part {
+    margin-inline-start: 142px;
+    max-width: 540px;
+  }
+  .body > h3 {
+    width: 130px;
+    font-size: 16px;
+  }
+  .card h2,
+  .cardTop {
+    padding-inline-start: 26px;
+  }
+  .back {
+    margin-inline: 26px;
+  }
+  .refs button {
+    min-height: 44px;
+  }
+  .links a {
+    padding-block: 10px;
+  }
+  .links li {
+    align-items: center;
+  }
+  /* tall links, with their words still level with the heading */
+  .part > .links:first-child {
+    margin-top: -10px;
+  }
+  .drawer {
+    max-height: 60vh;
+  }
+  .root[data-open] .legend {
+    display: none;
+  }
+}
+
+/* ---------- phone: full-screen map, a sheet from below, everything by the thumb ---------- */
+
+@media (max-width: 599px) {
+  .root {
+    --edge: 12px;
+    font-size: 16px;
+  }
+  .side {
+    width: auto;
+    inset-inline: var(--edge);
+    max-height: calc(100% - var(--edge) * 2);
+  }
+  .plate {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 8px;
+    padding: 12px 8px 12px 16px;
+  }
+  .plate h1 {
+    font-size: 25px;
+  }
+  .plate h1[data-long] {
+    font-size: 21px;
+  }
+  .label,
+  .sentence {
+    margin-top: 5px;
+    font-size: 15px;
+    line-height: 1.35;
+    grid-column: 1 / -1;
+    padding-inline-end: 8px;
+  }
+  .index {
+    grid-area: 1 / 2;
+    width: auto;
+    margin: -4px 0;
+    padding: 0 12px;
+  }
+  .index span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .index small {
+    font-size: 14px;
+  }
+  .below {
+    grid-column: 1 / -1;
+    margin: 4px 0 0;
+    padding: 0;
+  }
+  /* while a briefing is open the plate gives its room to the map */
+  .root[data-open] :is(.label, .sentence) {
+    display: none;
+  }
+  .side[data-drawer] {
+    z-index: 5;
+  }
+  .drawer {
+    max-height: none;
+  }
+  .card {
+    inset-inline: 0;
+    bottom: 0;
+    max-height: 52%;
+    box-shadow: 0 -4px 0 var(--shade);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .card h2 {
+    padding: 12px 16px 10px;
+    font-size: 22px;
+  }
+  .cardTop {
+    padding-inline-start: 16px;
+  }
+  .body {
+    padding-inline: 16px;
+    margin-bottom: 12px;
+  }
+  .body > .part {
+    margin-inline-start: 114px;
+  }
+  .body > h3 {
+    width: 110px;
+    font-size: 15px;
+  }
+  .back {
+    margin-inline: 16px;
+  }
+  .corner {
+    flex-direction: row;
+    gap: 8px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+  .root[data-open] .corner {
+    bottom: var(--sheet, 0px);
+  }
+  .tools .zoom,
+  .root[data-open] .tools {
+    display: none;
+  }
+  .mini {
+    width: 96px;
+    padding: 4px;
+  }
+  .mini svg {
+    aspect-ratio: auto;
+    height: calc(88px * min(1.35, var(--h) / var(--w)));
+  }
+  .left {
+    padding: 4px 0 0;
+    font-size: 13px;
+    text-align: center;
+  }
+  .root[data-open] .left {
+    display: none;
+  }
+  .start {
+    left: auto;
+    transform: none;
+    inset-inline-end: var(--edge);
+    bottom: calc(var(--edge) + env(safe-area-inset-bottom));
+  }
+  .legend {
+    gap: 10px;
+  }
+  .compass {
+    width: 48px;
+    height: 48px;
+  }
+  .docPart {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- a phone on its side ---------- */
+
+@media (max-height: 500px) {
+  .root {
+    --edge: 12px;
+  }
+  .side {
+    width: 300px;
+    inset-inline: var(--edge) auto;
+  }
+  .plate {
+    padding: 12px 16px 6px;
+  }
+  .plate h1,
+  .plate h1[data-long] {
+    font-size: 22px;
+  }
+  .label,
+  .sentence {
+    display: none;
+  }
+  .card {
+    inset-block: var(--edge) auto;
+    inset-inline: auto var(--edge);
+    width: min(420px, 48%);
+    max-height: calc(100% - var(--edge) * 2);
+  }
+  .card h2 {
+    font-size: 21px;
+    padding-block: 10px 8px;
+  }
+  .body > .part {
+    margin-inline-start: 118px;
+  }
+  .root[data-open] .corner,
+  .tools .zoom {
+    display: none;
+  }
+  .mini {
+    --most-w: 130;
+    --most-h: 80;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

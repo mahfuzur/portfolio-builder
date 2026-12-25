@@ -1,0 +1,27 @@
+{
+  "slug": "open-city-map",
+  "name": "Open City Map",
+  "brief": "briefs/090-open-city-map.md",
+  "summary": "A stylised city seen from above with a minimap in the corner.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "education", "work", "projects", "skills", "contact"],
+    "districts": {
+      "about": "Home district",
+      "education": "Old town",
+      "work": "Business quarter",
+      "projects": "The yards",
+      "skills": "Market square",
+      "contact": "The station"
+    },
+    "seed": "",
+    "colors": {
+      "land": "#efe6d2",
+      "streets": "#fffaf0",
+      "water": "#9cc9d8",
+      "park": "#b7d1a3",
+      "pin": "#e4572e",
+      "ink": "#2b2a33"
+    }
+  }
+}
