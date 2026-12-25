@@ -84,10 +84,12 @@ Lists come newest first. Dates are `2024`, `2024-06` or `2024-06-30`; a job with
 npm install
 npm run dev                      # the gallery at localhost:3000; your design at /demo/<slug>
 npm run build                    # must pass
-ONLY=<slug> npm run build        # only your design: quick, for while you work (the plain build above must still pass)
+ONLY=<slug> npm run build        # only your design: quick on a first build (see the note below before using it)
 npm run shot <slug> -- --look    # pictures of the built page at all three widths into designs/<slug>/.look/ (not committed)
 npm run shot <slug>              # writes preview.webp, tablet.webp and phone.webp
 ```
+
+`ONLY=<slug>` drops every other design from the build, and with them their downloaded fonts from the build cache in `.next`. The next plain `npm run build` then downloads the fonts of every design again, which is slow and fails when the font service does not answer in time. Use `ONLY` when you have no warm cache yet, or when you will not run the plain build for a while. Once a plain build has passed, it stays fast (well under a minute), so keep using it.
 
 `npm run shot` opens the built page in Chrome at desktop, tablet and phone width, and also reports page errors and sideways scrolling at each. Look at the pictures, for all three widths and all three résumés, before opening a pull request: a design is finished when it looks right, not when it builds.
 

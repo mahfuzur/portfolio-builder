@@ -2,7 +2,8 @@
 // Writes designs/index.js, the list of built designs, from the folders in designs/.
 // It runs before every dev and build command, so adding a design is adding a folder: nothing to register.
 // ONLY=slug (or ONLY=slug,other) lists just those designs. A build then skips every other design and its fonts,
-// which is much faster while working on one design. Leave ONLY out for the real build.
+// which is much faster on a first build. It also drops the other designs' fonts from the build cache, so the
+// next full build downloads them all again: leave ONLY out once a full build has passed.
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
