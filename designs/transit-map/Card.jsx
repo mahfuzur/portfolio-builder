@@ -142,7 +142,7 @@ export function Story({ stop, model, go, Head = 'h3', quiet }) {
       {visitors.map((m) => (
         <section key={m.line} className={s.side} style={lineStyle(model.lines[m.line])}>
           <Head className={s.sideHead}>
-            <Tab line={model.lines[m.line]} /> <span>{m.with.some((w) => model.byId[w.id].kind === 'study') ? 'at the same time' : 'came from here'}</span>
+            <Tab line={model.lines[m.line]} /> <span>{m.with.some((w) => model.byId[w.id].kind === 'study') ? 'meets here' : 'came from here'}</span>
           </Head>
           <ul>
             {m.with.map((w) => {
