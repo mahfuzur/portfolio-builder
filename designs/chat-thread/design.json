@@ -1,0 +1,15 @@
+{
+  "slug": "chat-thread",
+  "name": "Chat Thread",
+  "brief": "briefs/070-chat-thread.md",
+  "summary": "A messaging conversation with the person.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["who", "work", "made", "skills", "study", "why", "how", "side", "outside", "next", "reach"],
+    "answers": {},
+    "colors": {
+      "visitor": "#2563eb",
+      "person": "#e9e9ee"
+    }
+  }
+}
