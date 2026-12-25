@@ -1,0 +1,27 @@
+{
+  "slug": "moon-phases",
+  "name": "Moon Phases",
+  "brief": "briefs/188-moon-phases.md",
+  "summary": "A row of moons from new to full and back.",
+  "license": "MIT",
+  "settings": {
+    "sections": [
+      "about",
+      "education",
+      "experience",
+      "projects",
+      "skills",
+      "more",
+      "contact"
+    ],
+    "opening": true,
+    "colors": {
+      "sky": "#0b1020",
+      "lit": "#e9e4d4",
+      "shadow": "#2a3046",
+      "text": "#d9dce6",
+      "accent": "#d8b86a",
+      "quiet": "#7f88a3"
+    }
+  }
+}

@@ -1,0 +1,643 @@
+/* The band is worked out from a few lengths:
+   --step   from one moon to the next
+   --ringr  the ring's radius
+   --moonr  a waiting moon's radius
+   --first  the first moon's centre, from the side the reading starts
+   --part   how far the row opens around the ring (tablet)
+   --p      where the ring is, 0 to 7, written by the script
+   --x      the ring's centre, from the side the reading starts
+   --way    1, or -1 when the page reads from right to left */
+
+.root {
+  --serif: var(--mp-display), Didot, 'Songti SC', 'Noto Serif', serif;
+  --sans: var(--mp-text), system-ui, sans-serif;
+  --way: 1;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: clip; /* the moonlight is larger than the page and must not lengthen it */
+  background: var(--sky);
+  color: var(--text);
+  font: 400 17px/1.62 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+.root[dir='rtl'] {
+  --way: -1;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.stars i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.page {
+  container-type: inline-size;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 31vh;
+  min-height: 31svh;
+  --side: 40px;
+  padding: 48px var(--side) 52px;
+}
+.head h1 {
+  max-width: 100%;
+  --most: clamp(46px, 8.2cqi, 108px);
+  /* a long name is set smaller, so that it takes two lines */
+  font: 400 max(26px, min(var(--most), (100cqi - 2 * var(--side)) / (var(--span) * 0.48))) / 1.02 var(--serif);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  color: var(--lit);
+}
+.head p {
+  max-width: 40rem;
+  margin-top: 16px;
+  font-size: 20px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* the band ---------------------------------------------------------------- */
+
+.band,
+.chapters {
+  --edge: 40px;
+  --step: calc((100cqi - 2 * var(--edge)) / 8.2);
+  --ringr: calc(var(--step) * 0.6);
+  --moonr: calc(var(--step) * 0.335);
+  --first: calc(var(--edge) + var(--ringr));
+  --part: 0px;
+}
+.band {
+  --x: calc(var(--first) + var(--p) * var(--step));
+  position: relative;
+  height: calc(2 * var(--ringr) + 40px);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.probe {
+  --pulled: 0;
+  position: absolute;
+  width: var(--step);
+  height: 0;
+  visibility: hidden;
+}
+
+/* moonlight on the sky: strongest at full, and never strong enough to touch the text's contrast */
+.wash {
+  position: absolute;
+  z-index: -1;
+  top: var(--ringr);
+  inset-inline-start: 0;
+  width: 0;
+  height: 0;
+  transform: translateX(calc(var(--way) * var(--x)));
+  opacity: var(--wash, 0);
+  pointer-events: none;
+}
+.wash canvas,
+.wash::before {
+  content: '';
+  position: absolute;
+  left: -900px;
+  top: -900px;
+  width: 1800px;
+  height: 1800px;
+}
+.wash::before {
+  background: radial-gradient(closest-side, rgb(164 180 222 / 0.3), rgb(164 180 222 / 0.12) 17%, rgb(164 180 222 / 0.05) 36%, transparent);
+}
+.root[data-ready] .wash::before {
+  content: none;
+}
+
+/* a hairline the ring runs along; the ring and the moons cover it */
+.rail {
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--ringr) - 0.5px);
+  inset-inline: calc(50% - 50vw);
+  height: 1px;
+  background: var(--quiet);
+  opacity: 0.28;
+  -webkit-mask-image: radial-gradient(circle at calc(50% + var(--way) * (var(--x) - 50cqi)) 50%, transparent var(--ringr), #000 calc(var(--ringr) + 1px));
+  mask-image: radial-gradient(circle at calc(50% + var(--way) * (var(--x) - 50cqi)) 50%, transparent var(--ringr), #000 calc(var(--ringr) + 1px));
+}
+
+.slot {
+  /* this moon's centre, measured from the ring's */
+  --off: calc((var(--i) - var(--p)) * var(--step) + clamp(-1, var(--i) - var(--p), 1) * var(--part));
+  position: absolute;
+  top: 0;
+  inset-inline-start: calc(var(--step) / -2);
+  width: var(--step);
+  height: 100%;
+  transform: translateX(calc(var(--way) * (var(--x) + var(--off))));
+}
+.slot a {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 12px;
+  -webkit-tap-highlight-color: transparent;
+}
+.moon {
+  position: absolute;
+  display: block;
+  left: 50%;
+  top: var(--ringr);
+  width: calc(2 * var(--moonr));
+  height: calc(2 * var(--moonr));
+  margin: calc(-1 * var(--moonr)) 0 0 calc(-1 * var(--moonr));
+  border-radius: 50%;
+}
+/* a moon the ring is passing over is hidden where the ring lies: what shows there is the moon inside it */
+.slot .moon {
+  -webkit-mask-image: radial-gradient(circle at calc(50% - var(--way) * var(--off)) 50%, transparent var(--ringr), #000 calc(var(--ringr) + 1px));
+  mask-image: radial-gradient(circle at calc(50% - var(--way) * var(--off)) 50%, transparent var(--ringr), #000 calc(var(--ringr) + 1px));
+}
+.shape,
+.moon canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.moon canvas {
+  opacity: 0;
+  transition: opacity 0.5s linear;
+}
+.root[data-ready] .shape {
+  visibility: hidden;
+  transition: visibility 0s 0.5s;
+}
+.root[data-ready] .moon canvas {
+  opacity: 1;
+}
+.root[data-ready] .moon canvas.ghost {
+  opacity: 0;
+  transition: none;
+}
+.root[dir='rtl'] .shape {
+  transform: scaleX(-1);
+}
+/* a phase with nothing in it: dimmed over plain sky, so neither the hairline nor a star shows through */
+.slot[data-empty] .moon {
+  background: var(--sky);
+}
+.slot[data-empty] .shape,
+.root[data-ready] .slot[data-empty] .moon canvas {
+  opacity: 0.38;
+}
+
+.name {
+  position: absolute;
+  inset-inline: -8px;
+  bottom: 0;
+  font-size: 14px;
+  line-height: 24px;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--quiet);
+  transition: color 0.2s linear;
+}
+.slot a[aria-current] .name {
+  color: var(--accent);
+}
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.ring {
+  position: absolute;
+  top: 0;
+  inset-inline-start: calc(-1 * var(--ringr));
+  width: calc(2 * var(--ringr));
+  height: calc(2 * var(--ringr));
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  transform: translateX(calc(var(--way) * var(--x)));
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+}
+.ring:not([role]) {
+  cursor: default;
+}
+.band[data-held],
+.band[data-held] * {
+  cursor: grabbing;
+}
+.ring .moon {
+  --r: calc(var(--ringr) * 0.89);
+  top: 50%;
+  width: calc(2 * var(--r));
+  height: calc(2 * var(--r));
+  margin: calc(-1 * var(--r)) 0 0 calc(-1 * var(--r));
+}
+
+.hint {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  inset-inline-start: -100px;
+  width: 200px;
+  transform: translateX(calc(var(--way) * var(--x)));
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.4s linear;
+  pointer-events: none;
+}
+.root[data-live] .hint {
+  opacity: 1;
+}
+.root[data-live] .hint[data-used] {
+  opacity: 0;
+}
+.hintPulled {
+  display: none;
+}
+
+/* the text ---------------------------------------------------------------- */
+
+.chapters {
+  position: relative;
+  padding: 36px var(--edge) 72px;
+  overflow-wrap: anywhere;
+}
+.chapter {
+  /* hung under its own moon, as far as the page is wide enough */
+  width: min(100%, 36rem);
+  margin-inline-start: max(0px, min(var(--first) + var(--i) * var(--step) - var(--ringr) - var(--edge), 100% - 36rem));
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+.chapter[data-on] {
+  max-height: none;
+  overflow: visible;
+  opacity: 1;
+  animation: come 0.4s linear;
+}
+@keyframes come {
+  from {
+    opacity: 0;
+  }
+}
+/* the way on works by script only; until then it just keeps its room */
+.root:not([data-live]) .on {
+  visibility: hidden;
+}
+/* if the script never arrives, every chapter opens by itself */
+.root:not([data-live]) .chapter:not([data-on]) {
+  animation: open 1s 6s forwards;
+}
+@keyframes open {
+  to {
+    max-height: none;
+    overflow: visible;
+    opacity: 1;
+    padding-bottom: 56px;
+  }
+}
+
+.chapter h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 18px;
+  outline: none;
+}
+.phase {
+  font: 400 44px/1.1 var(--serif);
+  color: var(--lit);
+}
+.part {
+  font-size: 17px;
+  color: var(--accent);
+}
+.chapter h2 ~ * {
+  margin-top: 22px;
+}
+.chapter h3 {
+  font-weight: 650;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.chapter p {
+  text-wrap: pretty;
+}
+
+.about p + p {
+  margin-top: 14px;
+}
+.about .role {
+  color: var(--quiet);
+}
+
+.entry + .entry,
+.rest .entries,
+.skills li + li {
+  margin-top: 28px;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 24px;
+}
+.top h3 {
+  min-width: 0;
+  max-width: 100%;
+}
+.when,
+.at,
+.tags {
+  color: var(--quiet);
+}
+.when {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.at + p,
+.top + p:not(.at),
+.points {
+  margin-top: 6px;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 20px;
+}
+.points li + li {
+  margin-top: 4px;
+}
+/* a small waiting moon for each point */
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--shadow);
+  box-shadow: inset calc(var(--way) * -2.5px) 0 0 var(--lit);
+}
+.tags {
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.skills li {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 2px 24px;
+}
+.skills p {
+  line-height: 1.66;
+}
+
+.next p {
+  margin-top: 4px;
+  font-size: 22px;
+  line-height: 1.45;
+}
+.links li {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0 24px;
+  align-items: baseline;
+  padding: 7px 0;
+}
+.label {
+  color: var(--quiet);
+}
+
+.chapter a {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.chapter a:hover,
+.on:hover,
+.rest summary:hover {
+  color: var(--accent);
+}
+.slot a:hover .name {
+  color: var(--text);
+}
+.slot a[aria-current]:hover .name {
+  color: var(--accent);
+}
+
+.rest summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 14px;
+  list-style: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.rest summary::-webkit-details-marker {
+  display: none;
+}
+.rest .entries {
+  margin-top: 14px;
+}
+.whenOpen,
+.rest[open] .whenShut {
+  display: none;
+}
+.rest[open] .whenOpen {
+  display: inline;
+}
+.on {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--quiet);
+  text-align: start;
+  cursor: pointer;
+}
+.on svg {
+  flex: none;
+  color: var(--accent);
+}
+.root[dir='rtl'] .on svg {
+  transform: scaleX(-1);
+}
+
+.root a:focus-visible,
+.root button:focus-visible,
+.root summary:focus-visible,
+.ring:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+.slot a:focus-visible {
+  outline-offset: -2px;
+}
+
+/* tablet: the waiting moons draw closer together and the row parts to make room for a large ring */
+@media (max-width: 999px) {
+  .band,
+  .chapters {
+    --edge: 32px;
+    --ringr: 11.6cqi;
+    --moonr: 3.9cqi;
+    --step: calc((100cqi - 32px - 2 * var(--ringr)) / 7);
+    --first: calc(16px + var(--ringr));
+    --part: calc(var(--ringr) + var(--moonr) + 12px - var(--step));
+  }
+  .head {
+    min-height: 30vh;
+    min-height: 30svh;
+    --side: 32px;
+    padding: 56px var(--side);
+  }
+  .head h1 {
+    --most: clamp(56px, 11.4cqi, 108px);
+  }
+  .head p {
+    font-size: 21px;
+  }
+  .name {
+    font-size: 13px;
+  }
+  .chapters {
+    padding-top: 44px;
+    font-size: 18px;
+  }
+  .links li {
+    padding: 0;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  /* room for a finger without moving the lines apart */
+  .top h3 a,
+  .at a {
+    padding-block: 11px;
+  }
+}
+
+/* phone: the ring stays in the middle and the band is pulled under it, three moons at a time */
+@media (max-width: 719px) {
+  .band,
+  .chapters {
+    --edge: 24px;
+    --step: min(33.4cqi, 176px);
+    --ringr: min(18.4cqi, 97px);
+    --moonr: min(10.6cqi, 56px);
+    --part: 0px;
+  }
+  .band {
+    --x: 50cqi;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+  .probe {
+    --pulled: 1;
+  }
+  .head {
+    min-height: 0;
+    --side: 24px;
+    padding: 44px var(--side) 52px;
+  }
+  .head h1 {
+    --most: clamp(44px, 14cqi, 76px);
+  }
+  .head p {
+    margin-top: 14px;
+    font-size: 18px;
+  }
+  .name {
+    font-size: 14px;
+  }
+  .hintRow {
+    display: none;
+  }
+  .hintPulled {
+    display: inline;
+  }
+  .chapters {
+    padding-top: 28px;
+    font-size: 17px;
+  }
+  .chapter {
+    margin-inline-start: 0;
+  }
+  .phase {
+    font-size: 38px;
+  }
+  .skills li {
+    grid-template-columns: 1fr;
+  }
+  .links li {
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0 12px;
+  }
+}
+
+/* a phone on its side: the row must be on the first screen */
+@media (min-width: 720px) and (max-height: 520px) {
+  .band,
+  .chapters {
+    --ringr: 8.4cqi;
+  }
+  .head {
+    min-height: 0;
+    padding-block: 18px 40px;
+  }
+  .head h1 {
+    --most: 44px;
+  }
+  .head p {
+    margin-top: 4px;
+    font-size: 17px;
+  }
+}
+
+/* less motion: the text still fades from one phase to the next, nothing travels */
+@media (prefers-reduced-motion: reduce) {
+  .moon canvas,
+  .hint,
+  .name {
+    transition: none;
+  }
+}
