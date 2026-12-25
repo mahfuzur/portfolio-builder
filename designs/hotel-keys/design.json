@@ -1,0 +1,19 @@
+{
+  "slug": "hotel-keys",
+  "name": "Hotel Keys",
+  "brief": "briefs/146-hotel-keys.md",
+  "summary": "A hotel reception at night: a key rack, a bell and a guest register.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "skills", "education", "contact"],
+    "rooms": {},
+    "colors": {
+      "wall": "#161a22",
+      "wood": "#4a3324",
+      "brass": "#c8a45a",
+      "lamp": "#ffdf9e",
+      "door": "#24483f",
+      "paper": "#efe6d0"
+    }
+  }
+}
