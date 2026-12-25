@@ -996,22 +996,31 @@
   .hint {
     display: none;
   }
+  .sign {
+    max-width: calc(100% + 34px);
+    padding: 4px 5px 2px;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+  .year {
+    font-size: 11px;
+  }
   .name {
-    top: 52px;
+    top: 50px;
     max-width: min(440px, 60vw);
   }
   .name h1,
   .name h1[data-lines='2'] {
     --room: min(440px, 60vw);
-    font-size: max(18px, min(34px, calc(var(--room) / (var(--one) * 0.76))));
+    font-size: max(18px, min(27px, calc(var(--room) / (var(--one) * 0.76))));
   }
   .name h1 span,
   .name h1[data-lines='2'] span {
     display: inline;
   }
   .role {
-    margin-top: 2px;
-    font-size: 14px;
+    margin-top: 0;
+    font-size: 13px;
   }
   .sentence {
     display: none;

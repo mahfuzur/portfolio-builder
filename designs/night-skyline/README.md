@@ -80,6 +80,7 @@ Each building is one small SVG; all lighting is a change of opacity in CSS, and 
 
 - Long signs stop after two lines on the building. The panel and the list have the whole name.
 - A panel that is too long for the sky above its building stands beside it, over its neighbours.
+- On a phone held sideways an open panel covers part of the bank until it is closed, and neighbouring signs can touch.
 - The brief has three window lights. Cream is a fourth, for lines that name no skill, so that a colour always means one.
 - Chinese, Japanese, Korean and other scripts outside the fonts above use the visitor's own fonts.
 - The design's own words are English.

@@ -202,7 +202,7 @@ export default function NightSkyline({ resume, settings }) {
       // beside: on the side with more room, clear of the building itself
       const after = W - to > from
       const space = (after ? W - to : from) - 42
-      if (space >= 420) {
+      if (space >= 340) {
         width = Math.min(width, space)
         tall()
         x = after ? to + 14 : from - width - 14
