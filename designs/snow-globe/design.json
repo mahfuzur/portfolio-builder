@@ -1,0 +1,21 @@
+{
+  "slug": "snow-globe",
+  "name": "Snow Globe",
+  "brief": "briefs/187-snow-globe.md",
+  "summary": "A glass globe on a wooden base with a tiny scene inside.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "skills", "education", "contact"],
+    "labels": {},
+    "hold": 1000,
+    "flakes": { "wide": 600, "phone": 250 },
+    "colors": {
+      "room": "#22313f",
+      "snow": "#f4f8fb",
+      "wood": "#7a4e2d",
+      "brass": "#c9a24a",
+      "roof": "#b8403a",
+      "pine": "#2f5d4a"
+    }
+  }
+}
