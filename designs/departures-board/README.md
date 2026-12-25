@@ -49,9 +49,9 @@ Edit `design.json` in this folder.
 | `uses` | an object: `{ "CAD": ["Employer or project as written in its name"] }` | Adds jobs and projects to a skill, for work whose text does not mention it. |
 | `sound` | `true` or `false` | Whether the Sound button is offered. |
 | `colors.wall`, `colors.flap`, `colors.letters` | a hex colour, `#rgb` or `#rrggbb` | The hall, the flaps, the lettering on them. |
-| `colors.newest` | a hex colour | The newest row, the pressed button and the focus ring. |
+| `colors.newest` | a hex colour | The newest row, the clock's hands, the pressed button and the focus ring. |
 | `colors.sign` | a hex colour | The enamel sign, the line of stops and the links. |
-| `colors.remark` | a hex colour | "To the present", the clock's second hand and the "change here" stops. |
+| `colors.remark` | a hex colour | "To the present" and the "change here" stops. |
 
 Fonts: Oswald and Inter, and Noto Kufi Arabic for Arabic text (all SIL Open Font License), loaded at build time and served from your own site.
 
@@ -66,7 +66,7 @@ Fonts: Oswald and Inter, and Noto Kufi Arabic for Arabic text (all SIL Open Font
 - A cell turns through the characters before its new one, 28 ms a flap and twelve flaps at most, and each row starts 60 ms after the one above. Then it stops, and nothing is drawn until the next change.
 - The order on the drum is made from the characters in the résumé. Arabic, Hebrew, Indic, Thai and similar scripts get one wide flap for each whole word. A name, label or summary in a right-to-left script mirrors the columns and the page.
 - The flaps are drawn on a canvas. On top of it lies a real table with the same rows, uncut, which is what is pressed, focused and read aloud. After a change screen readers are told "Five departures shown", never the letters in between.
-- With reduced motion the final letters are there at once, and the clock has no second hand.
+- With reduced motion the final letters are there at once.
 - With scripts off, the whole table and the calling points of every row are printed in order. The same happens if the scripts have not come after five seconds.
 
 ## Not done yet

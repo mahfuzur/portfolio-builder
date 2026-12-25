@@ -120,19 +120,25 @@
   filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.55));
 }
 .clockCase {
-  fill: #4b4e52;
+  fill: #6b6f74;
 }
 .clockEdge {
-  fill: #1c1d1f;
+  fill: #2a2c2f;
 }
 .clockFace {
-  fill: #f7f4ea;
+  fill: var(--flap);
 }
-.clockInk {
-  fill: #151617;
+.clockNumeral {
+  font-family: var(--db-flap), sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  text-anchor: middle;
+  fill: var(--letters);
 }
-.clockSecond {
-  fill: var(--remark);
+.clockHands {
+  fill: var(--newest);
+  stroke: var(--flap);
+  stroke-width: 0.8;
 }
 
 /* ---- the board. flaps.js reads these sizes, so the canvas and the table on top of it always agree. */
