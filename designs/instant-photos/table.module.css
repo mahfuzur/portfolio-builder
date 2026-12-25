@@ -1,0 +1,491 @@
+/* The kitchen table: pale laminate with a ribbed metal edge, on a chequered floor. */
+.root {
+  --table: #e6dcc7;
+  --floor: #7d9a93;
+  --border: #fbf9f4;
+  --ink: #25221f;
+  --teal: #6ea69f;
+  --orange: #e2985f;
+  --pencil: #57504a;
+  --rounded: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, 'Hiragino Maru Gothic ProN', 'Noto Sans', sans-serif;
+  --gap: 30px;
+  position: relative;
+  min-height: 100svh;
+  padding: 22px var(--gap) 30px;
+  overflow: clip;
+  color: var(--ink);
+  background: linear-gradient(rgb(40 45 40 / 0.18), rgb(40 45 40 / 0.18)), repeating-conic-gradient(rgb(251 240 214 / 0.34) 0 25%, transparent 0 50%) 0 0 / 84px 84px, var(--floor);
+}
+.shared {
+  position: absolute;
+}
+.table {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100svh - 52px);
+  padding: 1px 0;
+}
+.top {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 26px;
+  overflow: hidden;
+  background:
+    linear-gradient(112deg, transparent 16%, rgb(255 250 232 / 0.42) 16.4% 30%, transparent 30.4% 31.6%, rgb(255 250 232 / 0.42) 32% 47%, transparent 47.6%),
+    radial-gradient(120% 90% at 30% 10%, rgb(255 248 226 / 0.45), transparent 55%, rgb(110 84 48 / 0.16)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='170'%3E%3Cg fill='none' stroke-linecap='round' stroke-width='1.5'%3E%3Cpath d='M12 22l7 2M58 9l3 6M103 31l8-3M149 14l5 5M176 52l-7 3M30 66l6-5M82 58l2 7M128 73l8 1M9 108l4 5M52 98l8-2M97 113l5-6M158 104l3 7M24 146l8 1M72 139l6 4M118 151l2-7M171 143l7-3' stroke='%23b39a6d' opacity='.42'/%3E%3Cpath d='M38 34l5 4M121 47l-4 6M70 82l7-1M146 88l5 4M37 124l2-7M139 128l7 2M88 160l6-3' stroke='%236ea69f' opacity='.5'/%3E%3Cpath d='M78 26l5-4M164 78l6 2M19 88l5-2M108 92l1 6M60 119l5 3M184 118l-3 6' stroke='%23e2985f' opacity='.5'/%3E%3C/g%3E%3C/svg%3E"),
+    var(--table);
+  background-size: auto, auto, 190px 170px, auto;
+}
+/* the ribbed metal band round the edge, and the shadow the table throws on the floor */
+.table::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: 26px;
+  box-shadow: 0 0 0 1px #a39c8b, 0 0 0 3px #f1eee4, 0 0 0 4px #9d9889, 0 0 0 6px #dcd8cb, 0 0 0 7px #8f8a7c, 0 0 0 9px #c4bfb1, 0 0 0 10px #6f6b60, 0 14px 26px 10px rgb(28 32 28 / 0.42);
+}
+.ring {
+  position: absolute;
+  width: 148px;
+  right: 17%;
+  top: 56%;
+  mix-blend-mode: multiply;
+}
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- tidy rows: also what is shown without scripts, and on paper ---- */
+.section {
+  max-width: 1168px;
+  margin: 0 auto;
+  padding: 30px 26px 14px;
+}
+.section:last-of-type {
+  padding-bottom: 110px;
+}
+.heading {
+  width: fit-content;
+  margin-bottom: 18px;
+  padding-inline-end: 10px;
+  font: 400 34px / 1.1 var(--ip-hand), var(--rounded);
+  color: var(--pencil);
+  border-bottom: 2px solid rgb(87 80 74 / 0.5);
+  border-radius: 0 0 60% 8% / 0 0 6px 3px;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 30px;
+}
+.row > article:only-of-type {
+  grid-column: 1 / -1;
+  max-width: 780px;
+}
+.row > article[data-body='me'] {
+  grid-column: 1 / -1;
+  max-width: none;
+}
+.many {
+  grid-template-columns: repeat(auto-fill, minmax(min(224px, 44%), 1fr));
+}
+.shelf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 22px;
+}
+.tape {
+  position: relative;
+  max-width: 356px;
+  padding: 8px 20px 9px;
+  transform: rotate(var(--lean));
+  font: 400 15.5px / 1.32 var(--ip-marker), var(--rounded);
+  color: var(--ink);
+  /* torn across at both ends */
+  clip-path: polygon(0 6%, 5px 0, 2px 0, calc(100% - 4px) 0, 100% 9%, calc(100% - 5px) 22%, calc(100% - 1px) 36%, calc(100% - 6px) 51%, calc(100% - 2px) 66%, calc(100% - 5px) 80%, 100% 93%, calc(100% - 4px) 100%, 4px 100%, 0 90%, 5px 77%, 1px 62%, 6px 47%, 2px 32%, 5px 18%);
+  background: linear-gradient(rgb(255 255 255 / 0.28), transparent 18% 84%, rgb(130 95 40 / 0.16)), repeating-linear-gradient(92deg, transparent 0 7px, rgb(255 255 255 / 0.16) 7px 8px, transparent 8px 13px, rgb(140 105 50 / 0.07) 13px 14px), color-mix(in srgb, #efdba6, #d9bd7d var(--tone));
+}
+.tape h3 {
+  display: inline;
+  box-shadow: inset 0 -0.42em rgb(110 166 159 / 0.55);
+}
+.tape:nth-child(even) h3 {
+  box-shadow: inset 0 -0.42em rgb(226 152 95 / 0.6);
+}
+.tape ul,
+.tape ul li {
+  display: inline;
+}
+.tape li,
+.tape h3 {
+  overflow-wrap: anywhere;
+}
+.tape ul li + li::before {
+  content: ', ';
+}
+.tape button {
+  margin-inline-start: 0.5em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+/* scripts the pens lack */
+.root .round {
+  font-family: var(--rounded);
+  font-weight: 600;
+}
+.clip {
+  display: none;
+}
+
+/* ---- the envelope ---- */
+.envelope {
+  position: relative;
+  width: 318px;
+  max-width: 100%;
+  padding: 26px 22px 18px;
+  border-radius: 4px;
+  background: linear-gradient(170deg, rgb(255 255 255 / 0.5), transparent 46%, rgb(130 95 45 / 0.12)), #ecdcb8;
+  box-shadow: 0 1px 2px rgb(70 50 30 / 0.42), 3px 9px 18px rgb(70 50 30 / 0.2);
+}
+.flap {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.flap::before,
+.flap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 51%;
+  height: 15px;
+  border-bottom: 1.5px solid rgb(120 90 45 / 0.26);
+}
+.flap::before {
+  left: 0;
+  transform-origin: 0 0;
+  transform: skewY(2.6deg);
+}
+.flap::after {
+  right: 0;
+  transform-origin: 100% 0;
+  transform: skewY(-2.6deg);
+}
+.stamp {
+  position: absolute;
+  top: 22px;
+  inset-inline-end: 18px;
+  width: 58px;
+  height: 66px;
+  padding: 6px 6px 7px;
+  background: #fffaf0;
+  transform: rotate(3deg);
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 2px, #000 2.4px) -3.600px -3.600px / 7.250px 7.330px;
+  mask: conic-gradient(#000 0 0) center / calc(100% - 7px) calc(100% - 7px) no-repeat, radial-gradient(circle, #000 2.500px, transparent 2.900px) 0 0 / 7.250px 7.330px;
+}
+.stamp svg {
+  width: 100%;
+  height: 100%;
+}
+.envelope address {
+  position: relative;
+  font: 400 18px / 1.3 var(--ip-hand), var(--rounded);
+  overflow-wrap: anywhere;
+}
+.to {
+  max-width: calc(100% - 66px);
+  font: 400 21px / 1.12 var(--ip-marker), var(--rounded);
+}
+.town {
+  max-width: calc(100% - 66px);
+  margin-top: 2px;
+}
+.envelope ul {
+  margin-top: 12px;
+}
+.envelope li {
+  border-bottom: 1px solid rgb(37 34 31 / 0.24);
+}
+.envelope li a,
+.envelope li p {
+  display: block;
+  padding: 4px 0 2px;
+}
+.envelope li span {
+  margin-inline-end: 0.25em;
+  color: #6b4a26;
+}
+.envelope a:hover {
+  background: linear-gradient(transparent 55%, rgb(226 152 95 / 0.5) 0);
+}
+.root a:focus-visible,
+.root button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ---- the one button: a slip of card lying over everything ---- */
+.controls {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 200000;
+  transform: translateX(-50%) rotate(-0.8deg);
+}
+.controls button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 18px 0 15px;
+  font: 400 18px / 1 var(--ip-marker), var(--rounded);
+  color: var(--border);
+  background: var(--ink);
+  border-radius: 5px;
+  box-shadow: 0 2px 3px rgb(40 28 16 / 0.4), 0 8px 18px rgb(40 28 16 / 0.28);
+  cursor: pointer;
+}
+.controls button:hover {
+  background: #3c3732;
+}
+.root .controls button:focus-visible {
+  outline-color: var(--border);
+  box-shadow: 0 0 0 7px var(--ink);
+}
+.controls svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--orange);
+}
+.controls kbd {
+  margin-inline-start: 2px;
+  padding: 3px 6px 2px;
+  font: 700 12px / 1 var(--ip-plain), sans-serif;
+  border: 1px solid rgb(251 249 244 / 0.5);
+  border-radius: 3px;
+}
+@media (pointer: coarse) {
+  .controls kbd {
+    display: none;
+  }
+  .envelope li a {
+    min-height: 44px;
+    padding: 11px 0 5px;
+  }
+  .tape button {
+    min-height: 44px;
+    padding-inline: 8px;
+  }
+}
+
+/* ---- on the table ---- */
+.root[data-mode='table'] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.root[data-mode='table'] .table {
+  height: calc(100svh - 52px);
+}
+.root[data-mode='table'] .section,
+.root[data-mode='table'] .row {
+  display: contents;
+}
+.root[data-mode='table'] .heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.root[data-mode='table'] .shelf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  justify-content: center;
+  padding: 13px 20px 10px;
+}
+.root[data-mode='table'] .envelope {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+.root[data-mode='table'] .clip {
+  display: block;
+  position: absolute;
+  left: -8px;
+  top: -15px;
+  width: 16px;
+  height: 44px;
+  transform-origin: 8px 15px;
+  pointer-events: none;
+}
+.hint {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  width: 216px;
+  color: var(--pencil);
+  font: 400 19px / 1.22 var(--ip-hand), var(--rounded);
+  pointer-events: none;
+}
+.hint p {
+  transform: rotate(-1.4deg);
+}
+.pencil {
+  width: 104px;
+  margin: 0 0 6px 46px;
+  transform: rotate(-13deg);
+}
+.count {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  color: var(--pencil);
+  font: 400 23px / 1.2 var(--ip-hand), var(--rounded);
+}
+.dim {
+  position: absolute;
+  inset: -40px;
+  z-index: 99999;
+  background: radial-gradient(circle at 50% 45%, rgb(64 48 28 / 0.12), rgb(50 38 22 / 0.44));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+.root[data-reading] .dim {
+  opacity: 1;
+}
+
+/* until the scripts have dealt, only the bare table; if they never do, the tidy rows come after a while */
+@media (scripting: enabled) {
+  .root[data-mode='still'] .section {
+    opacity: 0;
+    animation: show 0.3s 4s forwards;
+  }
+}
+@keyframes show {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1023px) {
+  .root {
+    --gap: 22px;
+  }
+  .section {
+    padding-inline: 24px;
+  }
+  .row {
+    align-items: start;
+    gap: 34px 26px;
+  }
+  .row > article[data-body='me'] {
+    grid-column: 1 / -1;
+  }
+  .row > article:only-of-type {
+    max-width: 520px;
+  }
+  .row > article[data-body='me']:only-of-type {
+    max-width: none;
+  }
+  .tape {
+    max-width: 352px;
+  }
+  .ring {
+    right: 9%;
+    top: 63%;
+  }
+}
+@media (max-width: 599px) {
+  .root {
+    --gap: 9px;
+    padding-block: 12px 18px;
+  }
+  .table,
+  .root[data-mode='table'] .table {
+    min-height: calc(100svh - 30px);
+  }
+  .root[data-mode='table'] .table {
+    height: calc(200svh - 30px);
+  }
+  .top,
+  .table::before {
+    border-radius: 18px;
+  }
+  .table::before {
+    box-shadow: 0 0 0 1px #a39c8b, 0 0 0 2.5px #f1eee4, 0 0 0 3.5px #9d9889, 0 0 0 5px #dcd8cb, 0 0 0 6px #6f6b60, 0 10px 18px 6px rgb(28 32 28 / 0.42);
+  }
+  .section {
+    padding: 26px 15px 8px;
+  }
+  .row:not(.many) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+  .hint {
+    width: 330px;
+    font-size: 17.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pencil {
+    flex: none;
+    width: 74px;
+    margin: 0;
+  }
+  .root[data-mode='table'] .shelf {
+    gap: 8px 12px;
+    padding: 4px 12px;
+  }
+  .tape {
+    max-width: 100%;
+    font-size: 15px;
+  }
+  .root[data-mode='table'] .envelope {
+    width: min(318px, calc(100% - 40px));
+  }
+  .ring {
+    width: 124px;
+    right: -34px;
+    top: 41%;
+  }
+  .controls {
+    bottom: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dim {
+    transition: none;
+  }
+}
+@media print {
+  .root {
+    padding: 0;
+    background: none;
+  }
+  .top,
+  .table::before,
+  .controls {
+    display: none;
+  }
+}

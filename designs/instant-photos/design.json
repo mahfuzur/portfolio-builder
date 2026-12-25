@@ -1,0 +1,23 @@
+{
+  "slug": "instant-photos",
+  "name": "Instant Photos",
+  "brief": "briefs/123-instant-photos.md",
+  "summary": "A table scattered with white-bordered instant prints, each captioned by hand.",
+  "license": "MIT",
+  "settings": {
+    "start": "scatter",
+    "deal": true,
+    "seed": 1,
+    "photo": true,
+    "sections": ["about", "work", "projects", "skills", "education", "contact"],
+    "labels": {},
+    "colors": {
+      "table": "#e6dcc7",
+      "floor": "#7d9a93",
+      "border": "#fbf9f4",
+      "ink": "#25221f",
+      "teal": "#6ea69f",
+      "orange": "#e2985f"
+    }
+  }
+}
