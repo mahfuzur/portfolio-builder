@@ -1,0 +1,1142 @@
+.root {
+  --mask: #1f5b3a;
+  --under: #133d27;
+  --copper: #d9a441;
+  --legend: #eef2e6;
+  --pulse: #b8ff6a;
+  --lamp: #ff6b4a;
+  --bench: color-mix(in srgb, var(--under) 45%, #04100a);
+  --epoxy: #171c19;
+  --tin: color-mix(in srgb, var(--legend) 82%, #55635a);
+  --ink: #14261b;
+  --mono: var(--cb-silk), var(--cb-noto), var(--cb-arabic), var(--cb-hebrew), ui-monospace, 'Hiragino Sans', 'Noto Sans CJK SC', monospace;
+  --sans: var(--cb-text), var(--cb-noto), var(--cb-arabic), var(--cb-hebrew), system-ui, sans-serif;
+  position: relative;
+  background: var(--bench);
+  color: var(--legend);
+  font-family: var(--mono);
+  line-height: 1.25;
+}
+.root[data-live] {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+.root button {
+  cursor: pointer;
+}
+.root :focus-visible {
+  outline: 3px solid var(--pulse);
+  outline-offset: 3px;
+}
+
+/* ---------- the board under the window ---------- */
+
+.bench {
+  height: min(100vh, 900px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.bench::-webkit-scrollbar {
+  display: none;
+}
+.root[data-live] .bench {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  cursor: grab;
+}
+.root[data-live] .bench[data-drag],
+.root[data-live] .bench[data-drag] * {
+  cursor: grabbing;
+}
+.pad {
+  display: grid;
+  place-content: center;
+  width: max-content;
+  min-width: 100%;
+  min-height: 100%;
+  padding: 28px;
+}
+.plane {
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The board is held back for a moment so that it opens in its middle; it comes anyway if no script does. */
+.root:not([data-live]) .plane {
+  animation: come 0.01s 1.6s both;
+}
+.root:not([data-live]) [data-kind='me'] {
+  scroll-initial-target: nearest;
+  scroll-margin: 90px 40px;
+}
+@media (scripting: none) {
+  .root:not([data-live]) .plane {
+    animation: none;
+  }
+}
+@keyframes come {
+  from {
+    opacity: 0;
+  }
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.plane > ul {
+  position: static;
+}
+
+/* ---------- laminate, copper, holes ---------- */
+
+.mask {
+  fill: var(--mask);
+}
+.weave {
+  stroke: var(--under);
+  stroke-opacity: 0.16;
+  stroke-width: 1;
+}
+.edge {
+  fill: none;
+  stroke: color-mix(in srgb, var(--mask) 70%, var(--legend));
+  stroke-width: 2;
+}
+.copper {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: opacity 0.25s;
+}
+.plane[data-dim] .copper {
+  opacity: 0.5;
+}
+.trench {
+  stroke: var(--under);
+  stroke-width: 9;
+}
+.under {
+  stroke: color-mix(in srgb, var(--copper) 34%, var(--mask));
+  stroke-width: 3.5;
+}
+.bed {
+  stroke: color-mix(in srgb, var(--under) 72%, var(--mask));
+  stroke-width: 10;
+}
+.railBed {
+  stroke: color-mix(in srgb, var(--under) 72%, var(--mask));
+  stroke-width: 26;
+}
+.rail {
+  stroke: var(--copper);
+  stroke-width: 16;
+}
+.railShine {
+  stroke: color-mix(in srgb, var(--copper) 60%, var(--legend));
+  stroke-width: 3;
+}
+.top {
+  stroke: var(--copper);
+}
+.ring {
+  fill: var(--copper);
+}
+.stitch {
+  fill: color-mix(in srgb, var(--copper) 60%, var(--mask));
+}
+.hole {
+  fill: var(--bench);
+}
+
+/* ---------- parts ---------- */
+
+.silk {
+  fill: none;
+  stroke: var(--legend);
+  stroke-width: 2;
+  stroke-opacity: 0.85;
+}
+.body {
+  fill: var(--epoxy);
+}
+.bevel {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.1;
+  stroke-width: 1.5;
+}
+.plate {
+  fill: #202723;
+}
+.dimple {
+  fill: #323b36;
+}
+.pin {
+  fill: color-mix(in srgb, var(--tin) 78%, var(--mask));
+}
+.pinGold {
+  fill: var(--copper);
+}
+.pad {
+  fill: var(--copper);
+}
+.tin {
+  fill: var(--tin);
+}
+.clay {
+  fill: #b98a5a;
+}
+.coil {
+  fill: none;
+  stroke: var(--copper);
+  stroke-width: 3;
+}
+.can {
+  fill: var(--tin);
+}
+.canEdge {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.22;
+  stroke-width: 1.5;
+}
+.vent {
+  fill: var(--ink);
+  fill-opacity: 0.55;
+}
+.score {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.3;
+  stroke-width: 2;
+}
+.finger {
+  fill: var(--copper);
+}
+
+/* ---------- light ---------- */
+
+.wake,
+.halo,
+.bolt {
+  fill: none;
+  stroke: var(--pulse);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.wake {
+  stroke-width: 4;
+  stroke-opacity: 0.8;
+  stroke-dasharray: var(--len) calc(var(--len) + 20px);
+  animation: wake var(--ms) linear var(--at) both;
+}
+.halo,
+.bolt {
+  stroke-dasharray: 64px calc(var(--len) + 200px);
+  animation: bolt var(--ms) linear var(--at) both;
+}
+.halo {
+  stroke-width: 18;
+  stroke-opacity: 0.32;
+}
+.bolt {
+  stroke: color-mix(in srgb, var(--pulse) 45%, #fff);
+  stroke-width: 7;
+}
+.faint .wake {
+  stroke-width: 3;
+  stroke-opacity: 0.55;
+}
+@keyframes wake {
+  from {
+    stroke-dashoffset: calc(var(--len) + 10px);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes bolt {
+  from {
+    stroke-dashoffset: 74px;
+  }
+  98% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: calc(-1 * var(--len));
+    opacity: 0;
+  }
+}
+.start .wake {
+  stroke-width: 7;
+}
+.start .bolt {
+  stroke-width: 12;
+}
+.start .halo {
+  stroke-width: 30;
+}
+.start {
+  animation: fade 0.7s 2s both;
+}
+@keyframes fade {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------- the parts as buttons, with their lettering ---------- */
+
+.part {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  text-align: start;
+  line-height: 1.15;
+  color: var(--legend);
+  touch-action: pan-x pan-y;
+}
+.part:focus-visible {
+  outline: none !important;
+}
+.part b {
+  font-weight: 400;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.part span:not(.initials) {
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.part i {
+  font-style: normal;
+}
+/* the outline that lights */
+.part::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border: 3px solid var(--pulse);
+  border-radius: 7px;
+  opacity: 0;
+  pointer-events: none;
+}
+.part[data-kind='job']::after {
+  inset: -23px -9px;
+}
+.part[data-kind='me']::after {
+  inset: -25px;
+}
+.part[data-kind='skill']::after {
+  inset: 1px -3px;
+}
+.part[data-kind='link']::after {
+  inset: -4px -5px 0;
+}
+.part[data-kind='study']::after {
+  inset: -9px;
+  right: auto;
+  width: 150px;
+  border-radius: 50%;
+}
+.root[data-rtl] .part[data-kind='study']::after {
+  right: -9px;
+  left: auto;
+}
+.part[data-lit='a']::after {
+  animation: arrive-a 0.55s ease-out var(--at) both;
+}
+.part[data-lit='b']::after {
+  animation: arrive-b 0.55s ease-out var(--at) both;
+}
+@keyframes arrive-a {
+  from {
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+    box-shadow: 0 0 26px var(--pulse);
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+@keyframes arrive-b {
+  from {
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+    box-shadow: 0 0 26px var(--pulse);
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+.part[data-on]::after,
+.part[data-peek]::after,
+.part:focus-visible::after {
+  opacity: 1;
+  animation: none;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--pulse) 60%, transparent);
+}
+.part:focus-visible::after {
+  border-width: 5px;
+}
+
+.part[data-kind='job'] {
+  gap: 4px;
+  padding: 8px 14px 8px 28px;
+}
+.root[data-rtl] .part[data-kind='job'] {
+  padding: 8px 28px 8px 14px;
+}
+.part[data-kind='job'] b {
+  font-size: 18px;
+}
+.part[data-kind='job'] span,
+.part[data-kind='job'] i {
+  font-size: 14px;
+  color: #c3ccc0;
+}
+.part[data-kind='project'],
+.part[data-kind='side'] {
+  gap: 5px;
+  padding: 8px 14px 18px;
+  color: var(--ink);
+}
+.part[data-kind='project'] b,
+.part[data-kind='side'] b {
+  font-size: 17px;
+}
+.part[data-kind='project'] i,
+.part[data-kind='side'] i {
+  position: absolute;
+  bottom: 8px;
+  font-size: 14px;
+}
+.part[data-kind='skill'] {
+  padding: 0 4px 0 70px;
+  font-size: 15px;
+}
+.part[data-kind='skill'][data-right] {
+  padding: 0 70px 0 4px;
+  text-align: right;
+}
+.part[data-kind='study'] {
+  gap: 4px;
+  padding-inline-start: 156px;
+}
+.root[data-rtl] .part[data-kind='study'] {
+  padding: 0 156px 0 0;
+}
+.part[data-kind='study'] b {
+  font-size: 18px;
+}
+.part[data-kind='study'] span,
+.part[data-kind='study'] i {
+  font-size: 15px;
+}
+.part[data-kind='link'] {
+  padding: 18px 0 8px;
+  writing-mode: vertical-rl;
+  color: #1c1503;
+  font-size: 17px;
+  align-items: center;
+}
+.part[data-kind='link'] b {
+  -webkit-line-clamp: 1;
+  max-height: 100%;
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.root[data-rtl] .plane,
+.root[data-rtl] .card,
+.root[data-rtl] .sheet,
+.root[data-rtl] .index {
+  direction: rtl;
+}
+.root[data-rtl] .bench {
+  direction: ltr;
+}
+.initials {
+  align-self: center;
+  font-size: 92px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.root[data-form='phone'] .initials {
+  font-size: 72px;
+}
+
+/* A Latin name on a mirrored board still lines up on the right. */
+.root[data-rtl] :is(.legend, .title, .bank, .card, .index, .sheet) * ,
+.root[data-rtl] :is(.title, .bank),
+.root[data-rtl] .part:not([data-right]) * {
+  text-align: right;
+}
+.root[data-rtl] .part[data-kind='skill']:not([data-right]) * {
+  text-align: left;
+}
+.root[data-rtl] .part[data-right] * {
+  text-align: right;
+}
+.root[data-rtl][data-form='phone'] .legend * {
+  text-align: center;
+}
+.root[data-rtl] .vent {
+  display: none;
+}
+
+/* ---------- printed legends ---------- */
+
+.legend {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.legend h1 {
+  margin: 4px 0 10px;
+  font-size: var(--name);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+}
+.legend h1 span {
+  display: block;
+}
+.role {
+  position: relative;
+  min-height: 24px;
+  padding-inline-start: 44px;
+  font-size: 18px;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+.line {
+  max-width: 46ch;
+  font-size: 18px;
+  line-height: 25px;
+  overflow-wrap: anywhere;
+}
+.hint {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 20px;
+  color: color-mix(in srgb, var(--legend) 84%, var(--mask));
+}
+.hint span + span {
+  display: none;
+}
+@media (hover: none) {
+  .hint span {
+    display: none;
+  }
+  .hint span + span {
+    display: inline;
+  }
+}
+.root[data-form='phone'] .legend {
+  text-align: center;
+}
+.root[data-form='phone'] .role {
+  display: inline-block;
+}
+.lamp {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 4px;
+  width: 30px;
+  height: 16px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--lamp) 34%, var(--epoxy));
+  box-shadow:
+    -5px 0 0 -1px var(--tin),
+    5px 0 0 -1px var(--tin);
+  transition: background 0.2s;
+}
+/* without scripts nothing switches it on, so it is on */
+.root:not([data-live]) .lamp,
+.root[data-power='lit'] .lamp,
+.root[data-power='on'] .lamp {
+  background: color-mix(in srgb, var(--lamp) 88%, #fff);
+  box-shadow:
+    -5px 0 0 -1px var(--tin),
+    5px 0 0 -1px var(--tin),
+    0 0 18px 5px var(--lamp);
+}
+.title,
+.bank {
+  position: absolute;
+  font-size: 22px;
+  line-height: 26px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.bank {
+  padding: 7px 14px 0;
+  font-size: 17px;
+  line-height: 24px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- the tag at the pointer ---------- */
+
+.tag {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 0 16px;
+  padding: 7px 12px;
+  border-radius: 4px;
+  background: var(--epoxy);
+  color: var(--pulse);
+  font-size: 15px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tag svg {
+  flex: none;
+}
+.tag[data-flip] {
+  translate: calc(-100% - 32px) 0;
+}
+.root[data-rtl] .tag svg {
+  scale: -1 1;
+}
+
+/* ---------- the reference card ---------- */
+
+.card {
+  position: absolute;
+  z-index: 5;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  width: 360px;
+  max-width: calc(50% - 16px);
+  max-height: calc(100% - 264px);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--legend);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  box-shadow: 0 10px 34px #0007;
+  animation: dock 0.22s ease-out;
+}
+.card[data-side='left'] {
+  right: auto;
+  left: 16px;
+  max-height: calc(100% - 32px);
+}
+.root[data-rtl] .card[data-side='left'] {
+  max-height: calc(100% - 264px);
+}
+.root[data-rtl] .card[data-side='right'] {
+  max-height: calc(100% - 32px);
+}
+@keyframes dock {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+.card header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  padding-inline-start: 20px;
+  background: var(--epoxy);
+  color: var(--legend);
+  font-family: var(--mono);
+  font-size: 15px;
+}
+.held {
+  color: var(--pulse);
+}
+.card header button {
+  display: grid;
+  place-content: center;
+  width: 44px;
+  height: 44px;
+  margin-inline-start: auto;
+}
+.card header button:focus-visible {
+  outline-offset: -5px;
+}
+.cardBody {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 18px 20px 20px;
+}
+.card h2 {
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+.card h2:focus-visible,
+.card h2:focus {
+  outline: none;
+}
+.card p,
+.card li {
+  overflow-wrap: anywhere;
+}
+.cardText > p,
+.more p {
+  margin-top: 10px;
+}
+.cardText > p.cardRole {
+  margin-top: 5px;
+  font-weight: 600;
+}
+.cardText > p.cardWhen,
+.cardText > p.tags {
+  color: #47584c;
+}
+.cardText > p.cardWhen {
+  margin-top: 2px;
+}
+.points {
+  margin-top: 12px;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 24px;
+}
+.points li + li {
+  margin-top: 6px;
+}
+/* a point of the résumé is a pin of the chip */
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 8px;
+  width: 14px;
+  height: 8px;
+  border-radius: 1.5px;
+  background: color-mix(in srgb, var(--copper) 86%, #000);
+}
+.more h3,
+.joined h3 {
+  margin-top: 18px;
+  font-family: var(--mono);
+  font-size: 15px;
+  color: #35513f;
+}
+.more p {
+  margin-top: 2px;
+}
+.more p + p {
+  margin-top: 8px;
+}
+.out {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--copper) 86%, #000);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.joined ul {
+  margin-top: 6px;
+}
+.joined li + li {
+  margin-top: 4px;
+}
+.joined li > * {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  padding-inline-start: 38px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--mask) 13%, var(--legend));
+  text-align: start;
+  line-height: 1.3;
+}
+/* a pad with a short piece of copper */
+.joined li > *::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 11px;
+  top: 17px;
+  width: 9px;
+  height: 9px;
+  border: 3px solid color-mix(in srgb, var(--copper) 86%, #000);
+  border-radius: 50%;
+}
+.joined li > *:hover {
+  background: var(--pulse);
+}
+.joined b {
+  font-weight: 600;
+}
+.joined span {
+  color: #3d4f43;
+  font-size: 15px;
+}
+
+/* ---------- tools ---------- */
+
+.tools {
+  position: absolute;
+  z-index: 3;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 8px;
+}
+.tools button,
+.index header button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--legend);
+  border-radius: 5px;
+  background: var(--bench);
+  color: var(--legend);
+  font-size: 16px;
+}
+.tools button:hover,
+.index header button:hover {
+  background: var(--legend);
+  color: var(--ink);
+}
+.mini {
+  position: absolute;
+  z-index: 3;
+  right: 22px;
+  bottom: 78px;
+  width: 202px;
+  max-height: 150px;
+  border-radius: 5px;
+  background: var(--bench);
+  box-shadow: 0 0 0 5px var(--bench), 0 0 0 6.5px var(--legend);
+  cursor: pointer;
+  touch-action: none;
+}
+.root[data-rtl] .tools {
+  right: auto;
+  left: 16px;
+}
+.root[data-rtl] .mini {
+  right: auto;
+  left: 22px;
+}
+.mini path {
+  fill: var(--mask);
+}
+.mini rect {
+  fill: color-mix(in srgb, var(--legend) 60%, var(--mask));
+}
+.mini rect[data-kind='job'],
+.mini rect[data-kind='me'] {
+  fill: var(--epoxy);
+}
+.mini rect[data-kind='link'] {
+  fill: var(--copper);
+}
+.mini rect[data-on] {
+  fill: var(--pulse);
+}
+.mini .frame {
+  fill: none;
+  stroke: var(--legend);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------- the parts list ---------- */
+
+.index {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  background: #0008;
+}
+.index > div {
+  display: flow-root;
+  width: min(420px, 100%);
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 24px 32px;
+  background: var(--under);
+  animation: dock 0.2s ease-out;
+}
+.index header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 -24px;
+  padding: 16px 24px 12px;
+  background: var(--under);
+  font-size: 24px;
+}
+.index h3 {
+  margin: 18px 0 4px;
+  color: color-mix(in srgb, var(--copper) 78%, var(--legend));
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.index li button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 0;
+  text-align: start;
+  font-size: 17px;
+  border-bottom: 1px solid color-mix(in srgb, var(--legend) 20%, var(--under));
+}
+.index li button span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.index li button:hover {
+  color: var(--pulse);
+}
+.index small {
+  flex: none;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* ---------- the board as lists: without scripts, and on paper ---------- */
+
+.root[data-live] .sheet {
+  display: none;
+}
+.sheet {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.sheet h2 {
+  margin: 40px 0 14px;
+  font-family: var(--mono);
+  font-size: 26px;
+}
+.sheet > section > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 28px 32px;
+}
+.sheet h3 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.sheet h4 {
+  margin-top: 10px;
+  font-weight: 600;
+}
+.sheet li > p {
+  margin-top: 6px;
+}
+.sheet .wired {
+  color: color-mix(in srgb, var(--legend) 86%, var(--mask));
+}
+.sheet .wired a {
+  display: inline-block;
+  padding: 3px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sheet li:target {
+  outline: 3px solid var(--pulse);
+  outline-offset: 10px;
+}
+
+/* ---------- tablet and phone: the card comes from below ---------- */
+
+@media (max-width: 1079px) and (min-height: 521px) {
+  .card,
+  .card[data-side='left'],
+  .root[data-rtl] .card {
+    top: auto;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    width: auto;
+    max-width: none;
+    max-height: 42%;
+    border-radius: 12px 12px 0 0;
+    animation-name: rise;
+  }
+  .cardBody {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 32px;
+    align-items: start;
+    padding: 18px 28px 28px;
+  }
+  .cardText:only-child {
+    grid-column: 1 / -1;
+  }
+  .joined section:first-child h3 {
+    margin-top: 4px;
+  }
+  .tools {
+    top: 16px;
+    left: 16px;
+    right: auto;
+    bottom: auto;
+  }
+  .root[data-rtl] .tools {
+    left: auto;
+    right: 16px;
+  }
+  /* so that the parts along the lower edge can be moved clear of the card */
+  .root[data-card] .pad {
+    padding-bottom: 50vh;
+  }
+  .mini {
+    top: 21px;
+    right: 21px;
+    bottom: auto;
+    width: 120px;
+    max-height: 190px;
+  }
+  .root[data-rtl] .mini {
+    right: auto;
+    left: 21px;
+  }
+}
+@media (max-width: 639px) and (min-height: 521px) {
+  .card,
+  .card[data-side='left'],
+  .root[data-rtl] .card {
+    max-height: 48%;
+  }
+  .cardBody {
+    display: block;
+    padding: 16px 20px 28px;
+  }
+  .joined section:first-child h3 {
+    margin-top: 18px;
+  }
+  .mini {
+    top: 17px;
+    right: 17px;
+    width: 44px;
+    height: 132px;
+    max-height: none;
+    aspect-ratio: auto !important;
+    box-shadow: 0 0 0 1.5px var(--legend);
+  }
+  .root[data-rtl] .mini {
+    left: 16px;
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 40%;
+    opacity: 0;
+  }
+}
+/* a phone held sideways: no room for the map as well */
+@media (max-height: 520px) {
+  .mini {
+    display: none;
+  }
+  .card,
+  .card[data-side='left'],
+  .root[data-rtl] .card {
+    max-height: calc(100% - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .index > div,
+  .root:not([data-live]) .plane {
+    animation: none;
+  }
+  .wake {
+    animation: none;
+    stroke-dasharray: none;
+  }
+  .halo,
+  .bolt {
+    display: none;
+  }
+  .part[data-lit]::after {
+    animation: none;
+    opacity: 0.8;
+  }
+  .copper,
+  .lamp {
+    transition: none;
+  }
+}
+
+@media print {
+  .root,
+  .root[data-live] {
+    height: auto;
+    overflow: visible;
+    background: none;
+    color: #000;
+  }
+  .bench,
+  .card,
+  .tools,
+  .mini,
+  .tag,
+  .index {
+    display: none !important;
+  }
+  .root[data-live] .sheet,
+  .sheet {
+    display: block;
+    padding: 0;
+  }
+  .sheet .wired {
+    color: #333;
+  }
+  .sheet li {
+    break-inside: avoid;
+  }
+}

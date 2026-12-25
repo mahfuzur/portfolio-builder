@@ -1,0 +1,32 @@
+{
+  "slug": "circuit-board",
+  "name": "Circuit Board",
+  "brief": "briefs/136-circuit-board.md",
+  "summary": "A green printed circuit board.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["work", "projects", "side", "skills", "education", "contact"],
+    "wires": {
+      "Planting design": ["Fernbank Studio", "Tidewater Parks Trust"],
+      "Grading and drainage": ["Schoolyard Rain Gardens", "Greyfield & Moss"],
+      "Play spaces": ["Schoolyard Rain Gardens"],
+      "Waterfronts": ["Saltmarsh Boardwalk"],
+      "CAD": ["Greyfield & Moss", "Tidewater Parks Trust"],
+      "Physical models": ["Greyfield & Moss", "Fernbank Studio", "The Puddle Atlas"],
+      "Community workshops": ["Schoolyard Rain Gardens", "Fernbank Studio"],
+      "Planning hearings": ["Saltmarsh Boardwalk", "Kiln Yard Pocket Park"],
+      "Site supervision": ["Fernbank Studio", "Tidewater Parks Trust", "Greyfield & Moss"]
+    },
+    "belongs": {},
+    "direction": "auto",
+    "powerOn": true,
+    "colors": {
+      "mask": "#1f5b3a",
+      "under": "#133d27",
+      "copper": "#d9a441",
+      "legend": "#eef2e6",
+      "pulse": "#b8ff6a",
+      "lamp": "#ff6b4a"
+    }
+  }
+}
