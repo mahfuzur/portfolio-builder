@@ -1,0 +1,19 @@
+{
+  "slug": "radio-dial",
+  "name": "Radio Dial",
+  "brief": "briefs/119-radio-dial.md",
+  "summary": "A valve radio with a lit tuning scale.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "education", "experience", "projects", "skills", "more", "contact"],
+    "warmup": true,
+    "hiss": true,
+    "colors": {
+      "cabinet": "#5b3a22",
+      "cloth": "#b9a37c",
+      "glow": "#ffd98a",
+      "pointer": "#d2362b",
+      "eye": "#6fe3a0"
+    }
+  }
+}
