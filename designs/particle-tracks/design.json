@@ -1,0 +1,26 @@
+{
+  "slug": "particle-tracks",
+  "name": "Particle Tracks",
+  "brief": "briefs/134-particle-tracks.md",
+  "summary": "A detector image of curling particle trails from a collision.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "side", "skills", "education", "next", "contact"],
+    "opening": true,
+    "used": {
+      "Greyfield & Moss": ["Hand sketching", "CAD", "Physical models"],
+      "Tidewater Parks Trust": ["Planting design", "Grading and drainage", "Community workshops"],
+      "Fernbank Studio": ["Planting design", "Planning hearings"]
+    },
+    "belongs": {},
+    "direction": "auto",
+    "colors": {
+      "film": "#121110",
+      "cream": "#efe7d3",
+      "faint": "#6f6a5f",
+      "yellow": "#f0c544",
+      "red": "#e0523f",
+      "paper": "#e9e2cf"
+    }
+  }
+}
