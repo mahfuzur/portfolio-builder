@@ -1,0 +1,962 @@
+/* ---- the hall: a wall of dark glazed bricks, lit from above the sign */
+.hall {
+  --cream: #f4f1e6;
+  --ink: #17181a;
+  --quiet: #a9a79d;
+  --margin: 40px;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 28px var(--margin) 72px;
+  overflow-x: clip;
+  color: var(--cream);
+  font-family: var(--db-body), var(--db-kufi), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  background:
+    radial-gradient(90% 640px at 50% -90px, rgba(255, 238, 200, 0.17), transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='68'%3E%3Cg fill='none' stroke-width='1.5'%3E%3Cpath stroke='%23000' stroke-opacity='.42' d='M0 33.5h136M0 67.5h136M67.5 0v34M1 34v34'/%3E%3Cpath stroke='%23fff' stroke-opacity='.035' d='M0 1h136M0 35h136M69 0v33M2.500 35v33'/%3E%3C/g%3E%3C/svg%3E"),
+    var(--wall);
+}
+.hall > * {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+.hall :focus {
+  outline: none;
+}
+.hall :focus-visible {
+  outline: 3px solid var(--newest);
+  outline-offset: 3px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.slimOnly {
+  display: none;
+}
+
+/* ---- the enamel sign, its strip and the clock */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 20px;
+}
+.sign {
+  position: relative;
+  container-type: inline-size;
+  text-align: center;
+  border-radius: 5px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25),
+    0 12px 22px rgba(0, 0, 0, 0.5);
+}
+/* the two straps that carry the board under the sign */
+.straps::before,
+.straps::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  bottom: -28px;
+  width: 12px;
+  height: 32px;
+  background: linear-gradient(90deg, #2c2e31, #5b5e62 40%, #303235);
+}
+.straps::before {
+  left: 9%;
+}
+.straps::after {
+  right: 9%;
+}
+.sign h1 {
+  position: relative;
+  z-index: 1;
+  padding: 15px 34px 17px;
+  border-radius: 5px 5px 0 0;
+  font-family: var(--db-flap), var(--db-kufi), sans-serif;
+  font-weight: 600;
+  font-size: clamp(34px, calc((100cqw - 72px) / (var(--len) * 0.54)), 62px);
+  line-height: 1.1;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  color: #fff;
+  background:
+    radial-gradient(circle at 15px 50%, #d9dde2 0 3px, #0004 3.500px 5px, transparent 5.500px),
+    radial-gradient(circle at calc(100% - 15px) 50%, #d9dde2 0 3px, #0004 3.500px 5px, transparent 5.500px),
+    linear-gradient(174deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.03) 42%, rgba(0, 0, 0, 0.12)),
+    var(--sign);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 5px var(--sign),
+    inset 0 0 0 7px rgba(255, 255, 255, 0.92);
+}
+.sign h1:lang(ar) {
+  letter-spacing: 0;
+}
+.strip {
+  position: relative;
+  z-index: 1;
+  padding: 7px 34px 9px;
+  border-radius: 0 0 5px 5px;
+  font-family: var(--db-flap), var(--db-kufi), sans-serif;
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.35;
+  letter-spacing: 0.012em;
+  overflow-wrap: anywhere;
+  color: #14233a;
+  background: linear-gradient(180deg, #fffdf5, #e6e2d3);
+}
+.clock {
+  width: 126px;
+  height: 126px;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.55));
+}
+.clockCase {
+  fill: #4b4e52;
+}
+.clockEdge {
+  fill: #1c1d1f;
+}
+.clockFace {
+  fill: #f7f4ea;
+}
+.clockInk {
+  fill: #151617;
+}
+.clockSecond {
+  fill: var(--remark);
+}
+
+/* ---- the board. flaps.js reads these sizes, so the canvas and the table on top of it always agree. */
+.board {
+  position: relative;
+  padding: 0 22px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #34373b, #232527 5%, #1b1d1f 60%, #141517);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.5),
+    0 22px 44px rgba(0, 0, 0, 0.55);
+}
+.heads,
+.still tr {
+  display: grid;
+  grid-template-columns: 4fr 24fr 2fr 14fr;
+  column-gap: 14px;
+}
+.heads {
+  padding: 9px 0 6px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #d3d0c4;
+}
+.heads span {
+  min-width: 0;
+  white-space: nowrap;
+  padding-inline-start: 2px;
+}
+.flaps {
+  --lines: 1;
+  --rows: 12;
+  --pitch: 38;
+  --cell: 34;
+  --seam: 0;
+  --gap: 14;
+  position: relative;
+  height: calc(var(--rows) * var(--pitch) * 1px);
+  font-family: var(--db-flap), var(--db-kufi), 'PingFang SC', 'Hiragino Sans', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
+  background: #060607;
+  box-shadow: 0 0 0 4px #060607;
+}
+.flaps canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.flaps table {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: transparent;
+}
+.flaps thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.flaps tbody {
+  display: block;
+}
+.flaps tr {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--i) * var(--pitch) * 1px);
+  height: calc(var(--pitch) * 1px);
+  display: grid;
+  grid-template-columns: 4fr 24fr 2fr 14fr;
+  column-gap: calc(var(--gap) * 1px);
+  overflow: hidden;
+}
+.flaps td,
+.flaps th {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: 400;
+  text-align: start;
+}
+.flaps tr button {
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.flaps tr button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.flaps tr button:focus-visible {
+  outline: none;
+}
+.flaps tr button:focus-visible::after {
+  outline: 3px solid var(--newest);
+  outline-offset: -3px;
+  border-radius: 3px;
+}
+@media (hover: hover) {
+  .flaps tr:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+/* the row whose calling points are open has a lamp lit beside it on the frame */
+.flaps tr[data-open] {
+  overflow: visible;
+}
+.flaps tr[data-open]::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -17px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--newest);
+  box-shadow: 0 0 9px 1px var(--newest);
+}
+.rail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 7px 0 6px;
+}
+.rail p {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.small,
+.next {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.small {
+  color: #d3d0c4;
+}
+.small svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+.stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.small[aria-pressed='true'] {
+  color: var(--newest);
+}
+.next {
+  color: var(--ink);
+  background: linear-gradient(180deg, #fffdf4, #dcd8c9);
+  box-shadow:
+    0 2px 0 #7d7a70,
+    0 4px 8px rgba(0, 0, 0, 0.5);
+}
+.next span {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.next:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 #7d7a70;
+}
+
+/* ---- the selector buttons */
+.picks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+.picks > div {
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr);
+  align-items: baseline;
+}
+.picks > div > span {
+  font-size: 14px;
+  color: var(--quiet);
+}
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pick {
+  max-width: 100%;
+  min-height: 38px;
+  padding: 6px 15px 7px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  color: var(--cream);
+  background: linear-gradient(180deg, #44474c, #303236);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 3px 0 #0b0b0c,
+    0 5px 8px rgba(0, 0, 0, 0.45);
+}
+@media (hover: hover) {
+  .pick:hover {
+    background: linear-gradient(180deg, #54575d, #3a3d42);
+  }
+}
+.pick[aria-pressed='true'] {
+  color: #1a1505;
+  background: var(--newest);
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 4px rgba(90, 55, 0, 0.45),
+    0 0 18px color-mix(in srgb, var(--newest) 35%, transparent);
+}
+.late {
+  display: none;
+}
+.all .late {
+  display: block;
+}
+.more {
+  color: var(--quiet);
+  background: none;
+  box-shadow: inset 0 0 0 1px #55585d;
+}
+
+/* ---- the notice: a printed sheet behind glass */
+.panel {
+  margin-top: 26px;
+  padding: 9px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #55585c, #2b2d30 12%, #222426);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 16px 30px rgba(0, 0, 0, 0.5);
+}
+.sheet {
+  padding: 30px 38px 36px;
+  border-top: 10px solid var(--sign);
+  color: var(--ink);
+  background: linear-gradient(115deg, #fbf9f1, #f1eee2);
+}
+.sheet :focus-visible {
+  outline-color: var(--sign);
+}
+.sheet h2:focus-visible {
+  outline: none;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  column-gap: 60px;
+}
+.kicker {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sign);
+}
+.sheet h2 {
+  margin-top: 2px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.018em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.role {
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.when {
+  margin-top: 2px;
+  color: #55534b;
+}
+.paras {
+  display: grid;
+  gap: 12px;
+  max-width: 62ch;
+  margin-top: 16px;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.from {
+  margin-top: 14px;
+}
+.out,
+.hop {
+  font-weight: 600;
+  text-align: start;
+  overflow-wrap: anywhere;
+  color: var(--sign);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.out {
+  display: inline-block;
+  margin-top: 14px;
+}
+.out:hover,
+.hop:hover {
+  text-decoration-thickness: 2px;
+}
+.named {
+  margin-top: 22px;
+}
+.named > p:first-child {
+  font-size: 14px;
+  color: #55534b;
+}
+.named ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 6px;
+}
+.named button,
+.show {
+  min-height: 34px;
+  padding: 4px 12px 5px;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  color: var(--sign);
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.named button:hover,
+.show:hover {
+  color: #fff;
+  background: var(--sign);
+}
+.show {
+  margin-top: 18px;
+}
+.back {
+  display: block;
+  justify-self: start;
+  margin-top: 26px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #55534b;
+  cursor: pointer;
+}
+.back::before {
+  content: '↑ ';
+}
+.back:hover {
+  color: var(--ink);
+}
+
+/* the line and its stops */
+.stops {
+  position: relative;
+  margin-top: 14px;
+}
+.stops li {
+  position: relative;
+  padding: 0 0 20px 34px;
+  padding-inline: 34px 0;
+  overflow-wrap: anywhere;
+}
+.stops li:last-child {
+  padding-bottom: 0;
+}
+.stops li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 7px;
+  top: 12px;
+  bottom: -12px;
+  width: 5px;
+  background: var(--sign);
+}
+.stops li:last-child::before {
+  display: none;
+}
+.stops li::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 5px;
+  width: 15px;
+  height: 15px;
+  border: 4px solid var(--sign);
+  border-radius: 50%;
+  background: #fbf9f1;
+}
+.stops .terminus {
+  font-weight: 600;
+}
+.stops .terminus::after {
+  inset-inline-start: -1px;
+  top: 8px;
+  width: 21px;
+  height: 9px;
+  border: 0;
+  border-radius: 1px;
+  background: var(--sign);
+}
+.stops .on::after {
+  inset-inline-start: 0;
+  top: 4px;
+  width: 19px;
+  height: 14px;
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.stops .change::after {
+  border-color: var(--remark);
+}
+.year {
+  display: inline-block;
+  min-width: 3.2em;
+  font-variant-numeric: tabular-nums;
+}
+.under {
+  display: block;
+  font-size: 14px;
+  color: #55534b;
+}
+
+/* the person's own words, beside the paragraph */
+.notices {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+.notices dt {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sign);
+}
+.notices dd {
+  overflow-wrap: anywhere;
+}
+.notices > div + div {
+  padding-top: 16px;
+  border-top: 1px solid #cfcabb;
+}
+
+/* enquiries */
+.links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 0 40px;
+  margin-top: 18px;
+}
+.links a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
+  padding: 12px 0 13px;
+  border-top: 1px solid #cfcabb;
+}
+.links span {
+  min-width: 84px;
+  color: #55534b;
+}
+.links b {
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  color: var(--sign);
+}
+.links a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- the printed version */
+.still {
+  max-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  animation: print 1ms 5s forwards;
+}
+@keyframes print {
+  to {
+    max-height: none;
+    visibility: visible;
+  }
+}
+.still table {
+  display: block;
+  margin-top: 26px;
+  padding: 14px 22px 18px;
+  border-radius: 7px;
+  background: var(--flap);
+}
+.still tr {
+  grid-template-columns: 5fr 22fr 5fr 14fr;
+}
+.still thead,
+.still tbody {
+  display: block;
+}
+.still th,
+.still td {
+  min-width: 0;
+  padding: 7px 0;
+  font-weight: 500;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.still tbody tr {
+  border-top: 1px solid #333;
+  color: var(--letters);
+}
+
+/* the sheet's line is drawn stop by stop when a row is chosen */
+@media (prefers-reduced-motion: no-preference) {
+  .stops li {
+    animation: stop 1ms calc(var(--n) * 70ms + 60ms) backwards;
+  }
+  @keyframes stop {
+    from {
+      visibility: hidden;
+    }
+  }
+}
+
+/* ---- tablet, held upright: the same twelve rows, each tall enough for a finger */
+@media (max-width: 1000px) {
+  .hall {
+    --margin: 20px;
+    padding-top: 22px;
+  }
+  .top {
+    gap: 20px;
+  }
+  .sign h1 {
+    padding-inline: 30px;
+    font-size: clamp(30px, calc((100cqw - 64px) / (var(--len2) * 0.54)), 60px);
+  }
+  .strip {
+    padding-inline: 30px;
+    font-size: 19px;
+  }
+  .clock {
+    width: 118px;
+    height: 118px;
+  }
+  .board {
+    padding-inline: 14px;
+  }
+  .heads {
+    column-gap: 10px;
+  }
+  .flaps {
+    --pitch: 44;
+    --cell: 35;
+    --gap: 10;
+  }
+  .flaps tr[data-open]::before {
+    inset-inline-start: -13px;
+  }
+  .small,
+  .next {
+    min-height: 44px;
+  }
+  .pick {
+    min-height: 44px;
+    padding-inline: 14px;
+  }
+  .picks > div {
+    align-items: center;
+  }
+  .sheet {
+    padding: 24px 28px 30px;
+  }
+  .split {
+    column-gap: 36px;
+  }
+  .sheet h2 {
+    font-size: 27px;
+  }
+  .named button,
+  .show,
+  .back {
+    min-height: 44px;
+  }
+  .out,
+  .hop {
+    min-height: 44px;
+    margin-block: -10px;
+    padding-block: 10px;
+  }
+  .out {
+    margin-top: 4px;
+  }
+}
+
+/* ---- phone: a row is two lines of twenty cells, and six rows show at once */
+@media (max-width: 700px) {
+  .hall {
+    --margin: 10px;
+    padding-top: 12px;
+    padding-bottom: 40px;
+  }
+  .wideOnly {
+    display: none;
+  }
+  .slimOnly {
+    display: inline;
+  }
+  .top {
+    gap: 0 12px;
+    margin-bottom: 14px;
+  }
+  .sign {
+    display: contents;
+  }
+  .straps::before,
+  .straps::after {
+    display: none;
+  }
+  .sign h1 {
+    display: grid;
+    align-content: center;
+    text-align: center;
+    align-self: stretch;
+    padding: 12px 18px 14px;
+    border-radius: 5px;
+    font-size: clamp(22px, calc((100vw - 160px) / (var(--len2) * 0.54)), 54px);
+    background:
+      linear-gradient(174deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.03) 42%, rgba(0, 0, 0, 0.12)),
+      var(--sign);
+  }
+  .strip {
+    grid-column: 1 / -1;
+    order: 3;
+    margin-top: 10px;
+    padding: 7px 14px 8px;
+    border-radius: 4px;
+    font-size: 17px;
+  }
+  .clock {
+    width: 88px;
+    height: 88px;
+  }
+  .board {
+    padding-inline: 10px;
+  }
+  .heads,
+  .flaps tr {
+    grid-template-columns: 4fr 2fr 14fr;
+    column-gap: 8px;
+  }
+  .heads {
+    padding: 6px 0 5px;
+    font-size: 12px;
+    line-height: 15px;
+  }
+  .heads span:nth-child(2) {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+  .heads span:nth-child(n + 3),
+  .heads span:first-child {
+    grid-row: 2;
+  }
+  .flaps {
+    --lines: 2;
+    --rows: 6;
+    --pitch: 64;
+    --cell: 28;
+    --seam: 1;
+    --gap: 8;
+  }
+  .flaps tr[data-open]::before {
+    inset-inline-start: -8px;
+    width: 6px;
+    height: 6px;
+  }
+  .rail {
+    gap: 4px;
+    min-height: 56px;
+  }
+  .rail p {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .small {
+    justify-content: center;
+    min-width: 44px;
+    padding: 0 8px;
+  }
+  .small span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .next {
+    padding-inline: 12px;
+  }
+  .picks {
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .picks > div {
+    display: block;
+  }
+  .picks > div > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .keys {
+    gap: 5px;
+  }
+  .pick {
+    flex: 1 0 auto;
+    min-width: 44px;
+    padding-inline: 9px;
+    font-size: 13.5px;
+    text-align: center;
+  }
+  /* the skills are one line that is pushed along with a finger */
+  .strips {
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin-inline: calc(var(--margin) * -1);
+    padding: 4px var(--margin) 10px;
+    margin-block: -4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .strips::-webkit-scrollbar {
+    display: none;
+  }
+  .strips .pick {
+    flex: none;
+    max-width: 240px;
+    padding-inline: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .late {
+    display: block;
+  }
+  .strips .more {
+    display: none;
+  }
+  .panel {
+    margin-top: 16px;
+    padding: 6px;
+  }
+  .sheet {
+    padding: 18px 18px 24px;
+    border-top-width: 8px;
+  }
+  .split {
+    display: block;
+  }
+  .split > * + * {
+    margin-top: 26px;
+  }
+  .sheet h2 {
+    font-size: 24px;
+  }
+  .paras {
+    font-size: 16px;
+  }
+  .still table {
+    padding-inline: 12px;
+  }
+  .still thead {
+    display: none;
+  }
+  .still tr {
+    grid-template-columns: 4fr 2fr 14fr;
+  }
+  .still tbody th {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    padding-bottom: 0;
+  }
+  .still tbody td {
+    padding-top: 0;
+  }
+}
+
+/* a visitor who chooses their own colours reads the table itself */
+@media (forced-colors: active) {
+  .flaps canvas {
+    display: none;
+  }
+  .flaps table {
+    color: CanvasText;
+  }
+}

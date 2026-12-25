@@ -1,0 +1,20 @@
+{
+  "slug": "departures-board",
+  "name": "Departures Board",
+  "brief": "briefs/147-departures-board.md",
+  "summary": "A split-flap board in a station hall.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["work", "projects", "skills", "education", "contact"],
+    "uses": {},
+    "sound": true,
+    "colors": {
+      "wall": "#17181a",
+      "flap": "#0c0c0d",
+      "letters": "#f4f1e6",
+      "newest": "#f6c744",
+      "sign": "#1f4e8c",
+      "remark": "#d8442f"
+    }
+  }
+}
