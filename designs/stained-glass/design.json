@@ -1,0 +1,28 @@
+{
+  "slug": "stained-glass",
+  "name": "Stained Glass",
+  "brief": "briefs/171-stained-glass.md",
+  "summary": "A leaded window.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "lit": ["about"],
+    "dawn": true,
+    "titles": {
+      "experience": "Experience",
+      "projects": "Projects",
+      "more": "More projects",
+      "skills": "Skills",
+      "education": "Education",
+      "contact": "Contact"
+    },
+    "colors": {
+      "stone": "#14121a",
+      "inscription": "#efe6cc",
+      "ruby": "#b01f33",
+      "cobalt": "#1f4fa3",
+      "amber": "#e0a526",
+      "green": "#2f8a5b"
+    }
+  }
+}
