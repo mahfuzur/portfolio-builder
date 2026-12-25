@@ -1,0 +1,21 @@
+{
+  "slug": "honeycomb",
+  "name": "Honeycomb",
+  "brief": "briefs/184-honeycomb.md",
+  "summary": "A wall of wax hexagons.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "labels": {},
+    "grewFrom": {},
+    "direction": "auto",
+    "colors": {
+      "wall": "#2a1c0f",
+      "wax": "#f0d9a0",
+      "warm": "#e0b659",
+      "honey": "#d98a12",
+      "amber": "#a85d0c",
+      "cap": "#fbf3dc"
+    }
+  }
+}
