@@ -1,0 +1,21 @@
+{
+  "slug": "kintsugi",
+  "name": "Kintsugi",
+  "brief": "briefs/172-kintsugi.md",
+  "summary": "A broken bowl mended with gold.",
+  "license": "MIT",
+  "settings": {
+    "start": "pieces",
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "seams": {},
+    "direction": "auto",
+    "colors": {
+      "cloth": "#1c1917",
+      "glaze": "#a8bfae",
+      "band": "#3a5972",
+      "gold": "#d3a336",
+      "goldLight": "#f5dc8f",
+      "text": "#f1ecdf"
+    }
+  }
+}
