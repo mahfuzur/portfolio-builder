@@ -1,0 +1,19 @@
+{
+  "slug": "clay-stop-motion",
+  "name": "Clay Stop-Motion",
+  "brief": "briefs/179-clay-stop-motion.md",
+  "summary": "Modelling-clay sets with thumbprints left in.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "figure": "blue",
+    "colors": {
+      "backdrop": "#f2d9b8",
+      "blue": "#3f7cac",
+      "red": "#d9534a",
+      "yellow": "#f2c14e",
+      "green": "#6aa66a",
+      "text": "#2b2320"
+    }
+  }
+}

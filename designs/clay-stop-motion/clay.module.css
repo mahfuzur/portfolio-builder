@@ -1,0 +1,726 @@
+/* Every length that follows the set hangs on --s, the side of the square the set is drawn in. */
+.film {
+  --backdrop: #f2d9b8;
+  --blue: #3f7cac;
+  --red: #d9534a;
+  --yellow: #f2c14e;
+  --green: #6aa66a;
+  --white: #f6ead6;
+  --paper: #fffaf0;
+  --ink: #2b2320;
+  --wood: color-mix(in srgb, var(--backdrop) 72%, #b98a58);
+  --strip: 88px;
+  --s: min(calc(100vh - var(--strip)), 59vw);
+  --s: min(calc(100svh - var(--strip)), 59vw);
+  --left: max(0px, calc((100vw - var(--s) - 640px) / 2.6));
+  --script: var(--csm-noto), var(--csm-arabic), var(--csm-hebrew), system-ui, sans-serif;
+  position: relative;
+  color: var(--ink);
+  background: linear-gradient(color-mix(in srgb, var(--backdrop) 82%, #fff), var(--backdrop) 58%, color-mix(in srgb, var(--backdrop) 90%, #b98a58));
+  font: 400 17px/1.5 var(--csm-paper), var(--script);
+}
+.film[data-live] {
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.film :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--paper);
+}
+.film a {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.film a:hover {
+  text-decoration-thickness: 4px;
+}
+
+.sr,
+.film .away {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.film .away {
+  min-height: 0;
+}
+
+/* ---- a set ---- */
+.set {
+  position: relative;
+  height: calc(100vh - var(--strip));
+  height: calc(100svh - var(--strip));
+  overflow: hidden;
+}
+.film:not([data-live]) .set {
+  height: auto;
+  min-height: calc(100vh - var(--strip));
+  min-height: calc(100svh - var(--strip));
+}
+.film[data-live] .set {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.stage {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: var(--left);
+  width: var(--s);
+  height: var(--s);
+}
+/* a finger resting on the set drifts: without this the browser would take it for a scroll and end the hold */
+.film[data-live] .stage {
+  touch-action: none;
+}
+.set[data-bare] .stage {
+  inset-inline-start: calc((100vw - var(--s)) / 2);
+}
+.sheet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.front {
+  will-change: transform;
+}
+/* For a right-to-left name the whole sheet is turned over once it is drawn. Mirroring inside the drawing would
+   turn the light over too, and some browsers then paint the clay black. */
+.film[dir='rtl'] .sheet {
+  will-change: transform;
+  transform: scaleX(-1);
+}
+.film :global(.csm-pressed) {
+  font-family: var(--csm-press), var(--script);
+  font-weight: 600;
+}
+.film :global(.csm-tag) {
+  font-family: var(--csm-paper), var(--script);
+  font-weight: 700;
+}
+.squash {
+  position: absolute;
+  left: calc(var(--s) * (var(--x) - 0.1 * var(--k)));
+  top: calc(var(--s) * (var(--y) - 0.325 * var(--k)));
+  width: calc(var(--s) * 0.2 * var(--k));
+  height: calc(var(--s) * 0.335 * var(--k));
+  min-width: 44px;
+  border-radius: 40% 40% 24% 24%;
+  cursor: pointer;
+  touch-action: none;
+}
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%) rotate(-0.7deg);
+  max-width: calc(100% - 28px);
+  width: max-content;
+  padding: 6px 16px 7px;
+  background: var(--paper);
+  box-shadow: 1px 3px 4px rgb(58 31 18 / 0.35);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* ---- the title, pressed into a slab ---- */
+.title {
+  position: absolute;
+  top: 26px;
+  inset-inline-start: calc(var(--left) + 28px);
+  min-width: 160px;
+  padding: 13px 34px 15px;
+  font: 600 32px/1.15 var(--csm-press), var(--script);
+  color: color-mix(in srgb, var(--yellow) 16%, #4a2a1a);
+  text-shadow: 1.5px 2px 0 rgb(255 255 255 / 0.5);
+  text-align: center;
+  transform: rotate(-1.4deg);
+}
+.title span {
+  position: relative;
+}
+.slab {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ---- the paper ---- */
+.papers {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: calc(var(--left) + var(--s) + 6px);
+  width: min(600px, calc(100vw - var(--left) - var(--s) - 6px));
+  display: flex;
+  flex-direction: column;
+  padding: 34px 34px 0 20px;
+}
+.film[dir='rtl'] .papers {
+  padding: 34px 20px 0 34px;
+}
+.film[data-live] .papers {
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink) 45%, transparent) transparent;
+}
+/* without scripts nothing scrolls inside a set: it grows to hold its paper, and the scene keeps to the window */
+.film:not([data-live]) .set {
+  overflow: clip;
+  display: grid;
+  grid-template-columns: calc(var(--left) + var(--s) + 6px) minmax(0, 600px);
+}
+.film:not([data-live]) .stage {
+  position: sticky;
+  top: calc(100vh - var(--strip) - var(--s));
+  align-self: end;
+  margin-inline-start: var(--left);
+  inset-inline-start: auto;
+}
+.film:not([data-live]) .set[data-bare] {
+  grid-template-columns: 1fr;
+}
+.film:not([data-live]) .set[data-bare] .stage {
+  justify-self: center;
+  margin: 0;
+}
+.film:not([data-live]) .papers {
+  position: relative;
+  inset: auto;
+  width: auto;
+  grid-column: 2;
+}
+.papers[data-roll],
+.title[data-roll] {
+  visibility: hidden;
+}
+.papers > ul {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  display: grid;
+  gap: 24px;
+}
+/* a set that is not on has nothing to scroll, or Tab would stop at its empty box */
+.film[data-live] .away .papers {
+  overflow: visible;
+}
+/* the stick the cards are threaded on, down to its lump of clay */
+.papers > ul::before,
+.foot::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 46px;
+  top: -20px;
+  bottom: -4px;
+  width: 7px;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(90deg, #b98a58, #ecd0a2 38%, #d8b27c 62%, #a47543);
+  box-shadow: 3px 3px 3px rgb(58 31 18 / 0.28);
+}
+.foot {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 118px;
+  max-height: calc(var(--s) * 0.24);
+  margin-bottom: 62px;
+}
+.foot::before {
+  top: 0;
+  bottom: 8px;
+  border-radius: 0;
+}
+.foot::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 14px;
+  bottom: -8px;
+  width: 70px;
+  height: 32px;
+  border-radius: 48% 52% 38% 42% / 72% 76% 30% 34%;
+  background: radial-gradient(120% 130% at 32% 12%, color-mix(in srgb, var(--red) 76%, #fff), var(--red) 42%, color-mix(in srgb, var(--red) 72%, #3a1f12) 92%);
+  box-shadow: 4px 7px 8px rgb(58 31 18 / 0.34);
+}
+
+.card {
+  position: relative;
+  padding: 20px 24px 22px;
+  background: linear-gradient(168deg, #fff, var(--paper) 34%, color-mix(in srgb, var(--paper) 92%, #c9a878));
+  box-shadow: 1px 2px 1px rgb(58 31 18 / 0.2), 4px 8px 12px rgb(58 31 18 / 0.26);
+  overflow-wrap: anywhere;
+  cursor: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.card:nth-child(3n + 1) {
+  transform: rotate(-0.5deg);
+}
+.card:nth-child(3n + 2) {
+  transform: rotate(0.6deg);
+}
+/* where the stick comes through the paper: two slits with a piece of it between them */
+.card::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 46px;
+  top: 5px;
+  width: 7px;
+  height: 11px;
+  background: linear-gradient(90deg, #b98a58, #ecd0a2 38%, #d8b27c 62%, #a47543);
+  box-shadow: 0 -1.500px 0 rgb(58 31 18 / 0.5), 0 1.500px 0 rgb(58 31 18 / 0.5);
+}
+.film .out {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* the first pose of a card that is being pushed on */
+.film .fresh {
+  transform: translateY(-12px) rotate(2.4deg);
+}
+.icon {
+  float: inline-end;
+  width: 62px;
+  height: 64px;
+  margin: 0 -6px 4px 10px;
+  overflow: visible;
+}
+.card header {
+  margin-bottom: 8px;
+}
+.card h2,
+.card h3,
+.card h4 {
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.card h4,
+.list h3 {
+  font-size: 18px;
+}
+.card header:first-child:last-child,
+.card > :last-child {
+  margin-bottom: 0;
+}
+.sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  font-size: 16px;
+}
+.when {
+  color: color-mix(in srgb, var(--ink) 78%, var(--paper));
+}
+.card p + p,
+.card p + ul,
+.card ul + p,
+.card header + p {
+  margin-top: 8px;
+}
+.lead {
+  padding: 26px 28px 26px;
+}
+.line {
+  font-size: 23px;
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+.lead .sub {
+  margin-top: 14px;
+}
+.lead .sub span:first-child {
+  font-weight: 700;
+}
+.points {
+  display: grid;
+  gap: 4px;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 18px;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 1px;
+  top: 0.55em;
+  width: 9px;
+  height: 8px;
+  border-radius: 55% 45% 52% 48%;
+  background: var(--red);
+}
+.tags li {
+  display: inline;
+}
+.tags li:not(:last-child)::after {
+  content: ', ';
+}
+.points + .tags,
+.card p + .tags {
+  margin-top: 10px;
+  font-size: 16px;
+  color: color-mix(in srgb, var(--ink) 82%, var(--paper));
+}
+.list {
+  display: grid;
+  gap: 16px;
+}
+.list > li + li {
+  padding-top: 14px;
+  border-top: 2px dotted color-mix(in srgb, var(--ink) 34%, transparent);
+}
+.list header {
+  margin-bottom: 0;
+}
+.links {
+  display: grid;
+  gap: 2px;
+}
+.links > div {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 0 14px;
+}
+.links dd {
+  text-align: start;
+}
+.links dt,
+.links dd {
+  padding: 9px 0;
+}
+.links dt {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.links a {
+  display: inline-block;
+  margin: -9px 0;
+  padding: 9px 0;
+}
+
+/* ---- the front edge of the table ---- */
+.strip {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  height: var(--strip);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 0 28px;
+  background: linear-gradient(color-mix(in srgb, var(--wood) 70%, #fff) 0 3px, var(--wood) 3px 82%, color-mix(in srgb, var(--wood) 90%, #6b3f1c));
+  box-shadow: 0 -5px 12px rgb(58 31 18 / 0.28);
+}
+.strip nav {
+  grid-column: 2;
+}
+.strip ol {
+  display: flex;
+}
+.strip a {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-width: 92px;
+  min-height: 72px;
+  padding: 0 6px;
+  font-size: 15px;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.strip a svg {
+  width: 54px;
+  height: 45px;
+  overflow: visible;
+}
+.strip a[aria-current] span {
+  font-weight: 700;
+}
+.strip a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.strip a:hover svg {
+  transform: translateY(-2px);
+}
+.label {
+  justify-self: start;
+  min-width: 104px;
+  min-height: 46px;
+  padding: 8px 18px;
+  background: var(--paper);
+  box-shadow: 1px 2px 1px rgb(58 31 18 / 0.25), 2px 4px 6px rgb(58 31 18 / 0.3);
+  font-weight: 700;
+  cursor: pointer;
+  transform: rotate(-0.8deg);
+}
+.label:last-child {
+  grid-column: 3;
+  justify-self: end;
+  transform: rotate(0.7deg);
+}
+.label:first-child {
+  grid-column: 1;
+}
+.label:hover {
+  background: #fff;
+}
+.label:active {
+  transform: translateY(2px);
+}
+.label[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---- a tablet held upright, and a phone: the set above, the paper below it on the table ---- */
+@media (max-width: 899px) and (min-aspect-ratio: 1/1) {
+  .film {
+    --strip: 60px;
+  }
+  .hint {
+    bottom: 4px;
+    padding: 2px 10px 3px;
+    font-size: 13px;
+  }
+  .strip a {
+    min-width: 48px;
+    min-height: 48px;
+  }
+  .strip a span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .film {
+    --set: 61vh;
+    --set: 61svh;
+    --s: min(var(--set), 100vw);
+    --left: 0px;
+    background: color-mix(in srgb, var(--wood) 55%, #fff);
+  }
+  .set,
+  .film:not([data-live]) .set {
+    display: flex;
+    flex-direction: column;
+  }
+  .stage,
+  .film:not([data-live]) .stage,
+  .set[data-bare] .stage {
+    position: relative;
+    align-self: auto;
+    inset: auto;
+    flex: none;
+    width: var(--s);
+    margin: 0 auto;
+    padding: 0;
+  }
+  /* the wall of the set runs the whole width, and nothing hangs over the paper */
+  .set::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--s);
+    background: linear-gradient(color-mix(in srgb, var(--backdrop) 82%, #fff), var(--backdrop) 58%, color-mix(in srgb, var(--backdrop) 90%, #b98a58));
+  }
+  .stage {
+    clip-path: inset(0 -100vw);
+  }
+  .set[data-bare] {
+    --s: min(100vw, calc(100vh - var(--strip)));
+    justify-content: center;
+    background: linear-gradient(color-mix(in srgb, var(--backdrop) 82%, #fff), var(--backdrop));
+  }
+  .set[data-bare]::before {
+    content: none;
+  }
+  .set[data-bare] .stage {
+    clip-path: none;
+    margin-top: auto;
+  }
+  .title {
+    top: 22px;
+    inset-inline-start: 28px;
+  }
+  .papers,
+  .film:not([data-live]) .papers,
+  .film[dir='rtl'] .papers {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    padding: 34px 40px 34px;
+    box-shadow: inset 0 7px 9px -4px rgb(58 31 18 / 0.36);
+  }
+  .papers > ul {
+    margin: 0;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 30px 26px;
+  }
+  .papers > ul::before,
+  .foot {
+    display: none;
+  }
+  /* each card has a short stick of its own */
+  .card::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-inline-start: 46px;
+    top: -15px;
+    width: 7px;
+    height: 20px;
+    border-radius: 4px 4px 0 0;
+    background: linear-gradient(90deg, #b98a58, #ecd0a2 38%, #d8b27c 62%, #a47543);
+  }
+  .line {
+    font-size: 28px;
+  }
+  /* a finger needs 44px */
+  .card p a {
+    display: inline-block;
+    margin: -11px 0;
+    padding: 11px 0;
+  }
+  .lead,
+  .card:only-child {
+    grid-column: 1 / -1;
+  }
+  .strip {
+    padding: 0 20px;
+    gap: 8px;
+  }
+  .strip a {
+    min-width: 72px;
+    padding: 0 3px;
+  }
+  .label {
+    min-width: 84px;
+    padding: 8px 12px;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 599px) {
+  .film {
+    --set: 47vh;
+    --set: 47svh;
+    --strip: 112px;
+    font-size: 16px;
+  }
+  .title {
+    top: 12px;
+    inset-inline-start: 14px;
+    min-width: 120px;
+    padding: 9px 22px 11px;
+    font-size: 23px;
+  }
+  .hint {
+    bottom: 8px;
+    padding: 4px 12px 5px;
+    font-size: 15px;
+  }
+  .papers,
+  .film[dir='rtl'] .papers {
+    padding: 28px 16px 26px;
+  }
+  .papers > ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .card {
+    padding: 18px 18px 18px;
+  }
+  .card::before,
+  .card::after {
+    inset-inline-start: 30px;
+  }
+  .line {
+    font-size: 22px;
+  }
+  .card h2,
+  .card h3 {
+    font-size: 19px;
+  }
+  .links > div {
+    grid-template-columns: 86px 1fr;
+  }
+  .links dt,
+  .links dd {
+    padding: 11px 0;
+  }
+  .links a {
+    margin: -11px 0;
+    padding: 11px 0;
+  }
+  .strip {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 48px 48px;
+    align-content: center;
+    gap: 2px 10px;
+    padding: 0 12px;
+  }
+  .strip nav {
+    grid-area: 1 / 1 / 2 / 3;
+    justify-self: center;
+  }
+  .strip a {
+    min-width: 48px;
+    min-height: 48px;
+  }
+  .strip a span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .label,
+  .label:first-child {
+    grid-area: 2 / 1;
+    min-height: 44px;
+    justify-self: stretch;
+  }
+  .label:last-child {
+    grid-area: 2 / 2;
+    justify-self: stretch;
+  }
+  .label:first-child:last-child {
+    grid-column: 1 / 3;
+  }
+}
+/* seven or more sets on a narrow phone still leave each dot 44px */
+@media (max-width: 359px) {
+  .strip a {
+    min-width: 44px;
+  }
+}
