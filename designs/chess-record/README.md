@@ -18,7 +18,7 @@ A chessboard printed as a book diagram, and beside it the score sheet of a game 
 
 **Order.** Moves go by first date. A project with only a year comes after a job from that year. An undated entry stays beside its older neighbour in the same list. If a list has no dates at all, studies and jobs go first and projects last.
 
-**The game.** `game.js` holds forty moves composed for this design and checked with a chess rules library: every move is legal, the game belongs to no real match, and it stops level and unfinished, with the asterisk that marks a game in progress. One entry plays one move; with more than forty, the oldest share. Black's replies carry no comment.
+**The game.** `game.js` holds forty moves composed for this design and checked with a chess rules library: every move is legal, the game belongs to no real match, and it stops unfinished with the sides a pawn apart, under the asterisk that marks a game in progress. One entry plays one move; with more than forty, the oldest share. Black's replies carry no comment.
 
 ## Using it
 
@@ -47,7 +47,7 @@ The marks that come with the design belong to the sample résumé. They show not
 
 ## Scripts and fallbacks
 
-With reduced motion the pieces change square without being lifted, and there is no setting up. With scripts off, the page is the sheet with every annotation open and the board in its starting position. If scripts are on but do not arrive, the annotations open by themselves after six seconds. For a résumé in a right-to-left script the board and the sheet change sides; the notation keeps its own direction.
+With reduced motion the pieces change square without being lifted, and there is no setting up. With scripts off, the page is the sheet with every annotation open and the board in its starting position. If scripts are on but do not arrive, the annotations open by themselves after six seconds. For a résumé in a right-to-left script the board and the sheet change sides, and so do the arrows, on the page and on the keyboard; the notation keeps its own direction.
 
 ## Fonts
 

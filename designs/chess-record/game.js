@@ -1,5 +1,5 @@
 // The game on the sheet: forty moves, composed for this design and checked move by move with a
-// chess rules library. It is no real match, and it stops level and unfinished. One line is one
+// chess rules library. It is no real match, and it stops unfinished, a pawn apart. One line is one
 // numbered move, White's then Black's: the move as it is written, then the squares it goes from
 // and to. No piece is promoted and no pawn takes in passing, so `play` below need not know how.
 const GAME = `

@@ -257,7 +257,7 @@ export default function ChessRecord({ resume, settings }) {
         <section ref={figure} className={s.figureBox} aria-label="The board">
           <Board ply={game.ply} lift={game.lift} landed={game.landed} setting={!begun} ring={m.pieces[piece]?.type} label={heard} />
           <Tray ply={game.ply} />
-          <div className={s.under} dir="ltr">
+          <div className={s.under}>
             {here && (
               <p className={s.subject} dir="auto" aria-hidden="true">
                 {here}
@@ -268,7 +268,7 @@ export default function ChessRecord({ resume, settings }) {
                 <path d="M15 5 L8 12 L15 19" />
               </svg>
             </button>
-            <p className={s.caption}>
+            <p className={s.caption} dir="ltr">
               <span aria-hidden="true">
                 {current ? (
                   <>
