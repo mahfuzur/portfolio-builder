@@ -1,0 +1,30 @@
+{
+  "slug": "bento-grid",
+  "name": "Bento Grid",
+  "brief": "briefs/066-bento-grid.md",
+  "summary": "A grid of rounded tiles of different sizes for intro, work, skills and location.",
+  "license": "MIT",
+  "settings": {
+    "tiles": [
+      { "tile": "about", "desktop": "2x2", "tablet": "2x2", "phone": "2x2" },
+      { "tile": "work", "desktop": "2x1", "tablet": "1x2", "phone": "2x1" },
+      { "tile": "skills", "desktop": "1x2", "tablet": "1x2", "phone": "1x2" },
+      { "tile": "contact", "desktop": "1x1", "tablet": "1x1", "phone": "1x1" },
+      { "tile": "project-1", "desktop": "2x1", "tablet": "2x1", "phone": "2x1" },
+      { "tile": "location", "desktop": "1x1", "tablet": "1x1", "phone": "1x1" },
+      { "tile": "project-2", "desktop": "1x1", "tablet": "2x1", "phone": "1x1" },
+      { "tile": "project-3", "desktop": "1x1", "tablet": "1x1", "phone": "1x1" },
+      { "tile": "education", "desktop": "1x1", "tablet": "1x1", "phone": "1x1" },
+      { "tile": "more", "desktop": "1x1", "tablet": "2x1", "phone": "1x1" }
+    ],
+    "timeZones": { "Port Halden": "UTC" },
+    "colors": {
+      "ground": "#f4f2ee",
+      "ink": "#1a1a1a",
+      "butter": "#ffe9a6",
+      "mint": "#c8ecd9",
+      "lavender": "#dcd4fb",
+      "blush": "#ffd3c7"
+    }
+  }
+}
