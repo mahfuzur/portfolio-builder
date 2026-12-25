@@ -1,0 +1,19 @@
+{
+  "slug": "search-results",
+  "name": "Search Results",
+  "brief": "briefs/075-search-results.md",
+  "summary": "A results page for a search on the person's name: a knowledge box, ranked results with snippets, related questions and a working query field.",
+  "license": "MIT",
+  "settings": {
+    "searchName": "Whoabout",
+    "sections": ["work", "projects", "skills", "education", "questions", "contact"],
+    "suggestions": [],
+    "colors": {
+      "ink": "#1f2328",
+      "muted": "#5f6672",
+      "title": "#1a3fb8",
+      "visited": "#6b3fa0",
+      "match": "#fff3bf"
+    }
+  }
+}
