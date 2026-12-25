@@ -1,0 +1,19 @@
+{
+  "slug": "handscroll",
+  "name": "Handscroll",
+  "brief": "briefs/175-handscroll.md",
+  "summary": "A long ink handscroll unrolled from right to left or left to right.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "writing": "auto",
+    "opening": true,
+    "colors": {
+      "paper": "#ece2ca",
+      "ink": "#1b1a18",
+      "silk": "#3c4a59",
+      "seal": "#b7311e",
+      "table": "#211c17"
+    }
+  }
+}
