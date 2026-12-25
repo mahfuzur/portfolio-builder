@@ -1,0 +1,21 @@
+{
+  "slug": "tree-rings",
+  "name": "Tree Rings",
+  "brief": "briefs/142-tree-rings.md",
+  "summary": "A cross-section of a trunk.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "grow": true,
+    "direction": "auto",
+    "skillYears": {},
+    "colors": {
+      "bench": "#f3ede2",
+      "heartwood": "#9c6b43",
+      "sapwood": "#dcb98a",
+      "lines": "#6a4528",
+      "bark": "#3b2a20",
+      "pencil": "#2f5d8a"
+    }
+  }
+}
