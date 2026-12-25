@@ -438,7 +438,10 @@ export function createScene(holder, { sides, way, colors, fonts, calm, opening, 
       const [first, now] = [held.track[0], performance.now()]
       const end = held.track[held.track.length - 1]
       const v = now - end[0] > 90 ? 0 : (-way * (end[1] - first[1])) / reach / Math.max(0.03, (end[0] - first[0]) / 1000 || 0.03)
-      goal = count === 1 ? Math.round(goal) : Math.round(goal + clamp(v * 0.16, -0.62, 0.62))
+      // the nearest side; a quick flick that would fall short still turns one, and never skips one
+      const near = Math.round(goal)
+      const flick = count > 1 && Math.abs(v) > 0.9 && Math.abs(goal - held.turn) > 0.06 && near === Math.round(held.turn)
+      goal = near + (flick ? Math.sign(v) : 0)
       tiltGoal = 0
       held = null
       wake()

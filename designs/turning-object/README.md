@@ -79,5 +79,5 @@ Nothing is drawn unless something moves, and never while the page is hidden.
 
 - The word "Projects" can run a little over the edge of its plane onto the next.
 - The upright front of the Education block shows hardly any of the clay's flecks.
-- Flutes get very narrow when there are more than about sixteen skill groups.
+- The number of flutes has no upper limit, and the drum has been looked at with eight skill groups at most. With twelve projects or more the planes have not been looked at either; eleven have.
 - The design's own words ("Experience", "Drag to turn") are English.
