@@ -1,0 +1,87 @@
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Every loop ends exactly where it began, so none of them has a seam. */
+.quarter {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: quarter 9s linear infinite;
+}
+.grow {
+  animation: grow 11s linear infinite;
+}
+.slide {
+  animation: slide 18s linear infinite;
+}
+.step {
+  animation: step 12s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+.wedge {
+  animation: wedge 9s linear infinite;
+}
+.spin {
+  animation: spin 40s linear infinite;
+}
+.rise,
+.fall {
+  animation: breathe 5s ease-in-out infinite alternate;
+}
+@keyframes quarter {
+  to {
+    transform: rotate(90deg);
+  }
+}
+@keyframes grow {
+  to {
+    transform: scale(var(--q));
+  }
+}
+@keyframes slide {
+  to {
+    transform: translateX(var(--p));
+  }
+}
+@keyframes step {
+  0%,
+  12% {
+    transform: rotate(0deg);
+  }
+  25%,
+  37% {
+    transform: rotate(90deg);
+  }
+  50%,
+  62% {
+    transform: rotate(180deg);
+  }
+  75%,
+  87% {
+    transform: rotate(270deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes wedge {
+  to {
+    transform: rotate(var(--turn));
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes breathe {
+  to {
+    transform: scaleY(0.55);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art * {
+    animation: none !important;
+  }
+}
