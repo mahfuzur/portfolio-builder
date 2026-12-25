@@ -596,7 +596,11 @@ export function startRoom(root, { ids, rtl, colors, drift, tilt, onMode, onRelea
     }
   })
   listen(window, 'keydown', (e) => {
-    if (e.key === 'Escape' && pin) onRelease()
+    if (e.key !== 'Escape' || !pin) return
+    // focus inside the text goes back to the title before the text is put away
+    const el = by[pin.id].el
+    if (el.contains(document.activeElement)) $('[aria-expanded="true"]', el)?.focus({ preventScroll: true })
+    onRelease()
   })
   listen(window, 'resize', () => resize())
   listen(window, 'scroll', () => mode === 'file' && nudge(), { passive: true })
@@ -634,7 +638,12 @@ export function startRoom(root, { ids, rtl, colors, drift, tilt, onMode, onRelea
       pin = nextPin
       if (fresh) pinnedAt = -root.getBoundingClientRect().top
       if (want === mode) layout()
-      if (!pin) return
+      if (!pin) {
+        // one of the earlier ones had the focus and is put away again: the slab they wait behind takes it
+        const li = root.contains(document.activeElement) && document.activeElement.closest('[data-list] > li')
+        if (li && li.offsetWidth < 4) $('[data-sub="more"] button', li.parentElement)?.focus({ preventScroll: true })
+        return
+      }
       // bring the chosen one into view inside a list longer than its place
       const li = by[pin.id].el.querySelector('[data-open]')
       const list = li?.closest('[data-list]')
