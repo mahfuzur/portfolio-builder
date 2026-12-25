@@ -1,0 +1,18 @@
+{
+  "slug": "four-seasons",
+  "name": "Four Seasons",
+  "brief": "briefs/183-four-seasons.md",
+  "summary": "One landscape seen through a year.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "education", "experience", "projects", "skills", "contact"],
+    "colors": {
+      "sky": "#cfe3ee",
+      "spring": "#8dbb6a",
+      "summer": "#3f7d4e",
+      "autumn": "#c8642d",
+      "snow": "#e8eef2",
+      "bark": "#3b2f2a"
+    }
+  }
+}

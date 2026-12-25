@@ -1,0 +1,669 @@
+/* One unit of the drawn world is --u wide. The foot of the tree is --tx from the left of the
+   picture and --ty from its top. The scripts read both from here, so the layout has one source. */
+.root {
+  --stage: 100svh;
+  --u: min(100svh / 800, 100vw / 1290);
+  --tx: calc(100% - 414 * var(--u));
+  --ty: calc(100% - 128 * var(--u));
+  --side: max(64px, 7vw);
+  --column: min(470px, 100vw - 752 * var(--u) - var(--side));
+  position: relative;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: var(--tint, var(--low));
+  color: var(--ink);
+  font: 400 18px/1.6 var(--fs-text), system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.root :focus {
+  outline: none;
+}
+.root :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.root section:focus-visible,
+.root article:focus-visible,
+.root .words:focus-visible,
+.root h2:focus-visible {
+  outline: none;
+}
+
+/* ---- the picture: one layer behind the words, one before them ---- */
+.stage {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: var(--stage);
+  overflow: hidden;
+  pointer-events: none;
+}
+.root[data-live] .stage,
+.root[data-live] .marker {
+  position: fixed;
+}
+.back {
+  z-index: 0;
+  background: linear-gradient(var(--high), var(--low) calc(100% - 128 * var(--u)));
+}
+.front {
+  z-index: 2;
+}
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.world {
+  position: absolute;
+  left: calc(var(--tx) - 1900 * var(--u));
+  top: calc(var(--ty) - 760 * var(--u));
+  width: calc(2900 * var(--u));
+  height: calc(1180 * var(--u));
+}
+.world svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.root[data-live] .stage [data-still] {
+  display: none;
+}
+/* for scripts that run from the right, the whole view is seen in a mirror */
+.root[dir='rtl'] .stage,
+.root[dir='rtl'] .over {
+  transform: scaleX(-1);
+}
+
+/* ---- the words, standing in the sky and rising from behind the hill ---- */
+.season {
+  padding-inline-start: var(--side);
+  scroll-margin-top: 13svh;
+}
+.season + .season {
+  margin-block-start: 66svh;
+  min-height: 70svh;
+}
+.season.last {
+  min-height: 100svh;
+  padding-block-end: calc(205 * var(--u));
+}
+.hero,
+.words {
+  position: relative;
+  z-index: 1;
+  max-width: var(--column);
+}
+.words + .words,
+.hero + .words {
+  margin-block-start: 20svh;
+}
+.hero {
+  min-height: calc(100svh - 128 * var(--u));
+  padding-block-start: 13svh;
+}
+.name {
+  font-family: var(--fs-title), Georgia, serif;
+  font-weight: 500;
+  font-size: min(108px, 15svh, var(--column) / var(--fit3));
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+  margin-inline-start: -0.03em;
+  text-wrap: balance;
+}
+.role {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin-block-start: 26px;
+  font-size: 17px;
+}
+.role b {
+  font-weight: 700;
+}
+.lead {
+  margin-block-start: 18px;
+  max-width: 25em;
+  font-size: 23px;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+.longer {
+  font-size: 19px;
+}
+.hint {
+  margin-block-start: 30px;
+  color: var(--soft);
+  font-size: 16px;
+}
+
+.title {
+  font-family: var(--fs-title), Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(38px, 6.4svh, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin-block-end: 26px;
+  scroll-margin-top: 13svh;
+}
+.title span {
+  display: block;
+  margin-block-end: 8px;
+  color: var(--soft);
+  font: 500 16px/1.3 var(--fs-text), system-ui, sans-serif;
+  letter-spacing: 0;
+}
+.words h3 {
+  font-family: var(--fs-title), Georgia, serif;
+  font-weight: 600;
+  font-size: 25px;
+  line-height: 1.24;
+  text-wrap: balance;
+}
+.words p + p,
+.words ul + p,
+.words p + h3,
+.words h3 + p {
+  margin-block-start: 12px;
+}
+.words p + h3 {
+  margin-block-start: 34px;
+}
+.words a {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+.words a:hover {
+  text-decoration-thickness: 3px;
+}
+
+.entry {
+  scroll-margin-top: 16svh;
+}
+.entry + .entry {
+  margin-block-start: 76px;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.words h3 + .facts {
+  margin-block-start: 5px;
+}
+.facts b {
+  font-weight: 700;
+}
+.when {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tags {
+  color: var(--soft);
+  font-size: 16px;
+}
+/* every list item hangs from a leaf of its season */
+.points {
+  --leaf: var(--spring);
+  margin-block-start: 14px;
+}
+[data-season='summer'] .points {
+  --leaf: var(--summer);
+}
+[data-season='autumn'] :is(.points, .group ul) {
+  --leaf: var(--autumn);
+}
+[data-season='winter'] .points {
+  --leaf: var(--soft);
+}
+.points li {
+  position: relative;
+  padding-inline-start: 26px;
+}
+.points li + li {
+  margin-block-start: 8px;
+}
+.points li::before,
+.group li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 1px;
+  top: 0.38em;
+  width: 9px;
+  height: 17px;
+  background: var(--leaf);
+  border-radius: 100% 0 / 100% 0;
+  clip-path: ellipse(80% 60% at 50% 50%);
+  transform: rotate(38deg);
+}
+
+.learned {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 18px;
+}
+.sprig {
+  width: 64px;
+  margin-block-start: -8px;
+}
+.twig {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.leaf {
+  fill: var(--spring);
+}
+.petal {
+  fill: var(--petal);
+}
+.heart {
+  fill: var(--heart);
+}
+
+.basket {
+  padding-block-start: 26px;
+  border-block-start: 2px solid var(--ink);
+  scroll-margin-top: 16svh;
+}
+.words + .basket {
+  margin-block-start: 76px;
+}
+.basket > h3 {
+  margin-block-end: 26px;
+}
+.basket .entry + .entry {
+  margin-block-start: 34px;
+}
+.basket .entry h3 {
+  font-size: 21px;
+}
+
+.group + .group {
+  margin-block-start: 44px;
+}
+.group ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  margin-block-start: 12px;
+}
+.group li {
+  position: relative;
+  padding-inline-start: 21px;
+}
+.group li::before {
+  width: 8px;
+  height: 15px;
+}
+.group li:nth-child(3n + 2)::before {
+  background: var(--heart);
+  transform: rotate(-52deg);
+}
+.group li:nth-child(3n)::before {
+  transform: rotate(84deg);
+}
+
+.links li {
+  display: grid;
+  grid-template-columns: 6.4em 1fr;
+  align-items: baseline;
+  gap: 0 12px;
+}
+.links li > span {
+  color: var(--soft);
+}
+.links a {
+  display: block;
+  width: fit-content;
+  padding-block: 9px;
+  font-family: var(--fs-title), Georgia, serif;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+/* ---- clusters and fruit as links over the tree ---- */
+.over {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: var(--stage);
+  overflow: hidden;
+  z-index: 3;
+  pointer-events: none;
+  visibility: hidden;
+}
+.root[data-live][data-now='summer'] [data-picks='summer'],
+.root[data-live][data-now='autumn'] [data-picks='autumn'] {
+  visibility: visible;
+}
+.over a {
+  position: absolute;
+  width: max(44px, 92 * var(--u));
+  height: max(44px, 92 * var(--u));
+  margin: calc(max(44px, 92 * var(--u)) / -2);
+  border-radius: 50%;
+  pointer-events: auto;
+}
+.over [href^='#project'],
+.over [href='#basket'] {
+  width: max(44px, 52 * var(--u));
+  height: max(44px, 52 * var(--u));
+  margin: calc(max(44px, 52 * var(--u)) / -2);
+}
+.over a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px var(--paper);
+}
+.over span {
+  position: absolute;
+  left: 50%;
+  bottom: calc(50% + 24px);
+  width: max-content;
+  max-width: 220px;
+  padding: 6px 12px 7px;
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.3;
+  transform: translateX(-50%);
+  opacity: 0;
+}
+.root[dir='rtl'] .over span {
+  transform: translateX(-50%) scaleX(-1);
+}
+.over a:is(:hover, :focus-visible) {
+  z-index: 1;
+}
+.over a:is(:hover, :focus-visible) span {
+  opacity: 1;
+}
+
+/* ---- the marker: four leaves ---- */
+.marker {
+  position: absolute;
+  z-index: 4;
+  inset-inline-end: 10px;
+  top: calc(50svh - 150px);
+}
+.marker a {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: flex-end;
+  width: 60px;
+  height: 74px;
+  line-height: 1.2;
+  color: var(--ink);
+  font-size: 16px;
+}
+.marker a span {
+  opacity: 0;
+  white-space: nowrap;
+}
+.marker a:is(:hover, :focus-visible, [aria-current]) span {
+  opacity: 1;
+}
+.marker a[aria-current] span {
+  font-weight: 700;
+}
+.marker svg {
+  width: 38px;
+  height: 40px;
+  overflow: visible;
+  stroke: var(--ink);
+  stroke-width: 0;
+}
+.marker svg path {
+  transform: scale(0.76);
+}
+.marker a[aria-current] svg path {
+  transform: none;
+}
+.marker [data-leaf='spring'] {
+  fill: var(--spring);
+}
+.marker [data-leaf='summer'] {
+  fill: var(--summer);
+}
+.marker [data-leaf='autumn'] {
+  fill: var(--autumn);
+}
+.marker [data-leaf='winter'] {
+  fill: var(--soft);
+}
+.marker .cap {
+  fill: var(--winter);
+}
+.marker .stalk {
+  fill: none;
+  stroke-width: 2.4;
+}
+
+@media (min-width: 1600px) {
+  .root {
+    --column: min(600px, 100vw - 752 * var(--u) - var(--side));
+    font-size: 21px;
+  }
+  .name {
+    font-size: min(140px, 15svh, var(--column) / var(--fit3));
+  }
+  .role,
+  .hint,
+  .tags,
+  .title span {
+    font-size: 19px;
+  }
+  .lead {
+    font-size: 27px;
+  }
+  .longer {
+    font-size: 23px;
+  }
+  .words h3 {
+    font-size: 30px;
+  }
+  .links a {
+    font-size: 26px;
+  }
+}
+
+/* ---- a tablet held upright: a tall sky, the tree low on the right ---- */
+@media (max-width: 1099px) {
+  .root {
+    --u: min(100svh / 900, 100vw / 1190);
+    --tx: calc(100% - 348 * var(--u));
+    --ty: calc(100% - 134 * var(--u));
+    --side: 44px;
+    --column: calc(100vw - 688 * var(--u) - var(--side));
+  }
+  .hero {
+    max-width: calc(100vw - 2 * var(--side));
+  }
+  .name {
+    font-size: min(122px, 13svh, (100vw - 2 * var(--side)) / var(--fit1));
+  }
+  .lead {
+    max-width: 23em;
+    font-size: 24px;
+  }
+  .longer {
+    font-size: 20px;
+  }
+  .marker {
+    top: 26svh;
+  }
+  .links li {
+    grid-template-columns: 1fr;
+  }
+  .links li + li {
+    margin-block-start: 10px;
+  }
+  .links a {
+    padding-block: 7px;
+  }
+  .entry h3 a,
+  .facts a {
+    display: inline-block;
+    padding-block: 9px;
+    margin-block: -9px;
+  }
+}
+
+/* ---- a phone on its side ---- */
+@media (max-width: 1099px) and (max-height: 600px) {
+  .root {
+    --tx: calc(100% - 470 * var(--u));
+    --column: calc(100vw - 830 * var(--u) - var(--side));
+  }
+  .hero {
+    max-width: var(--column);
+  }
+  .lead {
+    font-size: 19px;
+  }
+  .marker {
+    top: calc(50svh - 92px);
+    inset-inline-end: 4px;
+  }
+  .marker a {
+    width: 46px;
+    height: 46px;
+    justify-content: center;
+  }
+  .marker a span {
+    display: none;
+  }
+}
+
+/* ---- a phone: the hill and the tree keep the top two fifths, the words pass beneath ---- */
+@media (max-width: 719px) {
+  .root {
+    --stage: max(270px, 40svh);
+    --u: min(var(--stage) / 775, 100vw / 660);
+    --tx: 52%;
+    --ty: calc(100% - 62 * var(--u));
+    --side: 16px;
+    --column: calc(100vw - 32px);
+    font-size: 17px;
+  }
+  .back {
+    background: linear-gradient(var(--high), var(--low) calc(100% - 62 * var(--u)));
+    z-index: 2;
+  }
+  .front {
+    z-index: 3;
+  }
+  .over {
+    z-index: 4;
+  }
+  .marker {
+    z-index: 5;
+  }
+  .season,
+  .title,
+  .entry,
+  .basket {
+    scroll-margin-top: calc(var(--stage) + 22px);
+  }
+  .season {
+    padding-inline: 16px;
+  }
+  .season + .season {
+    margin-block-start: 44svh;
+    min-height: 40svh;
+  }
+  .season.last {
+    min-height: calc(100svh - var(--stage));
+    padding-block-end: 40px;
+  }
+  .hero {
+    min-height: 100svh;
+    padding-block-start: calc(var(--stage) + 26px);
+  }
+  .words + .words,
+  .hero + .words {
+    margin-block-start: 88px;
+  }
+  .name {
+    font-size: min(64px, (100vw - 32px) / var(--fit2));
+  }
+  .role {
+    margin-block-start: 16px;
+  }
+  .lead {
+    margin-block-start: 12px;
+    font-size: 20px;
+  }
+  .longer {
+    font-size: 18px;
+  }
+  .hint {
+    margin-block-start: 20px;
+  }
+  .title {
+    font-size: 38px;
+    margin-block-end: 20px;
+  }
+  .words h3 {
+    font-size: 23px;
+  }
+  .entry + .entry {
+    margin-block-start: 60px;
+  }
+  .links li {
+    grid-template-columns: 6.4em 1fr;
+  }
+  .links li + li {
+    margin-block-start: 0;
+  }
+  .over span {
+    display: none;
+  }
+  .marker {
+    inset-inline: 16px 6px;
+    top: 4px;
+  }
+  .marker ul {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .marker a {
+    width: 44px;
+    height: 44px;
+    justify-content: center;
+  }
+  .marker a span {
+    display: none;
+  }
+  .marker a[aria-current] span {
+    display: block;
+    position: absolute;
+    inset-inline-start: 0;
+    top: 12px;
+  }
+  .marker svg {
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (max-width: 719px) and (max-height: 560px) {
+  .root {
+    --stage: 40svh;
+  }
+}
+
+/* joined scripts keep their own spacing */
+.root[dir='rtl'] :is(.name, .title) {
+  letter-spacing: 0;
+  line-height: 1.2;
+}
