@@ -5,7 +5,7 @@ import { HALO, haloBox } from './frame'
 import { clamp, reach } from './growth'
 import { inFedero, medallion, width } from './letters'
 import { Bloom, Rosette, plantStyles as p } from './plants'
-import { planRing } from './vine'
+import { planRing } from './stems'
 import { Ring, Tendril } from './Vine'
 import s from './nouveau.module.css'
 

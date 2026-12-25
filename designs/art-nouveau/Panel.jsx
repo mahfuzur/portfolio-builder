@@ -3,7 +3,7 @@ import { MODES, bodyShape, footShape, headShape, sizes } from './frame'
 import { inFedero, width } from './letters'
 import { About, Contact, Education, Experience, Projects, Skills } from './parts'
 import { Vine } from './Vine'
-import { planVine } from './vine'
+import { planVine } from './stems'
 import s from './nouveau.module.css'
 
 const useLayoutEffect = typeof window === 'undefined' ? useEffect : useBrowserLayout
