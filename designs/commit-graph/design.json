@@ -1,0 +1,40 @@
+{
+  "slug": "commit-graph",
+  "name": "Commit Graph",
+  "brief": "briefs/073-commit-graph.md",
+  "summary": "A version-history graph.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "work", "projects", "education", "side", "outside", "skills", "contact"],
+    "draw": true,
+    "direction": "auto",
+    "why": {
+      "Fernbank Studio": "To choose which pieces of ground to work on, and not only how to draw them.",
+      "Tidewater Parks Trust": "To stay with a park after the opening day and see what the plan turns into.",
+      "Greyfield & Moss": "To learn what a site is like before anyone has tidied it.",
+      "Saltmarsh Boardwalk": "The marsh floods whatever is built on it, so the walk had to be made for flooding.",
+      "Kiln Yard Pocket Park": "The kiln was worth keeping, and the brick was already there.",
+      "Schoolyard Rain Gardens": "Asphalt sends every storm straight to the drains. A garden holds on to it.",
+      "Halden School of Design": "To understand how ground, water and plants hold together."
+    },
+    "adds": {
+      "Physical models": "Greyfield & Moss",
+      "Hand sketching": "Greyfield & Moss",
+      "CAD": "Greyfield & Moss",
+      "Planting design": "Tidewater Parks Trust",
+      "Community workshops": "Schoolyard Rain Gardens",
+      "Play spaces": "Schoolyard Rain Gardens",
+      "Grading and drainage": "Schoolyard Rain Gardens",
+      "Site supervision": "Kiln Yard Pocket Park"
+    },
+    "words": {},
+    "colors": {
+      "ground": "#fbfaf7",
+      "ink": "#1e1e1c",
+      "main": "#2c3e8f",
+      "projects": "#d9534f",
+      "study": "#1f8a70",
+      "muted": "#8b8b85"
+    }
+  }
+}
