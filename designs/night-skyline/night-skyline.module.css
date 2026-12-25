@@ -1,0 +1,1045 @@
+.root {
+  --sky: #1b1f3b;
+  --horizon: #e8875a;
+  --building: #0e1020;
+  --warm: #ffd27a;
+  --cool: #bfe3ff;
+  --teal: #7fd6c2;
+  --plain: #e6dac6;
+  --shore: #0a0b17;
+  --paper: #f3eee6;
+  --quiet: #b9b4cb;
+  --display: var(--ns-sky), var(--ns-arabic), var(--ns-hebrew), var(--ns-text), sans-serif;
+  color: var(--paper);
+  background: var(--shore);
+  font-family: var(--ns-text), var(--ns-arabic), var(--ns-hebrew), sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+.root a:focus-visible,
+.root button:focus-visible {
+  outline: 2px solid var(--warm);
+  outline-offset: 3px;
+}
+.root [data-family='warm'],
+.root [data-family='home'] {
+  --glow: var(--warm);
+}
+.root [data-family='cool'] {
+  --glow: var(--cool);
+}
+.root [data-family='teal'] {
+  --glow: var(--teal);
+}
+.root [data-family='plain'] {
+  --glow: var(--plain);
+}
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- the stage: everything is measured in --u, so the town grows with the height of the window ---- */
+.stage {
+  --high: max(100svh, 380px);
+  --u: clamp(0.46px, calc(var(--high) / 800), 1.5px);
+  --bank: 80px;
+  --water: calc(var(--u) * 134);
+  position: relative;
+  height: var(--high);
+  overflow: hidden;
+  background: var(--shore);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sky {
+  position: absolute;
+  inset: 0 0 var(--bank);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--sky), #000 14%) 0,
+    var(--sky) 18%,
+    color-mix(in oklab, var(--sky), var(--horizon) 24%) 46%,
+    color-mix(in oklab, var(--sky), var(--horizon) 52%) 60%,
+    var(--horizon) calc(100% - var(--water) - var(--u) * 70)
+  );
+}
+.dusk {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #59608f 0, #a9788a 45%, #ffb98a calc(100% - var(--water)), #7c5a68 100%);
+  opacity: 0;
+  transition: opacity 2.6s ease-in-out;
+}
+.stage[data-night='dusk'] .dusk {
+  opacity: 0.55;
+}
+.stars {
+  position: absolute;
+  inset: 0 0 55%;
+  opacity: 0.55;
+  background-image: radial-gradient(circle at 61% 21%, #fff 0 0.8px, transparent 1.4px), radial-gradient(circle at 74% 52%, #fff 0 0.7px, transparent 1.3px), radial-gradient(circle at 83% 27%, #fff 0 0.9px, transparent 1.5px), radial-gradient(circle at 92% 61%, #fff 0 0.6px, transparent 1.2px), radial-gradient(circle at 68% 78%, #fff 0 0.6px, transparent 1.2px), radial-gradient(circle at 34% 84%, #fff 0 0.7px, transparent 1.3px), radial-gradient(circle at 11% 72%, #fff 0 0.7px, transparent 1.3px), radial-gradient(circle at 97% 18%, #fff 0 0.7px, transparent 1.3px), radial-gradient(circle at 47% 68%, #fff 0 0.6px, transparent 1.2px);
+}
+.clouds {
+  position: absolute;
+  inset: 40% 0 var(--water);
+  opacity: 0.5;
+  background: radial-gradient(closest-side, #ffc49a, transparent) 78% 66% / 46% 7px no-repeat, radial-gradient(closest-side, #ffb58c, transparent) 62% 72% / 34% 5px no-repeat, radial-gradient(closest-side, #d9828a, transparent) 18% 42% / 52% 9px no-repeat, radial-gradient(closest-side, #b56a80, transparent) 88% 24% / 40% 8px no-repeat, radial-gradient(closest-side, #ffcfa5, transparent) 30% 82% / 38% 5px no-repeat;
+}
+.hills {
+  position: absolute;
+  inset-inline: 0;
+  bottom: var(--water);
+  width: 100%;
+  height: calc(var(--u) * 88);
+}
+.far {
+  fill: color-mix(in oklab, var(--horizon), var(--sky) 42%);
+}
+.near {
+  fill: color-mix(in oklab, var(--horizon), var(--sky) 70%);
+}
+.river {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--water);
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--horizon), var(--sky) 62%), color-mix(in oklab, var(--sky), var(--horizon) 14%) 40%, color-mix(in oklab, var(--sky), #000 45%));
+}
+
+/* broken water, laid over the reflections */
+.ripples {
+  position: absolute;
+  inset: auto 0 var(--bank);
+  height: calc(var(--water) - var(--u) * 22);
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='310' height='46'%3E%3Cg fill='none' stroke='%231a1b33' stroke-linecap='round'%3E%3Cpath stroke-width='1.6' d='M4 5h88M130 9h120M20 17h140M196 21h96M60 29h170M250 34h54M8 39h120M160 43h90'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 310px 46px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='530' height='70'%3E%3Cg fill='none' stroke='%23d98f74' stroke-opacity='.28' stroke-linecap='round'%3E%3Cpath d='M30 7h40M210 15h64M390 11h30M120 31h50M330 40h70M60 57h34M460 52h44'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 530px 70px;
+}
+
+/* ---- the town ---- */
+.scroller {
+  position: absolute;
+  inset: 0 0 var(--bank);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+.scroller[data-held],
+.scroller[data-held] * {
+  cursor: grabbing;
+}
+.town {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: max-content;
+  min-width: 100%;
+  height: 100%;
+  padding-bottom: var(--water);
+  overflow-x: clip;
+}
+.ground {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--water);
+}
+.ground::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--u) * 22);
+  border-top: 1px solid color-mix(in oklab, var(--building), var(--horizon) 34%);
+  background: repeating-linear-gradient(90deg, #0000 0 calc(var(--u) * 47), #ffffff0d calc(var(--u) * 47) calc(var(--u) * 48)), var(--building);
+}
+.plot {
+  position: relative;
+  flex: none;
+  margin-inline-start: calc(var(--u) * 84);
+}
+.plot[data-kind='house'] {
+  margin-inline-start: clamp(34px, 7.5vw, 120px);
+}
+.plot[data-after='house'] {
+  margin-inline-start: clamp(34px, calc(31vw - 90px), 380px);
+}
+.plot[data-joined] {
+  margin-inline-start: calc(var(--u) * 26);
+}
+.plot[data-kind='light'] {
+  margin-inline-start: calc(var(--u) * 150);
+}
+.end {
+  position: relative;
+  flex: 1 0 calc(var(--u) * 170);
+}
+.trees {
+  position: absolute;
+  bottom: 0;
+  inset-inline-end: calc(100% - var(--u) * 6);
+  pointer-events: none;
+}
+.end .trees {
+  inset-inline: calc(var(--u) * 20) auto;
+}
+.trees svg {
+  overflow: visible;
+}
+.trees path {
+  fill: color-mix(in oklab, var(--building), var(--horizon) 13%);
+  stroke: color-mix(in oklab, var(--building), var(--horizon) 13%);
+  stroke-width: 2.4;
+}
+.plot[data-after='house'] .trees {
+  inset-inline-end: calc(100% + var(--u) * 14);
+}
+
+.building {
+  position: relative;
+  height: 0;
+  min-width: 72px;
+}
+.art {
+  position: absolute;
+  bottom: calc(var(--u) * -134);
+  left: 0;
+  width: 100%;
+  height: calc(var(--u) * 554);
+  overflow: visible;
+  pointer-events: none;
+}
+.wall {
+  fill: var(--building);
+}
+.pane {
+  fill: color-mix(in oklab, var(--building), #7d84b8 17%);
+}
+.bars {
+  fill: none;
+  stroke: var(--building);
+  stroke-width: 2.2;
+}
+.hands {
+  fill: none;
+  stroke: var(--building);
+  stroke-width: 2;
+}
+.crane {
+  fill: none;
+  stroke: var(--building);
+  stroke-width: 1.7;
+}
+.shade {
+  fill: var(--building);
+  opacity: 0.4;
+}
+.light {
+  color: var(--glow);
+  fill: currentColor;
+  opacity: 0;
+  transition: opacity 1.5s ease-out;
+}
+.halo {
+  stroke: currentColor;
+  stroke-width: 9;
+  opacity: 0.5;
+  filter: blur(calc(var(--u) * 5));
+}
+.bloom {
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  opacity: 0.3;
+}
+.lit .light {
+  opacity: 1;
+  transition: opacity 0.28s ease-out calc(var(--f) * 80ms);
+}
+.lit .glint {
+  opacity: var(--deep);
+}
+.picked .light:not([data-on]) {
+  opacity: 0.62;
+  transition: opacity 0.2s;
+}
+.picked .glint:not([data-on]) {
+  opacity: 0.34;
+}
+.picked .light[data-on] {
+  transition: opacity 0.12s;
+}
+.stage[data-night='home'] .light[data-family='home'],
+.stage[data-night='night'] .light[data-family='home'] {
+  opacity: 1;
+  transition: opacity 0.7s ease-out;
+}
+.stage[data-night='night'] .glint[data-family='home'] {
+  opacity: 0.8;
+}
+.stage[data-family='warm'] .light[data-family='warm'],
+.stage[data-family='cool'] .light[data-family='cool'],
+.stage[data-family='teal'] .light[data-family='teal'] {
+  opacity: 1;
+  transition: opacity 0.45s ease-out;
+}
+.stage[data-family] .glint[data-family]:not([data-family='home'], [data-family='plain']) {
+  --deep: 0.7;
+}
+.beam {
+  opacity: 0;
+  transition: opacity 1.5s ease-out;
+}
+.lit .beam {
+  opacity: 1;
+  transition: opacity 0.6s ease-out calc(var(--f) * 80ms);
+}
+
+/* ---- signs ---- */
+.plate {
+  position: static;
+}
+.hit {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  display: block;
+  cursor: pointer;
+}
+.root .hit:focus-visible {
+  outline-offset: 6px;
+}
+.sign {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100% + 26px);
+  padding: 7px 10px 4px;
+  color: var(--quiet);
+  background: color-mix(in oklab, var(--building), var(--sky) 45%);
+  border: 1px solid color-mix(in oklab, var(--building), var(--horizon) 26%);
+  font: 400 max(13px, calc(var(--u) * 13.5)) / 1.2 var(--display);
+  letter-spacing: 0.07em;
+  text-align: center;
+  text-transform: uppercase;
+  transition: color 1.5s ease-out, border-color 1.5s ease-out;
+}
+.sign > span {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.sign::before,
+.sign::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  width: 2px;
+  height: calc(var(--u) * 12);
+  background: var(--building);
+}
+.sign::before {
+  left: 18%;
+}
+.sign::after {
+  right: 18%;
+}
+.lit .sign {
+  color: var(--warm);
+  border-color: color-mix(in oklab, var(--warm), transparent 45%);
+  text-shadow: 0 0 12px color-mix(in oklab, var(--warm), transparent 45%);
+  transition: color 0.25s, border-color 0.25s;
+}
+.stage[data-family='warm'] .building[data-families~='warm'] .sign,
+.stage[data-family='cool'] .building[data-families~='cool'] .sign,
+.stage[data-family='teal'] .building[data-families~='teal'] .sign {
+  color: var(--paper);
+}
+.building[data-kind='project'] .sign,
+.building[data-kind='side'] .sign {
+  letter-spacing: 0.04em;
+}
+.year {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  color: #a39db8;
+  font-size: 12px;
+  line-height: calc(var(--u) * 23);
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---- the name ---- */
+.name {
+  position: absolute;
+  top: calc(var(--high) * 0.02 + 62px);
+  inset-inline-start: clamp(20px, 4.6vw, 84px);
+  z-index: 1;
+  width: fit-content;
+  max-width: min(600px, 100vw - 40px);
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+.name[data-hush] {
+  opacity: 0;
+}
+.name h1 {
+  --room: 600px;
+  font-family: var(--display);
+  font-size: max(26px, min(86px, 12svh, calc(var(--room) / (var(--one) * 0.73))));
+  font-weight: 200;
+  line-height: 1.02;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.name h1[data-lines='2'] {
+  font-size: max(26px, min(74px, 9.5svh, calc(var(--room) / (var(--two) * 0.73))));
+}
+.name h1[data-lines='2'] span {
+  display: block;
+}
+.role {
+  margin-top: 10px;
+  color: var(--warm);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.sentence {
+  display: -webkit-box;
+  overflow: hidden;
+  max-width: 34em;
+  margin-top: 4px;
+  font-size: 18px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+/* letters that join must not be spaced apart */
+.root[dir='rtl'] :is(h1, .sign, .title) {
+  letter-spacing: 0;
+}
+
+/* ---- the outline along the top ---- */
+.outline {
+  --in: clamp(20px, 4.6vw, 84px);
+  position: absolute;
+  z-index: 3;
+  top: 4px;
+  inset-inline: var(--in);
+  height: 44px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.outline svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.outline path {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.whole {
+  opacity: 0.55;
+}
+.window {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.window i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(var(--part) * 100%);
+  height: 100%;
+  border-bottom: 2px solid var(--horizon);
+  background: linear-gradient(to top, color-mix(in oklab, var(--horizon), transparent 72%), transparent 75%);
+}
+.outline b {
+  position: absolute;
+  bottom: -7px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  background: var(--glow);
+  box-shadow: 0 0 6px var(--glow);
+}
+
+/* ---- the panel in the sky ---- */
+.panel {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  background: var(--building);
+  border-top: 2px solid var(--glow, var(--warm));
+  animation: come 0.3s ease-out;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.scroll {
+  min-height: 0;
+  padding: 16px 22px 18px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #5a5673 transparent;
+}
+.panel header {
+  position: relative;
+  padding-inline-end: 34px;
+}
+.panel header .title {
+  display: inline;
+  margin-inline-end: 14px;
+}
+.panel header .title + .when {
+  display: inline-block;
+}
+.when,
+.beside,
+.sub {
+  color: var(--quiet);
+  font-size: 14px;
+}
+.title {
+  margin-top: 2px;
+  font: 400 25px / 1.15 var(--display);
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+.close {
+  position: absolute;
+  top: -10px;
+  inset-inline-end: -14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.close svg {
+  width: 15px;
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 1.4;
+}
+.lines {
+  margin-top: 10px;
+}
+.lines > li {
+  display: flex;
+  gap: 12px;
+  margin-inline: -10px;
+  padding: 5px 10px;
+  overflow-wrap: anywhere;
+  animation: on 0.35s ease-out both calc(var(--f) * 80ms);
+}
+.lines > li > div {
+  min-width: 0;
+  flex: 1;
+}
+.lines > li[data-on] {
+  background: color-mix(in oklab, var(--warm), transparent 86%);
+}
+.lines > li[data-role] p {
+  color: var(--warm);
+}
+.mark {
+  flex: none;
+  width: 1.3em;
+  color: var(--quiet);
+  font: 400 15px / 26px var(--display);
+}
+.lines a,
+.panel footer a,
+.list a:not(.button) {
+  text-decoration: underline;
+  text-decoration-color: var(--warm);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.label {
+  color: var(--warm);
+  font-size: 14px;
+}
+.lines .label {
+  display: inline-block;
+  min-width: 6em;
+  margin-inline-end: 8px;
+}
+.rest {
+  margin-top: 4px;
+}
+.rest li {
+  padding-block: 3px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin-top: 6px;
+}
+.chips li {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  color: var(--glow);
+  font-size: 14px;
+}
+.chips li::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 10px;
+  background: var(--glow);
+}
+/* on a floor the skills follow the last word */
+.lines .chips,
+.lines > li > div > p {
+  display: inline;
+}
+.lines > li > div > p,
+.lines .chips li {
+  margin-inline-end: 14px;
+}
+.lines .chips li {
+  display: inline-block;
+}
+.lines .chips li::before {
+  display: inline-block;
+  margin-inline-end: 7px;
+}
+.chips li[data-unmet]::before {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--glow);
+}
+.words > div + div {
+  margin-top: 12px;
+}
+.words {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.words p + p:not(.label + p) {
+  margin-top: 8px;
+}
+.panel footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 18px;
+  margin-top: 10px;
+  color: var(--quiet);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.group + .group {
+  margin-top: 12px;
+}
+.visits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.visits button {
+  min-height: 38px;
+  padding: 6px 13px;
+  border: 1px solid #56526f;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.visits button:hover {
+  border-color: var(--warm);
+}
+.note {
+  margin-top: 12px;
+  color: var(--quiet);
+  font-size: 14px;
+}
+
+/* ---- the near bank ---- */
+.bank {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: var(--bank);
+  padding-inline: clamp(20px, 4.6vw, 84px);
+  background: var(--shore);
+}
+.bank::before {
+  /* the edge of the bank: grass against the water */
+  content: '';
+  position: absolute;
+  inset: auto 0 100%;
+  height: 13px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='13'%3E%3Cpath fill='%230a0b17' d='M0 13V9l6 1 2-6 1 6 9-1 5-7-2 8 14-1 3-5 0 5 20-1 2-4 1 4 24 0 4-8-1 8 4-6-2 6 26-1 3-4 0 4 28 0 2-6 2 6 6-9-3 9 30-1 3-5 0 5 22 0 4-7-1 7 26 0V13z'/%3E%3C/svg%3E") 0 100% / 260px 13px;
+  pointer-events: none;
+}
+.swatches {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+.swatches button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  max-width: 250px;
+  min-height: 48px;
+  padding: 6px 14px 6px 8px;
+  color: var(--paper);
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: start;
+  cursor: pointer;
+}
+.swatches button span {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.swatches i {
+  flex: none;
+  width: 24px;
+  height: 30px;
+  border: 2px solid color-mix(in oklab, var(--glow), var(--shore) 30%);
+  background: linear-gradient(var(--shore) 0 0) 50% 0 / 2px 100% no-repeat, linear-gradient(var(--shore) 0 0) 0 42% / 100% 2px no-repeat, var(--glow);
+  opacity: 0.6;
+  transition: opacity 0.3s, box-shadow 0.3s;
+}
+.swatches button:hover i,
+.swatches button[aria-pressed='true'] i {
+  opacity: 1;
+}
+.swatches button[aria-pressed='true'] {
+  background: color-mix(in oklab, var(--glow), transparent 88%);
+}
+.swatches button[aria-pressed='true'] i {
+  box-shadow: 0 0 18px color-mix(in oklab, var(--glow), transparent 35%);
+}
+.hint {
+  text-wrap: balance;
+  color: var(--quiet);
+  font-size: 14px;
+}
+.coarse {
+  display: none;
+}
+.fixed {
+  display: flex;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 15px;
+  border: 1px solid #56526f;
+  color: var(--paper);
+  font-size: 15px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.button:hover {
+  border-color: var(--warm);
+}
+
+/* ---- the list ---- */
+.list {
+  max-width: 980px;
+  margin-inline: auto;
+  padding: 56px clamp(20px, 4.6vw, 60px) 90px;
+  overflow-wrap: anywhere;
+}
+.listHead {
+  margin-bottom: 40px;
+}
+.listHead h2 {
+  font: 200 clamp(32px, 6vw, 58px) / 1.08 var(--display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  outline: none;
+}
+.listHead p {
+  margin-top: 6px;
+  color: var(--warm);
+}
+.listHead .button {
+  margin-top: 20px;
+}
+.part {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 0 36px;
+  padding-block: 28px;
+  border-top: 1px solid #34314a;
+}
+.part > h2 {
+  color: var(--warm);
+  font: 400 20px / 1.3 var(--display);
+}
+.part h3 {
+  font: 400 21px / 1.25 var(--display);
+}
+.part article + article {
+  margin-top: 28px;
+}
+.part article > div + div {
+  margin-top: 18px;
+}
+.part p + p,
+.part h3 + p:not(.sub) {
+  margin-top: 6px;
+}
+.dates {
+  display: inline-block;
+}
+.points {
+  margin-top: 6px;
+}
+.points li {
+  position: relative;
+  padding-block: 3px;
+  padding-inline-start: 20px;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  top: 11px;
+  inset-inline-start: 0;
+  width: 7px;
+  height: 9px;
+  background: var(--plain);
+}
+.links li {
+  padding-block: 4px;
+}
+.links .sub {
+  display: inline-block;
+  min-width: 7em;
+}
+
+@keyframes come {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes on {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (pointer: coarse) {
+  .fine {
+    display: none;
+  }
+  .coarse {
+    display: inline;
+  }
+  .lines a,
+  .panel footer a,
+  .links a {
+    display: inline-block;
+    padding-block: 10px;
+  }
+  .visits button {
+    min-height: 44px;
+  }
+}
+
+/* ---- tablet held upright: two rows on the bank, more sky ---- */
+@media (max-width: 999px) {
+  .stage {
+    --bank: 132px;
+  }
+  .plot[data-after='house'] {
+    margin-inline-start: clamp(28px, 11vw, 100px);
+  }
+  .plot[data-after='house'] .trees {
+    display: none;
+  }
+  .stage[data-bare] {
+    --bank: 76px;
+  }
+  .bank {
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 8px 20px;
+  }
+  .swatches {
+    width: 100%;
+  }
+  .swatches button {
+    flex: 1;
+    max-width: none;
+  }
+  .name {
+    max-width: min(720px, 100vw - 76px);
+  }
+  .name h1 {
+    --room: min(720px, 100vw - 76px);
+  }
+  .sentence {
+    font-size: 20px;
+  }
+}
+
+/* ---- phone ---- */
+@media (max-width: 699px) {
+  .stars {
+    display: none;
+  }
+  .stage {
+    --u: clamp(0.46px, calc(var(--high) / 900), 1.2px);
+  }
+  .bank {
+    gap: 6px 12px;
+    padding-inline: 12px;
+  }
+  .swatches {
+    gap: 4px;
+  }
+  .swatches button {
+    gap: 8px;
+    padding: 4px 6px;
+    font-size: 14px;
+  }
+  .swatches i {
+    width: 19px;
+    height: 25px;
+  }
+  .hint {
+    flex: 1;
+    padding-inline-start: 6px;
+    line-height: 1.3;
+  }
+  .button {
+    padding-inline: 12px;
+  }
+  .name {
+    top: calc(var(--high) * 0.02 + 56px);
+    max-width: calc(100vw - 40px);
+  }
+  .name h1,
+  .name h1[data-lines='2'] {
+    --room: calc(100vw - 40px);
+    font-size: max(21px, min(60px, 9svh, calc(var(--room) / (var(--two) * 0.76))));
+  }
+  .name h1 span {
+    display: block;
+  }
+  .sentence {
+    font-size: 17px;
+  }
+  .panel {
+    top: 54px;
+    inset-inline: 0;
+    max-height: calc(var(--high) * 0.46);
+  }
+  .scroll {
+    padding: 14px 20px 18px;
+  }
+  .part {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 14px;
+  }
+}
+
+/* ---- a phone on its side ---- */
+@media (max-height: 520px) and (min-width: 560px) {
+  .stage {
+    --bank: 60px;
+  }
+  .bank {
+    flex-wrap: nowrap;
+  }
+  .swatches {
+    width: auto;
+  }
+  .hint {
+    display: none;
+  }
+  .name {
+    top: 52px;
+    max-width: min(440px, 60vw);
+  }
+  .name h1,
+  .name h1[data-lines='2'] {
+    --room: min(440px, 60vw);
+    font-size: max(18px, min(34px, calc(var(--room) / (var(--one) * 0.76))));
+  }
+  .name h1 span,
+  .name h1[data-lines='2'] span {
+    display: inline;
+  }
+  .role {
+    margin-top: 2px;
+    font-size: 14px;
+  }
+  .sentence {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .stage,
+  .listHead .button {
+    display: none;
+  }
+  .list {
+    display: block !important;
+    color: #000;
+  }
+  .root {
+    --warm: #6b4300;
+    --quiet: #444;
+    --paper: #000;
+    background: none;
+  }
+}

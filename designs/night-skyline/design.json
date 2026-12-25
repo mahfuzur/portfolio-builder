@@ -1,0 +1,31 @@
+{
+  "slug": "night-skyline",
+  "name": "Night Skyline",
+  "brief": "briefs/149-night-skyline.md",
+  "summary": "A city silhouette at dusk.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "side", "skills", "education", "contact"],
+    "opening": true,
+    "used": {
+      "Fernbank Studio": ["Planting design", "Planning hearings"],
+      "Tidewater Parks Trust": ["Grading and drainage", "Community workshops"],
+      "Greyfield & Moss": ["Hand sketching", "CAD", "Physical models"],
+      "Kiln Yard Pocket Park": ["Site supervision"],
+      "Schoolyard Rain Gardens": ["Play spaces", "Community workshops"],
+      "The Puddle Atlas": ["Hand sketching"]
+    },
+    "belongs": {},
+    "families": {},
+    "shapes": {},
+    "direction": "auto",
+    "colors": {
+      "sky": "#1b1f3b",
+      "horizon": "#e8875a",
+      "building": "#0e1020",
+      "warm": "#ffd27a",
+      "cool": "#bfe3ff",
+      "teal": "#7fd6c2"
+    }
+  }
+}
