@@ -1,0 +1,19 @@
+{
+  "slug": "woodblock-views",
+  "name": "Woodblock Views",
+  "brief": "briefs/174-woodblock-views.md",
+  "summary": "A numbered series of woodblock prints: flat colour, bold outline, a title cartouche and a seal.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "titles": {},
+    "seal": "",
+    "printing": "full",
+    "colors": {
+      "blue": "#2e5e8e",
+      "persimmon": "#d85f3a",
+      "green": "#6e894d",
+      "seal": "#b2251d"
+    }
+  }
+}
