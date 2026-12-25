@@ -61,10 +61,10 @@ Arimo (Apache License 2.0) and Lora (SIL Open Font License), loaded at build tim
 
 - The suggestions are a row under the field and not a list that drops over the page, because the results that change with each keystroke would be hidden behind it.
 - As soon as something else is asked, the knowledge box shrinks to the name and role, so the answers are in view. The name brings it back.
-- The tabs narrow the search that is in the field; they do not write a query into it. This is how the brief's "preset queries" were read.
 - Questions sit after the third result on arrival. When something is asked, those that match take their place in the ranking.
 
 ## Not done yet
 
+- The brief calls the tabs "preset queries". Here they narrow the search that is in the field and do not write a query into it.
 - The page's own words ("Works at", "Before this", the four questions) are in English only, and so are the small words left out of a query and the plural "s".
 - The brief ends a project's snippet in its result. The result follows the description, so on a phone it can fall outside the two lines.
