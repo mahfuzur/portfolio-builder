@@ -1,0 +1,26 @@
+{
+  "slug": "tile-mosaic",
+  "name": "Tile Mosaic",
+  "brief": "briefs/176-tile-mosaic.md",
+  "summary": "A wall of glazed geometric tiles.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "labels": {
+      "about": "About",
+      "experience": "Experience",
+      "projects": "Projects",
+      "skills": "Skills",
+      "education": "Education",
+      "contact": "Contact"
+    },
+    "colors": {
+      "grout": "#d9d2c3",
+      "plain": "#f4efe4",
+      "cobalt": "#1f4e8c",
+      "turquoise": "#2a9d8f",
+      "saffron": "#e0a82e",
+      "ink": "#1c2530"
+    }
+  }
+}

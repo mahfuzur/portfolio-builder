@@ -1,0 +1,584 @@
+/* Everything is measured in --t, the side of one tile. */
+.root {
+  --t: calc(100vw / 6);
+  --home: 6;
+  --field: 6;
+  --gap: max(2px, calc(var(--t) * 0.034));
+  --pad: calc(var(--t) * 0.3);
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  overflow: clip;
+  background: var(--grout) var(--unset) center top / var(--t) var(--t);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--font-reading), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (min-width: 600px) {
+  .root {
+    --t: calc(100vw / 11);
+    --home: 9;
+  }
+}
+@media (min-width: 1000px) {
+  .root {
+    --t: min(calc(100vw / 16), max(60px, calc(100vh / 12)));
+    --home: 8;
+  }
+}
+.root[data-kind='tablet'] {
+  --pad: calc(var(--t) * 0.4);
+}
+.root[data-kind='desktop'] {
+  --pad: calc(var(--t) * 0.45);
+  font-size: 17px;
+}
+
+.wall {
+  position: absolute;
+  inset: 0;
+  touch-action: manipulation;
+}
+.root[data-on] {
+  background-image: none;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Lettering fired onto a tile */
+.letters {
+  font-family: var(--font-letters), 'Times New Roman', serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.joined {
+  letter-spacing: 0 !important;
+  font-family: system-ui, sans-serif;
+}
+
+/* ---- the name ---- */
+.name {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--t) * 0.16);
+  width: calc(var(--home) * var(--t));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: calc(var(--t) * 0.2) var(--pad);
+  text-align: center;
+}
+.name h1 {
+  width: 100%;
+  font: 400 calc(var(--t) * var(--fit)) / 1.12 var(--font-letters), 'Times New Roman', serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  /* the last letter's space would push the line off centre */
+  text-indent: 0.08em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--cobalt);
+  /* the blue runs a little into the cream, as it does in a kiln */
+  text-shadow: 0 0 0.03em color-mix(in srgb, var(--cobalt) 45%, transparent);
+}
+.name h1.joined {
+  text-indent: 0;
+}
+.name p {
+  max-width: 34em;
+  font-size: 1.06em;
+  line-height: 1.45;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.root[data-on] .name {
+  position: absolute;
+  min-height: 0;
+  margin: 0;
+}
+
+/* ---- one lettered tile, as wide as its lettering needs ---- */
+.slab {
+  position: relative;
+  isolation: isolate;
+  --g: var(--plain);
+  --on: var(--ink);
+  color: var(--on);
+}
+.slab::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--gap) / 2);
+  border-radius: 2px;
+  background:
+    radial-gradient(ellipse at 22% 18%, rgb(255 255 255 / 0.2), transparent 55%),
+    radial-gradient(ellipse at 88% 92%, rgb(30 30 40 / 0.08), transparent 60%),
+    var(--g);
+  box-shadow:
+    inset 0 0 calc(var(--t) * 0.07) rgb(40 34 24 / 0.22),
+    0 1px 2px rgb(70 55 30 / 0.45);
+}
+.slab[data-glaze='cobalt'],
+[data-glaze='cobalt'] > .slab {
+  --g: var(--cobalt);
+  --on: var(--on-cobalt);
+}
+.slab[data-glaze='turquoise'],
+[data-glaze='turquoise'] > .slab {
+  --g: var(--turquoise);
+  --on: var(--on-turquoise);
+}
+.slab[data-glaze='saffron'],
+[data-glaze='saffron'] > .slab {
+  --g: var(--saffron);
+  --on: var(--on-saffron);
+}
+
+/* ---- medallions and captions ---- */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: calc(var(--t) * -1.5) auto calc(var(--t) * 0.5);
+  /* seen only when no script comes to lay the wall */
+  animation: arrive 0.3s 2.5s both;
+}
+.medallion {
+  display: block;
+  width: calc(var(--t) * 2);
+  min-width: 130px;
+}
+.medallion .label {
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+}
+.root[data-on] .nav {
+  display: block;
+  margin: 0;
+  animation: none;
+}
+.root[data-on] .caption {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+  cursor: pointer;
+}
+.root[data-on] .caption[hidden] {
+  display: none;
+}
+.caption .label {
+  width: 100%;
+  height: var(--t);
+  min-height: 0;
+  padding: 0 calc(var(--t) * 0.08);
+  text-align: center;
+  font-size: clamp(15px, calc(var(--t) * 0.22), 20px);
+}
+.root[data-on] .label {
+  animation: arrive 0.3s var(--wait, 0ms) both;
+}
+.home .label {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  padding: 0 calc(var(--t) * 0.15);
+}
+.root:is([data-kind='tablet'], [data-kind='desktop']) .home .label {
+  padding: 0 calc(var(--t) * 0.4);
+}
+.root[data-open] .label {
+  font-size: clamp(13px, calc(var(--t) * 0.2), 17px);
+}
+.root[data-kind='tablet'] .label {
+  font-size: 15px;
+}
+.root[data-kind='phone'] .label {
+  font-size: 13px;
+}
+.root[data-kind='phone'] .label .letters {
+  letter-spacing: 0.05em;
+}
+.home .letters[data-long] {
+  letter-spacing: 0.05em;
+}
+.root[data-kind='phone'] .home .letters[data-long] {
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.medallion .label::before {
+  transition: background-color 0.15s;
+}
+.medallion::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .medallion:hover .label {
+    --g: var(--saffron);
+    --on: var(--on-saffron);
+  }
+}
+
+.root :focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 0;
+  box-shadow:
+    0 0 0 5px var(--ink),
+    inset 0 0 0 2px var(--ink);
+  z-index: 3;
+}
+.root h2:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- the field cleared for reading ---- */
+.panel {
+  position: relative;
+  --t: min(calc(100vw / 6), 104px);
+  width: calc(var(--t) * 6);
+  margin: 0 auto calc(var(--t) * 0.5);
+  background: var(--plain);
+}
+.root[data-on] .panel {
+  --t: inherit;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--field) * var(--t));
+  margin: 0;
+  /* a thin coat of the same cream over the field: the joints stay visible but keep out of the way of small text */
+  background: color-mix(in srgb, var(--plain) 58%, transparent);
+  visibility: hidden;
+}
+.root[data-on] .panel[data-shown] {
+  visibility: visible;
+  animation: arrive 0.35s var(--wait, 0ms) both;
+}
+.root[data-open] .name {
+  visibility: hidden;
+}
+.root[data-on]:not([data-open]) .name {
+  animation: arrive 0.35s var(--wait, 0ms) both;
+}
+
+.panel p,
+.panel li {
+  overflow-wrap: anywhere;
+}
+.panel a:not(.slab) {
+  text-decoration: underline;
+  text-decoration-color: var(--turquoise);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.panel a:not(.slab):hover {
+  text-decoration-color: var(--ink);
+}
+.panel button {
+  cursor: pointer;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 calc(var(--t) * 0.4);
+  padding: calc(var(--t) * 0.1) var(--pad);
+}
+.title h2 {
+  font-size: calc(var(--t) * 0.44);
+  color: var(--ink);
+}
+.title p {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.94em;
+  line-height: 1.35;
+  text-align: end;
+}
+.root[data-kind='phone'] .title p {
+  text-align: start;
+}
+
+.strong {
+  font-weight: 600;
+}
+.small {
+  font-size: 0.86em;
+}
+.points {
+  margin-top: 0.35em;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 1.15em;
+}
+.points li + li {
+  margin-top: 0.2em;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.5em;
+  width: 0.46em;
+  height: 0.46em;
+  border-radius: 1px;
+  background: var(--turquoise);
+}
+
+/* about */
+.lead {
+  padding: 0 var(--pad) calc(var(--t) * 0.15);
+  font-size: 1.16em;
+  line-height: 1.5;
+}
+.lead p + p,
+.note p + p {
+  margin-top: 0.6em;
+}
+.note {
+  padding: calc(var(--t) * 0.12) var(--pad) calc(var(--t) * 0.2);
+}
+.root[data-kind='phone'] .note {
+  padding-top: calc(var(--t) * 0.1);
+  padding-bottom: calc(var(--t) * 0.1);
+}
+.note h3 {
+  font-size: 1.06em;
+  margin-bottom: 0.25em;
+  color: var(--cobalt);
+}
+.root[data-kind='tablet'] .notes,
+.root[data-kind='desktop'] .notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.root[data-kind='tablet'] .note[data-long],
+.root[data-kind='desktop'] .note[data-long],
+.root[data-kind='tablet'] .note:last-child:nth-child(odd),
+.root[data-kind='desktop'] .note:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* experience and education: a row a job, narrow border tiles between */
+.row {
+  position: relative;
+  padding: calc(var(--t) * 0.2) var(--pad) calc(var(--t) * 0.24);
+}
+.row + .row {
+  padding-top: calc(var(--t) * 0.3);
+}
+.row + .row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--t) / -8);
+  height: calc(var(--t) / 4);
+  background: var(--border) 0 0 / calc(var(--t) / 2) 100%;
+  box-shadow: 0 1px 2px rgb(70 55 30 / 0.35);
+}
+.row h3 {
+  font-size: 1.24em;
+  letter-spacing: 0.06em;
+}
+.when {
+  font-variant-numeric: tabular-nums;
+  color: var(--cobalt);
+  font-weight: 600;
+}
+.row div > p + p {
+  margin-top: 0.3em;
+}
+.root[data-kind='tablet'] .rows[data-dated] .row,
+.root[data-kind='desktop'] .rows[data-dated] .row {
+  display: grid;
+  grid-template-columns: max(6.4em, calc(var(--t) * 2 - var(--pad))) 1fr;
+}
+.root[data-kind='tablet'] .when,
+.root[data-kind='desktop'] .when {
+  padding-top: 0.12em;
+}
+
+/* a job with nothing more to say keeps its employer on the line, and to one row of tiles */
+.root:is([data-kind='tablet'], [data-kind='desktop']) .row[data-bare] > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.9em;
+}
+.row:focus-visible {
+  outline-offset: -3px;
+  box-shadow: none;
+}
+
+/* the tile that sets the rest, and the one that goes back */
+.earlier,
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8em;
+  width: calc(var(--t) * 4);
+  min-height: var(--t);
+  margin: 0 auto;
+  padding: 0 calc(var(--t) * 0.2);
+}
+.root:not([data-on]) .foot {
+  display: none;
+}
+.root[data-kind='tablet'] :is(.earlier, .foot) {
+  width: calc(var(--t) * 5);
+}
+.foot[hidden] {
+  display: none;
+}
+
+/* projects: plaques two tiles by two */
+.plaques {
+  display: grid;
+  grid-template-columns: repeat(3, calc(var(--t) * 2));
+  grid-auto-flow: dense;
+}
+.root[data-kind='tablet'] .plaques,
+.root[data-kind='desktop'] .plaques {
+  grid-template-columns: repeat(4, calc(var(--t) * 2));
+  justify-content: center;
+}
+.root[data-kind='tablet'] .plaques {
+  justify-content: start;
+}
+.plaque {
+  display: grid;
+  min-height: calc(var(--t) * 2);
+}
+.plaque button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  width: 100%;
+  height: 100%;
+  padding: calc(var(--t) * 0.15);
+  text-align: center;
+}
+.plaque .letters {
+  font-size: clamp(13px, calc(var(--t) * 0.2), 17px);
+  letter-spacing: 0.05em;
+}
+.story {
+  grid-column: 1 / -1;
+  padding: calc(var(--t) * 0.25) var(--pad);
+}
+.story[hidden] {
+  display: none;
+}
+.big {
+  font-size: 1.12em;
+}
+.keys {
+  margin-top: 0.5em;
+  color: var(--cobalt);
+  font-weight: 600;
+}
+.visit {
+  margin-top: 0.5em;
+}
+
+/* skills: a tile each, in rows by area */
+.area h3 {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--pad);
+  font-size: 1.12em;
+}
+.area ul {
+  display: grid;
+  grid-template-columns: repeat(3, calc(var(--t) * 2));
+}
+.area li {
+  display: grid;
+  place-items: center;
+  min-height: var(--t);
+  padding: calc(var(--t) * 0.1);
+  text-align: center;
+  font-size: 0.94em;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.root[data-kind='tablet'] .area[data-named],
+.root[data-kind='desktop'] .area[data-named] {
+  display: grid;
+  grid-template-columns: calc(var(--t) * 3) 1fr;
+  align-items: start;
+}
+
+/* contact: tiles wide enough for a thumb */
+.links a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1em;
+  min-height: var(--t);
+  padding: calc(var(--t) * 0.12) var(--pad);
+}
+.root[data-kind='desktop'] .links {
+  padding: 0 var(--t);
+}
+.links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* the keyboard's place among the loose tiles */
+.loose {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--t);
+  height: var(--t);
+  pointer-events: none;
+}
+
+/* phone and tablet: small links in the text get a thumb's height */
+.root:is([data-kind='phone'], [data-kind='tablet']) .panel :is(.strong, .visit) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root[data-on] .label,
+  .root[data-on] .panel[data-shown],
+  .root[data-on]:not([data-open]) .name {
+    animation: none;
+  }
+}
