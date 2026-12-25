@@ -1,0 +1,843 @@
+/* The table. One unit, --u, is a pixel on a table drawn 1110 by 800 (a tablet's is 820 by
+   1180, a phone's 390 wide); every length on the table is so many units, so the table grows
+   and shrinks as one drawing. spread.js holds the same numbers for the arc. */
+
+.root {
+  --felt: #2b1d33;
+  --ivory: #f5ecd7;
+  --ink: #231a1f;
+  --vermilion: #d9482b;
+  --gold: #c9a227;
+  --teal: #2f7f86;
+  --vermilion-deep: color-mix(in srgb, var(--vermilion) 84%, var(--ink));
+  --title: var(--cs-cinzel), 'Noto Serif', 'Songti SC', 'Hiragino Mincho ProN', 'Times New Roman', serif;
+  --text: var(--cs-cormorant), 'Noto Serif', 'Songti SC', 'Hiragino Mincho ProN', 'Times New Roman', serif;
+
+  --u: clamp(0.66px, min((100vw - 16px) / 1110, 100svh / 800), 1.6px);
+  --high: max(100svh, 800 * var(--u));
+  --cw: 220; /* the person's card */
+  --cy: calc(546 * var(--u)); /* the middle of it */
+  --fw: 150; /* a card in the fan */
+  --fh: 240;
+  --fy: calc(546 * var(--u)); /* the point the fan points at */
+  --dw: 138; /* the deck */
+  --dx: 470;
+  --dy: calc(636 * var(--u));
+  --rw: calc(344 * var(--u)); /* the card being read */
+  --rh: calc(550 * var(--u));
+  --ry: calc(462 * var(--u));
+  --read: clamp(17px, 17 * var(--u), 24px);
+
+  position: relative;
+  min-height: 100svh;
+  color: var(--ivory);
+  font: 600 17px/1.3 var(--text);
+  /* light on the middle of the table, and the nap of the cloth */
+  background:
+    radial-gradient(75% 65% at 50% 52%, rgb(255 214 190 / 0.17), transparent 70%),
+    radial-gradient(120% 110% at 50% 50%, transparent 55%, rgb(8 3 12 / 0.55)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85 .6' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 1 0 0 0 .34 -.12'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--felt);
+}
+.table {
+  position: relative;
+  height: var(--high);
+  overflow: clip;
+}
+.root[data-live][data-view='all'] .table {
+  display: none;
+}
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* what is printed on the cloth */
+.felt {
+  position: absolute;
+  left: 50%;
+  top: var(--fy);
+  width: calc(1200 * var(--u));
+  height: calc(1200 * var(--u));
+  margin: calc(-600 * var(--u)) 0 0 calc(-600 * var(--u));
+  overflow: visible;
+  pointer-events: none;
+  animation: appear 0.9s both;
+}
+.lettering {
+  fill: var(--gold);
+  font-family: var(--title);
+  font-weight: 600;
+  letter-spacing: 0.17em;
+}
+.thread path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: pull 0.55s calc(var(--i) * 60ms) cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+.thread circle {
+  fill: var(--gold);
+}
+@keyframes pull {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+.facts {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* cards: a side up and a side down, one behind the other */
+.up,
+.down {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.down {
+  transform: rotateY(180deg);
+}
+.up::after {
+  /* a card has an edge */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 0.6em;
+  box-shadow: inset 0 0 0 1px rgb(60 35 20 / 0.22);
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(9 * var(--u));
+  cursor: pointer;
+}
+.root:not([data-live]) .cover {
+  display: none;
+}
+.cover:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* the person's card, which turns itself over first */
+.centre {
+  position: absolute;
+  left: 50%;
+  top: var(--cy);
+  width: calc(var(--cw) * var(--u));
+  height: calc(var(--cw) * 1.6 * var(--u));
+  margin: calc(var(--cw) * -0.8 * var(--u)) 0 0 calc(var(--cw) * -0.5 * var(--u));
+  font-size: calc(var(--cw) * 0.1 * var(--u));
+  perspective: 1200px;
+  z-index: 2;
+}
+.centre[data-away] {
+  visibility: hidden;
+}
+.flip {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.6em;
+  box-shadow: 0 0.15em 0.2em rgb(0 0 0 / 0.35), 0 0.9em 1.8em rgb(0 0 0 / 0.42);
+  transform-style: preserve-3d;
+  animation: over 1.05s 0.25s cubic-bezier(0.35, 0, 0.2, 1) both;
+}
+@keyframes over {
+  from {
+    transform: rotateY(-180deg);
+  }
+  45% {
+    transform: translateY(-1.1em) scale(1.07) rotateY(-95deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* the fan */
+.fan {
+  position: absolute;
+  left: 50%;
+  top: var(--fy);
+  z-index: 4;
+}
+.fan li {
+  position: absolute;
+  width: calc(var(--fw) * var(--u));
+  height: calc(var(--fh) * var(--u));
+  margin: calc(var(--fh) * -0.5 * var(--u)) 0 0 calc(var(--fw) * -0.5 * var(--u));
+  font-size: calc(var(--fw) * 0.1 * var(--u));
+  translate: calc(var(--x) * var(--u)) calc(var(--y) * var(--u));
+  rotate: var(--r);
+  perspective: 1200px;
+  transition: translate 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), rotate 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* the list starts at the left in every script, because places are measured from the middle */
+.root[dir='rtl'] .fan li {
+  left: 0;
+}
+.fan li:hover,
+.fan li:has(:focus-visible) {
+  z-index: 30 !important;
+}
+.fan li[data-away] {
+  visibility: hidden;
+}
+.nudge {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.6em;
+  box-shadow: 0 0.1em 0.2em rgb(0 0 0 / 0.4), 0 0.5em 1.2em rgb(0 0 0 / 0.34);
+  transform-style: preserve-3d;
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.fan li:has(:focus-visible) .nudge {
+  transform: translateY(-1em);
+}
+.fan .cover:focus-visible {
+  translate: 0 -1em;
+}
+@media (hover: hover) {
+  .fan li:hover .nudge {
+    transform: translateY(-1em);
+  }
+  .centre:hover .flip {
+    box-shadow: 0 0.15em 0.2em rgb(0 0 0 / 0.35), 0 1.3em 2.4em rgb(0 0 0 / 0.5);
+  }
+}
+
+/* the deck */
+.deck {
+  position: absolute;
+  left: calc(50% + var(--dx) * var(--u));
+  top: var(--dy);
+  width: calc(var(--dw) * var(--u));
+  height: calc(var(--dw) * 1.6 * var(--u));
+  margin: calc(var(--dw) * -0.8 * var(--u)) 0 0 calc(var(--dw) * -0.5 * var(--u));
+  font-size: calc(var(--dw) * 0.1 * var(--u));
+  z-index: 3;
+  animation: appear 0.6s both;
+}
+.root[dir='rtl'] .deck {
+  left: calc(50% - var(--dx) * var(--u));
+}
+.stack,
+.riffle > * {
+  position: absolute;
+  inset: 0;
+  translate: calc(var(--i) * 0.22em) calc(var(--i) * 0.26em);
+  border-radius: 0.6em;
+  box-shadow: 0 0.1em 0.25em rgb(0 0 0 / 0.5), 0 0.7em 1.4em rgb(0 0 0 / 0.3);
+}
+.deck .cover {
+  display: grid;
+  place-items: center;
+}
+.count {
+  display: grid;
+  place-items: center;
+  width: 2.1em;
+  height: 2.1em;
+  background: var(--ivory);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.08em var(--vermilion), 0 0 0 0.2em var(--ivory);
+  color: var(--ink);
+  font: 700 1.9em/1 var(--title);
+}
+.deck[data-empty] .count {
+  display: none;
+}
+.deck[data-empty] {
+  border: 1.4px solid var(--gold);
+  border-radius: 0.6em;
+}
+.deck[data-empty] .cover {
+  cursor: default;
+}
+.deckLabel {
+  position: absolute;
+  top: calc(100% + 0.6em);
+  left: 50%;
+  translate: -50%;
+  width: max-content;
+  font: 700 max(14px, 14 * var(--u)) / 1.2 var(--title);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .deck:not([data-empty]):hover .stack:last-of-type {
+    transform: rotate(-3deg) translateY(-0.3em);
+  }
+}
+.stack {
+  transition: transform 0.25s;
+}
+.riffle {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.riffle > * {
+  --i: 0;
+  height: 100%;
+  opacity: 0;
+  animation: riffleA 0.4s 2 both;
+}
+.riffle > :last-child {
+  animation-name: riffleB;
+}
+@keyframes riffleA {
+  0%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+  45% {
+    opacity: 1;
+    transform: translateX(-62%) rotate(-9deg);
+  }
+}
+@keyframes riffleB {
+  0%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+  45% {
+    opacity: 1;
+    transform: translateX(62%) rotate(9deg);
+  }
+}
+
+/* the line under the person's card, and the four things one can do besides dealing */
+.note {
+  position: absolute;
+  left: 50%;
+  top: calc(738 * var(--u));
+  width: calc(520 * var(--u));
+  translate: -50%;
+  text-align: center;
+  font-style: italic;
+  font-size: max(16px, 17 * var(--u));
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.note b {
+  font: 700 0.9em/1.2 var(--title);
+}
+.coarse {
+  display: none;
+}
+@media (hover: none) {
+  .fine {
+    display: none;
+  }
+  .coarse {
+    display: inline;
+  }
+}
+.controls {
+  position: absolute;
+  right: calc(50% + 290 * var(--u));
+  top: calc(586 * var(--u));
+  width: calc(250 * var(--u));
+  display: grid;
+  gap: 2px;
+  z-index: 3;
+  animation: appear 0.6s both;
+}
+.root[dir='rtl'] .controls {
+  right: auto;
+  left: calc(50% + 290 * var(--u));
+}
+.controls button {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  min-height: 42px;
+  font: 600 max(15px, 15 * var(--u)) / 1.15 var(--title);
+  text-align: start;
+  cursor: pointer;
+}
+.controls button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.controls button:not(:disabled):hover {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 0.35em;
+}
+.controls i {
+  flex: none;
+  width: 0.85em;
+  height: 0.85em;
+  background: var(--gold);
+}
+.controls i[data-shape='tri'] {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.controls i[data-shape='disc'] {
+  border-radius: 50%;
+}
+.controls i[data-shape='flap'] {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.controls button:focus-visible,
+.tools button:focus-visible,
+.home:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* the card being read */
+.reader {
+  position: absolute;
+  left: 50%;
+  top: var(--ry);
+  z-index: 20;
+}
+.reader[data-flat] {
+  --rw: calc(760 * var(--u));
+  --rh: calc(475 * var(--u));
+}
+.table:has(.reader[data-flat]) .controls {
+  visibility: hidden;
+}
+.lift {
+  position: absolute;
+  left: calc(var(--rw) / -2);
+  top: calc(var(--rh) / -2);
+  width: var(--rw);
+  height: var(--rh);
+  perspective: 1800px;
+  outline: none;
+}
+.shade {
+  position: absolute;
+  inset: 3%;
+  border-radius: 20px;
+  box-shadow: 0 calc(26 * var(--u)) calc(70 * var(--u)) calc(16 * var(--u)) rgb(6 2 10 / 0.72);
+}
+.turner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(180deg);
+  transition: transform 0.65s cubic-bezier(0.4, 0.05, 0.25, 1);
+}
+.reader[data-face] .turner {
+  transform: none;
+}
+.front,
+.rear {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.front {
+  display: grid;
+  place-items: center;
+  font-size: min(var(--rw) / 10, var(--rh) / 16);
+}
+.rear {
+  transform: rotateY(180deg);
+  font-size: calc(20 * var(--u));
+}
+.sheet {
+  position: absolute;
+  inset: 0.72em;
+  padding: 1em 0.95em;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink) 55%, transparent) transparent;
+  /* a shadow lies along an edge for as long as there is more beyond it */
+  background:
+    linear-gradient(var(--ivory) 35%, transparent) top / 100% 46px local no-repeat,
+    linear-gradient(transparent, var(--ivory) 65%) bottom / 100% 46px local no-repeat,
+    linear-gradient(rgb(70 40 20 / 0.32), transparent) top / 100% 15px scroll no-repeat,
+    linear-gradient(transparent, rgb(70 40 20 / 0.32)) bottom / 100% 15px scroll no-repeat,
+    var(--ivory);
+}
+.sheet > * {
+  flex: none;
+}
+.sheet > .tail {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  container-type: size;
+}
+.tail svg {
+  width: min(9em, 82cqh);
+  height: min(9em, 82cqh);
+}
+/* too low to show a figure properly: show none */
+@container (max-height: 110px) {
+  .tail svg {
+    display: none;
+  }
+}
+.sheet:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: -3px;
+}
+.tools {
+  position: absolute;
+  top: calc(var(--rh) / 2 + 9px);
+  left: 0;
+  translate: -50%;
+  display: flex;
+  gap: 8px;
+  width: max-content;
+  animation: appear 0.3s 0.45s both;
+}
+.root[dir='rtl'] .tools {
+  left: auto;
+  right: 0;
+  translate: 50%;
+}
+.tools button {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 14px;
+  background: var(--ivory);
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 3px var(--ivory), inset 0 0 0 4px var(--ink), 0 4px 12px rgb(0 0 0 / 0.45);
+  color: var(--ink);
+  font: 700 14px/1 var(--title);
+  cursor: pointer;
+}
+.tools button:hover {
+  background: color-mix(in srgb, var(--gold) 35%, var(--ivory));
+}
+.tools .arrow {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.arrow svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.root[dir='rtl'] .arrow svg {
+  scale: -1 1;
+}
+
+/* every card, laid out */
+.all {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 32px 96px;
+  display: grid;
+  gap: 34px;
+  outline: none;
+}
+.root[data-live][data-view='table'] .all {
+  display: none;
+}
+.pair {
+  --read: 18.5px;
+  display: grid;
+  grid-template-columns: 232px 1fr;
+  gap: 14px;
+  scroll-margin-top: 24px;
+}
+.shown {
+  font-size: 23.2px;
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  filter: drop-shadow(0 6px 12px rgb(0 0 0 / 0.4));
+}
+.told {
+  min-height: 371px;
+  min-width: 0;
+  background: var(--ivory);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 10px var(--ivory), inset 0 0 0 12px var(--ink), inset 0 0 0 16px var(--ivory), inset 0 0 0 17px var(--ink), 0 8px 22px rgb(0 0 0 / 0.38);
+  padding: 34px 38px;
+}
+.home {
+  position: sticky;
+  bottom: 18px;
+  justify-self: center;
+  min-height: 46px;
+  padding: 0 24px;
+  background: var(--vermilion-deep);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 3px var(--vermilion-deep), inset 0 0 0 4px var(--ivory), 0 6px 18px rgb(0 0 0 / 0.5);
+  color: #fff;
+  font: 700 15px/1 var(--title);
+  cursor: pointer;
+}
+
+/* a tablet held upright: larger middle, the deck under it, everything else in one row */
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .root {
+    --u: clamp(0.72px, min(100vw / 820, 100svh / 1140), 1.6px);
+    --high: max(100svh, 1140 * var(--u));
+    --rise: calc((var(--high) - 1140 * var(--u)) / 2);
+    --cw: 250;
+    --cy: calc(var(--rise) + 566 * var(--u));
+    --fw: 132;
+    --fh: 211;
+    --fy: calc(var(--rise) + 426 * var(--u));
+    --dw: 128;
+    --dx: 0;
+    --dy: calc(var(--rise) + 914 * var(--u));
+    --rw: calc(424 * var(--u));
+    --rh: calc(678 * var(--u));
+    --ry: calc(var(--rise) + 560 * var(--u));
+    --read: clamp(18px, 20 * var(--u), 26px);
+  }
+  .reader[data-flat] {
+    --rw: calc(784 * var(--u));
+    --rh: calc(580 * var(--u));
+  }
+  .deckLabel {
+    font-size: max(15px, 16 * var(--u));
+  }
+  .note {
+    top: calc(var(--rise) + 776 * var(--u));
+    width: calc(600 * var(--u));
+    font-size: max(17px, 19 * var(--u));
+  }
+  .controls,
+  .root[dir='rtl'] .controls {
+    inset-inline: 0;
+    top: calc(var(--rise) + 1062 * var(--u));
+    width: auto;
+    display: flex;
+    justify-content: center;
+    gap: calc(28 * var(--u));
+  }
+  .controls button {
+    min-height: 48px;
+    gap: 0.5em;
+  }
+  .tools button {
+    min-height: 46px;
+    min-width: 46px;
+    font-size: 15px;
+  }
+  .pair {
+    grid-template-columns: 200px 1fr;
+  }
+  .shown {
+    font-size: 20px;
+  }
+}
+
+/* a phone: the fan is a hand of cards along the bottom, the chosen card has the rest */
+@media (max-width: 599px) {
+  .root {
+    --u: clamp(0.8px, min(100vw / 390, 100svh / 690), 1.5px);
+    --high: max(100svh, 690 * var(--u));
+    --top: calc(46 * var(--u));
+    --big: min(232 * var(--u), (var(--high) - 396 * var(--u)) * 0.625);
+    --cy: calc(var(--top) + var(--big) * 0.8);
+    --fw: 84;
+    --fh: 134;
+    --fy: calc(var(--high) - 3 * var(--u));
+    --dw: 60;
+    --dx: 153;
+    --dy: calc(var(--high) - 60 * var(--u));
+    --rw: calc(358 * var(--u));
+    --rh: min(572 * var(--u), var(--high) * 0.7);
+    --ry: calc(8 * var(--u) + var(--rh) / 2);
+    --read: clamp(17px, 18 * var(--u), 22px);
+  }
+  .reader[data-flat] {
+    --rw: calc(358 * var(--u));
+    --rh: min(572 * var(--u), var(--high) * 0.7);
+  }
+  .facts {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: var(--top);
+    display: grid;
+    place-items: center;
+    padding: 4px 16px 0;
+    clip-path: none;
+    color: var(--gold);
+    font: 600 max(12.5px, 12.5 * var(--u)) / 1.2 var(--title);
+    letter-spacing: 0.05em;
+    text-align: center;
+  }
+  .centre {
+    width: var(--big);
+    height: calc(var(--big) * 1.6);
+    margin: calc(var(--big) * -0.8) 0 0 calc(var(--big) * -0.5);
+    font-size: calc(var(--big) / 10);
+  }
+  .felt {
+    display: none;
+  }
+  .note {
+    top: calc(var(--top) + var(--big) * 1.6 + 12px);
+    width: calc(100% - 40px);
+    font-size: 17px;
+  }
+  .controls,
+  .root[dir='rtl'] .controls {
+    inset: auto auto calc(6 * var(--u)) calc(16 * var(--u));
+    top: auto;
+    width: calc(286 * var(--u));
+    grid-template-columns: 1fr 1fr;
+    gap: 0 10px;
+  }
+  .root[dir='rtl'] .controls {
+    inset-inline: calc(16 * var(--u)) auto;
+  }
+  .controls button {
+    min-height: 46px;
+    gap: 0.5em;
+    font-size: 13.5px;
+  }
+  .deckLabel {
+    display: none;
+  }
+  /* a strip of a card this small has room for its number and its figure */
+  .fan .up span:not(:first-of-type) {
+    display: none;
+  }
+  .fan .up svg:last-of-type {
+    width: 7.6em;
+    height: 7.6em;
+    margin-top: 1.6em;
+  }
+  .tools button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .sheet {
+    padding: 0.9em 0.66em;
+  }
+  .all {
+    padding: 24px 14px 90px;
+    gap: 40px;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .shown {
+    position: relative;
+    top: 0;
+    font-size: 21px;
+  }
+  .told {
+    width: 100%;
+    min-height: 0;
+    padding: 30px 28px;
+  }
+}
+/* less motion: cards are simply where they belong, and a turn is a cross-fade */
+@media (prefers-reduced-motion: reduce) {
+  .flip,
+  .riffle > *,
+  .thread path {
+    animation: none;
+  }
+  .fan li,
+  .nudge,
+  .stack,
+  .turner {
+    transition: none;
+  }
+  .fan li {
+    animation: appear 0.3s both;
+  }
+  .turner,
+  .reader[data-face] .turner,
+  .rear {
+    transform: none !important;
+  }
+  .front,
+  .rear {
+    transition: opacity 0.3s;
+  }
+  .front,
+  .reader[data-face] .rear {
+    opacity: 0;
+  }
+  .reader[data-face] .front {
+    opacity: 1;
+  }
+  .lift {
+    animation: appear 0.3s both;
+  }
+}
+
+/* laid on its side: the front is a standing card, so it lies turned under the back */
+@media (min-width: 600px) {
+  .reader[data-flat] .front {
+    inset: auto;
+    left: calc((var(--rw) - var(--rh)) / 2);
+    top: calc((var(--rh) - var(--rw)) / 2);
+    width: var(--rh);
+    height: var(--rw);
+    font-size: min(var(--rh) / 10, var(--rw) / 16);
+    transform: rotate(90deg);
+  }
+  .reader[data-flat][data-face] .turner {
+    transform: scale(0.76) rotateZ(-90deg);
+  }
+}
+@media (min-width: 600px) and (prefers-reduced-motion: reduce) {
+  .reader[data-flat] .front {
+    transform: scale(0.76);
+  }
+}
+
+@media print {
+  .root {
+    background: none;
+    color: #000;
+  }
+  .table,
+  .home {
+    display: none;
+  }
+  .root[data-live][data-view='table'] .all {
+    display: grid;
+  }
+  .shown {
+    position: static;
+    filter: none;
+  }
+  .pair {
+    break-inside: avoid;
+  }
+}

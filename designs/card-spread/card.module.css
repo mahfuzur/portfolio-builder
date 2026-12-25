@@ -1,0 +1,376 @@
+/* One card, front and back. Everything on a front is measured in em, and 1em is a tenth of
+   the card's width, so a front is the same drawing at every size. */
+
+.face {
+  position: relative;
+  width: 10em;
+  height: 16em;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: radial-gradient(120% 90% at 50% 35%, transparent 60%, rgb(120 84 40 / 0.16)), var(--ivory);
+  border-radius: 0.6em;
+  color: var(--ink);
+  text-align: center;
+  line-height: 1.05;
+}
+.border {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.number {
+  margin-top: 1.22em;
+  font: 600 1.6em/1 var(--title);
+}
+.unit {
+  margin-top: 0.1em;
+  font: italic 600 0.86em/1 var(--text);
+}
+.figure {
+  flex: none;
+  width: 6.3em;
+  height: 6.3em;
+  margin-top: 0.5em;
+}
+.title {
+  display: -webkit-box;
+  max-width: 100%;
+  margin-top: 0.36em;
+  padding: 0 1.1em;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-family: var(--title);
+  font-weight: 700;
+}
+.words {
+  display: -webkit-box;
+  max-width: 7.9em;
+  /* in the middle of what is left between the figure and the border */
+  margin: auto 0;
+  translate: 0 -0.58em;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font: italic 600 0.88em/1 var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* the person's own card */
+.person {
+  justify-content: center;
+  padding: 1.3em;
+}
+.emblem {
+  width: 5.6em;
+  height: 2.6em;
+  margin-bottom: 0.7em;
+  flex: none;
+}
+.name {
+  width: 100%;
+  font-family: var(--title);
+  font-weight: 700;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+.line {
+  display: -webkit-box;
+  flex: none;
+  margin-top: 0.6em;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  font: 600 0.86em/1.14 var(--text);
+  overflow-wrap: anywhere;
+}
+.line::before {
+  content: '';
+  display: block;
+  width: 1.6em;
+  height: 0.14em;
+  margin: 0 auto 0.6em;
+  background: var(--own);
+}
+
+/* the printed lattice on the other side */
+.lattice {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--vermilion);
+  border: 0.5em solid var(--ivory);
+  border-radius: 0.6em;
+}
+.lattice > i {
+  position: absolute;
+  inset: 0.24em;
+  background: var(--ivory);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000'%3E%3Cpath d='M-2 10L10-2M-2 14L14-2M10 26L26 10M14 26L26 14M-2 10L14 26M-2 14L10 26M10-2L26 14M14-2L26 10' stroke-width='1'/%3E%3Ccircle cx='12' cy='12' r='3.2' fill='%23000' stroke='none'/%3E%3Ccircle cx='0' cy='0' r='1.7' fill='%23000' stroke='none'/%3E%3Ccircle cx='24' cy='0' r='1.7' fill='%23000' stroke='none'/%3E%3Ccircle cx='0' cy='24' r='1.7' fill='%23000' stroke='none'/%3E%3Ccircle cx='24' cy='24' r='1.7' fill='%23000' stroke='none'/%3E%3C/svg%3E") center / 1.5em 1.5em;
+}
+
+/* the text side, set from --read: it is there to be read, so it does not shrink with the card */
+.back {
+  font: 500 var(--read) / 1.32 var(--text);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.back header {
+  margin-bottom: 0.8em;
+  padding-bottom: 0.65em;
+  border-bottom: 3px double var(--ink);
+}
+.back header:only-child {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.back header p {
+  margin-top: 0.3em;
+  font-style: italic;
+  font-weight: 600;
+}
+.heading {
+  font: 700 1.45em/1.1 var(--title);
+}
+.entry + .entry {
+  margin-top: 0.75em;
+  padding-top: 0.7em;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+}
+.entryName {
+  font: 700 1.16em/1.15 var(--text);
+}
+.facts {
+  font-weight: 600;
+}
+.when {
+  white-space: nowrap;
+}
+.entry blockquote {
+  margin-top: 0.3em;
+  padding-inline-start: 0.7em;
+  border-inline-start: 3px solid var(--own);
+  font-style: italic;
+  font-weight: 600;
+}
+.entry mark {
+  color: inherit;
+  background: linear-gradient(var(--vermilion), var(--vermilion)) 0 92% / 100% 2px no-repeat;
+  font-weight: 700;
+}
+.entry > p:not([class]),
+.whole > p:not([class]) {
+  margin-top: 0.35em;
+}
+.points {
+  margin-top: 0.3em;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 0.9em;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0.1em;
+  top: 0.5em;
+  width: 0.36em;
+  height: 0.36em;
+  background: var(--own);
+}
+.keywords {
+  margin-top: 0.3em;
+  font-style: italic;
+  font-weight: 600;
+}
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--vermilion);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+}
+.link:hover {
+  background: color-mix(in srgb, var(--gold) 30%, transparent);
+}
+.whole summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 2em;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.whole summary::-webkit-details-marker {
+  display: none;
+}
+.whole summary::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border: 0.32em solid transparent;
+  border-inline-start: 0.46em solid var(--vermilion);
+  border-inline-end: 0;
+}
+.whole[open] summary::before {
+  rotate: 90deg;
+}
+.also {
+  /* beside "In full", on the same line when both fit */
+  float: inline-end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 0.15em;
+}
+.also > span {
+  margin-inline-end: 0.35em;
+}
+.also button span {
+  display: none;
+}
+.entry::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+.also > span,
+.named > span:first-child {
+  font-style: italic;
+  font-weight: 600;
+}
+.also button {
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.also button:hover {
+  background: color-mix(in srgb, var(--gold) 30%, transparent);
+}
+.also svg {
+  width: 1.55em;
+  height: 1.55em;
+}
+.set {
+  display: grid;
+  grid-template-columns: 1.6em 1fr;
+  align-items: center;
+}
+.set svg {
+  width: 1.05em;
+  height: 1.05em;
+}
+.set p {
+  grid-column: 2;
+}
+.links a {
+  display: block;
+  padding: 0.1em 0;
+}
+.links a span {
+  display: block;
+  font-style: italic;
+  font-weight: 600;
+}
+.links a b {
+  font-size: 1.14em;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--vermilion);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+}
+.links a:hover b {
+  background: color-mix(in srgb, var(--gold) 30%, transparent);
+}
+.named {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1em 0.8em;
+  margin-top: 0.8em;
+  padding-top: 0.55em;
+  border-top: 3px double var(--ink);
+}
+.suit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-weight: 700;
+}
+.suit svg {
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+}
+.told {
+  margin-top: 0.3em;
+}
+.lead + .lead {
+  margin-top: 0.5em;
+}
+.notes section {
+  margin-top: 0.75em;
+}
+.notes section p + p {
+  margin-top: 0.35em;
+}
+.back a:focus-visible,
+.back button:focus-visible,
+.back summary:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .whole summary {
+    min-height: 44px;
+  }
+  .also button {
+    width: 44px;
+    height: 44px;
+  }
+  .entryName > .link {
+    display: inline-block;
+    padding: 11px 0;
+    margin: -11px 0;
+  }
+  .links a {
+    min-height: 44px;
+  }
+  .told a {
+    display: inline-block;
+    padding: 11px 0;
+  }
+}
+
+/* on a card laid flat, and on wide paper, entries stand two abreast */
+@media (min-width: 600px) {
+  [data-flat] .entries,
+  [data-flat] .notes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9em 1.6em;
+  }
+  [data-flat] .entry,
+  [data-flat] .notes section {
+    margin-top: 0;
+  }
+  [data-flat] .entry {
+    padding-top: 0.5em;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+  }
+  [data-flat] .entry:nth-child(-n + 2) {
+    padding-top: 0;
+    border-top: 0;
+  }
+  [data-flat] .notes {
+    margin-top: 0.9em;
+  }
+}

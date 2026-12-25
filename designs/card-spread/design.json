@@ -1,0 +1,24 @@
+{
+  "slug": "card-spread",
+  "name": "Card Spread",
+  "brief": "briefs/181-card-spread.md",
+  "summary": "A deck of illustrated archetype cards laid in a fan.",
+  "license": "MIT",
+  "settings": {
+    "deck": "roles",
+    "roles": [],
+    "without": [],
+    "openingDeal": 3,
+    "shuffle": true,
+    "sections": ["about", "work", "projects", "skills", "education", "contact"],
+    "labels": {},
+    "colors": {
+      "felt": "#2b1d33",
+      "ivory": "#f5ecd7",
+      "ink": "#231a1f",
+      "vermilion": "#d9482b",
+      "gold": "#c9a227",
+      "teal": "#2f7f86"
+    }
+  }
+}
