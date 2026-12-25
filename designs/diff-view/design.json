@@ -1,0 +1,20 @@
+{
+  "slug": "diff-view",
+  "name": "Diff View",
+  "brief": "briefs/074-diff-view.md",
+  "summary": "A before-and-after comparison.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "notes", "contact"],
+    "inFull": 8,
+    "quoteBefore": true,
+    "colors": {
+      "ground": "#fafbfc",
+      "ink": "#1f2328",
+      "removed": "#c93c37",
+      "removedTint": "#ffe9e7",
+      "added": "#1f8f4a",
+      "addedTint": "#e2f6e6"
+    }
+  }
+}

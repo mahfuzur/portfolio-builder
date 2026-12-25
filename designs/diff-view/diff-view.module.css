@@ -1,0 +1,830 @@
+/* Where a divider stands: 1 is all before, 0 is all after. Registered as a number so it can be
+   moved at a constant speed; without support for that it jumps between its stops. */
+@property --diff-p {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.5;
+}
+
+.root {
+  --ground: #fafbfc;
+  --ink: #1f2328;
+  --del: #c93c37;
+  --del-tint: #ffe9e7;
+  --add: #1f8f4a;
+  --add-tint: #e2f6e6;
+  --quiet: color-mix(in srgb, var(--ink) 68%, var(--ground));
+  --hair: color-mix(in srgb, var(--ink) 14%, var(--ground));
+  --del-text: color-mix(in srgb, var(--del) 88%, var(--ink));
+  --add-text: color-mix(in srgb, var(--add) 78%, var(--ink));
+  --bar: 57px;
+  /* from the edge of the window to the text, and from the axis to the text */
+  --edge: 72px;
+  --axis: 44px;
+  --k: 1;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.root :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- the bar ---- */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  height: var(--bar);
+  border-bottom: 1px solid var(--hair);
+  background: var(--ground);
+}
+.bar > .count {
+  padding-inline-start: var(--edge);
+}
+.barEnd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--axis) var(--edge);
+}
+.all {
+  display: flex;
+  gap: 4px;
+  margin-inline-start: -12px;
+}
+.all button,
+.jump {
+  padding: 6px 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.all button {
+  color: var(--quiet);
+}
+.all button:hover,
+.all button[aria-pressed='true'] {
+  color: var(--ink);
+}
+.all button[aria-pressed='true'] {
+  border-color: var(--ink);
+}
+.jump {
+  margin-inline-end: -12px;
+}
+.jump:hover {
+  border-color: currentColor;
+}
+
+.count {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.minus {
+  color: var(--del-text);
+}
+.plus {
+  color: var(--add-text);
+}
+
+/* ---- headings ---- */
+
+.group {
+  padding-top: 104px;
+}
+.groupTitle {
+  margin-inline: var(--edge);
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+}
+.block {
+  padding-top: 72px;
+  scroll-margin-top: var(--bar);
+}
+.groupTitle + .block {
+  padding-top: 44px;
+}
+section.block {
+  padding-top: 120px;
+}
+.blockHead {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-bottom: 22px;
+}
+.blockHead > :first-child {
+  min-width: 0;
+  padding-inline: var(--edge) var(--axis);
+}
+.blockHead > :last-child {
+  padding-inline: var(--axis) var(--edge);
+}
+.title,
+.when {
+  font-size: 36px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.title {
+  font-weight: 750;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.when {
+  font-weight: 300;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.note {
+  margin-top: 6px;
+  color: var(--quiet);
+}
+.blockHead .count {
+  margin-top: 6px;
+}
+.see {
+  padding: 14px var(--edge) 0;
+  padding-inline-start: calc(50% + var(--axis));
+  overflow-wrap: anywhere;
+}
+.see a,
+.text a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.see a:hover,
+.text a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ---- folded blocks: a header and its count ---- */
+
+.folded {
+  margin-top: 0;
+  border-top: 1px solid var(--hair);
+}
+.block + .folded {
+  margin-top: 72px;
+}
+.folded:last-child {
+  border-bottom: 1px solid var(--hair);
+}
+.folded summary {
+  list-style: none;
+  cursor: pointer;
+}
+.folded summary::-webkit-details-marker {
+  display: none;
+}
+.folded summary:hover {
+  background: color-mix(in srgb, var(--ink) 4%, var(--ground));
+}
+.folded .blockHead {
+  align-items: baseline;
+  padding-block: 15px;
+}
+.folded .blockHead > :last-child {
+  display: grid;
+  grid-template-columns: minmax(8.5em, auto) 1fr auto;
+  align-items: baseline;
+}
+.folded .title,
+.folded .when {
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+.folded .count {
+  grid-column: 2;
+  margin: 0;
+}
+.folded .note {
+  margin-top: 2px;
+}
+.toggle {
+  grid-column: 3;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.folded:not([open]) .toggle > :last-child,
+.folded[open] .toggle > :first-child {
+  display: none;
+}
+.folded .see {
+  padding-bottom: 28px;
+}
+
+/* ---- the frame ---- */
+
+.frame {
+  --diff-p: 0.5;
+  /* 1 once the divider has reached the centre stop: marks and tints are on */
+  --on: clamp(0, calc((0.505 - var(--diff-p)) * 1000), 1);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 208px;
+  border-block: 1px solid var(--hair);
+  background: var(--ground);
+  touch-action: pan-y;
+  transition: --diff-p 260ms linear;
+}
+.frame[data-stop='before'] {
+  --diff-p: 1;
+}
+.frame[data-stop='after'] {
+  --diff-p: 0;
+}
+.frame[data-held] {
+  transition: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.first {
+  min-height: min(calc(100svh - var(--bar) - 92px), 780px);
+  border-top: 0;
+}
+/* the opening: blank, then wiped to the resting stop */
+.intro {
+  animation: open 1100ms linear 700ms backwards;
+}
+@keyframes open {
+  from {
+    --diff-p: 1;
+  }
+}
+
+.sheet {
+  grid-area: 1 / 1 / -1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  min-width: 0;
+  padding-block: 20px 28px;
+}
+.first .sheet {
+  padding-block: clamp(28px, 9svh, 84px) 48px;
+}
+.before {
+  background: color-mix(in srgb, color-mix(in srgb, var(--del-tint) 42%, var(--ground)) calc(var(--on) * 100%), var(--ground));
+}
+.after {
+  background: color-mix(in srgb, color-mix(in srgb, var(--add-tint) 42%, var(--ground)) calc(var(--on) * 100%), var(--ground));
+  clip-path: inset(0 0 0 calc(var(--diff-p) * 100%));
+}
+.root[dir='rtl'] .after {
+  clip-path: inset(0 calc(var(--diff-p) * 100%) 0 0);
+}
+
+.side,
+.large small {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.side {
+  grid-row: 1;
+  padding-bottom: 12px;
+}
+.before .side,
+.before .lines,
+.before .blank {
+  grid-column: 1;
+}
+.after .side,
+.after .lines {
+  grid-column: 2;
+}
+.before .side {
+  padding-inline-start: var(--edge);
+  color: color-mix(in srgb, var(--del-text) calc(var(--on) * 100%), var(--quiet));
+}
+.after .side {
+  padding-inline-start: var(--axis);
+  color: color-mix(in srgb, var(--add-text) calc(var(--on) * 100%), var(--quiet));
+}
+
+.lines {
+  grid-row: 1 / -1;
+  display: grid;
+  grid-template-rows: subgrid;
+  min-width: 0;
+  font-family: var(--font-code), ui-monospace, monospace;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.lines li {
+  position: relative;
+  min-width: 0;
+  padding-block: 5px;
+}
+.before .lines li {
+  padding-inline: calc(var(--edge) + 1.9em) var(--axis);
+}
+.after .lines li {
+  padding-inline: calc(var(--axis) + 1.9em) var(--edge);
+}
+.del {
+  background: color-mix(in srgb, var(--del-tint) calc(var(--on) * 100%), transparent);
+}
+.add {
+  background: color-mix(in srgb, var(--add-tint) calc(var(--on) * 100%), transparent);
+}
+.mark {
+  position: absolute;
+  margin-inline-start: -1.9em;
+  font-weight: 700;
+  opacity: var(--on);
+}
+.del .mark {
+  color: var(--del);
+}
+.add .mark {
+  color: var(--add);
+}
+.text {
+  display: block;
+  max-width: 62ch;
+  overflow-wrap: anywhere;
+}
+.del .text {
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--del) calc(var(--on) * 100%), transparent);
+  text-decoration-thickness: 1px;
+}
+.lines mark {
+  color: inherit;
+  padding-block: 2px;
+}
+.del mark {
+  background: color-mix(in srgb, color-mix(in srgb, var(--del) 24%, var(--del-tint)) calc(var(--on) * 100%), transparent);
+}
+.add mark {
+  background: color-mix(in srgb, color-mix(in srgb, var(--add) 24%, var(--add-tint)) calc(var(--on) * 100%), transparent);
+}
+.same {
+  color: var(--quiet);
+}
+.after .lines .head {
+  padding-block: 18px 6px;
+  padding-inline-start: var(--axis);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 700;
+}
+.after .lines .head:first-child {
+  padding-top: 5px;
+}
+.label {
+  color: var(--quiet);
+}
+
+/* a run of unchanged lines */
+.before .lines .fold,
+.after .lines .fold {
+  padding-inline: 0;
+}
+.fold button {
+  display: block;
+  width: 100%;
+  padding-block: 3px;
+  border-block: 2px dotted color-mix(in srgb, var(--ink) 34%, var(--ground));
+  color: var(--quiet);
+  text-align: start;
+  cursor: pointer;
+}
+.before .fold button {
+  padding-inline-start: calc(var(--edge) + 1.9em);
+}
+.after .fold button {
+  padding-inline-start: calc(var(--axis) + 1.9em);
+}
+.fold button:hover {
+  color: var(--ink);
+}
+.fold button:focus-visible {
+  outline-offset: -3px;
+}
+
+/* the name in the first block */
+.name {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: calc(var(--size) * var(--k) * 1px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.first .add:first-child {
+  padding-block: 14px 18px;
+}
+.first .add:first-child .mark {
+  margin-inline-start: -28px;
+  font-size: 32px;
+  line-height: calc(var(--size) * var(--k) * 1.02px);
+}
+
+/* an empty before */
+.blank {
+  grid-row: 2;
+  padding-block: 5px;
+  padding-inline-start: calc(var(--edge) + 1.9em);
+}
+.blank i {
+  display: block;
+  width: 2px;
+  height: 24px;
+  background: var(--ink);
+}
+.first .blank i {
+  height: 64px;
+  margin-top: 12px;
+  width: 3px;
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* what fills the half that comes free at either end */
+.large {
+  grid-row: 1 / -1;
+  align-self: center;
+  min-width: 0;
+  padding-block: 16px;
+  font-size: calc(var(--size) * var(--k) * 1px);
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.large small {
+  display: block;
+  padding-bottom: 8px;
+  color: var(--add-text);
+}
+.after .large {
+  grid-column: 1;
+  padding-inline: var(--edge) var(--axis);
+}
+.before .large {
+  grid-column: 2;
+  padding-inline: var(--axis) var(--edge);
+  color: color-mix(in srgb, var(--ink) 30%, var(--ground));
+}
+
+/* ---- the divider ---- */
+
+.rule {
+  position: absolute;
+  inset-block: -1px;
+  inset-inline-start: clamp(0px, calc(var(--diff-p) * 100% - 1px), calc(100% - 2px));
+  width: 2px;
+  background: var(--ink);
+  pointer-events: none;
+}
+.handle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: clamp(6px, calc(var(--diff-p) * 100% - 24px), calc(100% - 54px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.root .handle:focus-visible {
+  outline: none;
+}
+.handle:focus-visible .grip {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.grip {
+  position: sticky;
+  top: calc(var(--bar) + 40px);
+  bottom: 40px;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--ground);
+}
+.grip path {
+  fill: currentColor;
+}
+
+.switch {
+  display: none;
+}
+
+.hint {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 20px;
+  color: var(--quiet);
+}
+.hint p {
+  max-width: 48ch;
+  box-sizing: content-box;
+  text-wrap: balance;
+}
+.hint > :nth-child(1) {
+  padding-inline: var(--edge) var(--axis);
+}
+.hint > :nth-child(2) {
+  padding-inline: var(--axis) var(--edge);
+}
+.hint > :nth-child(3) {
+  display: none;
+}
+
+.root main > :last-child {
+  padding-bottom: 120px;
+}
+.root main > :first-child {
+  padding-bottom: 0;
+}
+
+/* ---- tablet ---- */
+
+@media (max-width: 1100px) {
+  .root {
+    --edge: 56px;
+    --axis: 34px;
+    --k: 0.68;
+    --bar: 61px;
+  }
+  .title,
+  .when {
+    font-size: 28px;
+  }
+  .lines {
+    font-size: 14px;
+  }
+  .before .lines li,
+  .before .blank {
+    padding-inline-start: calc(var(--edge) + 1.5em);
+  }
+  .after .lines li {
+    padding-inline: calc(var(--axis) + 1.5em) 28px;
+  }
+  .after .lines .head {
+    padding-inline-start: var(--axis);
+  }
+  .before .lines .fold,
+  .after .lines .fold {
+    padding-inline: 0;
+  }
+  .mark {
+    margin-inline-start: -1.5em;
+  }
+  .fold button {
+    min-height: 44px;
+  }
+  .all button,
+  .jump {
+    display: grid;
+    align-items: center;
+    min-width: 44px;
+    height: 44px;
+  }
+  .barEnd {
+    padding-inline-end: 28px;
+  }
+  .text a,
+  .see a {
+    display: inline-block;
+    padding-block: 11px;
+  }
+  .see {
+    padding-top: 4px;
+  }
+  .lines li:has(a) {
+    padding-block: 0;
+  }
+  .lines li:has(a) .mark {
+    margin-top: 11px;
+  }
+  .label {
+    display: inline-block;
+    padding-top: 11px;
+  }
+  .grip {
+    width: 44px;
+    height: 44px;
+  }
+  .first {
+    min-height: min(calc(100svh - var(--bar) - 200px), 820px);
+  }
+  .first .add:first-child .mark {
+    margin-inline-start: -21px;
+    font-size: 25px;
+  }
+  .folded .blockHead > :last-child {
+    grid-template-columns: minmax(7.6em, auto) 1fr auto;
+    padding-inline-end: 28px;
+  }
+  .folded .blockHead {
+    padding-block: 18px;
+  }
+}
+
+/* ---- phone: one side at a time ---- */
+
+@media (max-width: 699px) {
+  .root {
+    --edge: 20px;
+    --axis: 20px;
+    --k: 0.62;
+  }
+  .bar {
+    grid-template-columns: 1fr auto;
+  }
+  .barEnd {
+    padding-inline: 0 8px;
+  }
+  .all {
+    margin: 0;
+  }
+  .all [data-to='both'],
+  .jump {
+    display: none;
+  }
+  .group {
+    padding-top: 76px;
+  }
+  .groupTitle + .block {
+    padding-top: 28px;
+  }
+  .block {
+    padding-top: 56px;
+  }
+  section.block {
+    padding-top: 80px;
+  }
+  .block + .folded {
+    margin-top: 56px;
+  }
+  .blockHead {
+    grid-template-columns: 1fr;
+    padding-bottom: 16px;
+  }
+  .blockHead > :last-child {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 8px;
+  }
+  .title {
+    font-size: 27px;
+  }
+  .when {
+    font-size: 19px;
+    letter-spacing: 0;
+  }
+  .blockHead .count {
+    margin: 0;
+  }
+  .folded .blockHead {
+    padding-block: 14px;
+  }
+  .folded .blockHead > :last-child {
+    display: grid;
+    grid-template-columns: minmax(7.6em, auto) 1fr auto;
+    padding-top: 2px;
+  }
+  .folded .count:first-child {
+    grid-column: 1 / 3;
+  }
+  .see {
+    padding-inline: 20px;
+  }
+
+  .switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--hair);
+  }
+  .switch button {
+    height: 46px;
+    padding-inline: 20px;
+    text-align: start;
+    font-weight: 600;
+    color: var(--quiet);
+    cursor: pointer;
+  }
+  .switch button:focus-visible {
+    outline-offset: -4px;
+  }
+  .switch [aria-pressed='true'] {
+    color: var(--ground);
+  }
+  .switch [data-to='before'][aria-pressed='true'] {
+    background: var(--del-text);
+  }
+  .switch [data-to='after'][aria-pressed='true'] {
+    background: var(--add-text);
+  }
+
+  .frame {
+    /* the marks stay on: with one side in view they are what tells the two apart */
+    --on: 1;
+    grid-template-columns: 1fr;
+    min-height: 176px;
+  }
+  .frame[data-stop='both'] {
+    --diff-p: 0;
+  }
+  .first {
+    min-height: min(calc(100svh - 230px), 640px);
+  }
+  .sheet,
+  .first .sheet {
+    display: block;
+    padding-block: 16px 76px;
+  }
+  .side {
+    display: none;
+  }
+  .lines {
+    display: block;
+  }
+  .before .lines li,
+  .after .lines li {
+    padding-inline: calc(var(--edge) + 1.5em) 20px;
+  }
+  .after .lines .head {
+    padding-inline-start: var(--edge);
+  }
+  .large {
+    padding-block: 26px 4px;
+  }
+  .before .large {
+    padding-top: 34px;
+  }
+  /* here it would stand right under the line it repeats */
+  .large[data-derived] {
+    display: none;
+  }
+
+  /* the divider has a strip of its own under the lines, so it never lies over a link */
+  .handle {
+    inset-block: auto 0;
+    height: 68px;
+    inset-inline-start: clamp(10px, calc(var(--diff-p) * 100% - 24px), calc(100% - 58px));
+  }
+  .grip {
+    position: static;
+  }
+  .hint {
+    display: block;
+    padding-top: 16px;
+  }
+  .hint > :nth-child(-n + 2) {
+    display: none;
+  }
+  .hint > :nth-child(3) {
+    display: block;
+    padding-inline: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame {
+    transition: none;
+    animation: none;
+  }
+  .first .blank i {
+    animation: none;
+  }
+}
