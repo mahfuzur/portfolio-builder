@@ -1,0 +1,19 @@
+{
+  "slug": "passport-stamps",
+  "name": "Passport Stamps",
+  "brief": "briefs/031-passport-stamps.md",
+  "summary": "A travel document for a career.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["entries", "visas", "declarations", "endorsements", "seals", "notify", "visits"],
+    "colors": {
+      "cover": "#1f3b33",
+      "foil": "#c8a653",
+      "page": "#f4eedc",
+      "blue": "#2c4fa0",
+      "red": "#b5393a",
+      "ink": "#26262e",
+      "desk": "#231d19"
+    }
+  }
+}
