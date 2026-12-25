@@ -1,0 +1,22 @@
+{
+  "slug": "shadow-puppets",
+  "name": "Shadow Puppets",
+  "brief": "briefs/114-shadow-puppets.md",
+  "summary": "A lit paper screen with cut-out silhouettes on sticks.",
+  "license": "MIT",
+  "settings": {
+    "figure": "coat",
+    "order": "life",
+    "sections": ["about", "education", "work", "projects", "skills", "contact"],
+    "places": {},
+    "objects": {},
+    "colors": {
+      "glow": "#f6c56b",
+      "centre": "#ffe9b0",
+      "shadow": "#1a1209",
+      "wood": "#5a3a22",
+      "edge": "#c7772a",
+      "card": "#2b1d10"
+    }
+  }
+}
