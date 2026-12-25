@@ -1,0 +1,19 @@
+{
+  "slug": "floating-panels",
+  "name": "Floating Panels",
+  "brief": "briefs/190-floating-panels.md",
+  "summary": "Translucent panels hang at different depths in a dark room.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["experience", "projects", "skills", "education", "contact"],
+    "motes": 44,
+    "colors": {
+      "room": "#0f1114",
+      "glass": "#1c2530",
+      "text": "#e8edf2",
+      "quiet": "#8a94a3",
+      "coolEdge": "#7fb7ff",
+      "warmEdge": "#ffb38a"
+    }
+  }
+}
