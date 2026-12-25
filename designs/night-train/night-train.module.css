@@ -1532,6 +1532,9 @@
   .ticket h1 {
     padding-inline-end: 26px;
   }
+  .ticket h1[data-size='alone'] {
+    font-size: 30px;
+  }
   .fare {
     font-size: 16px;
   }

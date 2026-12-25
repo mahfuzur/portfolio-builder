@@ -35,7 +35,7 @@ Edit `design.json` in this folder.
 | Setting | Values | What it does |
 | :--- | :--- | :--- |
 | `sections` | any of `about`, `experience`, `projects`, `skills`, `education`, `contact` | Which stops there are, and their order. Contact is always the last, since it is the end of the line. |
-| `colors.lamp` | a six-digit hex colour | Platform lamps, lit windows, the light on the table, the current stop. |
+| `colors.lamp` | a six-digit hex colour | Platform lamps and their cones, lit windows, the current stop, the lamp in the pane, the years on the school board. The light on the table keeps its own warm tone. |
 | `colors.enamel` | a six-digit hex colour | Nameboards, the canopy edge, small headings. The lettering on it turns dark if it is pale. |
 | `colors.ticket` | a six-digit hex colour | The ticket and all papers. Ignored if it is too dark to read ink on. |
 
