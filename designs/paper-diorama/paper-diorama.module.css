@@ -1,0 +1,958 @@
+.root {
+  --paper: #f6f0e4;
+  --ink: #2c1f17;
+  --amber: #ffc56d;
+  --tan: #d8b98b;
+  --f: 24px; /* the wooden frame */
+  --m: 16px; /* the mat, left, right and above */
+  --mat: clamp(176px, 25svh, 236px); /* the mat below the opening */
+  --D: clamp(70px, 24vw, 320px); /* the depth of a box, set by the script once it has measured one */
+  --serif: var(--pd-petrona), var(--pd-noto), var(--pd-arabic), var(--pd-hebrew), 'Iowan Old Style', Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  --sans: var(--pd-jost), var(--pd-noto), var(--pd-arabic), var(--pd-hebrew), 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
+  overflow-x: clip;
+  background: radial-gradient(ellipse 75% 70% at 50% 42%, color-mix(in srgb, var(--wall) 74%, #7c89a6), var(--wall) 62%, color-mix(in srgb, var(--wall) 78%, #000)) no-repeat;
+  color: var(--ink);
+  font: 400 17px/1.45 var(--serif);
+}
+.defs {
+  position: absolute;
+}
+.root :focus {
+  outline: none;
+}
+.root :focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--ink), 0 0 0 7px var(--ink);
+}
+
+.root .card:focus-visible {
+  outline: 2px solid #8a3f14;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ---- as it comes from the server, and without scripts: one flat picture after another, its text beneath ---- */
+
+.stage {
+  flex: 1;
+  padding: 22px max(16px, (100% - 1500px) / 2) 0;
+}
+.slot {
+  position: relative;
+  margin-bottom: 40px;
+  perspective: calc(var(--D) * 4);
+  perspective-origin: 50% 36%;
+}
+.case {
+  position: relative;
+  padding: var(--m) var(--m) 0;
+  border: var(--f) solid var(--frame);
+  background: var(--paper);
+  box-shadow: 0 14px 34px rgb(0 0 0 / 0.45);
+}
+.scene {
+  position: relative;
+  aspect-ratio: var(--ratio);
+  transform-style: preserve-3d;
+}
+.sides,
+.frame {
+  display: none;
+}
+.sheets {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.sheet {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translate3d(var(--slide, 0), 0, calc(var(--z) * var(--D) * -1));
+  /* paper stops at the walls, also when it is pushed aside */
+  clip-path: inset(-12px 0px -12px 0px);
+}
+.back {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(var(--D) * -1));
+}
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.art[data-turned] {
+  transform: scaleX(-1);
+}
+
+/* the inside of the box: four walls, bright by the lamp and dark by the glass */
+.walls {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.walls i {
+  position: absolute;
+  backface-visibility: visible;
+}
+.walls i:nth-child(1),
+.walls i:nth-child(2) {
+  top: 0;
+  bottom: 0;
+  width: var(--D);
+}
+.walls i:nth-child(1) {
+  left: 0;
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+  background: linear-gradient(90deg, var(--near), var(--glow));
+}
+.walls i:nth-child(2) {
+  right: 0;
+  transform-origin: 100% 50%;
+  transform: rotateY(-90deg);
+  background: linear-gradient(270deg, var(--near), var(--glow));
+}
+.walls i:nth-child(3),
+.walls i:nth-child(4) {
+  left: 0;
+  right: 0;
+  height: var(--D);
+}
+.walls i:nth-child(3) {
+  top: 0;
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--near) 90%, #000), color-mix(in srgb, var(--glow) 82%, #000));
+}
+.walls i:nth-child(4) {
+  bottom: 0;
+  transform-origin: 50% 100%;
+  transform: rotateX(90deg);
+  background: linear-gradient(0deg, var(--near), var(--glow));
+}
+
+/* ---- cut paper ---- */
+
+.cast {
+  fill: #160d08;
+  opacity: 0.5;
+}
+.cutEdge {
+  stroke: #fff3d6;
+  stroke-opacity: 0.18;
+  stroke-width: 1.1;
+}
+.string,
+.rope,
+.tassel,
+.rib,
+.sash {
+  fill: none;
+  stroke: #2a1c14;
+  stroke-width: 1.5;
+}
+.rope {
+  stroke-width: 4;
+}
+.tassel {
+  stroke: #c4552d;
+  stroke-width: 5;
+}
+.rib {
+  stroke: #b0691f;
+  stroke-opacity: 0.32;
+  stroke-width: 1.3;
+}
+.sash {
+  stroke-width: 2.6;
+}
+[data-box='projects'] .string {
+  stroke: #0f1420;
+}
+
+/* lettering is cut through the mat; only scripts that would fall apart are printed on it */
+.cutText {
+  color: #7a3a12;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .cutText {
+    color: transparent;
+    background: linear-gradient(180deg, #45220f 14%, #8e4312 46%, color-mix(in srgb, var(--deep) 45%, var(--lamp)) 88%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: url(#pd-cut);
+  }
+}
+
+/* ---- things to read in the scene ---- */
+
+.item {
+  position: absolute;
+  display: grid;
+  pointer-events: auto;
+  color: var(--ink);
+  font-family: var(--serif);
+  line-height: 1.18;
+  text-align: center;
+  transform: translateX(var(--stay, 0));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.paper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.item b,
+.item .paper > span {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+.item b {
+  font-weight: 640;
+}
+.item .paper > span {
+  font-size: 0.87em;
+  line-height: 1.24;
+}
+
+.banner,
+.pennant,
+.tag {
+  filter: drop-shadow(0 5px 4px rgb(22 12 6 / 0.5));
+}
+.banner .paper {
+  padding: 0.42em 1.5em 0.46em;
+  background: var(--grain), linear-gradient(180deg, #fffaf0, #f3e6cb);
+  clip-path: polygon(0 2px, 22% 0, 50% 3px, 78% 1px, 100% 3px, calc(100% - 11px) 50%, 100% calc(100% - 1px), 76% calc(100% - 3px), 50% 100%, 24% calc(100% - 2px), 0 100%, 11px 50%);
+}
+.motto {
+  cursor: inherit;
+  line-height: 1.26;
+}
+.motto .paper {
+  display: block;
+  padding: 0.5em 1.5em 0.6em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.tag .paper {
+  padding: 0.3em 0.7em 0.32em 1.25em;
+  background: radial-gradient(circle at 0.72em 50%, #7a4a22 0 0.17em, transparent 0.2em), var(--grain), linear-gradient(180deg, #fff8ea, #f0dfbd);
+  clip-path: polygon(0.62em 0, 40% 1.5px, 100% 0, calc(100% - 1.5px) 50%, 100% 100%, 60% calc(100% - 1.5px), 0.62em 100%, 0 74%, 0 26%);
+}
+.lantern .paper {
+  padding: 0.6em 0.7em;
+}
+.lantern b {
+  line-height: 1.1;
+  font-weight: 600;
+}
+.moon .paper {
+  padding: 0.5em 1em;
+}
+.step .paper {
+  padding: 0.2em 0.75em;
+}
+.pennant .paper {
+  align-items: flex-start;
+  padding-block: 0.34em 0.4em;
+  padding-inline: 0.7em 2em;
+  text-align: start;
+  background: var(--grain), linear-gradient(90deg, #fffaf0, #f4e3c3);
+  clip-path: polygon(0 0, 50% 1.5px, 100% 14%, calc(100% - 1.1em) 50%, 100% 88%, 50% calc(100% - 1px), 0 100%);
+}
+.root[dir='rtl'] .pennant .paper {
+  background: var(--grain), linear-gradient(270deg, #fffaf0, #f4e3c3);
+  clip-path: polygon(100% 0, 50% 1.5px, 0 14%, 1.1em 50%, 0 88%, 50% calc(100% - 1px), 100% 100%);
+}
+.pennant b {
+  color: #8a3f14;
+  font-size: 0.85em;
+}
+.pennant .paper > span {
+  font-size: 1em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+@media (hover: hover) {
+  .item:not(.motto):hover b {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.14em;
+  }
+}
+/* the one being read on the mat */
+.item[aria-expanded='true'] b {
+  box-shadow: inset 0 -0.14em 0 #d0702a;
+}
+
+.leaves {
+  position: absolute;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42em 0.6em;
+  color: #2d2415;
+  line-height: 1.12;
+  text-align: center;
+}
+.leaves span {
+  max-width: 88%;
+  padding: 0.38em 0.95em 0.42em;
+  overflow-wrap: anywhere;
+  background: linear-gradient(100deg, #fffbf0 0 49.6%, #f1e4c4 50.4%);
+  border-radius: 1.5em 0.25em;
+  box-shadow: 0 4px 6px rgb(22 12 6 / 0.42);
+  transform: rotate(calc((var(--i) - 3) * 0.9deg));
+}
+.leaves span:nth-child(even) {
+  border-radius: 0.25em 1.5em;
+  transform: translateY(0.24em) rotate(calc((3 - var(--i)) * 0.8deg));
+}
+.leaves:not([data-open]) {
+  opacity: 0;
+}
+
+/* ---- the mat ---- */
+
+.title {
+  position: absolute;
+  top: 100%;
+  inset-inline-start: 0;
+  width: 27%;
+  container-type: inline-size;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  font: 640 clamp(34px, 4cqw, 60px) / 1 var(--serif);
+  letter-spacing: -0.012em;
+}
+.title > .cutText {
+  padding: 0.12em 0.06em 0.18em 0;
+  font-size: min(20cqw, 58px);
+}
+.title[data-name] {
+  width: 56%;
+  height: 128px;
+}
+.name {
+  display: block;
+  white-space: nowrap;
+  font-size: calc(min(100cqw / var(--one), 112px) * var(--fit, 1));
+  font-weight: 720;
+  letter-spacing: -0.018em;
+}
+.name[data-two] {
+  font-size: calc(min(100cqw / var(--two), 62px) * var(--fit, 1));
+}
+.name > span {
+  display: block;
+  width: max-content;
+  padding: 0.06em 0.05em 0.14em 0;
+  line-height: 0.95;
+}
+.title[data-printed] {
+  color: var(--ink);
+}
+.title[data-printed] .name > span {
+  line-height: 1.15;
+}
+.mat {
+  padding: 84px 0 26px;
+}
+.slot[data-first] .mat {
+  padding-top: 132px;
+}
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin-bottom: 12px;
+  font: 500 17px/1.3 var(--sans);
+  color: #5d4433;
+  overflow-wrap: anywhere;
+}
+/* what the banner says, for a flat picture too small to carry it */
+.said {
+  display: none;
+  margin-bottom: 14px;
+  font-size: 1.24em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.card {
+  max-width: 68ch;
+  margin-bottom: 18px;
+  overflow-wrap: anywhere;
+}
+.card h3 {
+  font-size: 1.32em;
+  font-weight: 680;
+  line-height: 1.2;
+}
+.by {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  font: 500 0.94em/1.4 var(--sans);
+  color: #6b4a33;
+}
+header + .body:not(:empty) {
+  margin-top: 0.4em;
+}
+.body > * + * {
+  margin-top: 0.5em;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 1.1em;
+}
+.points li + li {
+  margin-top: 0.2em;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.52em;
+  width: 0.45em;
+  height: 0.45em;
+  background: #bd6a2a;
+  clip-path: polygon(8% 0, 100% 12%, 90% 100%, 0 88%);
+}
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.9em;
+}
+.inline li:not(:last-child)::after {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-inline-start: 0.9em;
+  vertical-align: middle;
+  background: #bd6a2a;
+  clip-path: polygon(8% 0, 100% 12%, 90% 100%, 0 88%);
+}
+.list {
+  display: grid;
+  gap: 0.55em;
+}
+.list b {
+  display: block;
+  font-weight: 640;
+}
+.list span {
+  color: #6b4a33;
+}
+.links li {
+  display: grid;
+  grid-template-columns: 5.4em minmax(0, 1fr);
+  gap: 0 8px;
+  padding: 5px 0;
+  overflow-wrap: anywhere;
+}
+.links a {
+  justify-self: start;
+}
+.links span {
+  color: #6b4a33;
+}
+.mat a {
+  text-decoration: underline;
+  text-decoration-color: #bd6a2a;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.17em;
+}
+.mat a:hover {
+  color: #8a3f14;
+}
+
+/* ---- the shelf ---- */
+
+.shelf {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 78px;
+  padding: 11px 16px 7px;
+  color: #f0dfc2;
+  background:
+    linear-gradient(180deg, rgb(255 226 180 / 0.24) 0 2px, rgb(255 226 180 / 0.08) 2px 9px, rgb(0 0 0 / 0.42) 9px 11px, transparent 11px 60%, rgb(0 0 0 / 0.35)),
+    repeating-linear-gradient(90.4deg, rgb(255 220 170 / 0.035) 0 3px, transparent 3px 11px, rgb(0 0 0 / 0.08) 11px 13px, transparent 13px 29px),
+    var(--frame);
+  box-shadow: 0 -12px 24px rgb(0 0 0 / 0.22);
+  font: 500 15px/1 var(--sans);
+}
+.shelf ol {
+  display: flex;
+  gap: 4px;
+}
+.shelf nav a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 44px;
+  min-height: 48px;
+  padding: 0 12px 0 8px;
+  border-radius: 3px;
+}
+.shelf nav svg {
+  width: 40px;
+  height: 32px;
+  flex: none;
+}
+.shelf nav rect:first-child {
+  fill: #1f140e;
+}
+.shelf nav rect:nth-child(2) {
+  fill: #77675a;
+}
+.shelf nav path {
+  fill: #35271e;
+  fill-rule: evenodd;
+}
+.shelf nav a:hover rect:nth-child(2) {
+  fill: #b99a6c;
+}
+.shelf nav a[aria-current] {
+  color: #fff6e2;
+}
+.shelf nav a[aria-current] rect:nth-child(2) {
+  fill: var(--lamp);
+}
+.shelf nav a[aria-current] span {
+  box-shadow: 0 5px 0 -3px var(--lamp);
+  padding-bottom: 4px;
+  margin-bottom: -4px;
+}
+.look {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  cursor: pointer;
+  flex: none;
+}
+.look svg {
+  width: 24px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.4;
+}
+.look:hover {
+  color: var(--lamp);
+}
+.hint {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(20px + var(--f) + var(--m) + 7px);
+  z-index: 1;
+  color: #f0dcb6;
+  font: 500 15px/1.2 var(--sans);
+  text-align: center;
+  pointer-events: none;
+}
+.hint:not([data-on]) {
+  opacity: 0;
+}
+
+.root:not([data-live]) .sheet {
+  clip-path: inset(-12px 0 0);
+}
+@media (max-width: 1000px) {
+  .root:not([data-live]) .title {
+    width: 100%;
+  }
+  .root:not([data-live]) .title > .cutText {
+    font-size: 38px;
+  }
+}
+@media (max-width: 1099px) {
+  .root:not([data-live]) .said {
+    display: block;
+  }
+  .root:not([data-live]) .item,
+  .root:not([data-live]) .leaves {
+    display: none;
+  }
+}
+
+/* ---- live: one box fills the screen ---- */
+
+.root[data-live] .stage {
+  position: relative;
+  min-height: 560px;
+  padding: 0;
+  overflow: hidden;
+  overflow: clip;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.root[data-live] .stage[data-held],
+.root[data-live] .stage[data-held] * {
+  cursor: grabbing;
+  user-select: none;
+}
+.root[data-live] .slot {
+  position: absolute;
+  inset: 20px max(18px, (100% - 1560px) / 2) 0;
+  margin: 0;
+  /* the eye is level with the middle of the opening */
+  perspective-origin: 50% calc((100% - var(--mat) - var(--f) + var(--m)) / 2);
+}
+.root[data-live] .case {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  transform-style: preserve-3d;
+}
+.root[data-live] .scene {
+  position: absolute;
+  inset: calc(var(--f) + var(--m)) calc(var(--f) + var(--m)) calc(var(--f) + var(--mat));
+  aspect-ratio: auto;
+}
+.root[data-live] .sheet {
+  will-change: transform;
+}
+.root[data-live] .sides {
+  display: block;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.sides i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--D);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--frame) 82%, #000), color-mix(in srgb, var(--frame) 45%, #000));
+}
+.sides i:nth-child(1) {
+  left: 0;
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+}
+.sides i:nth-child(2) {
+  right: 0;
+  transform-origin: 100% 50%;
+  transform: rotateY(-90deg);
+}
+.root[data-live] .frame {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.frame i,
+.frame b {
+  position: absolute;
+  --a: var(--f);
+  --b: var(--f);
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--a) var(--a), calc(100% - var(--a)) var(--a), calc(100% - var(--a)) calc(100% - var(--b)), var(--a) calc(100% - var(--b)), var(--a) var(--a));
+}
+.frame i {
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(255 225 180 / 0.3) 0 2px, transparent 2px calc(100% - 3px), rgb(0 0 0 / 0.4)),
+    linear-gradient(90deg, rgb(255 225 180 / 0.2) 0 2px, transparent 2px calc(var(--f) - 4px), rgb(0 0 0 / 0.5) var(--f), transparent var(--f) calc(100% - var(--f)), rgb(0 0 0 / 0.35) calc(100% - var(--f)), transparent calc(100% - var(--f) + 4px)),
+    repeating-linear-gradient(91deg, rgb(255 220 170 / 0.05) 0 2px, transparent 2px 9px, rgb(0 0 0 / 0.12) 9px 11px, transparent 11px 23px),
+    linear-gradient(180deg, color-mix(in srgb, var(--frame) 86%, #c98f57), var(--frame));
+}
+.frame b {
+  inset: var(--f);
+  --a: var(--m);
+  --b: var(--mat);
+  background: var(--grain), linear-gradient(180deg, rgb(44 31 23 / 0.3), transparent 12px calc(100% - 10px), rgb(255 255 255 / 0.4)), linear-gradient(90deg, rgb(44 31 23 / 0.24), transparent 9px calc(100% - 9px), rgb(44 31 23 / 0.18)), var(--paper);
+}
+.root[data-live] .title {
+  height: calc(var(--mat) - 14px);
+  transform: translateZ(1px);
+  padding-bottom: 2px;
+}
+.root[data-live] .title[data-name] {
+  align-items: flex-start;
+  height: calc(var(--mat) - 62px);
+  padding-top: 12px;
+}
+.root[data-live] .mat {
+  position: absolute;
+  inset: auto calc(var(--f) + var(--m) + 4px) var(--f);
+  display: grid;
+  grid-template: minmax(0, 1fr) / 27% minmax(0, 1fr);
+  height: var(--mat);
+  padding: 0;
+  pointer-events: none;
+  transform: translateZ(1px);
+}
+.root[data-live] .slot[data-first] .mat {
+  grid-template-columns: 58% minmax(0, 1fr);
+}
+.root[data-live] .who {
+  grid-area: 1 / 1;
+  align-self: end;
+  margin: 0;
+  padding: 0 24px 18px 3px;
+}
+.root[data-live] .story {
+  grid-area: 1 / 2;
+  display: grid;
+  align-content: safe center;
+  max-height: 100%;
+  padding: 16px 8px 18px 4px;
+  overflow-y: auto;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: #b99a6c transparent;
+  pointer-events: auto;
+  cursor: auto;
+  mask-image: linear-gradient(180deg, transparent, #000 14px calc(100% - 22px), transparent);
+}
+.root[data-live] .card {
+  display: none;
+  margin: 0;
+}
+.root[data-live] .card[data-open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.root[data-live] .card + .links {
+  margin-top: 12px;
+}
+@media (min-width: 1000px) {
+  .root[data-live] .slot:not([data-first]) .card[data-open]:has(header *) {
+    max-width: none;
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+    gap: 36px;
+  }
+  .root[data-live] .slot:not([data-first]) .card .body {
+    margin-top: 0.2em;
+  }
+  .links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 0 36px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .root {
+    --f: 18px;
+    --m: 13px;
+    --mat: clamp(250px, 27svh, 330px);
+  }
+  .mat {
+    font-size: 19px;
+  }
+  .name {
+    font-size: calc(min(100cqw / var(--one), 90px) * var(--fit, 1));
+  }
+  .root[data-live] .slot {
+    inset: 14px 12px 0;
+  }
+  .root[data-live] .title,
+  .root[data-live] .title[data-name] {
+    width: 100%;
+    height: 84px;
+    padding: 10px 0 0;
+    align-items: center;
+  }
+  .root[data-live] .slot .title > .cutText {
+    font-size: 44px;
+  }
+  .root[data-live] .title[data-name] {
+    height: 112px;
+  }
+  .name[data-two] {
+    font-size: calc(min(100cqw / var(--two), 46px) * var(--fit, 1));
+  }
+  .root[data-live] .mat,
+  .root[data-live] .slot[data-first] .mat {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    padding-top: 78px;
+  }
+  .root[data-live] .slot[data-first] .mat {
+    padding-top: 112px;
+  }
+  .root[data-live] .who {
+    grid-area: auto;
+    padding: 0 0 2px 3px;
+  }
+  .root[data-live] .story {
+    grid-area: auto;
+    align-content: start;
+    padding: 12px 6px 18px 3px;
+  }
+  .hint {
+    top: calc(14px + var(--f) + var(--m) + 10px);
+  }
+  .shelf {
+    gap: 2px;
+  }
+  .shelf nav a {
+    padding: 0 9px 0 6px;
+    gap: 7px;
+  }
+}
+
+@media (max-width: 800px) {
+  .shelf nav a {
+    padding: 0 3px;
+  }
+  .shelf nav a span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .root[data-live] .shelf a[aria-current]::after {
+    content: '';
+    position: absolute;
+    bottom: 6px;
+    width: 40px;
+    height: 3px;
+    background: var(--lamp);
+  }
+}
+
+@media (max-width: 560px) {
+  .root {
+    --f: 11px;
+    --m: 9px;
+    --mat: clamp(232px, 35svh, 310px);
+  }
+  .mat {
+    font-size: 17px;
+  }
+  .name {
+    font-size: calc(min(100cqw / var(--one), 60px) * var(--fit, 1));
+  }
+  .root[data-live] .slot {
+    inset: 8px 5px 0;
+  }
+  .hint {
+    top: calc(8px + var(--f) + var(--m) + 7px);
+  }
+  .root[data-live] .title {
+    height: 60px;
+  }
+  .root[data-live] .slot .title > .cutText {
+    font-size: 36px;
+  }
+  .root[data-live] .title[data-name] {
+    height: 76px;
+    padding-top: 8px;
+  }
+  .name[data-two] {
+    font-size: calc(min(100cqw / var(--two), 34px) * var(--fit, 1));
+  }
+  .root[data-live] .mat {
+    padding-top: 56px;
+  }
+  .root[data-live] .slot[data-first] .mat {
+    padding-top: 80px;
+  }
+  .shelf {
+    gap: 0;
+    min-height: 68px;
+    padding: 12px 4px 5px;
+  }
+  .shelf ol {
+    gap: 1px;
+  }
+  .shelf nav a {
+    padding: 0 2px;
+  }
+  .pennant .paper {
+    padding-inline-end: 1.5em;
+  }
+  .banner .paper {
+    padding-inline: 0.95em;
+  }
+  .motto .paper {
+    padding-inline: 1em;
+  }
+  .lantern .paper {
+    padding: 0.5em 0.35em;
+  }
+}
+
+/* ---- motion ---- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-live] .sheet {
+    transition: transform 0.62s cubic-bezier(0.3, 0.8, 0.3, 1), clip-path 0.62s cubic-bezier(0.3, 0.8, 0.3, 1);
+  }
+  .tag {
+    transition: transform 0.62s cubic-bezier(0.3, 0.8, 0.3, 1);
+  }
+  .leaves {
+    transition: opacity 0.35s 0.1s;
+  }
+  .hint {
+    transition: opacity 0.5s;
+  }
+  /* the lamp comes on in the first box, and each sheet's shadow with it, from back to front */
+  .root:not([data-lit]) .slot[data-first] .back {
+    animation: warm 1.7s 0.25s ease-in-out both;
+  }
+  .root:not([data-lit]) .slot[data-first] .walls {
+    animation: none;
+  }
+  .root:not([data-lit]) .slot[data-first] .walls i {
+    animation: warm 1.9s 0.4s ease-in-out both;
+  }
+  .root:not([data-lit]) .slot[data-first] .sheet > :is(.art, .leaves),
+  .root:not([data-lit]) .slot[data-first] .paper {
+    animation: warm 1s var(--late) ease-out both;
+  }
+  .root:not([data-lit]) .slot[data-first] .cast {
+    animation: fall 0.9s calc(var(--late) + 0.15s) ease-out both;
+  }
+}
+@keyframes warm {
+  from {
+    filter: grayscale(1) brightness(0.62);
+  }
+}
+@keyframes fall {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 1500px) and (min-height: 880px) {
+  .mat {
+    font-size: 19px;
+  }
+}

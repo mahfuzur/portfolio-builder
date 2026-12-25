@@ -1,0 +1,15 @@
+{
+  "slug": "paper-diorama",
+  "name": "Paper Diorama",
+  "brief": "briefs/173-paper-diorama.md",
+  "summary": "A shadow box of cut paper layers lit from behind.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "colors": {
+      "lamp": "#ffc56d",
+      "frame": "#3c2b21",
+      "wall": "#22304b"
+    }
+  }
+}
