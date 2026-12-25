@@ -1,0 +1,563 @@
+.root {
+  --quiet: color-mix(in srgb, var(--margin) 62%, var(--ink));
+  --hair: color-mix(in srgb, var(--margin) 45%, var(--paper));
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--pf-old), var(--pf-stix), var(--pf-arabic), var(--pf-hebrew), var(--pf-devanagari), var(--pf-bengali), var(--pf-armenian), var(--pf-georgian), var(--pf-tamil), var(--pf-thai), 'Songti SC', 'Hiragino Mincho ProN', 'Noto Serif CJK SC', serif;
+  font-size: 20px;
+  line-height: 1.5;
+  font-synthesis-style: none;
+  overflow-wrap: anywhere;
+}
+.paper {
+  width: 34em;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 4.6em 0 6em;
+}
+.root a {
+  text-decoration: none;
+}
+.root :focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- the first page --- */
+.head h1 {
+  text-align: center;
+  font-size: 2.5em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.head .longname {
+  font-size: 2em;
+}
+.byline {
+  margin-top: 0.7em;
+  text-align: center;
+  font-variant-caps: small-caps;
+  font-size: 1.1em;
+  letter-spacing: 0.03em;
+  text-wrap: balance;
+}
+.where {
+  text-align: center;
+  font-style: italic;
+}
+.abstract,
+.reader {
+  margin: 2em 2.4em 0;
+  font-size: 0.9em;
+  text-align: justify;
+  hyphens: auto;
+}
+.abstract h2,
+.abstract p {
+  display: inline;
+}
+.abstract h2 {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.03em;
+  font-size: 1.08em;
+}
+.marked {
+  background: var(--underline) 0 100% / 100% 0.42em no-repeat;
+  padding-bottom: 0.16em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.reader {
+  margin-top: 1.1em;
+}
+.reader ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 1.5em;
+  margin-top: 0.5em;
+}
+.reader li {
+  display: flex;
+  align-items: center;
+  min-height: 2em;
+}
+@media (scripting: none) {
+  .scripted,
+  .progress {
+    display: none !important;
+  }
+}
+
+/* --- numbered statements --- */
+.heading {
+  margin: 2.7em 0 0.8em;
+  text-align: center;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+  font-size: 1.1em;
+  break-after: avoid;
+}
+.intro {
+  margin-bottom: 1.1em;
+  text-align: justify;
+  hyphens: auto;
+}
+.statement {
+  position: relative;
+  margin-top: 1.15em;
+  scroll-margin-top: 16vh;
+}
+.said {
+  position: relative;
+  text-align: justify;
+  hyphens: auto;
+}
+.said h3,
+.said p {
+  display: inline;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.said h3 {
+  font-weight: 700;
+}
+.title {
+  font-weight: 400;
+}
+.slanted {
+  font-style: italic;
+}
+.said dfn {
+  font-style: italic;
+}
+/* an address moves to the next line whole, so its paragraph is not stretched */
+.said:has(.url) {
+  text-align: start;
+}
+/* the statement a citation has led to is marked as with a highlighter */
+.statement:target .said h3,
+.statement:target .said p,
+.step:target .words {
+  background: linear-gradient(var(--highlight), var(--highlight)) 0 58% / 100% 82% no-repeat;
+}
+.step:target .words {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cite {
+  position: relative;
+  color: var(--citation);
+  white-space: nowrap;
+}
+.out {
+  text-decoration: underline !important;
+  text-decoration-color: var(--margin) !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 0.18em;
+}
+.url {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+@media (hover: hover) {
+  .cite:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .out:hover {
+    text-decoration-color: currentColor !important;
+  }
+}
+
+/* --- proofs --- */
+.proof {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  width: fit-content;
+  padding: 0.3em 0.6em 0.3em 0;
+  list-style: none;
+  cursor: pointer;
+}
+.root[dir='rtl'] .proof {
+  padding: 0.3em 0 0.3em 0.6em;
+}
+.proof::-webkit-details-marker {
+  display: none;
+}
+/* a small triangle, in the margin where there is one */
+.mark {
+  position: absolute;
+  inset-inline-start: -1.05em;
+  top: 0.86em;
+  width: 0.42em;
+  height: 0.5em;
+  background: var(--margin);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.root[dir='rtl'] .mark {
+  transform: scaleX(-1);
+}
+details[open] > .proof > .mark,
+.root[dir='rtl'] details[open] > .proof > .mark {
+  transform: rotate(90deg);
+}
+.size {
+  color: var(--quiet);
+  font-size: 0.85em;
+}
+.size::before {
+  content: '(';
+}
+.size::after {
+  content: ')';
+}
+details[open] > .proof > .size {
+  visibility: hidden;
+}
+@media (hover: hover) {
+  .proof:hover .mark {
+    background: var(--ink);
+  }
+  .proof:hover > span:not(.mark):not(.size) {
+    text-decoration: underline;
+    text-decoration-color: var(--margin);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+.step,
+.said {
+  text-wrap: pretty;
+}
+.lead {
+  padding-bottom: 0.25em;
+}
+.step {
+  position: relative;
+  display: flow-root;
+  padding-inline-start: 2.1em;
+  padding-block: 0.16em;
+  scroll-margin-top: 30vh;
+}
+.no {
+  position: absolute;
+  inset-inline-start: 0;
+}
+.many .step {
+  padding-inline-start: 2.6em;
+}
+.further {
+  color: var(--quiet);
+  font-size: 0.92em;
+  margin-inline-start: 2.28em;
+}
+.many + details .further {
+  margin-inline-start: 2.78em;
+}
+.end {
+  display: flow-root;
+}
+/* while the further steps are closed the square stands on their line */
+details:not([open]) + .end {
+  margin: -1.85em 0 0.35em;
+  pointer-events: none;
+}
+.term {
+  font-style: italic;
+}
+.upright {
+  font-style: normal;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* --- pen --- */
+.square {
+  /* on the last line when there is room, and under it when there is not */
+  float: inline-end;
+  width: 0.95em;
+  height: 0.95em;
+  margin-top: 0.3em;
+  overflow: visible;
+}
+.last {
+  width: 1.2em;
+  height: 1.2em;
+  margin-top: 0.16em;
+}
+.goal .last {
+  margin-top: 0;
+}
+.stroke,
+.dotted {
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dotted {
+  stroke-width: 1.5;
+  stroke-dasharray: 0.1 2.7;
+}
+.fill {
+  stroke-width: 3.4;
+}
+.stroke {
+  stroke-dasharray: 1 2;
+  animation: draw var(--for) linear var(--at) backwards;
+}
+[data-state='wait'] .stroke {
+  animation-play-state: paused;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+}
+.tick {
+  width: 1.05em;
+  height: 1.05em;
+  overflow: visible;
+}
+.slot {
+  display: inline-block;
+  margin-inline-end: 0.3em;
+  vertical-align: -0.1em;
+}
+.own {
+  position: absolute;
+  inset-inline-start: -1.75em;
+  top: 0.12em;
+}
+.main .steps .slot {
+  position: absolute;
+  inset-inline-start: -1.75em;
+  top: 0.32em;
+  margin: 0;
+}
+.root[dir='rtl'] .main .steps .slot {
+  inset-inline-start: auto;
+  right: -1.75em;
+}
+
+/* --- what uses a statement: in the outer margin on a desktop --- */
+.used {
+  color: var(--quiet);
+  font-size: 0.82em;
+  line-height: 1.4;
+}
+@media (min-width: 1180px) {
+  .used {
+    position: absolute;
+    top: 0.2em;
+    inset-inline-start: calc(100% + 2.4em);
+    width: 12.5em;
+  }
+}
+
+/* --- notation --- */
+.notation div {
+  display: grid;
+  grid-template-columns: 11.5em 1fr;
+  gap: 0 1em;
+  padding-block: 0.28em;
+}
+.where2 {
+  color: var(--quiet);
+}
+
+/* --- foot --- */
+.foot {
+  margin-top: 3.6em;
+  font-size: 0.9em;
+}
+.foot::before {
+  content: '';
+  display: block;
+  width: 9em;
+  height: 1px;
+  margin-bottom: 1em;
+  background: var(--ink);
+}
+.foot h2 {
+  font-weight: 700;
+}
+.address {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.03em;
+  font-size: 1.05em;
+}
+
+/* --- tablet: 34em with room for the pen in the margin, and fingers --- */
+@media (max-width: 1179px) {
+  .root {
+    font-size: 19px;
+  }
+  .paper {
+    padding-top: 4.4em;
+  }
+  .proof,
+  .reader li,
+  .foot li {
+    min-height: 44px;
+  }
+  .proof {
+    align-items: center;
+    min-width: 44px;
+    padding-block: 0;
+  }
+  .mark {
+    top: calc(50% - 0.25em);
+  }
+  .cite::after,
+  .url::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 22px);
+    inset-inline: -5px;
+    height: 44px;
+  }
+  .said .out:not(.url) {
+    padding-block: 9px;
+  }
+  details:not([open]) + .end {
+    margin-top: -36px;
+  }
+  .foot li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.4em;
+  }
+  .foot li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  /* beside the text there is no room for it, so it closes the opened proof */
+  .used {
+    display: none;
+    padding-top: 0.5em;
+  }
+  details[open] ~ .used {
+    display: block;
+  }
+}
+
+/* --- phone: the column fills the width, and the ticks move into the line --- */
+@media (max-width: 760px) {
+  .root {
+    font-size: 17px;
+  }
+  .paper {
+    width: auto;
+    padding: 3.2em 20px 4em;
+  }
+  .head h1 {
+    font-size: 2.15em;
+  }
+  .head .longname {
+    font-size: 1.7em;
+  }
+  .abstract,
+  .reader {
+    margin-inline: 0;
+    font-size: 0.95em;
+  }
+  .abstract,
+  .reader,
+  .intro,
+  .said {
+    text-align: start;
+    hyphens: manual;
+  }
+  .heading {
+    margin-top: 2.4em;
+  }
+  .mark {
+    position: static;
+    flex: none;
+  }
+  .step {
+    padding-inline-start: 1.9em;
+    padding-block: 0.3em;
+  }
+  .main .step {
+    padding-block: 0.55em;
+  }
+  .own {
+    position: static;
+    display: inline-block;
+    margin-inline-end: 0.3em;
+    vertical-align: -0.1em;
+  }
+  .main .steps .slot {
+    position: static;
+    margin-inline-end: 0.3em;
+  }
+  .notation div {
+    grid-template-columns: 1fr;
+    padding-block: 0.45em;
+  }
+  .notation dt {
+    font-variant-caps: small-caps;
+    letter-spacing: 0.03em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stroke {
+    animation: none;
+  }
+}
+
+@media print {
+  .root {
+    font-size: 11pt;
+    background: none;
+  }
+  .paper {
+    padding: 0;
+  }
+  .stroke {
+    animation: none;
+  }
+  .statement,
+  .step {
+    break-inside: avoid;
+  }
+  details::details-content {
+    content-visibility: visible;
+    display: block;
+    block-size: auto;
+  }
+  .mark,
+  .size,
+  .used,
+  .reader {
+    display: none !important;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "proof",
+  "name": "Proof",
+  "brief": "briefs/138-proof.md",
+  "summary": "A mathematical paper about a person.",
+  "license": "MIT",
+  "settings": {
+    "claim": "",
+    "sections": ["axioms", "definitions", "notation", "lemmas", "propositions", "theorem", "remarks", "correspondence"],
+    "direction": "auto",
+    "colors": {
+      "paper": "#fbfaf5",
+      "ink": "#1b1b1b",
+      "pen": "#1f3fa6",
+      "margin": "#8a8780",
+      "citation": "#7a1f2b",
+      "highlight": "#fff3b8"
+    }
+  }
+}
