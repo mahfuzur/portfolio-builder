@@ -1,0 +1,19 @@
+{
+  "slug": "house-menu",
+  "name": "House Menu",
+  "brief": "briefs/040-house-menu.md",
+  "summary": "A restaurant menu on heavy card.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["begin", "mains", "sides", "specials", "cellar", "finish", "offmenu"],
+    "colors": {
+      "cloth": "#1c1714",
+      "card": "#f2ead8",
+      "ink": "#2a211c",
+      "gold": "#c9a45c",
+      "glow": "#ffd9a0",
+      "wine": "#7a2633"
+    },
+    "words": {}
+  }
+}
