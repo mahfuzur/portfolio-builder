@@ -295,7 +295,7 @@ export default function GardenBeds({ resume, settings }) {
       <Seeds crops={crops} />
       {/* without scripts nothing can be watered, so the plan is drawn at harvest with every row open */}
       <noscript>
-        <style>{`${g} .${s.plant}{--p:1!important}${g} .${s.slip}{clip-path:none!important;opacity:1!important}${g} .${s.fold}{grid-template-rows:1fr!important}${g} .${s.grow},${g} .${s.hint}{display:none!important}`}</style>
+        <style>{`${g} .${s.plant}{--p:1!important}${g} .${s.slip}{clip-path:none!important;opacity:1!important;pointer-events:auto!important;-webkit-user-select:text!important;user-select:text!important}${g} .${s.fold}{grid-template-rows:1fr!important}${g} .${s.grow},${g} .${s.hint}{display:none!important}`}</style>
       </noscript>
 
       <main
