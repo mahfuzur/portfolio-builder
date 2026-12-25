@@ -1,0 +1,20 @@
+{
+  "slug": "graffiti-wall",
+  "name": "Graffiti Wall",
+  "brief": "briefs/180-graffiti-wall.md",
+  "summary": "A long concrete wall.",
+  "license": "MIT",
+  "settings": {
+    "start": "stencils",
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "direction": "auto",
+    "colors": {
+      "concrete": "#b9b6ae",
+      "damp": "#8d8a83",
+      "ink": "#16161a",
+      "pink": "#ff3d81",
+      "teal": "#19c2b5",
+      "yellow": "#ffd23f"
+    }
+  }
+}
