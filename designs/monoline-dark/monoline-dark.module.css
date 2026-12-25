@@ -9,6 +9,7 @@
   --sans: var(--font-line), system-ui, 'Noto Sans', sans-serif;
   --mono: var(--font-meta), var(--font-line), ui-monospace, monospace;
   --row: 34px;
+  --pad: 0px;
   --gap: 20px;
   min-height: 100vh;
   min-height: 100dvh;
@@ -327,6 +328,19 @@
   visibility: hidden;
   animation: unveil 0s 4s forwards;
 }
+/* the folded rows too, or their details would open under nothing */
+.root:not([data-live]) .folded {
+  animation: unfold 0s 4s forwards;
+}
+@keyframes unfold {
+  to {
+    height: auto;
+    min-height: var(--row);
+    padding-block: var(--pad);
+    visibility: visible;
+    border-bottom-width: 1px;
+  }
+}
 @keyframes unveil {
   to {
     height: auto;
@@ -592,6 +606,7 @@
 @media (max-width: 999px) {
   .root {
     --row: 56px;
+    --pad: 9px;
     --gap: 22px;
     padding: 64px 32px 112px;
     font-size: 16px;
@@ -623,7 +638,7 @@
     display: none;
   }
   .row {
-    padding-block: 9px;
+    padding-block: var(--pad);
     grid-template-rows: auto;
   }
   .double {

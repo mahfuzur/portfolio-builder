@@ -324,7 +324,7 @@ export default function MonolineDark({ resume, settings }) {
       <noscript>
         <style
           dangerouslySetInnerHTML={{
-            __html: `.${s.root} .${s.detail}{height:auto;visibility:visible;animation:none}.${s.root} .${s.folded}{height:auto;min-height:var(--row);padding-block:9px;visibility:visible;border-bottom-width:1px}.${s.root} .${s.line}{opacity:1}.${s.root} .${s.keys},.${s.root} .${s.foldRow},.${s.root} .${s.dock}{display:none}`,
+            __html: `.${s.root} .${s.detail}{height:auto;visibility:visible;animation:none}.${s.root}:not([data-live]) .${s.folded}{height:auto;min-height:var(--row);padding-block:var(--pad);animation:none;visibility:visible;border-bottom-width:1px}.${s.root} .${s.line}{opacity:1}.${s.root} .${s.keys},.${s.root} .${s.foldRow},.${s.root} .${s.dock}{display:none}`,
           }}
         />
       </noscript>

@@ -57,7 +57,7 @@ For right-to-left scripts the columns reverse, the bar moves to the right and th
 
 ## Without motion, or without scripts
 
-Things only fade; nothing slides. With reduced motion every change is instant. Without scripts it is a static table with every row and every fold open. If the scripts never arrive, the rows open by themselves after four seconds. Printed, it is black on white with everything open.
+Things only fade; nothing slides. With reduced motion every change is instant. Without scripts it is a static table with every row and every fold open. If the scripts never arrive, the rows and folds open by themselves after four seconds. Printed, it is black on white with everything open.
 
 ## Fonts
 
@@ -68,3 +68,4 @@ Inter Tight and Martian Mono, both under the SIL Open Font License, loaded at bu
 - The page's own words (group names, kinds, "used in", the key hints) are in English whatever the résumé's language.
 - On tablet and phone a row has two lines, where the brief's rows are one; the brief asks for this on phone only.
 - Arabic, Hebrew, Chinese, Japanese, Korean and other scripts missing from the two typefaces use the sans on the visitor's device.
+- A contact row has no detail, so a very long link is cut in its row and not shown whole anywhere on the page.
