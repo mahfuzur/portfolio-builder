@@ -1,0 +1,677 @@
+/* Nothing in this file moves: there is no transition and no animation in it, on purpose. */
+.root {
+  --told: #494741;
+  --again: #6b675d;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--wall);
+  color: var(--ink);
+  font-family: var(--mp-body), 'Helvetica Neue', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+.root[data-mode='reading'],
+.root[data-mode='plain'],
+.root:not([data-live]) {
+  background: var(--paper);
+}
+.root:not([data-live]) .stand,
+.root[data-live]:not([data-mode='plain']) .plain {
+  display: none;
+}
+.root :focus-visible {
+  outline: 3px solid var(--mark);
+  outline-offset: 2px;
+}
+.root button {
+  cursor: pointer;
+  text-align: start;
+}
+.defs {
+  position: absolute;
+}
+.ruler {
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+  font: 900 100px/1 var(--mp-head), Impact, sans-serif;
+  text-transform: uppercase;
+}
+
+/* ---- the stand: the sheet in the middle, the tools on its left, the key in the margin on its right ---- */
+.stand {
+  --h: max(660px, 100vh - 48px);
+  --w: calc(var(--h) / 1.414);
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(170px, 1fr) var(--w) minmax(170px, 1fr);
+  align-content: center;
+  padding: 24px 0;
+}
+.sheet {
+  grid-area: 1 / 2;
+  position: relative;
+  container-type: inline-size;
+  width: var(--w);
+  min-height: var(--h);
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--w) * 0.045);
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgb(20 20 20 / 0.28), 0 14px 34px -14px rgb(20 20 20 / 0.42);
+}
+/* the thin printed border */
+.sheet::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--w) * 0.018);
+  border: 1px solid var(--ink);
+  pointer-events: none;
+}
+.name {
+  font-family: var(--mp-head), Impact, 'Arial Narrow', sans-serif;
+  font-weight: 900;
+  font-optical-sizing: auto;
+  line-height: 0.88;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-top: 0.02em;
+}
+.name span {
+  display: block;
+  width: fit-content;
+}
+/* scripts with marks above and below their letters need the room */
+.sheet[data-dense] .name {
+  line-height: 1.16;
+}
+/* kept to the left half: the lens rests on the right one */
+.sentence {
+  max-width: 45cqw;
+  margin: 1.8cqw 0 2.2cqw;
+  font-size: max(14px, 2.75cqw);
+  line-height: 1.28;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.sentence[data-long] {
+  max-width: 53cqw;
+  font-size: max(13px, 2.3cqw);
+}
+.name + .field {
+  margin-top: 2.6cqw;
+}
+
+/* ---- the text ---- */
+.field {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 66cqw;
+  cursor: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.micro {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  /* a press on a word opens the sheet there; its links work at reading size */
+  pointer-events: none;
+}
+.text {
+  position: relative;
+}
+.pale,
+.heavy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+}
+.heavy {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.col {
+  flex: none;
+}
+.band,
+.probeCol {
+  font-size: 20px;
+  line-height: calc(var(--lead, 1) * 20px);
+  font-weight: 480;
+  font-kerning: normal;
+  letter-spacing: -0.006em;
+  text-rendering: geometricPrecision;
+  text-align: justify;
+  overflow-wrap: anywhere;
+  hyphens: manual;
+}
+.band {
+  height: calc(var(--rows) * var(--lead) * 20px);
+  overflow: hidden;
+  overflow: clip;
+}
+.probe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.run {
+  display: inline;
+}
+.bold,
+.section {
+  font-weight: 760;
+}
+.when {
+  white-space: nowrap;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.section,
+.small {
+  text-transform: uppercase;
+  font-size: 0.84em;
+  letter-spacing: 0.03em;
+  line-height: 0;
+}
+.section {
+  display: inline;
+  font-weight: 860;
+}
+.mark {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-inline-end: 0.3em;
+  background: currentColor;
+}
+
+/* as a poster: pale tint for the ground; ink for the figure, thickened the way ink spreads in very small print */
+.pale {
+  color: var(--tint);
+}
+.heavy {
+  color: var(--ink);
+  -webkit-text-stroke: 0.11em currentColor;
+}
+.col[data-real] .section,
+.col[data-real] .mark {
+  color: var(--mark);
+}
+.micro .col[data-real] .section {
+  -webkit-text-stroke: 0.11em currentColor;
+}
+
+/* under the glass and at reading size: the ground is dark enough to read, the figure is heavier and black */
+.glass .pale,
+.reading .pale {
+  color: var(--told);
+}
+.glass .pale .fill,
+.reading .pale .fill {
+  color: var(--again);
+}
+.glass .heavy,
+.reading .heavy {
+  -webkit-text-stroke: 0.05em currentColor;
+}
+
+/* ---- the lens ---- */
+.lens {
+  --d: 220px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: var(--d);
+  height: var(--d);
+  border: 5px solid var(--lensRim);
+  border-radius: 50%;
+  background: var(--lensPaper);
+  box-shadow: 0 0 0 1px rgb(255 253 247 / 0.5), 0 5px 14px rgb(20 20 20 / 0.32);
+  overflow: hidden;
+  overflow: clip;
+  contain: layout paint;
+  pointer-events: none;
+  visibility: hidden;
+}
+.lens[data-on] {
+  visibility: visible;
+}
+.glass {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+.field:has(.marks button:focus-visible) .lens {
+  outline: 3px solid var(--mark);
+  outline-offset: 2px;
+}
+.marks button {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  pointer-events: none;
+}
+
+/* ---- the bottom margin ---- */
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 18px;
+  margin-top: 1.4cqw;
+  margin-bottom: -1.2cqw;
+  font-size: max(12.5px, 2.2cqw);
+  font-weight: 600;
+}
+.contact a {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  text-decoration: underline;
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.contact a:hover {
+  color: var(--mark);
+}
+.short {
+  display: none;
+}
+
+/* ---- beside the sheet ---- */
+.tools {
+  grid-area: 1 / 1;
+  align-self: end;
+  justify-self: end;
+  /* on a sheet taller than the window they stay in view */
+  position: sticky;
+  bottom: 24px;
+  width: 168px;
+  margin-inline-end: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  font-size: 13px;
+  line-height: 1.42;
+}
+.steps {
+  display: flex;
+  border: 1px solid var(--ink);
+}
+.steps button {
+  flex: 1;
+  min-height: 40px;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.steps button + button {
+  border-inline-start: 1px solid var(--ink);
+}
+.steps button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.button {
+  min-height: 48px;
+  padding: 0 16px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  font-size: 14px;
+}
+.button:hover {
+  background: var(--mark);
+}
+.byTouch {
+  display: none;
+}
+.facts {
+  font-variant-numeric: tabular-nums;
+}
+.facts span {
+  white-space: nowrap;
+}
+.key {
+  grid-area: 1 / 3;
+  position: relative;
+  font-size: 14px;
+}
+.leaders {
+  position: absolute;
+  inset: 0;
+  width: 34px;
+  height: 100%;
+  overflow: visible;
+}
+.leaders path {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 1.5;
+}
+.key li {
+  position: absolute;
+  top: var(--y);
+  left: 30px;
+  transform: translateY(-50%);
+}
+.key button {
+  min-height: 44px;
+  padding: 2px 8px;
+  line-height: 1.25;
+}
+.key b {
+  display: block;
+  font-weight: 700;
+}
+.key span {
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.key button:hover b {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* ---- the sheet at reading size ---- */
+.reading {
+  background: var(--paper);
+  padding-bottom: 40vh;
+}
+.root .reading:focus {
+  outline: none;
+}
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 24px 0 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+}
+.bar p {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  white-space: nowrap;
+}
+.bar p b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bar p span {
+  flex: none;
+}
+.bar p span::before {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin: 0 0.5em 0 0.9em;
+  background: var(--mark);
+}
+.button kbd {
+  margin-inline-start: 12px;
+  font: inherit;
+  font-weight: 400;
+  opacity: 0.72;
+}
+.textButton {
+  flex: none;
+  min-height: 48px;
+  text-decoration: underline;
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  font-weight: 600;
+}
+.page {
+  position: relative;
+  margin-top: 28px;
+  overflow: hidden;
+  overflow: clip;
+}
+.scaled {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+.reading a {
+  text-decoration: underline;
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.16em;
+}
+.reading .heavy a {
+  text-decoration-color: transparent;
+}
+.root ::selection {
+  background: #f6c9a8;
+  color: var(--ink);
+}
+
+/* ---- the same text as a page ---- */
+.plain {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 24px 96px;
+  font-size: 18px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.plainBar {
+  padding-top: 20px;
+  margin-bottom: 24px;
+}
+.root .plain:focus {
+  outline: none;
+}
+.plain h1 {
+  padding-top: 24px;
+  font: 900 clamp(44px, 11vw, 92px) / 0.92 var(--mp-head), Impact, sans-serif;
+  text-transform: uppercase;
+}
+.plain .lead {
+  margin-top: 14px;
+  font-size: 21px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.plain section {
+  margin-top: 44px;
+  border-top: 1px solid var(--ink);
+  padding-top: 14px;
+}
+.plain h2 {
+  color: var(--mark);
+  font-weight: 800;
+  font-size: 19px;
+}
+.plain h3 {
+  margin-top: 24px;
+  font-weight: 640;
+}
+.plain p {
+  margin-top: 10px;
+}
+.plain a {
+  text-decoration: underline;
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* ---- a tablet: the key stays in the margin, the tools go under the sheet ---- */
+@media (max-width: 1060px) {
+  .stand {
+    --w: min(100vw - 148px, (100vh - 140px) / 1.414);
+    --h: calc(var(--w) * 1.414);
+    grid-template-columns: var(--w) 124px;
+    justify-content: center;
+    row-gap: 18px;
+  }
+  .sheet {
+    grid-area: 1 / 1;
+  }
+  .key {
+    grid-area: 1 / 2;
+  }
+  .key li {
+    left: 26px;
+  }
+  .key button {
+    padding: 2px 6px;
+  }
+  .tools {
+    grid-area: 2 / 1 / 3 / 3;
+    position: static;
+    justify-self: stretch;
+    width: auto;
+    margin: 0;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 4px 16px;
+  }
+  .colophon {
+    grid-area: 1 / 1;
+  }
+  .facts {
+    grid-area: 2 / 1;
+  }
+  .steps,
+  .tools .button {
+    grid-row: 1 / 3;
+  }
+  .steps button {
+    min-width: 48px;
+    min-height: 46px;
+  }
+  .contact a {
+    min-height: 44px;
+  }
+}
+
+/* ---- a phone: the sheet fits the width, the key is a table of contents below it ---- */
+@media (max-width: 699px) {
+  .stand {
+    --w: calc(100vw - 24px);
+    align-content: start;
+    grid-template-columns: var(--w);
+    padding: 12px 0 24px;
+    row-gap: 14px;
+  }
+  .lens {
+    --d: 148px;
+    border-width: 4px;
+  }
+  .contact {
+    margin-bottom: -2.4cqw;
+    gap: 0 12px;
+  }
+  .long {
+    display: none;
+  }
+  .short {
+    display: inline;
+  }
+  .tools {
+    grid-area: 2 / 1;
+    grid-template-columns: 1fr auto;
+    gap: 4px 14px;
+  }
+  .steps {
+    display: none;
+  }
+  .facts {
+    display: none;
+  }
+  .key {
+    grid-area: 3 / 1;
+  }
+  .leaders {
+    display: none;
+  }
+  .key ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+    border-top: 1px solid var(--ink);
+  }
+  .key li {
+    position: static;
+    transform: none;
+    border-bottom: 1px solid rgb(20 20 20 / 0.28);
+  }
+  .key button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 2px;
+  }
+  .bar {
+    gap: 12px;
+    padding-inline-end: 16px;
+  }
+  .bar .textButton {
+    display: none;
+  }
+  .button kbd {
+    display: none;
+  }
+  .plain {
+    padding: 0 20px 72px;
+  }
+  .page {
+    margin-top: 20px;
+  }
+}
+
+/* a wide window on a touch screen, or any screen without a pointer that hovers */
+@media (hover: none) {
+  .byMouse {
+    display: none;
+  }
+  .byTouch {
+    display: inline;
+  }
+  .button kbd {
+    display: none;
+  }
+}
+
+/* on paper: the poster alone */
+@media print {
+  .tools,
+  .key,
+  .lens,
+  .bar {
+    display: none;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "micro-poster",
+  "name": "Micro Poster",
+  "brief": "briefs/198-micro-poster.md",
+  "summary": "One poster that looks like a single image from a distance.",
+  "license": "MIT",
+  "settings": {
+    "figure": "initials",
+    "lens": "auto",
+    "sections": ["about", "experience", "projects", "skills", "education", "besides", "contact"],
+    "colors": {
+      "wall": "#cbc6b9",
+      "paper": "#f3f0e8",
+      "ink": "#141414",
+      "tint": "#b9b4a6",
+      "mark": "#d7301f",
+      "lensRim": "#2b2b2b",
+      "lensPaper": "#fffdf7"
+    }
+  }
+}
