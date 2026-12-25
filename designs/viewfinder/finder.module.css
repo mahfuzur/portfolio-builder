@@ -1,0 +1,173 @@
+.view {
+  position: relative;
+  container-type: size;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--sky);
+  isolation: isolate;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+}
+.mirror {
+  transform: scaleX(-1);
+}
+/* the drawing is 2000 x 1080 units with its zero point at 1000, 430; the finder is always 540 units high */
+.layer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 370.37cqh;
+  height: 200cqh;
+  margin-left: -185.185cqh;
+  margin-top: -79.63cqh;
+  max-width: none;
+  will-change: transform, filter;
+}
+/* the corners fall off a little, and the frame lines keep something dark to stand on */
+.dusk {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 48%, transparent 52%, rgb(10 14 20 / 0.5) 118%);
+  box-shadow: inset 0 0 6cqh rgb(10 14 20 / 0.45);
+}
+.circle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 33.33cqh;
+  height: 33.33cqh;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.5));
+}
+.rim {
+  fill: none;
+  stroke: var(--lines);
+  stroke-width: 1.6;
+  opacity: 0.85;
+}
+.cut {
+  stroke: var(--lines);
+  stroke-width: 1.4;
+  transition: opacity 0.18s;
+}
+.circle[data-sharp] .cut {
+  opacity: 0;
+}
+.circle[data-sharp] .rim {
+  stroke-width: 2.6;
+  opacity: 1;
+}
+
+.lines {
+  position: absolute;
+  inset: 16px;
+  border: 1.5px solid var(--lines);
+  border-radius: 5px;
+  filter: drop-shadow(0 0 1.5px rgb(0 0 0 / 0.55));
+  pointer-events: none;
+}
+/* short ticks half way along each side */
+.lines::before,
+.lines::after {
+  content: '';
+  position: absolute;
+  background: linear-gradient(var(--lines), var(--lines)) 0 50% / 9px 1.5px no-repeat, linear-gradient(var(--lines), var(--lines)) 100% 50% / 9px 1.5px no-repeat;
+  inset: 0;
+}
+.lines::after {
+  background: linear-gradient(var(--lines), var(--lines)) 50% 0 / 1.5px 9px no-repeat, linear-gradient(var(--lines), var(--lines)) 50% 100% / 1.5px 9px no-repeat;
+}
+
+.meter {
+  position: absolute;
+  right: 26px;
+  top: 50%;
+  height: min(62%, 300px);
+  aspect-ratio: 40 / 200;
+  transform: translateY(-50%);
+  padding: 4px 0;
+  border-radius: 4px;
+  background: rgb(13 13 14 / 0.62);
+  pointer-events: none;
+}
+[dir='rtl'] .meter {
+  right: auto;
+  left: 26px;
+}
+.meter svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.meter path {
+  stroke: var(--lines);
+}
+.meter text {
+  fill: var(--lines);
+  font: 500 9.5px var(--mono);
+  direction: ltr;
+}
+.meter .needle {
+  fill: var(--meter);
+  stroke: var(--paper);
+  stroke-width: 0.6;
+  transition: transform 0.35s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.blades {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s 0.2s;
+}
+.leaf {
+  fill: var(--body);
+  transform: rotate(68deg);
+  transition: transform 0.2s cubic-bezier(0.3, 0, 0.4, 1);
+}
+.edge {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.16);
+  stroke-width: 0.7;
+}
+.blades[data-shut] {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.blades[data-shut] .leaf {
+  transform: rotate(0deg);
+  transition: transform 0.08s linear;
+}
+.blades[data-fast] .leaf {
+  transition-duration: 0.09s;
+}
+.blades[data-shut][data-fast] .leaf {
+  transition-duration: 0.05s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blades {
+    display: none;
+  }
+  .meter .needle,
+  .cut {
+    transition: none;
+  }
+}
+@media (max-width: 639px) {
+  .lines {
+    inset: 10px;
+  }
+  .meter {
+    right: 16px;
+    height: min(50%, 210px);
+  }
+  [dir='rtl'] .meter {
+    left: 16px;
+  }
+}

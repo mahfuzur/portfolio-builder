@@ -1,0 +1,19 @@
+{
+  "slug": "viewfinder",
+  "name": "Viewfinder",
+  "brief": "briefs/168-viewfinder.md",
+  "summary": "The view through a camera.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "skills", "experience", "projects", "education", "contact"],
+    "assist": true,
+    "colors": {
+      "body": "#0d0d0e",
+      "lines": "#f4e7a1",
+      "sky": "#c7d5de",
+      "land": "#5b6a59",
+      "meter": "#e03a2d",
+      "paper": "#f5f2ea"
+    }
+  }
+}
