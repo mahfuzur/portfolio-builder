@@ -1,0 +1,18 @@
+{
+  "slug": "constructivist-poster",
+  "name": "Constructivist Poster",
+  "brief": "briefs/051-constructivist-poster.md",
+  "summary": "Red, black and cream on strong diagonals with photomontage cut-outs and blocky capitals.",
+  "license": "MIT",
+  "settings": {
+    "slogans": {
+      "why": "Here is why",
+      "work": "The work so far",
+      "projects": "Things made",
+      "skills": "Tools in hand",
+      "education": "Learned here",
+      "outside": "Off the clock",
+      "contact": "Write today"
+    }
+  }
+}
