@@ -1,0 +1,22 @@
+{
+  "slug": "cockpit-gauges",
+  "name": "Cockpit Gauges",
+  "brief": "briefs/160-cockpit-gauges.md",
+  "summary": "An aircraft instrument panel.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["log", "routes", "systems", "training", "radio"],
+    "start": ["log"],
+    "powerUp": true,
+    "posts": {},
+    "uses": {},
+    "colors": {
+      "panel": "#2a2d30",
+      "face": "#0d0e0f",
+      "ink": "#f1eee3",
+      "needle": "#ff7a1a",
+      "range": "#58b368",
+      "placard": "#f2c230"
+    }
+  }
+}
