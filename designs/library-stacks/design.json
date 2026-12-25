@@ -1,0 +1,27 @@
+{
+  "slug": "library-stacks",
+  "name": "Library Stacks",
+  "brief": "briefs/145-library-stacks.md",
+  "summary": "Shelves of old books seen spine-on.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "labels": {
+      "about": "About",
+      "experience": "Experience",
+      "projects": "Projects",
+      "skills": "Skills",
+      "education": "Education",
+      "contact": "Contact"
+    },
+    "belongs": {},
+    "colors": {
+      "wall": "#1f1a17",
+      "wood": "#6b4a2f",
+      "oxblood": "#7a2b2b",
+      "green": "#2f4f3e",
+      "gilt": "#c9a44c",
+      "page": "#f3ead6"
+    }
+  }
+}
