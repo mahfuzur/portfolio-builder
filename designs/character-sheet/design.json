@@ -1,0 +1,21 @@
+{
+  "slug": "character-sheet",
+  "name": "Character Sheet",
+  "brief": "briefs/094-character-sheet.md",
+  "summary": "A role-playing character sheet: attributes, inventory, a quest log of projects and experience points that count up per job.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["posts", "tally", "quests", "attributes", "inventory", "background", "message"],
+    "uses": {},
+    "drawings": {},
+    "direction": "auto",
+    "colors": {
+      "sheet": "#f4efe2",
+      "form": "#2f6f73",
+      "pencil": "#3b3b3f",
+      "mark": "#c2452f",
+      "highlight": "#f1d77a",
+      "desk": "#d8cfbb"
+    }
+  }
+}

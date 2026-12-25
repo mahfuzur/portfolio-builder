@@ -1,0 +1,1220 @@
+/* Three things lie on the desk: the sheet, a second one behind it when there is more to say, and a slip of notes. */
+
+.desk {
+  --sheet: #f4efe2;
+  --form: #2f6f73;
+  --pencil: #3b3b3f;
+  --mark: #c2452f;
+  --highlight: #f1d77a;
+  --desk: #d8cfbb;
+  --rule: color-mix(in srgb, var(--form) 38%, transparent);
+  --print: var(--cs-print), 'Alegreya Sans SC', 'Trebuchet MS', sans-serif;
+  --others: var(--cs-noto), var(--cs-arabic), var(--cs-hebrew), var(--cs-bengali), var(--cs-devanagari), 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', 'Noto Sans KR', 'Apple SD Gothic Neo';
+  --hand: var(--cs-pencil), 'Patrick Hand', var(--others), sans-serif;
+  --book: var(--cs-notes), Alegreya, var(--others), serif;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .5 -.19'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23a)'/%3E%3C/svg%3E");
+  /* specks of bare paper, laid over the writing so that it breaks up like graphite */
+  --tooth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .957 0 0 0 0 .937 0 0 0 0 .886 0 0 0 2 -1.12'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23a)'/%3E%3C/svg%3E");
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 24px;
+  background: var(--grain), var(--desk);
+  color: var(--pencil);
+  font: 400 18px/1.25 var(--hand);
+  overflow-wrap: anywhere;
+}
+.desk *:focus {
+  outline: none;
+}
+.desk *:focus-visible {
+  outline: 2px solid var(--form);
+  outline-offset: 2px;
+}
+.desk h1:focus-visible,
+.desk h2:focus-visible,
+.notes:focus-visible {
+  outline-style: dotted;
+}
+/* a text in the other direction still lines up with the rest of the sheet */
+:where(.desk[dir='ltr']) :where([dir]) {
+  text-align: left;
+}
+:where(.desk[dir='rtl']) :where([dir]) {
+  text-align: right;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.keep {
+  white-space: nowrap;
+}
+
+/* ---- the sheet */
+
+.stack {
+  position: relative;
+  min-width: 0;
+}
+.stack[data-two] {
+  padding-top: 40px;
+}
+.sheet {
+  position: relative;
+  isolation: isolate;
+  padding: 22px;
+  background: var(--grain), var(--sheet);
+  box-shadow: 0 1px 1px rgb(60 48 25 / 0.25), 0 14px 28px -12px rgb(60 48 25 / 0.45);
+}
+/* the fold across the middle, and the tooth of the paper over everything written on it */
+.sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(transparent calc(50% - 22px), rgb(70 55 25 / 0.09) calc(50% - 1px), rgb(70 55 25 / 0.24) 50%, rgb(255 255 255 / 0.4) calc(50% + 1px), rgb(255 255 255 / 0.16) calc(50% + 3px), transparent calc(50% + 26px)), var(--tooth);
+}
+.behind {
+  position: absolute;
+  inset: 40px 0 auto;
+  height: 190px;
+  padding: 0 18px;
+  text-align: end;
+  background: var(--grain), color-mix(in srgb, var(--sheet) 90%, #8d7747);
+  box-shadow: 0 2px 8px -2px rgb(60 48 25 / 0.5);
+  transform: rotate(-2.5deg);
+  transform-origin: 0 100%;
+  cursor: pointer;
+}
+.desk[dir='rtl'] .behind {
+  transform: rotate(2.5deg);
+  transform-origin: 100% 100%;
+}
+.behind span {
+  position: absolute;
+  top: 7px;
+  inset-inline-end: 16px;
+  font: 700 16px/1.3 var(--print);
+  color: var(--form);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  visibility: hidden;
+  background: linear-gradient(94deg, rgb(255 255 255 / 0.25), transparent 6% 93%, rgb(120 80 0 / 0.1)), var(--highlight);
+  border-radius: 3px 9px 4px 11px / 9px 4px 11px 3px;
+  pointer-events: none;
+}
+.desk[data-live] .band {
+  visibility: visible;
+}
+.band[data-laid] {
+  transition: transform 0.22s cubic-bezier(0.3, 0.7, 0.3, 1), width 0.22s, height 0.22s;
+}
+
+/* ---- printed on the form */
+
+.label,
+.outlined small {
+  display: block;
+  font: 700 14px/1.2 var(--print);
+  letter-spacing: 0.02em;
+  color: var(--form);
+}
+
+.plate {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 8px 28px;
+  padding: 14px 34px 18px;
+  border: 2px solid var(--form);
+  outline: 1px solid var(--form);
+  outline-offset: -7px;
+  container-type: inline-size;
+}
+.nameField,
+.mottoField {
+  grid-column: 1 / -1;
+}
+/* a name plate is screwed on at its corners */
+.rivets {
+  position: absolute;
+  inset: 11px;
+  --r: radial-gradient(circle, transparent 1.5px, var(--form) 2px 3.2px, transparent 3.7px);
+  background: var(--r) 0 0 / 9px 9px no-repeat, var(--r) 100% 0 / 9px 9px no-repeat, var(--r) 0 100% / 9px 9px no-repeat, var(--r) 100% 100% / 9px 9px no-repeat;
+  pointer-events: none;
+}
+.field {
+  min-width: 0;
+  border-bottom: 1.5px solid var(--form);
+}
+.field:not(.nameField) {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.field:not(.nameField) .label {
+  flex: none;
+}
+.field p {
+  min-width: 0;
+  font-size: 22px;
+  line-height: 1.25;
+}
+.nameField h1,
+.nameField h2 {
+  font-size: clamp(27px, calc(94cqi / var(--ems)), 84px);
+  line-height: 1.06;
+  letter-spacing: 0.005em;
+}
+.wide {
+  grid-column: 1 / -1;
+}
+.desk[dir='rtl'] .nameField :is(h1, h2) {
+  line-height: 1.5;
+}
+.smallPlate {
+  padding-block: 12px 14px;
+}
+.smallPlate .nameField h2 {
+  font-size: clamp(24px, calc(94cqi / var(--ems)), 38px);
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(var(--across, 3), minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+.desk[data-across='1'] {
+  --across: 1;
+}
+/* too small a sheet to need folding */
+.desk[data-across='1'] .sheet::after,
+.sheet ~ .sheet::after {
+  background: var(--tooth);
+}
+.desk[data-across='2'] {
+  --across: 2;
+}
+.desk[data-across='4'] {
+  --across: 4;
+}
+.panels[data-tally] {
+  grid-template-rows: auto auto 1fr;
+}
+.held {
+  display: contents;
+}
+.cell {
+  display: grid;
+  min-width: 0;
+  grid-column: var(--col, auto);
+  grid-row: var(--row, 1) / span var(--rows, 1);
+}
+.panels[data-tally] .cell {
+  grid-row: calc(var(--row, 1) + 1) / span var(--rows, 1);
+}
+.things {
+  grid-template-rows: auto 1fr;
+  gap: 16px;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1.5px solid var(--form);
+}
+.title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 3px 10px 5px;
+  background: var(--form);
+  color: var(--sheet);
+  font: 500 14px/1.2 var(--print);
+}
+.title h2 {
+  font: 800 20px/1.2 var(--print);
+  letter-spacing: 0.02em;
+}
+.title span {
+  flex: none;
+}
+
+/* ---- pencilled in */
+
+.lines > li,
+.outline > li,
+.attributes > li {
+  border-bottom: 1px solid var(--rule);
+}
+.spare {
+  flex: 1 1 0;
+  min-height: 0;
+  background: repeating-linear-gradient(transparent 0 37px, var(--rule) 37px 38px);
+}
+.spare:first-child,
+.lines:last-child > li:last-child {
+  border-bottom: 0;
+}
+.entry {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  text-align: start;
+  cursor: pointer;
+}
+.inline {
+  display: none;
+}
+/* before the scripts arrive an entry can still be opened where it is */
+.desk:not([data-live]) .entry:focus + .inline {
+  display: grid;
+}
+.entry:not([data-lit]):hover {
+  background: color-mix(in srgb, var(--highlight) 45%, transparent);
+}
+.desk[data-live] .entry:hover {
+  background: none;
+}
+/* the entry whose note is pinned */
+.entry[aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  inset-inline-end: -4px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff8 0 12%, transparent 30%), var(--mark);
+  box-shadow: 1px 2px 2px rgb(40 30 10 / 0.4);
+}
+
+.post {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 10px;
+  align-content: center;
+  min-height: 60px;
+  padding: 6px 10px;
+}
+.what {
+  font-size: 21px;
+  line-height: 1.15;
+}
+.post .what {
+  grid-area: 1 / 1;
+}
+.role,
+.when {
+  font-size: 16px;
+  line-height: 1.2;
+}
+.post .role {
+  grid-area: 2 / 1;
+}
+.post .when {
+  grid-area: 2 / 2;
+  white-space: nowrap;
+}
+.adds {
+  align-self: start;
+  grid-area: 1 / 2;
+  font-size: 21px;
+  line-height: 1.15;
+}
+/* here and there a figure was rubbed out before the right one was written */
+.lines > li:nth-child(7n + 2) .adds,
+.lines > li:nth-child(8n + 3) .when {
+  background: radial-gradient(ellipse 60% 42% at 38% 55%, rgb(70 70 78 / 0.2), transparent), radial-gradient(ellipse 40% 30% at 70% 40%, rgb(70 70 78 / 0.13), transparent);
+}
+.post .when,
+.adds {
+  text-align: right;
+}
+.desk[dir='rtl'] :is(.post .when, .adds) {
+  text-align: left;
+}
+.adds:empty {
+  display: none;
+}
+
+.quest {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 10px;
+  padding: 8px 10px 10px;
+}
+.quest .when {
+  padding-top: 3px;
+  white-space: nowrap;
+}
+.goal,
+.outcome {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  font-size: 17px;
+  line-height: 1.18;
+}
+.outcome small {
+  flex: none;
+  font: 700 13.5px/1.45 var(--print);
+  color: var(--form);
+}
+.brief {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-width: 0;
+}
+.box {
+  position: relative;
+  flex: none;
+  width: 13px;
+  height: 13px;
+  margin-top: 3px;
+  border: 1.5px solid var(--form);
+}
+.tick {
+  position: absolute;
+  left: -1px;
+  bottom: -1px;
+  width: 19px;
+  height: 19px;
+  max-width: none;
+  color: var(--mark);
+}
+.goalCount {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 9px;
+  padding-bottom: 3px;
+}
+.lines[data-quests='short'] .brief {
+  -webkit-line-clamp: 1;
+}
+.lines[data-quests='short'] .outcome small {
+  display: none;
+}
+.side small {
+  display: inline-block;
+  margin-inline-end: 4px;
+  padding: 1px 6px 2px;
+  border: 1.5px solid var(--form);
+  font: 700 13.5px/1.1 var(--print);
+  color: var(--form);
+  vertical-align: 3px;
+}
+.side .what {
+  grid-column: 1 / -1;
+}
+
+.turn {
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  padding: 6px 10px;
+  text-align: start;
+  font: 700 16px/1.2 var(--print);
+  color: var(--form);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.attribute {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-height: 48px;
+  padding: 5px 10px;
+}
+.attributes[data-count] .attribute {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 11px;
+}
+.attribute .what {
+  font-size: 20px;
+}
+.strokes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 3px;
+  max-width: 62px;
+}
+.strokes svg {
+  width: 26px;
+  height: 20px;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  flex: 1 0 auto;
+  max-height: 520px;
+}
+.slots > li {
+  display: grid;
+}
+.slots .slot {
+  border: solid var(--rule);
+  border-width: 0 0 1px;
+  border-inline-end-width: 1px;
+}
+.slots > li:nth-child(3n) .slot {
+  border-inline-end-width: 0;
+}
+.slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  justify-content: center;
+  height: 100%;
+  min-height: 92px;
+  padding: 7px 4px 5px;
+  text-align: center;
+  font-size: 15.5px;
+  line-height: 1.08;
+}
+.drawing {
+  flex: none;
+  width: 46px;
+  height: 46px;
+}
+
+.account {
+  display: grid;
+  gap: 7px;
+  padding: 9px 10px 10px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 18px;
+  line-height: 1.2;
+}
+.outlined {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 10px 7px;
+  font-size: 17.5px;
+  line-height: 1.18;
+}
+.slot .brief {
+  text-align: center;
+  min-height: 2.2em;
+}
+.training h3 {
+  padding: 6px 10px 0;
+  font: 700 14px/1.2 var(--print);
+  letter-spacing: 0.02em;
+  color: var(--form);
+}
+.training .post {
+  min-height: 0;
+  padding-top: 2px;
+}
+
+/* ---- the tally */
+
+.tally {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  border: 1.5px solid var(--form);
+}
+.tallyTitle {
+  display: flex;
+  align-items: center;
+  padding: 0 16px 3px;
+  background: var(--form);
+  color: var(--sheet);
+  font: 800 23px/1 var(--print);
+  letter-spacing: 0.02em;
+}
+.drums {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+.window {
+  --w: 27px;
+  --h: 35px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: calc(var(--w) + 3px);
+  height: calc(var(--h) + 3px);
+  overflow: hidden;
+  border: 1.5px solid var(--form);
+  background: color-mix(in srgb, var(--sheet) 55%, #fff);
+  font-size: calc(var(--h) * 0.86);
+  line-height: 1;
+  perspective: calc(var(--h) * 7);
+}
+/* the drum curves away at the top and bottom of its window */
+.window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(50 40 20 / 0.42), rgb(50 40 20 / 0.08) 22%, transparent 40% 62%, rgb(50 40 20 / 0.06) 80%, rgb(50 40 20 / 0.34));
+}
+.big {
+  gap: 7px;
+  padding: 11px 0;
+}
+.big .window {
+  --w: 54px;
+  --h: 70px;
+}
+.drum {
+  --r: calc(var(--h) * 1.54);
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--r) * -1)) rotateX(calc(var(--at) * -36deg));
+  transition: transform 0.58s cubic-bezier(0.25, 0.6, 0.25, 1);
+}
+.drum i {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-bottom: 0.06em;
+  font-style: normal;
+  backface-visibility: hidden;
+  transform: rotateX(calc(var(--n) * 36deg)) translateZ(var(--r));
+}
+.window[data-idle] .drum {
+  opacity: 0.28;
+}
+.reading {
+  flex: 1;
+  align-self: center;
+  min-width: 0;
+  padding: 8px 16px 8px 0;
+}
+.desk[dir='rtl'] .reading {
+  padding: 8px 0 8px 16px;
+}
+.reading p {
+  font-size: 21px;
+  line-height: 1.2;
+}
+.reading p::first-letter {
+  text-transform: uppercase;
+}
+.reading b {
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.boxes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+}
+.boxes i {
+  position: relative;
+  width: 19px;
+  height: 19px;
+  border: 1.5px solid var(--form);
+}
+/* hatched as far as the months go; what was rubbed out leaves a smudge */
+.boxes i::before,
+.boxes i::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: repeating-linear-gradient(-52deg, var(--pencil) 0 1.6px, transparent 1.6px 3.6px);
+  clip-path: inset(0 calc(100% - var(--now) * 100%) 0 0);
+}
+.boxes i::before {
+  background: rgb(60 60 65 / 0.2);
+  filter: blur(1.5px);
+  clip-path: inset(0 calc(100% - var(--was) * 100%) 0 0);
+}
+.boxes small {
+  margin-inline-start: 6px;
+  font: 500 14px/1.2 var(--print);
+  color: var(--form);
+}
+
+/* ---- the foot, cut off along the dashes and posted */
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: 8px 24px;
+  margin: 18px -22px -22px;
+  padding: 14px 22px 18px;
+  border-top: 2px dashed var(--form);
+}
+.message h2 {
+  flex: none;
+  font: 800 20px/1.1 var(--print);
+  color: var(--form);
+}
+.message ul {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  min-width: 0;
+}
+.message li {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.message a {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 9px;
+  padding: 4px 4px 2px;
+  border-bottom: 1.5px solid var(--form);
+}
+.message a:hover {
+  background: var(--highlight);
+}
+.address {
+  min-width: 0;
+  font-size: 20px;
+}
+
+/* ---- the notes */
+
+.beside {
+  display: contents;
+}
+.eraser {
+  display: none;
+}
+
+.notes {
+  position: relative;
+  min-width: 0;
+  background: color-mix(in srgb, var(--sheet) 45%, #fff);
+  box-shadow: 0 1px 1px rgb(60 48 25 / 0.25), 0 10px 22px -10px rgb(60 48 25 / 0.5);
+  color: #2e2b26;
+  font: 400 17px/1.42 var(--book);
+}
+.notes > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 18px;
+  border-bottom: 2px solid var(--form);
+  font: 800 20px/1.2 var(--print);
+  color: var(--form);
+}
+.notes button {
+  min-height: 44px;
+  font: 700 16px/1.2 var(--print);
+  color: var(--mark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.noteBody {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 16px 18px 20px;
+}
+.noteBody > *,
+.inline > * {
+  min-width: 0;
+}
+.noteLabel {
+  margin-bottom: -8px;
+  font: 700 15px/1.2 var(--print);
+  color: var(--form);
+}
+.noteHead {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.noteSub {
+  display: grid;
+  margin-top: -5px;
+  font-style: italic;
+}
+.notePoints {
+  display: grid;
+  gap: 6px;
+}
+.notePoints li {
+  position: relative;
+  padding-inline-start: 16px;
+}
+.notePoints li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.62em;
+  width: 8px;
+  height: 1.5px;
+  background: var(--form);
+}
+.noteTags {
+  font-style: italic;
+}
+.noteFacts {
+  display: grid;
+  gap: 3px;
+  padding-top: 9px;
+  border-top: 1px solid var(--rule);
+}
+.noteLink {
+  justify-self: start;
+  color: var(--form);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.noteLink:hover {
+  background: var(--highlight);
+}
+.hint {
+  padding: 9px 18px 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.3;
+  color: #5b564b;
+}
+.forTouch {
+  display: none;
+}
+@media (hover: none) {
+  .forMouse {
+    display: none;
+  }
+  .forTouch {
+    display: inline;
+  }
+}
+
+/* ---- the first minute: the tally winds up from nought, and each post is written in as its months go by */
+
+@media (prefers-reduced-motion: no-preference) {
+  .desk:not([data-turned]) .big .drum {
+    animation: wind 2.2s cubic-bezier(0.4, 0.35, 0.45, 1) backwards;
+  }
+  .desk:not([data-turned]) .lines[data-posts] > li[style] .entry > span {
+    animation: write 0.5s calc(0.1s + var(--turn, 0) * 1.7s) ease-out backwards;
+  }
+}
+@keyframes wind {
+  from {
+    transform: translateZ(calc(var(--r) * -1)) rotateX(0deg);
+  }
+}
+@keyframes write {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  to {
+    clip-path: inset(-10% 0 -10% 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drum,
+  .band[data-laid] {
+    transition: none;
+  }
+}
+
+/* ---- desktop: the notes beside the sheet */
+
+@media (min-width: 1100px) {
+  .desk {
+    display: grid;
+    grid-template-columns: minmax(0, 1100px) 290px;
+    justify-content: center;
+    align-items: start;
+    gap: 20px;
+  }
+  .desk:not([data-notes]) {
+    grid-template-columns: minmax(0, 720px);
+  }
+  .desk[data-across='1'],
+  .desk[data-across='2'] {
+    align-content: center;
+  }
+  .desk[data-across='1'] {
+    grid-template-columns: minmax(0, 620px) 290px;
+  }
+  .desk[data-across='2'] {
+    grid-template-columns: minmax(0, 860px) 290px;
+  }
+  .beside {
+    display: block;
+    position: sticky;
+    top: 24px;
+    min-width: 0;
+  }
+  .notes {
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+  }
+  .eraser {
+    display: block;
+    width: 150px;
+    margin: 26px auto 0 18px;
+  }
+  .stack[data-two] ~ .beside {
+    margin-top: 40px;
+  }
+  .outline[data-roomy] .brief {
+    -webkit-line-clamp: 8;
+  }
+  .more .cell {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .more [data-posts],
+  .more [data-quests] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 22px;
+  }
+}
+
+/* ---- tablet: the form in broad bands, the notes along the bottom edge */
+
+@media (max-width: 1099px) {
+  .desk {
+    padding: 20px;
+  }
+  .panels,
+  .panels[data-tally] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .cell,
+  .panels[data-tally] .cell {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .spare {
+    display: none;
+  }
+  .message a,
+  .noteLink {
+    min-height: 44px;
+  }
+}
+@media (min-width: 700px) and (max-width: 1099px) {
+  .desk {
+    display: flex;
+    flex-direction: column;
+  }
+  .boxes {
+    gap: 4px;
+  }
+  .boxes i {
+    width: 17px;
+    height: 17px;
+  }
+  .post {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) 96px 58px;
+    min-height: 50px;
+  }
+  .post .role {
+    grid-area: 1 / 2;
+    align-self: center;
+    font-size: 18px;
+  }
+  .post .when {
+    grid-area: 1 / 3;
+    align-self: center;
+  }
+  .post .adds {
+    grid-area: 1 / 4;
+  }
+  .post .what {
+    align-self: center;
+  }
+  .lines[data-quests] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .lines[data-quests] > li {
+    border-bottom: 1px solid var(--rule);
+  }
+  .lines[data-quests] > li:nth-child(odd) {
+    border-inline-end: 1px solid var(--rule);
+  }
+  .lines[data-quests] > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    border-inline-end: 0;
+  }
+  .lines[data-quests] .entry {
+    height: 100%;
+    align-content: start;
+  }
+  .things {
+    grid-template: none / minmax(0, 1fr);
+  }
+  .attributes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .attributes > li {
+    border-inline-end: 1px solid var(--rule);
+  }
+  .attributes > li:nth-child(3n) {
+    border-inline-end: 0;
+  }
+  .slots {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .slots > li:nth-child(3n) .slot {
+    border-inline-end-width: 1px;
+  }
+  .slots > li:nth-child(6n) .slot {
+    border-inline-end-width: 0;
+  }
+  .outline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .outline > li:nth-child(odd) {
+    border-inline-end: 1px solid var(--rule);
+  }
+  .outline > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    border-inline-end: 0;
+  }
+  .outlined {
+    height: 100%;
+  }
+  .notes {
+    position: sticky;
+    bottom: 0;
+    z-index: 6;
+    min-height: 170px;
+    max-height: 38vh;
+    margin: auto -20px -20px;
+    padding-bottom: 6px;
+    overflow: auto;
+    border-top: 3px solid var(--form);
+    box-shadow: 0 -10px 24px -10px rgb(60 48 25 / 0.5);
+  }
+  .notes > header {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0;
+    border: 0;
+  }
+  .notes > header span {
+    display: none;
+  }
+  .noteBody {
+    display: block;
+    columns: 2;
+    column-gap: 32px;
+    padding: 14px 96px 8px 24px;
+  }
+  .noteBody > * {
+    margin-top: 0;
+    margin-bottom: 8px;
+  }
+  .noteBody > .noteLabel {
+    margin-bottom: 0;
+  }
+  .noteBody > .noteHead,
+  .noteBody li {
+    break-inside: avoid;
+  }
+  .desk[dir='rtl'] .noteBody {
+    padding: 14px 24px 8px 96px;
+  }
+  .noteFacts {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .stack {
+    margin-bottom: 20px;
+  }
+  .hint {
+    display: none;
+  }
+}
+
+/* ---- phone: one column, each note under its own entry */
+
+@media (max-width: 699px) {
+  .desk {
+    padding: 10px 8px 24px;
+    font-size: 19px;
+  }
+  .sheet {
+    padding: 10px;
+  }
+  .notes {
+    display: none;
+  }
+  .plate {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px 20px 20px;
+    gap: 9px;
+  }
+  .nameField h1 {
+    font-size: clamp(30px, calc(96cqi / var(--ems)), 54px);
+  }
+  .field:not(.nameField) {
+    display: block;
+  }
+  .panels {
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .held {
+    display: block;
+  }
+  /* the tally heads the posts it counts, and stays in sight while they are read */
+  .tally {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    gap: 12px;
+    padding: 8px 10px;
+    background: var(--grain), var(--sheet);
+    border-bottom: 0;
+    box-shadow: 0 7px 7px -7px rgb(60 48 25 / 0.55);
+  }
+  .tallyTitle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .big {
+    gap: 4px;
+    padding: 0;
+  }
+  .big .window {
+    --w: 34px;
+    --h: 46px;
+  }
+  .reading,
+  .desk[dir='rtl'] .reading {
+    padding: 0;
+  }
+  .reading p {
+    font-size: 18px;
+    line-height: 1.15;
+  }
+  .boxes {
+    display: none;
+  }
+  .post {
+    min-height: 64px;
+  }
+  .role,
+  .when {
+    font-size: 17px;
+  }
+  .goal,
+  .outcome,
+  .outlined {
+    font-size: 18.5px;
+  }
+  .slot {
+    min-height: 100px;
+    font-size: 16.5px;
+  }
+  .drawing {
+    width: 50px;
+    height: 50px;
+  }
+  .things {
+    gap: 14px;
+    grid-template: none / minmax(0, 1fr);
+  }
+  .desk[data-live] .inline[data-open] {
+    display: grid;
+  }
+  /* the note takes the whole width under the row, and the slots after it close up the row */
+  .slots {
+    grid-auto-flow: dense;
+    max-height: none;
+  }
+  .slots > li {
+    display: contents;
+  }
+  .slots .inline {
+    grid-column: 1 / -1;
+  }
+  .stack[data-two] {
+    padding-top: 44px;
+  }
+  .behind,
+  .desk[dir='rtl'] .behind {
+    inset: 44px 4px auto;
+    height: 110px;
+    transform: rotate(-7deg);
+  }
+  .desk[dir='rtl'] .behind {
+    transform: rotate(7deg);
+  }
+  .behind span {
+    top: 5px;
+  }
+  .message {
+    display: block;
+    margin: 16px -10px -10px;
+    padding: 14px 14px 20px;
+  }
+  .message h2 {
+    font-size: 23px;
+  }
+  .message ul {
+    display: grid;
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .message a {
+    align-items: center;
+  }
+}
+.inline {
+  position: relative;
+  z-index: 1;
+  gap: 9px;
+  padding: 10px 14px 14px;
+  background: color-mix(in srgb, var(--sheet) 45%, #fff);
+  border-top: 2px solid var(--form);
+  color: #2e2b26;
+  font: 400 17px/1.4 var(--book);
+}
