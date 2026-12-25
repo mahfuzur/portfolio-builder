@@ -267,7 +267,7 @@
   animation: arrive 0.24s var(--ease) both;
 }
 .them[data-fresh] .word {
-  animation: show 1ms linear var(--at) both;
+  animation: type 1ms linear var(--at) both; /* opacity, so that screen readers have the whole text at once */
 }
 .attached {
   width: 85%;
@@ -746,6 +746,11 @@ a.linkCard .linkMeta bdi:first-child {
   from {
     opacity: 0;
     transform: translateY(12px);
+  }
+}
+@keyframes type {
+  from {
+    opacity: 0;
   }
 }
 @keyframes show {
