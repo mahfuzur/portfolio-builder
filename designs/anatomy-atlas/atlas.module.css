@@ -1,0 +1,1002 @@
+.atlas {
+  --paper: #efe6d2;
+  --ink: #2a2622;
+  --bone: #b89a5a;
+  --muscle: #b5483c;
+  --vessel: #3f5f8f;
+  --nerve: #d2a11f;
+  /* the four inks as type: the same colour with enough black in it to be read on the paper */
+  --bone-type: color-mix(in srgb, var(--bone) 48%, var(--ink));
+  --muscle-type: color-mix(in srgb, var(--muscle) 84%, var(--ink));
+  --vessel-type: color-mix(in srgb, var(--vessel) 88%, var(--ink));
+  --nerve-type: color-mix(in srgb, var(--nerve) 42%, var(--ink));
+  --faint: color-mix(in srgb, var(--ink) 78%, var(--paper));
+  --rule: color-mix(in srgb, var(--ink) 30%, var(--paper));
+  --others: var(--aa-noto), var(--aa-arabic), var(--aa-hebrew), var(--aa-devanagari), var(--aa-bengali), 'Noto Serif', serif;
+  --plate-face: var(--aa-plate), var(--aa-text), var(--others);
+  --text-face: var(--aa-text), var(--others);
+  /* height of the figure, and one of its 900 units */
+  --h: clamp(540px, 100vh - 222px, 860px);
+  --k: calc(var(--h) / 900);
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--text-face);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  /* the faint ribs of laid paper */
+  background: repeating-linear-gradient(90deg, rgb(120 90 40 / 0.035) 0 1px, transparent 1px 34px), var(--paper);
+}
+.atlas [data-leaf='bone'] { --type: var(--bone-type); --line: var(--bone); }
+.atlas [data-leaf='muscle'] { --type: var(--muscle-type); --line: var(--muscle); }
+.atlas [data-leaf='vessel'] { --type: var(--vessel-type); --line: var(--vessel); }
+.atlas [data-leaf='nerve'] { --type: var(--nerve-type); --line: var(--nerve); }
+.atlas :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.atlas button {
+  cursor: pointer;
+}
+.atlas[dir='rtl'] .en {
+  text-align: right;
+}
+.pager.tabletPager {
+  display: none;
+}
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- the spread: plate, binding, narrow column ---------- */
+
+.spread {
+  position: relative;
+  display: grid;
+  grid-template: 'head side' auto 'stage side' auto 'cap side' auto '. side' 1fr / minmax(0, 1fr) 336px;
+  max-width: 1500px;
+  min-height: 100vh;
+  margin: 0 auto;
+}
+.head {
+  grid-area: head;
+  padding: 16px 32px 12px;
+  text-align: center;
+}
+.plateNo {
+  font: 400 17px/1.2 var(--plate-face);
+  letter-spacing: 0.04em;
+}
+.head h1 {
+  font: 400 46px/1.08 var(--plate-face);
+  text-wrap: balance;
+}
+.head h1[data-long] {
+  font-size: 38px;
+}
+.role {
+  font: italic 400 18px/1.35 var(--plate-face);
+  margin-top: 2px;
+}
+.role bdi + bdi::before {
+  content: '·';
+  margin: 0 0.5em;
+}
+.caption {
+  grid-area: cap;
+  max-width: 70ch;
+  margin: 0 auto;
+  padding: 12px 24px 18px;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.stage {
+  grid-area: stage;
+  position: relative;
+  height: var(--h);
+  margin-inline-start: 22px;
+}
+.under,
+.outer,
+.inner,
+.clip,
+.lead,
+.sheet {
+  position: absolute;
+  inset: 0;
+}
+.outer {
+  overflow: hidden;
+}
+/* while a wipe runs, the new sheet hides the old one under it */
+.outer[data-wiping] {
+  background: var(--paper);
+}
+/* the band of glare that runs ahead of the wipe */
+.clip {
+  overflow: hidden;
+  pointer-events: none;
+}
+.lead {
+  pointer-events: none;
+}
+.lead::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: -26px;
+  width: 92px;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.85) 60%, rgb(255 255 255 / 0.25) 70%, rgb(42 38 34 / 0.22) 72%, transparent);
+}
+[dir='rtl'] .lead::after {
+  transform: scaleX(-1);
+}
+
+/* the dent the copper plate leaves in the paper */
+.mark {
+  position: absolute;
+  inset-block: 0;
+  left: calc(50% - 205 * var(--k));
+  width: calc(410 * var(--k));
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 rgb(42 38 34 / 0.13), inset -1px -1px 0 rgb(255 255 255 / 0.75), inset 0 0 14px rgb(120 90 40 / 0.07);
+}
+.figure,
+.leaders {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 215 * var(--k));
+  width: calc(430 * var(--k));
+  height: var(--h);
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* a clear leaf: a darker edge, a soft band of glare, nothing else */
+.film {
+  position: absolute;
+  inset-block: calc(var(--i) * 4px) calc(12px - var(--i) * 4px);
+  inset-inline: calc(var(--i) * 5px) 0;
+  border: 1px solid color-mix(in srgb, var(--line) 45%, rgb(42 38 34 / 0.3));
+  border-inline-end: 0;
+  border-start-start-radius: 7px;
+  border-end-start-radius: 7px;
+  box-shadow: 0 1px 4px rgb(42 38 34 / 0.1);
+}
+[dir='rtl'] .filmName {
+  left: auto;
+  right: var(--in);
+}
+.film[data-top] {
+  background: linear-gradient(104deg, transparent 57%, rgb(255 255 255 / 0.22) 61%, rgb(255 255 255 / 0.32) 67%, transparent 74%);
+}
+.filmName {
+  position: absolute;
+  --in: calc(24px - var(--i) * 5px);
+  left: var(--in);
+  top: calc(20px + var(--at) * 86px);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 400 14px/1 var(--plate-face);
+  color: var(--type);
+}
+
+/* ---------- labels ---------- */
+
+.leaders path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--type) 85%, transparent);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.leaders circle {
+  fill: var(--type);
+  stroke: var(--paper);
+  stroke-width: 1.6;
+}
+.leaders [data-on] path {
+  stroke-width: 2px;
+}
+.leaders [data-on] circle {
+  r: 5px;
+}
+.leaders [data-off] {
+  opacity: 0.4;
+}
+.labels[data-leaf='nerve'] {
+  --leader: var(--nerve);
+}
+.leaders[data-leaf='nerve'] path {
+  stroke: var(--nerve);
+  stroke-width: 1.8px;
+}
+.label {
+  position: absolute;
+  top: calc(var(--y) * var(--k));
+  width: min(calc(50% - 212 * var(--k) - 46px), 236px);
+}
+.label[data-side='l'] {
+  right: calc(50% + 212 * var(--k));
+  text-align: right;
+}
+.label[data-side='r'] {
+  left: calc(50% + 212 * var(--k));
+  text-align: left;
+}
+.pick {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  padding: 0 3px;
+  text-align: inherit;
+  text-decoration: none;
+}
+.label[data-side='l'] .pick {
+  flex-direction: row-reverse;
+}
+.atlas[dir='rtl'] .label[data-side='l'] .pick {
+  flex-direction: row;
+}
+.atlas[dir='rtl'] .label[data-side='r'] .pick {
+  flex-direction: row-reverse;
+}
+.num {
+  flex: none;
+  font: 400 15px/20px var(--plate-face);
+  color: var(--type, var(--ink));
+}
+.words {
+  min-width: 0;
+  flex: 1;
+}
+.words > * {
+  display: block;
+}
+.name {
+  font: 700 16px/20px var(--plate-face);
+  color: var(--type, var(--ink));
+}
+.label .name {
+  max-width: 24ch;
+}
+.label[data-side='l'] .name {
+  margin-left: auto;
+}
+.sub {
+  font: 400 14px/17px var(--text-face);
+  color: var(--ink);
+}
+.drawn {
+  font: 400 14px/17px var(--text-face);
+  color: var(--type);
+}
+.label .name,
+.label .sub,
+.label .drawn {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.label .sub,
+.label .drawn {
+  -webkit-line-clamp: 2;
+}
+.pick:hover .name,
+.pick[aria-pressed='true'] .name,
+.row:hover .name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.label[data-off] {
+  opacity: 0.78;
+}
+.phoneOnly {
+  display: none;
+}
+
+/* ---------- the binding and its tabs ---------- */
+
+.side {
+  grid-area: side;
+  position: relative;
+  padding: 104px 30px 40px 0;
+  background: linear-gradient(90deg, rgb(42 38 34 / 0.2), rgb(42 38 34 / 0.05) 14px, transparent 44px);
+  border-inline-start: 1px solid rgb(42 38 34 / 0.38);
+}
+[dir='rtl'] .side {
+  padding: 104px 0 40px 30px;
+  background: linear-gradient(270deg, rgb(42 38 34 / 0.2), rgb(42 38 34 / 0.05) 14px, transparent 44px);
+}
+.spread::before {
+  /* the page falling away toward the gutter */
+  content: '';
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  inset-block: 0;
+  inset-inline-end: 336px;
+  width: 40px;
+  background: linear-gradient(90deg, transparent, rgb(42 38 34 / 0.13));
+}
+[dir='rtl'] .spread::before {
+  background: linear-gradient(270deg, transparent, rgb(42 38 34 / 0.13));
+}
+/* a name and nothing else: the plate has the page to itself */
+.spread[data-bare] {
+  display: block;
+}
+.spread[data-bare]::before,
+.spread[data-bare] .side {
+  display: none;
+}
+.spread[data-bare] .stage {
+  margin: 0;
+}
+.tabs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+.tab {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  margin-inline: 0 26px;
+  border: 1px solid color-mix(in srgb, var(--line) 55%, rgb(42 38 34 / 0.25));
+  border-inline-start: 0;
+  border-start-end-radius: 9px;
+  border-end-end-radius: 9px;
+  background: linear-gradient(104deg, transparent 50%, rgb(255 255 255 / 0.3) 62%, rgb(255 255 255 / 0.32) 70%, transparent 82%), color-mix(in srgb, #fff 26%, var(--paper));
+  box-shadow: 0 1px 3px rgb(42 38 34 / 0.14);
+}
+/* a lifted leaf stands further out of the book and has lost its ink */
+.tab:not([data-down]) {
+  margin-inline: 26px 0;
+  border-inline-start: 1px solid color-mix(in srgb, var(--line) 55%, rgb(42 38 34 / 0.25));
+  border-radius: 9px;
+  background: transparent;
+  box-shadow: none;
+}
+.tab > button {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template: 'key name state' auto 'key about about' auto / 34px 1fr auto;
+  align-items: baseline;
+  padding: 7px 14px 8px 0;
+  text-align: start;
+}
+[dir='rtl'] .tab > button {
+  padding: 7px 0 8px 14px;
+}
+.tab[data-down] > button {
+  box-shadow: inset 6px 0 0 var(--line);
+}
+[dir='rtl'] .tab[data-down] > button {
+  box-shadow: inset -6px 0 0 var(--line);
+}
+.key {
+  grid-area: key;
+  align-self: center;
+  text-align: center;
+  font: 400 17px/1 var(--plate-face);
+  padding-inline-start: 6px;
+}
+.tabName {
+  grid-area: name;
+  font: 700 20px/1.15 var(--plate-face);
+  color: var(--type);
+}
+.tabAbout {
+  grid-area: about;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.state {
+  grid-area: state;
+  padding-inline-start: 6px;
+  font: italic 400 15px/1 var(--plate-face);
+  color: var(--faint);
+}
+.tab[data-top] .state {
+  color: var(--type);
+}
+.tab > button:hover .tabName {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  max-width: 116px;
+  padding-inline-end: 8px;
+}
+.pager button {
+  min-width: 28px;
+  min-height: 32px;
+  font: italic 400 17px/1 var(--plate-face);
+  color: var(--type);
+  border-bottom: 2px solid transparent;
+}
+.pager button[aria-pressed='true'] {
+  font-weight: 700;
+  border-color: var(--line);
+}
+
+.reading {
+  padding: 28px 0 0 34px;
+}
+[dir='rtl'] .reading {
+  padding: 28px 34px 0 0;
+}
+.reading h2 {
+  font: 400 25px/1.18 var(--plate-face);
+  color: var(--type, var(--ink));
+}
+.reading p,
+.reading ul,
+.open p,
+.open ul,
+.entries p,
+.entries ul {
+  margin-top: 8px;
+}
+.figNo {
+  font: italic 400 16px/1.3 var(--plate-face);
+}
+.reading .figNo,
+.reading .figNo + h2 {
+  margin-top: 0;
+}
+.atlas .under2 {
+  font: italic 400 17px/1.35 var(--plate-face);
+  margin-top: 3px;
+}
+.hint {
+  font: italic 400 16px/1.42 var(--plate-face);
+  color: var(--faint);
+}
+.points li {
+  position: relative;
+  padding-inline-start: 18px;
+}
+.points li + li {
+  margin-top: 4px;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 1px;
+  top: 0.72em;
+  width: 9px;
+  height: 1px;
+  background: currentColor;
+}
+.tags {
+  font: italic 400 16px/1.4 var(--plate-face);
+}
+.joined {
+  color: var(--type);
+}
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+.list,
+.strip {
+  display: none;
+}
+
+/* ---------- the explanation ---------- */
+
+.key2 {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 56px 40px 72px;
+  border-top: 1px solid var(--rule);
+}
+.keyTitle {
+  font: 400 34px/1.15 var(--plate-face);
+  text-align: center;
+  margin-bottom: 40px;
+}
+.system {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 0 48px;
+  padding: 26px 0 34px;
+  border-top: 1px solid var(--line, var(--rule));
+}
+.sysHead h3 {
+  font: 400 23px/1.2 var(--plate-face);
+  color: var(--type, var(--ink));
+}
+.detail {
+  width: 232px;
+  height: 174px;
+  margin-top: 14px;
+  border: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+}
+.system h4 {
+  font: 700 18px/1.25 var(--plate-face);
+  color: var(--type, var(--ink));
+}
+.person,
+.entries,
+.groups {
+  columns: 2;
+  column-gap: 44px;
+}
+.person > *,
+.entries > li,
+.groups > * {
+  break-inside: avoid;
+  padding-bottom: 22px;
+}
+.person p + p,
+.person h4 + p {
+  margin-top: 6px;
+}
+.entries[data-few] {
+  columns: 1;
+  max-width: 62ch;
+}
+.entries > li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+}
+.entries .num,
+.groups .num {
+  font-size: 17px;
+  line-height: 1.3;
+}
+.groups li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  padding-top: 6px;
+}
+.groups .drawn {
+  display: inline;
+  font-size: 15px;
+}
+.colophon {
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+  font: italic 400 16px/1.45 var(--plate-face);
+  text-align: center;
+}
+
+/* ---------- tablet: tabs stand on the fore-edge, the caption lies under the plate ---------- */
+
+@media (max-width: 1099px) {
+  .atlas {
+    --h: clamp(560px, 100vh - 420px, 800px);
+  }
+  .spread {
+    grid-template: 'head head' auto 'stage tabs' auto 'cap cap' auto 'read read' auto / minmax(0, 1fr) 78px;
+    min-height: 0;
+  }
+  .spread::before {
+    display: none;
+  }
+  .side {
+    display: contents;
+  }
+  .head {
+    padding-top: 24px;
+  }
+  .head h1 {
+    font-size: 48px;
+  }
+  .stage {
+    margin-inline-start: 14px;
+    border-inline-end: 1px solid rgb(42 38 34 / 0.38);
+  }
+  .label .pick {
+    min-height: 44px;
+  }
+  .label {
+    width: min(calc(50% - 212 * var(--k) - 34px), 220px);
+  }
+  .tabs {
+    grid-area: tabs;
+    height: var(--h);
+    grid-auto-rows: minmax(0, 1fr);
+    background: linear-gradient(90deg, rgb(42 38 34 / 0.18), transparent 16px);
+  }
+  [dir='rtl'] .tabs {
+    background: linear-gradient(270deg, rgb(42 38 34 / 0.18), transparent 16px);
+  }
+  .tab,
+  .tab:not([data-down]) {
+    flex-direction: column;
+    margin-inline: 0 14px;
+  }
+  .tab:not([data-down]) {
+    margin-inline: 8px 5px;
+  }
+  .atlas .tab > button {
+    grid-template: 'key name' auto 'key about' auto / 34px minmax(0, 1fr);
+    align-content: center;
+    padding: 4px 8px 10px;
+    min-height: 0;
+    overflow: hidden;
+    writing-mode: vertical-rl;
+  }
+  .atlas .tab[data-down] > button {
+    box-shadow: inset 5px 0 0 var(--line);
+  }
+  .atlas[dir='rtl'] .tab[data-down] > button {
+    box-shadow: inset -5px 0 0 var(--line);
+  }
+  .key {
+    writing-mode: horizontal-tb;
+    padding: 0;
+    align-self: center;
+    justify-self: center;
+  }
+  .state,
+  .tab .pager {
+    display: none;
+  }
+  .filmName {
+    --in: calc(17px - var(--i) * 5px);
+  }
+  .pager.tabletPager {
+    display: flex;
+    float: inline-end;
+    max-width: 60%;
+    padding: 0;
+  }
+  .atlas .tabs button {
+    direction: ltr;
+  }
+  .tab {
+    min-height: 0;
+    max-height: 240px;
+  }
+  .tabAbout {
+    font-size: 14px;
+    line-height: 1.15;
+  }
+  .pager button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .reading,
+  [dir='rtl'] .reading {
+    grid-area: read;
+    margin: 0 40px;
+    padding: 18px 0 34px;
+    border-top: 1px solid var(--rule);
+    min-height: 168px;
+  }
+  .key2 {
+    padding-inline: 40px;
+  }
+  .system {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 0 32px;
+  }
+  .detail {
+    width: 180px;
+    height: 135px;
+  }
+  .person,
+  .entries,
+  .groups {
+    column-gap: 30px;
+  }
+  .entries {
+    columns: 1;
+  }
+  .link {
+    display: inline-block;
+    min-height: 44px;
+    padding: 10px 0;
+  }
+}
+
+/* ---------- phone: numbered dots, the list beneath, four switches at the thumb ---------- */
+
+@media (max-width: 639px) {
+  .atlas {
+    --h: clamp(440px, 100svh - 300px, 600px);
+    padding-bottom: 92px;
+  }
+  .spread {
+    display: block;
+  }
+  .head {
+    padding: 14px 16px 10px;
+  }
+  .plateNo {
+    font-size: 15px;
+  }
+  .head h1 {
+    font-size: 33px;
+  }
+  .head h1[data-long] {
+    font-size: 26px;
+  }
+  .role {
+    font-size: 17px;
+  }
+  .stage {
+    margin: 0;
+    border: 0;
+  }
+  .film {
+    inset-inline-end: 0;
+  }
+  .filmName {
+    font-size: 13px;
+    top: calc(12px + var(--at) * 72px);
+  }
+  .atlas .label {
+    width: 44px;
+    margin-top: -14px;
+  }
+  .atlas .label[data-side='l'] {
+    right: calc(50% + 206 * var(--k));
+  }
+  .atlas .label[data-side='r'] {
+    left: calc(50% + 206 * var(--k));
+  }
+  .label .words,
+  .label a.pick {
+    display: none;
+  }
+  .atlas .label .pick {
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  .phoneOnly {
+    display: flex;
+  }
+  .label .num {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    border: 1.5px solid var(--type);
+    border-radius: 50%;
+    background: var(--paper);
+    font-size: 16px;
+    line-height: 1;
+  }
+  .label .pick[aria-pressed='true'] .num {
+    background: var(--type);
+    color: var(--paper);
+  }
+  .label[data-off] {
+    opacity: 1;
+  }
+  .caption {
+    padding: 12px 20px 20px;
+    font-size: 17px;
+  }
+  .reading,
+  [dir='rtl'] .reading {
+    margin: 0 20px;
+    padding: 16px 0 26px;
+    min-height: 0;
+  }
+  .stage ~ .side .reading[data-leaf] {
+    display: none;
+  }
+
+  .list {
+    display: block;
+    margin: 0 20px;
+    padding: 16px 0 28px;
+    border-top: 1px solid var(--line);
+  }
+  .list header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+  }
+  .list h2 {
+    font: 400 26px/1.15 var(--plate-face);
+    color: var(--type);
+  }
+  .list .pager {
+    max-width: 65%;
+    padding: 0;
+  }
+  .list ol {
+    margin-top: 10px;
+  }
+  .list li {
+    border-top: 1px solid var(--rule);
+    scroll-margin: 90px;
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 0;
+    text-align: start;
+  }
+  .row .num,
+  .strip .num {
+    width: 24px;
+    font-size: 17px;
+  }
+  .row .name {
+    font-size: 18px;
+    line-height: 1.2;
+  }
+  .row .sub,
+  .row .drawn {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .open {
+    padding: 0 0 16px 32px;
+  }
+  [dir='rtl'] .open {
+    padding: 0 32px 16px 0;
+  }
+
+  .tabs {
+    position: fixed;
+    z-index: 5;
+    inset: auto 0 0;
+    height: auto;
+    display: flex;
+    gap: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--paper);
+    border-top: 1px solid rgb(42 38 34 / 0.4);
+    box-shadow: 0 -4px 14px rgb(42 38 34 / 0.1);
+  }
+  [dir='rtl'] .tabs {
+    background: var(--paper);
+  }
+  .atlas .tab {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .atlas .tab + .tab {
+    border-inline-start: 1px solid var(--rule);
+  }
+  .atlas .tab > button {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-height: 62px;
+    padding: 6px 2px 8px;
+    writing-mode: horizontal-tb;
+    text-align: center;
+  }
+  .atlas .tab[data-down] > button,
+  .atlas[dir='rtl'] .tab[data-down] > button {
+    box-shadow: inset 0 5px 0 color-mix(in srgb, var(--line) 45%, transparent);
+  }
+  .atlas .tab[data-top] > button {
+    box-shadow: inset 0 5px 0 var(--line);
+  }
+  .tab .pager,
+  .tab .key,
+  .tab .tabAbout {
+    display: none;
+  }
+  .tabName {
+    font-size: 17px;
+  }
+  .tab .state {
+    display: block;
+    font-size: 14px;
+  }
+
+  .strip {
+    position: fixed;
+    z-index: 4;
+    inset: auto 0 calc(63px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 58px;
+    padding: 8px 20px;
+    text-align: start;
+    background: color-mix(in srgb, #fff 34%, var(--paper));
+    border-top: 2px solid var(--line);
+  }
+  .strip .name,
+  .strip .sub {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .strip .name {
+    font-size: 17px;
+  }
+  .strip .sub {
+    font-size: 15px;
+    line-height: 19px;
+  }
+  .more {
+    font: italic 400 17px/1 var(--plate-face);
+    color: var(--type);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .key2 {
+    padding: 36px 20px 40px;
+  }
+  .keyTitle {
+    font-size: 28px;
+    margin-bottom: 24px;
+  }
+  .system {
+    display: block;
+    padding: 20px 0 14px;
+  }
+  .detail {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    max-height: 200px;
+  }
+  .person,
+  .entries,
+  .groups {
+    columns: 1;
+    margin-top: 18px;
+  }
+  .person > *,
+  .entries > li,
+  .groups > * {
+    padding-bottom: 18px;
+  }
+}
+
+@media print {
+  .tabs,
+  .strip,
+  .hint,
+  .list {
+    display: none !important;
+  }
+  .spread {
+    min-height: 0;
+  }
+}

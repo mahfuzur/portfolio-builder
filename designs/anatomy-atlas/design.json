@@ -1,0 +1,19 @@
+{
+  "slug": "anatomy-atlas",
+  "name": "Anatomy Atlas",
+  "brief": "briefs/130-anatomy-atlas.md",
+  "summary": "An anatomical atlas with transparent overlays.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["bone", "muscle", "vessel", "nerve"],
+    "opening": "bone",
+    "colors": {
+      "paper": "#efe6d2",
+      "ink": "#2a2622",
+      "bone": "#b89a5a",
+      "muscle": "#b5483c",
+      "vessel": "#3f5f8f",
+      "nerve": "#d2a11f"
+    }
+  }
+}
