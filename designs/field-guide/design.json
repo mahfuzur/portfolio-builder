@@ -1,0 +1,19 @@
+{
+  "slug": "field-guide",
+  "name": "Field Guide",
+  "brief": "briefs/023-field-guide.md",
+  "summary": "A naturalist's pocket guide.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["habitats", "specimens", "marks", "origins", "sightings"],
+    "seed": "",
+    "colors": {
+      "page": "#f4efe1",
+      "ink": "#3a2f25",
+      "moss": "#5d7a4a",
+      "rust": "#b5622e",
+      "sky": "#a9c4cf",
+      "ochre": "#d9a441"
+    }
+  }
+}
