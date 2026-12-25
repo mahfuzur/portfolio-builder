@@ -1,0 +1,20 @@
+{
+  "slug": "editing-timeline",
+  "name": "Editing Timeline",
+  "brief": "briefs/110-editing-timeline.md",
+  "summary": "A video editor's timeline.",
+  "license": "MIT",
+  "settings": {
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "pixelsPerYear": 80,
+    "gaps": [],
+    "colors": {
+      "suite": "#1b1c20",
+      "text": "#e7e8eb",
+      "job": "#4c8bd4",
+      "project": "#e58f38",
+      "learning": "#6dbd72",
+      "playhead": "#f2443f"
+    }
+  }
+}

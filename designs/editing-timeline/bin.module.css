@@ -1,0 +1,128 @@
+.bin {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.bin h2 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.1;
+  padding: 2px 0 8px;
+}
+.groups {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  display: grid;
+  align-content: start;
+  gap: 9px;
+}
+.group {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+.group h3 {
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.group ul {
+  padding-top: 1px;
+}
+.group li {
+  font-size: 15.5px;
+  color: var(--dim);
+}
+.plain {
+  display: block;
+  padding: 2px 0;
+  overflow-wrap: anywhere;
+}
+.group button {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 0;
+  text-align: start;
+  cursor: pointer;
+}
+.group button b {
+  font-weight: inherit;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--text) 40%, var(--suite));
+  text-underline-offset: 3px;
+}
+.group button i {
+  font-style: normal;
+  font-family: var(--mono);
+  font-stretch: 100%;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--dim);
+}
+.group button:hover b {
+  text-decoration-color: var(--text);
+}
+/* lit while something that used it is under the playhead */
+.group button[data-lit] b {
+  color: var(--suite);
+  background: var(--text);
+  box-shadow: 0 0 0 4px var(--text);
+  border-radius: 1px;
+  text-decoration: none;
+  margin-inline-start: 4px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* touch screens: the skills of a group run on along the line, each a full touch high */
+@media (max-width: 1000px) {
+  .groups {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px 24px;
+  }
+  .group {
+    padding-top: 2px;
+  }
+  .group ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 18px;
+    padding: 0;
+  }
+  .group li {
+    font-size: 16px;
+  }
+  .plain,
+  .group button {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px;
+  }
+  .group button[data-lit] b {
+    margin-inline: 4px;
+  }
+}
+@media (max-width: 640px) {
+  .bin {
+    height: auto;
+  }
+  .groups {
+    overflow: visible;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
