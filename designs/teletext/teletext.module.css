@@ -1,0 +1,570 @@
+/* One frame of forty columns by twenty-four rows. A row is 1em high and a column .6em wide,
+   which is how wide both typefaces set a letter; the whole grid is then stretched sideways
+   (--sx) until a cell is --cw by --ch pixels. */
+.root {
+  --white: #ffffff;
+  --yellow: #ffff00;
+  --cyan: #00ffff;
+  --green: #00ff00;
+  --red: #ff0000;
+  --blue: #0000ff;
+  --magenta: #ff00ff;
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000000;
+  color: var(--white);
+  font-family: 'Forty Column', var(--font-ttx-noto), 'Noto Sans Mono', ui-monospace, monospace;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+.live {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* until the size is known nothing shows; if the script never comes, the front page does */
+.root[data-mode='none'] .live {
+  --ch: min(3.9vw, 4vh);
+  --cw: min(2.34vw, 2.4vh);
+  --sx: 1;
+  animation: show 3s linear;
+}
+@keyframes show {
+  from,
+  to {
+    visibility: hidden;
+  }
+}
+
+.frame {
+  position: relative;
+  flex: none;
+  width: calc(var(--cw) * 40);
+  height: calc(var(--ch) * 24);
+  overflow: hidden;
+}
+.grid {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 24em;
+  height: 24em;
+  font-size: var(--ch);
+  line-height: 1;
+  transform: scaleX(var(--sx));
+  transform-origin: 0 0;
+}
+.sheet {
+  position: relative;
+  width: 24em;
+  height: 24.5em;
+  margin: 0 auto;
+  font-size: min(4.1vw, 28px);
+  line-height: 1;
+}
+
+/* ---------- a page ---------- */
+.page {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+}
+.old,
+.grid > header {
+  position: absolute;
+  inset: 0;
+}
+.grid > header {
+  z-index: 2;
+  height: 1em;
+  background: #000000;
+}
+.picture {
+  position: absolute;
+  top: 1em;
+  left: 0;
+  width: 24em;
+}
+.line {
+  position: absolute;
+  top: 0;
+  display: block;
+  height: 1em;
+  white-space: pre;
+  unicode-bidi: isolate;
+}
+.line > i {
+  display: inline-block;
+  height: 1em;
+  font-style: normal;
+  text-align: center;
+  vertical-align: top;
+  position: relative;
+  top: 0.07em;
+}
+.tall {
+  transform: scaleY(2);
+  transform-origin: 0 0;
+}
+.big {
+  transform: scale(2);
+  transform-origin: 0 0;
+}
+.white {
+  color: var(--white);
+}
+.yellow {
+  color: var(--yellow);
+}
+.cyan {
+  color: var(--cyan);
+}
+.green {
+  color: var(--green);
+}
+.red {
+  color: var(--red);
+}
+.station {
+  color: var(--yellow);
+}
+.page h1:focus {
+  outline: none;
+}
+
+/* the square before a point: four blocks of a cell */
+.mark {
+  position: absolute;
+  top: 0.1667em;
+  left: -1.2em;
+  width: 0.6em;
+  height: 0.6667em;
+  background: currentColor;
+}
+.line[dir='rtl'] .mark {
+  left: auto;
+  right: -1.2em;
+}
+
+/* groups of skills: a bar over each column, blue at the left and magenta at the right */
+.bar::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -0.6em 0 -0.6em;
+  background: var(--blue);
+}
+.page section {
+  position: relative;
+  z-index: 0;
+}
+.page section[data-tone='0'] .bar {
+  color: var(--yellow);
+}
+.page section[data-tone='1'] .bar {
+  color: #000000;
+}
+.page section[data-tone='1'] .bar::before {
+  background: var(--magenta);
+}
+
+/* ---------- links ---------- */
+.box {
+  position: absolute;
+  display: block;
+}
+a.box:hover {
+  background: var(--blue);
+}
+a.box:focus-visible,
+.pager button:focus-visible {
+  background: var(--white);
+  outline: 0.1em solid var(--white);
+}
+a.box:focus-visible .line,
+.pager button:focus-visible {
+  color: #000000;
+}
+
+/* ---------- the line under the picture ---------- */
+.status {
+  position: absolute;
+  left: 0;
+  width: 24em;
+  height: 1em;
+}
+.pager {
+  position: absolute;
+  top: 0;
+  right: 0.6em;
+  display: flex;
+  gap: 0.3em;
+  color: var(--white);
+  white-space: pre;
+}
+.pager button {
+  height: 1em;
+  padding: 0 0.3em;
+  line-height: 1;
+  color: var(--cyan);
+  cursor: pointer;
+}
+.pager button:hover {
+  background: var(--cyan);
+  color: #000000;
+}
+.pager .held,
+.pager button.held {
+  background: var(--yellow);
+  color: #000000;
+  padding: 0 0.3em;
+}
+.pager .hidden {
+  visibility: hidden;
+  padding: 0 0.3em;
+}
+/* how long until the page turns: a row of blocks that shortens by the second */
+.wait {
+  width: 3em;
+  display: flex;
+  justify-content: flex-end;
+}
+.wait i {
+  height: 0.3333em;
+  margin-top: 0.3333em;
+  background: var(--green);
+}
+.hint {
+  position: absolute;
+  z-index: 1;
+  top: 22em;
+  left: 0;
+  width: 24em;
+  height: 1em;
+}
+
+/* ---------- the four prompts ---------- */
+.fast {
+  position: absolute;
+  z-index: 2;
+  top: 23em;
+  left: 0;
+  width: 24em;
+  height: 1em;
+  display: grid;
+  grid-template-columns: repeat(4, 6em);
+  background: #000000;
+  text-align: center;
+  white-space: pre;
+}
+.fast a {
+  color: #000000;
+}
+.fast a:hover {
+  background: var(--white);
+}
+.fast a:focus-visible {
+  outline: 0.12em solid #000000;
+  outline-offset: -0.24em;
+  background: var(--white);
+}
+.onred {
+  background: var(--red);
+}
+.ongreen {
+  background: var(--green);
+}
+.onyellow {
+  background: var(--yellow);
+}
+.oncyan {
+  background: var(--cyan);
+}
+
+/* ---------- the keypad: phone, tablet, and anything without a keyboard ---------- */
+.root[data-mode='stack'] .live {
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.pad {
+  flex: 1;
+  min-height: 0;
+  width: calc(var(--cw) * 40);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 0 10px;
+  font-size: 20px;
+  line-height: 1;
+}
+.colours {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.pad button {
+  min-height: 44px;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pad button:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
+}
+.keyred {
+  background: var(--red);
+}
+.keygreen {
+  background: var(--green);
+}
+.keyyellow {
+  background: var(--yellow);
+}
+.keycyan {
+  background: var(--cyan);
+}
+.colours button:active {
+  background: var(--white);
+}
+.colours button:disabled {
+  background: none;
+  box-shadow: inset 0 0 0 2px currentColor;
+  cursor: default;
+}
+.keyred:disabled {
+  color: var(--red);
+}
+.keygreen:disabled {
+  color: var(--green);
+}
+.keyyellow:disabled {
+  color: var(--yellow);
+}
+.keycyan:disabled {
+  color: var(--cyan);
+}
+.keys {
+  flex: 1;
+  min-height: 0;
+  max-height: 340px;
+  display: grid;
+  grid-template: 'k1 k2 k3 hold' 1fr 'k4 k5 k6 back' 1fr 'k7 k8 k9 on' 1fr 'k0 k0 k0 index' 1fr / 1fr 1fr 1fr 1fr;
+  gap: 6px;
+}
+.keys button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  color: var(--white);
+  box-shadow: inset 0 0 0 2px var(--white);
+}
+.keys b {
+  font-weight: 400;
+  font-size: 24px;
+}
+.keys small {
+  font-size: 13px;
+  color: var(--cyan);
+}
+.keys button:active,
+.keys button[aria-pressed='true'] {
+  background: var(--yellow);
+  box-shadow: none;
+  color: #000000;
+}
+.keys button:active small {
+  color: #000000;
+}
+.keys button[data-key='hold'],
+.keys button[data-key='back'],
+.keys button[data-key='on'],
+.keys button[data-key='index'] {
+  color: var(--yellow);
+  box-shadow: inset 0 0 0 2px var(--yellow);
+}
+.keys button[aria-pressed='true'] {
+  color: #000000 !important;
+}
+.keys button:disabled {
+  box-shadow: none !important;
+  cursor: default;
+}
+.keys [data-key='1'] {
+  grid-area: k1;
+}
+.keys [data-key='2'] {
+  grid-area: k2;
+}
+.keys [data-key='3'] {
+  grid-area: k3;
+}
+.keys [data-key='4'] {
+  grid-area: k4;
+}
+.keys [data-key='5'] {
+  grid-area: k5;
+}
+.keys [data-key='6'] {
+  grid-area: k6;
+}
+.keys [data-key='7'] {
+  grid-area: k7;
+}
+.keys [data-key='8'] {
+  grid-area: k8;
+}
+.keys [data-key='9'] {
+  grid-area: k9;
+}
+.keys [data-key='0'] {
+  grid-area: k0;
+}
+.keys [data-key='hold'] {
+  grid-area: hold;
+}
+.keys [data-key='back'] {
+  grid-area: back;
+}
+.keys [data-key='on'] {
+  grid-area: on;
+}
+.keys [data-key='index'] {
+  grid-area: index;
+}
+
+/* tablet: room for a wider pad, with the digits together and the other keys set apart */
+@media (min-width: 600px) {
+  .root[data-mode='stack'] .pad {
+    gap: 18px;
+    padding: 10px 0 24px;
+    font-size: 30px;
+  }
+  .root[data-mode='stack'] .colours button {
+    height: 56px;
+  }
+  .root[data-mode='stack'] .colours {
+    gap: 12px;
+  }
+  .root[data-mode='stack'] .keys {
+    grid-template: 'k1 k2 k3 . back on' 1fr 'k4 k5 k6 . hold hold' 1fr 'k7 k8 k9 . index index' 1fr 'k0 k0 k0 . index index' 1fr / 1fr 1fr 1fr 36px 1fr 1fr;
+    gap: 10px;
+  }
+  .root[data-mode='stack'] .keys b {
+    font-size: 30px;
+  }
+  .root[data-mode='stack'] .keys small {
+    font-size: 20px;
+  }
+}
+
+/* a phone or tablet on its side: the pad stands beside the frame */
+.root[data-mode='side'] .pad {
+  flex: none;
+  width: 232px;
+  height: 100%;
+  max-height: 480px;
+  margin-left: 12px;
+}
+.root[data-mode='side'] .keys small {
+  display: none;
+}
+
+/* ---------- motion: everything in steps ---------- */
+/* a page is painted in three blocks of eight rows */
+.rows {
+  animation: paint 0.36s step-end both;
+}
+@keyframes paint {
+  0% {
+    clip-path: inset(0 0 66.67% 0);
+  }
+  33% {
+    clip-path: inset(0 0 33.33% 0);
+  }
+  66%,
+  100% {
+    clip-path: inset(0);
+  }
+}
+/* the front page builds itself: header, picture, the name in two halves, the words, the index */
+.build .picture {
+  animation: unroll 0.7s step-end 0.25s both;
+}
+@keyframes unroll {
+  0% {
+    clip-path: inset(0 0 100% 0);
+  }
+  14% {
+    clip-path: inset(0 0 84% 0);
+  }
+  28% {
+    clip-path: inset(0 0 67% 0);
+  }
+  42% {
+    clip-path: inset(0 0 50% 0);
+  }
+  57% {
+    clip-path: inset(0 0 34% 0);
+  }
+  71% {
+    clip-path: inset(0 0 17% 0);
+  }
+  85%,
+  100% {
+    clip-path: inset(0);
+  }
+}
+.build h1 .line {
+  animation: halves 0.4s step-end 1s both;
+}
+@keyframes halves {
+  0% {
+    clip-path: inset(0 0 100% 0);
+  }
+  30% {
+    clip-path: inset(0 0 50% 0);
+  }
+  80%,
+  100% {
+    clip-path: inset(-0.2em 0);
+  }
+}
+.build > p,
+.build li,
+p.build {
+  animation: show 1.45s linear;
+}
+.build li {
+  animation-duration: calc(1.6s + var(--i) * 0.08s);
+}
+p.build {
+  animation-duration: 2.15s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rows,
+  .build .picture,
+  .build h1 .line,
+  .build > p,
+  .build li,
+  p.build {
+    animation: none;
+  }
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "teletext",
+  "name": "Teletext",
+  "brief": "briefs/083-teletext.md",
+  "summary": "Broadcast text pages in eight colours and block graphics.",
+  "license": "MIT",
+  "settings": {
+    "service": "BEAMLEAF",
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "turnEvery": 10,
+    "headings": {
+      "about": "blue",
+      "experience": "blue",
+      "projects": "magenta",
+      "skills": "blue",
+      "education": "magenta",
+      "contact": "blue"
+    }
+  }
+}
