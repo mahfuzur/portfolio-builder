@@ -1,0 +1,19 @@
+{
+  "slug": "pinball",
+  "name": "Pinball",
+  "brief": "briefs/099-pinball.md",
+  "summary": "A pinball table seen from above.",
+  "license": "MIT",
+  "settings": {
+    "opening": true,
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "colors": {
+      "playfield": "#14365c",
+      "chrome": "#c9d1d9",
+      "ball": "#f7f7f2",
+      "bumper": "#e5383b",
+      "lamp": "#ffb703",
+      "flipper": "#2ec4b6"
+    }
+  }
+}
