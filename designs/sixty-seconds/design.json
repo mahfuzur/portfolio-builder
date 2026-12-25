@@ -1,0 +1,19 @@
+{
+  "slug": "sixty-seconds",
+  "name": "Sixty Seconds",
+  "brief": "briefs/199-sixty-seconds.md",
+  "summary": "The whole person in one minute.",
+  "license": "MIT",
+  "settings": {
+    "seconds": 60,
+    "first": [],
+    "sections": ["about", "experience", "projects", "skills", "education", "contact"],
+    "colors": {
+      "ground": "#111111",
+      "text": "#f5f2ea",
+      "accent": "#ff4d2e",
+      "rail": "#3a3a3a",
+      "quiet": "#9b978c"
+    }
+  }
+}
