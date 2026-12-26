@@ -21,7 +21,78 @@ npm run dev
 
 Open http://localhost:3000. That is the gallery: all 200 designs, with search and filters. Each design has its own page with its brief and a live demo. The sample person in the demos, Linnea Okafor, is invented, and so is everything about her.
 
+## Ask your agent
+
+An AI agent can do the work with you: it turns your CV into the résumé file, shows you your own name and work in twelve designs side by side, and builds the one you pick. It asks before it uploads anything. The designs are already made, so the agent does not design; it converts, and you choose by looking.
+
+**With a coding agent** that can run commands on your computer (Claude Code, Cursor, Codex or similar), paste this and add your CV:
+
+<!-- STUB (needs the owner): the public address of this repository, in place of OWNER/REPO here and in .claude/skills/portfolio/SKILL.md. -->
+
+```text
+Make my portfolio website from my CV. Clone https://github.com/OWNER/REPO, open the clone, then read .claude/skills/portfolio/SKILL.md and follow it step by step. My CV is here: <path to the file, or paste the text>
+```
+
+This works once the repository is public; until then, only people with access can clone it. If you have a clone already, open your agent in it and ask for a portfolio from your CV. The steps are in [the skill file](.claude/skills/portfolio/SKILL.md), and you can read them first.
+
+**With a chat app** that cannot run commands, paste this together with your CV. It asks you a few questions, then gives you the résumé file:
+
+<!-- BEGIN:convert-prompt -->
+
+```text
+Turn my CV into a résumé file for my portfolio website. My CV is in this message or attached to it. Do not write the website. Work in two steps.
+
+STEP 1. Read the CV. Then send me one short message with these questions, and wait for my answer:
+1. Which of these may appear on a public website: my email, my city, each of my links?
+2. Anything in the CV that is unclear, or that does not fit the rules below without guessing.
+3. The parts of my CV that have no place in the file (such as phone number, certificates, awards, publications, languages, volunteering and grades). List the ones my CV has, and ask if I want any of them added to a job, a project or a skill group.
+4. Five questions I may skip: Why do I do this work? How do I work? What is my life like outside work? What do I want next? Is there one side project to show (name, one sentence, link)?
+If you cannot read the CV, ask me to paste its text instead.
+
+STEP 2. After my answer, reply with the finished JSON in one code block. Write nothing before it and nothing after it.
+
+The JSON has this shape:
+{
+  "basics": {
+    "name": "", "label": "", "summary": "", "email": "", "url": "",
+    "location": { "city": "", "region": "", "countryCode": "" },
+    "profiles": [{ "network": "", "username": "", "url": "" }]
+  },
+  "work": [{ "name": "", "position": "", "url": "", "startDate": "", "endDate": "", "summary": "", "highlights": [""] }],
+  "projects": [{ "name": "", "description": "", "highlights": [""], "keywords": [""], "url": "", "startDate": "", "endDate": "" }],
+  "skills": [{ "name": "", "keywords": [""] }],
+  "education": [{ "institution": "", "studyType": "", "area": "", "url": "", "startDate": "", "endDate": "" }],
+  "interests": [{ "name": "", "keywords": [""] }],
+  "extras": { "why": "", "how": "", "outside": "", "next": "", "sideProject": { "name": "", "description": "", "url": "" } }
+}
+
+What the fields mean:
+- basics.label is what I do, in a few words. basics.url is my own website.
+- work.name is the employer. skills.name is the name of a group, and its keywords are the skills in it. If my CV has one list of skills with no groups, make one group and name it with the CV's own heading.
+- education.studyType is the degree, for example BSc. education.area is the subject.
+- extras holds my answers to question 4, in this order: why, how, outside, next, sideProject.
+
+Rules:
+- Never invent anything. Every value comes from my CV or from my answers, in my own words. Do not improve, shorten or translate the text.
+- Leave out every field you have nothing for. Only basics.name is required.
+- An entry needs its first field: name, or institution for a school. A profile needs both network and url.
+- Write dates as 2024, 2024-06 or 2024-06-30. Do not guess a month: "Summer 2020" is a question for me.
+- Leave out endDate for a job I still have. A job with a startDate and no endDate is shown as my current job, so if a past job has no end date and I do not give you one, leave out its startDate too.
+- If something finished has only one date, such as a degree, put it in endDate and leave out startDate.
+- A link starts with http:// or https://. Add https:// if it is missing. Never make up a link from a username.
+- Put the newest first in every list that has dates.
+- If I do not answer a question, leave that thing out. That includes my email and my city.
+```
+
+<!-- END:convert-prompt -->
+
+Save the answer as `content/me.json`, check it with `npm run check:resume -- content/me.json`, and build your site with `RESUME=content/me.json DESIGN=console npm run build:site`, using the name of the design you chose.
+
+Git ignores `content/me.json`, so your CV does not end up in a public repository by accident. Your agent or chat app reads the CV itself, so the company that runs it receives it. This project does not.
+
 ## Use your own details
+
+To have an AI agent or a chat app do this with you, see [Ask your agent](#ask-your-agent).
 
 1. Edit `content/resume.json`. Only `basics.name` is required; leave out anything you do not have.
 2. Run `npm run check:resume`. It tells you in plain words what to fix.

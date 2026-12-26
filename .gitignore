@@ -4,6 +4,9 @@ out/
 .DS_Store
 npm-debug.log*
 .env*
+content/me.json
+fitting-room/
+.netlify/
 .netlify/
 briefs/_tools/report.json
 designs/index.js
