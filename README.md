@@ -56,11 +56,12 @@ briefs/                the 200 design briefs, their registry and a checker
 content/resume.json    the one file you edit (ships with an invented person)
 designs/<slug>/        one folder per built design: index.jsx, styles, design.json, README, and pictures at desktop, tablet and phone width
 designs/index.js       the list of built designs, written from the folders (not in git)
-scripts/               the résumé check, the design list, the picture tool, and the build profile
+scripts/               the résumé check, the design list, the picture tool, the build profile, and the tests with other résumés
 lib/                   reading and checking the résumé and the briefs, small text helpers, the build's page timer
 src/gallery/           the gallery's own components and styles
 src/pages/             page files; each ends in .gallery.js, .site.js or .page.js (see below)
 tests/fixtures/        résumés used to test designs: almost empty, very full, right to left, and broken
+tests/e2e/             browser tests of the built site, and the list of known failures
 ```
 
 One source tree makes two different sites:
@@ -85,9 +86,16 @@ npm run build           # does the gallery build to static files?
 npm run build:site      # does a person's own site build?
 npm run shot <slug>     # take a built design's pictures
 npm run profile         # which designs are slow to build, and with which résumé?
+npm test                # browser tests of the built site, in Chromium and WebKit
+npm run test:firefox    # the same tests in Firefox (reported, not yet required)
+npm run test:resumes    # the demo tests again, with the site built from other résumés
 ```
 
 `npm run profile` builds the gallery once for each résumé in `tests/fixtures/`, times every page inside the build, and writes the tables to `profile/build-times.md`. It takes a few minutes. Run it alone, because other heavy work on the computer makes every number larger.
+
+`npm test` needs `npm run build` first and the browsers that [Playwright](https://playwright.dev) downloads with `npx playwright install`. It opens every design's demo at phone, tablet and desktop width and fails if a page has a script error, a file that does not load, almost no text, or sideways scrolling on a phone or tablet. It also walks through the gallery: search, families, a design page, the theme and the card size. It takes about fifteen minutes. `ONLY=console,blackboard npm test` tests only those designs' demos.
+
+A failure that is known and not yet fixed is written down in `tests/e2e/known-failures.json` with what is wrong. Such a test is expected to fail, and the run complains when it starts passing, so the entry is taken out once the design is fixed.
 
 ## Licence
 

@@ -8,3 +8,6 @@ briefs/_tools/report.json
 designs/index.js
 designs/*/.look/
 profile/
+test-results/
+playwright-report/
+blob-report/

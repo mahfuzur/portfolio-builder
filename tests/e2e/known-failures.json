@@ -1,0 +1,7 @@
+{
+  "sample": {
+    "webkit/phone/cross-stitch": "page error in WebKit: ResizeObserver loop completed with undelivered notifications",
+    "webkit/tablet/cross-stitch": "page error in WebKit: ResizeObserver loop completed with undelivered notifications",
+    "webkit/desktop/cross-stitch": "page error in WebKit: ResizeObserver loop completed with undelivered notifications"
+  }
+}

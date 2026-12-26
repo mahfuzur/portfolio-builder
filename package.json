@@ -14,7 +14,10 @@
     "preview": "npx serve out",
     "check:resume": "node scripts/check-resume.mjs",
     "check:briefs": "node briefs/_tools/check.mjs",
-    "profile": "node scripts/profile-build.mjs"
+    "profile": "node scripts/profile-build.mjs",
+    "test": "playwright test --project=chromium --project=webkit",
+    "test:firefox": "playwright test --project=firefox",
+    "test:resumes": "node scripts/test-resumes.mjs"
   },
   "engines": {
     "node": ">=20.9.0"
@@ -30,6 +33,7 @@
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.62.1",
     "puppeteer-core": "^26.3.0"
   }
 }
