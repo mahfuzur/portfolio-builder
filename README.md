@@ -56,7 +56,7 @@ briefs/                the 200 design briefs, their registry and a checker
 content/resume.json    the one file you edit (ships with an invented person)
 designs/<slug>/        one folder per built design: index.jsx, styles, design.json, README, and pictures at desktop, tablet and phone width
 designs/index.js       the list of built designs, written from the folders (not in git)
-scripts/               the résumé check, the design list, the picture tool, the build profile, and the tests with other résumés
+scripts/               the résumé check, the design list, the picture tool, the build profile, the tests with other résumés, and the two browser measurements
 lib/                   reading and checking the résumé and the briefs, small text helpers, the build's page timer
 src/gallery/           the gallery's own components and styles
 src/pages/             page files; each ends in .gallery.js, .site.js or .page.js (see below)
@@ -89,11 +89,15 @@ npm run profile         # which designs are slow to build, and with which résum
 npm test                # browser tests of the built site, in Chromium and WebKit
 npm run test:firefox    # the same tests in Firefox (reported, not yet required)
 npm run test:resumes    # the demo tests again, with the site built from other résumés
+npm run lighthouse      # Lighthouse scores for the gallery and every demo, as a phone loads them
+npm run cost            # how hard each design works the browser, beside what its brief says
 ```
 
 `npm run profile` builds the gallery once for each résumé in `tests/fixtures/`, times every page inside the build, and writes the tables to `profile/build-times.md`. It takes a few minutes. Run it alone, because other heavy work on the computer makes every number larger.
 
 `npm test` needs `npm run build` first and the browsers that [Playwright](https://playwright.dev) downloads with `npx playwright install`. It opens every design's demo at phone, tablet and desktop width and fails if a page has a script error, a file that does not load, almost no text, or sideways scrolling on a phone or tablet. It also walks through the gallery: search, families, a design page, the theme and the card size. It takes about fifteen minutes. `ONLY=console,blackboard npm test` tests only those designs' demos.
+
+`npm run lighthouse` and `npm run cost` also need `npm run build` first, and use the Chrome already on the computer. They measure one page at a time and write their tables to `profile/lighthouse.md` and `profile/browser-cost.md`. Both record a baseline: nothing passes or fails. `npm run lighthouse` takes about fifteen minutes for all 200 demos and `npm run cost` about thirty. Give either some design names to measure only those.
 
 A failure that is known and not yet fixed is written down in `tests/e2e/known-failures.json` with what is wrong. Such a test is expected to fail, and the run complains when it starts passing, so the entry is taken out once the design is fixed.
 

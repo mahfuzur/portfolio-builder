@@ -17,7 +17,9 @@
     "profile": "node scripts/profile-build.mjs",
     "test": "playwright test --project=chromium --project=webkit",
     "test:firefox": "playwright test --project=firefox --max-failures=20",
-    "test:resumes": "node scripts/test-resumes.mjs"
+    "test:resumes": "node scripts/test-resumes.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "cost": "node scripts/browser-cost.mjs"
   },
   "engines": {
     "node": ">=20.9.0"
@@ -34,6 +36,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.62.1",
+    "lighthouse": "13.9.1",
     "puppeteer-core": "^26.3.0"
   }
 }
