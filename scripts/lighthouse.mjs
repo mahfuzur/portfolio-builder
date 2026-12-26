@@ -9,7 +9,8 @@
 //   options: --again      measure a page again even when its result is already saved
 //            --times 3    measure each page this many times and report the middle value (default 1)
 //
-// Writes profile/lighthouse.md (the tables) and one small file per page in profile/lighthouse/, as it goes, so
+// Writes profile/lighthouse.md (the tables), profile/lighthouse-elements.md (the elements each failing check points
+// at, and what moved on pages whose layout shifts) and one small file per page in profile/lighthouse/, as it goes, so
 // a run that is interrupted carries on where it stopped. profile/ is not in git.
 // One page is measured at a time. Run it alone: other heavy work on the computer lowers the performance scores.
 // Uses the Chrome already on this computer; set CHROME to its path if it is not in the usual place.
@@ -64,6 +65,14 @@ const FLAGS = {
   screenEmulation: { mobile: true, width: 390, height: 844, deviceScaleFactor: 2, disabled: false },
 }
 
+// one element Lighthouse points at: where it is, its opening tag, its words, and what is wrong with it
+const short = (t, n) => (t || '').replace(/\s+/g, ' ').trim().slice(0, n)
+function element(node, sub) {
+  if (!node || node.type !== 'node') return null
+  const related = (sub?.items || []).map((i) => i.relatedNode?.snippet).filter(Boolean).slice(0, 3)
+  return { selector: short(node.selector, 160), snippet: short(node.snippet, 220), label: short(node.nodeLabel, 80), why: short(node.explanation, 300), ...(related.length ? { related } : {}) }
+}
+
 // what is kept of one Lighthouse report
 function keep(lhr, seconds) {
   const a = lhr.audits
@@ -75,7 +84,11 @@ function keep(lhr, seconds) {
     failed[id] = (lhr.categories[id]?.auditRefs || [])
       .map((ref) => a[ref.id])
       .filter((x) => x && x.score !== null && x.score < 1 && !['informative', 'notApplicable', 'manual'].includes(x.scoreDisplayMode))
-      .map((x) => ({ id: x.id, title: x.title, items: x.details?.items?.length || 0 }))
+      .map((x) => ({ id: x.id, title: x.title, items: x.details?.items?.length || 0, where: (x.details?.items || []).slice(0, 6).map((i) => element(i.node, i.subItems)).filter(Boolean) }))
+  // what moved while the page loaded, largest first, and what Lighthouse says caused it
+  const moved = (a['layout-shifts']?.details?.items || [])
+    .slice(0, 4)
+    .map((i) => ({ ...element(i.node), score: Math.round((i.score || 0) * 1000) / 1000, causes: [...new Set((i.subItems?.items || []).map((c) => c.cause).filter(Boolean))] }))
   return {
     seconds,
     scores: Object.fromEntries(CATEGORIES.map((id) => [id, lhr.categories[id]?.score == null ? null : Math.round(lhr.categories[id].score * 100)])),
@@ -88,6 +101,7 @@ function keep(lhr, seconds) {
     requests: (a['network-requests']?.details?.items || []).length,
     nodes: num('dom-size-insight'),
     failed,
+    moved,
     error: lhr.runtimeError?.code || '',
     warnings: lhr.runWarnings || [],
     benchmark: lhr.environment?.benchmarkIndex || null,
@@ -233,10 +247,36 @@ if (demo.length) {
     md.push('')
   }
 }
+// a second file for whoever fixes them: each failing check with the elements it points at, and what moved on
+// each page whose layout shifts
+const el = ['# Lighthouse: the elements behind the findings', '', `From the same measurements as lighthouse.md. Class names are the built ones; the part before the underscore changes with each build.`, '']
+for (const c of CATEGORIES.slice(1)) {
+  const by = {}
+  for (const r of demo) for (const f of r.failed[c] || []) (by[f.id] ||= { title: f.title, in: [] }).in.push([r.name, f])
+  for (const [id, x] of Object.entries(by).sort((a, b) => b[1].in.length - a[1].in.length)) {
+    el.push(`## ${x.title} (\`${id}\`), ${x.in.length} ${x.in.length === 1 ? 'design' : 'designs'}`, '')
+    for (const [name, f] of x.in) {
+      el.push(`- **${name}**: ${f.items} ${f.items === 1 ? 'element' : 'elements'}`)
+      for (const w of f.where || []) el.push(`  - \`${w.snippet.replace(/\`/g, "'")}\` “${w.label}”${w.why ? `: ${w.why}` : ''}${w.related ? ` Related: ${w.related.map((t) => `\`${t.replace(/\`/g, "'")}\``).join(', ')}` : ''}`)
+    }
+    el.push('')
+  }
+}
+const shifting = demo.filter((r) => r.cls > 0.1).sort((a, b) => b.cls - a.cls)
+if (shifting.length) {
+  el.push(`## Layout shift above 0.1, ${shifting.length} ${shifting.length === 1 ? 'design' : 'designs'}`, '')
+  for (const r of shifting) {
+    el.push(`- **${r.name}**: ${r.cls.toFixed(3)}`)
+    for (const m of r.first.moved || []) el.push(`  - ${m.score.toFixed(3)} \`${(m.snippet || '').replace(/\`/g, "'")}\` “${m.label || ''}”${m.causes?.length ? `: ${m.causes.join(', ')}` : ''}`)
+  }
+  el.push('')
+}
+fs.writeFileSync(path.join(root, 'profile/lighthouse-elements.md'), el.join('\n'))
+
 const warned = ok.filter((r) => r.first.warnings?.length)
 if (warned.length) md.push('## Warnings from Lighthouse', '', ...warned.map((r) => `- ${r.name}: ${r.first.warnings.join(' ')}`), '')
 const broken = rows.filter((r) => r.error)
 if (broken.length) md.push('## Pages that could not be measured', '', ...broken.map((r) => `- ${r.name}: ${r.error}`), '')
 fs.writeFileSync(path.join(root, 'profile/lighthouse.md'), md.join('\n'))
-console.log(`\n${md.join('\n')}\nWritten to profile/lighthouse.md`)
+console.log(`\n${md.join('\n')}\nWritten to profile/lighthouse.md and profile/lighthouse-elements.md`)
 process.exit(0)
