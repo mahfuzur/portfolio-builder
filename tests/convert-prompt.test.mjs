@@ -1,5 +1,5 @@
 // The conversion prompt lives in two places: lib/convert-prompt.mjs and README.md. These tests keep them the same,
-// and keep the fields it names the same as the ones the résumé check accepts.
+// keep the fields it names the same as the ones the résumé check accepts, and keep its rules about dates.
 //   node --test tests/convert-prompt.test.mjs
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -24,4 +24,14 @@ test('the prompt names every field the résumé check accepts, and no other', ()
   assert.deepEqual(errors, [])
   delete resume.basics.image
   assert.deepEqual(resume, filled)
+})
+
+// Without these sentences the file can say that the person still works, builds or studies somewhere they left.
+test('the prompt keeps the rules about things that may have ended', () => {
+  for (const rule of [
+    'Leave out endDate only for a job I still have.',
+    'A job with no endDate can be shown as my current job, even with no startDate.',
+    'ask me, and leave that job out if I do not answer.',
+    'A project or a school with a startDate and no endDate is shown as still going on.',
+  ]) assert.ok(CONVERT_PROMPT.includes(rule), `the prompt must say: ${rule}`)
 })

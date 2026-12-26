@@ -44,11 +44,11 @@ To install the skill as a Claude Code plugin, or for another agent, see [Install
 ```text
 Turn my CV into a résumé file for my portfolio website. My CV is in this message or attached to it. Do not write the website. Work in two steps.
 
-STEP 1. Read the CV. Then send me one short message with these questions, and wait for my answer:
-1. Which of these may appear on a public website: my email, my city, my own website, each of my other links, and anything my CV marks as confidential?
-2. Anything in the CV that is unclear, or that does not fit the rules below without guessing.
-3. The parts of my CV that have no place in the file (such as phone number, certificates, awards, publications, languages, volunteering and grades). List the ones my CV has, and ask if I want any of them added to a job, a project or a skill group.
-4. Five questions I may skip: Why do I do this work? How do I work? What is my life like outside work? What do I want next? Is there one side project to show (name, one sentence, link)?
+STEP 1. Read the CV. Then send me one message with the four points below, a line or two for each thing you ask, and wait for my answer. Write it in the language of my CV, unless I wrote to you in another language myself (this prompt does not count). If you find nothing for point 1, 2 or 3, say so in one line.
+1. Which of these may appear on a public website: my email, my city (with its region and country), my own website, each of my profile links, and anything my CV marks as confidential? Links of a job, a project or a school are part of the CV: keep them without asking.
+2. Anything in the CV that is unclear, or that does not fit the rules below without guessing. Beside each one, say what you will do if I do not answer. If my CV has no headline, say here what you will write in basics.label.
+3. The parts of my CV that have no place in the file (such as phone number, certificates, awards, publications, languages, volunteering, grades and the place of each job). List the ones my CV has, and ask if I want any of them added to a job, a project or a skill group. Without a yes they are left out.
+4. Five questions I may skip: Why do I do this work? How do I work? What is my life like outside work? What do I want next? Is there one side project to show (name, one sentence, link)? Ask only the ones my CV does not already answer.
 If you cannot read the CV, ask me to paste its text instead.
 
 STEP 2. After my answer, reply with the finished JSON in one code block. Write nothing before it and nothing after it.
@@ -69,26 +69,40 @@ The JSON has this shape:
 }
 
 What the fields mean:
-- basics.label is what I do, in a few words. basics.url is my own website.
-- work.name is the employer. skills.name is the name of a group, and its keywords are the skills in it. If my CV has one list of skills with no groups, make one group and name it with the CV's own heading.
-- education.studyType is the degree, for example BSc. education.area is the subject.
-- extras holds my answers to question 4, in this order: why, how, outside, next, sideProject.
+- basics.label is my headline: what I do, in a few words. If my CV has none, use the title of my current job. If I have no current job, leave it out.
+- basics.summary is the text that introduces me, under a heading such as Profile, Summary or About. basics.url is my own website.
+- basics.location: write a country my CV names as its two-letter code, such as DE for Germany, in countryCode. If my CV names no country, leave countryCode out. In a place such as "Port Halden, Westmark", the second part goes in region, unless it is clearly a country.
+- basics.profiles: username may be taken from the end of a profile link when it is plainly a user name.
+- work.name is the employer, and work.position is the job title. Two jobs at one employer are two entries.
+- Under a job, plain text goes in summary and bullet points go in highlights. Under a project, plain text goes in description, bullet points go in highlights, and a line of tags or tools goes in keywords.
+- skills.name is the name of a group, and its keywords are the skills in it. If my CV has one list of skills with no groups, make one group and name it with the CV's own heading. If a skill stands alone beside named groups, make it an entry of its own: its name is the skill, with no keywords.
+- education.studyType is the degree and education.area is the subject: "BSc Landscape Architecture" is BSc and Landscape Architecture. If you cannot tell them apart, put the whole phrase in studyType.
+- interests has one entry for each interest. Words in brackets after an interest are its keywords.
+- extras.why, how, outside and next are the answers to the first four questions in point 4. If my CV already says one of these, in a second text about me ("About me" beside "Profile") or under a label such as "Why I do this:", put that text there in the CV's own words. Drop a label that only repeats what the field means, and keep the rest. Use each sentence once. A sentence that fits none of the four goes at the end of basics.summary.
+- extras.sideProject is one side project. If my CV has one, put it here only, not in projects too. If it has more, the first goes here and the others go in projects.
 
 Rules:
 - Never invent anything. Every value comes from my CV or from my answers, in my own words. Do not improve, shorten or translate the text. If my name is all in capitals, ask me how to write it, and keep it as it is if I do not answer.
+- If I do not answer a question about something that is in my CV, keep it as my CV has it. Leave out only a value that cannot be written without guessing, such as a date or a link, and keep the rest of that entry. A rule below says so when a whole entry must go. My email, my city, my profile links, my own website and anything confidential are different: leave them out unless I say yes.
 - Leave out every field you have nothing for. Only basics.name is required.
-- An entry needs its first field: name, or institution for a school. A profile needs both network and url.
-- Write dates as 2024, 2024-06 or 2024-06-30. Do not guess a month: ask me about "Summer 2020", and write 2020 if I do not answer.
-- Leave out endDate for a job I still have. A job with a startDate and no endDate is shown as my current job, so if it is not clear that a job has ended ("2014 -"), ask me, and leave out both dates if I do not answer.
-- If something finished has only one date, such as a degree, put it in endDate and leave out startDate.
-- A link starts with http:// or https://. Add https:// if it is missing. Never make up a link from a username.
-- Put the newest first in every list that has dates.
-- If I do not answer one of your other questions, leave that thing out. That includes my email, my city and my links.
+- An entry needs its first field: name, or institution for a school. A profile needs both network and url. If one is missing, ask me. For a job with no employer, use "Freelance" or "Self-employed" if my CV says so. If I do not answer, leave that entry out.
+- Write dates as 2024, 2024-06 or 2024-06-30. Do not guess a month or a day: ask me about "Summer 2020" or "03/04/2020", and write the year alone, 2020, if I do not answer. If the year is not certain either, leave the date out.
+- If something finished has only one date, put it in endDate and leave out startDate. This goes for a degree, a project, and a past job dated only "Summer 2020".
+- Leave out endDate only for a job I still have. A job with no endDate can be shown as my current job, even with no startDate. So if it is not clear that a job has ended ("2014 -", or no dates at all), ask me, and leave that job out if I do not answer. If it has ended, it needs at least the year it ended. A job my CV marks as current ("Present") is fine, even with no startDate.
+- A project or a school with a startDate and no endDate is shown as still going on. Write it that way only if my CV says so ("2020 - present", "since 2020"). If it is not clear ("2020 -", "started 2020"), ask me. If I do not answer, keep the entry and leave its date out.
+- A link starts with http:// or https://, has a domain with a dot in it, and has no spaces. Add https:// if only that is missing. A bare word such as "kilnyard" is not a link: ask me, and leave the link out if I do not answer. Never make up a link from a username.
+- An email address looks like name@example.com. If mine is written another way, ask me.
+- In every list that has dates, put the newest first, schools too: what is still going on, then by end date, then by start date. Entries with no dates come last, in the order of my CV.
+- Keep the breaks between paragraphs as a blank line inside the text, written so that the JSON stays valid.
 ```
 
 <!-- END:convert-prompt -->
 
 Save the answer as `content/me.json`, check it with `npm run check:resume -- content/me.json`, and build your site with `RESUME=content/me.json DESIGN=console npm run build:site`, using the name of the design you chose.
+
+`npm run preview` shows the site in `out/` on your own computer: it prints its address, for example `preview: http://127.0.0.1:3000`, needs no download, and runs until you press Ctrl+C (`npm run preview -- --for 60` stops it after 60 seconds).
+
+Everything in `content/me.json` is inside the code of the finished site, even a part your design does not show. Take out what should stay private before you build.
 
 Git ignores `content/me.json`, so your CV does not end up in a public repository by accident. Your agent or chat app reads the CV itself, so the company that runs it receives it. This project does not.
 
@@ -142,7 +156,7 @@ One source tree makes two different sites:
 
 | Command | What it builds | Page files it uses |
 | :--- | :--- | :--- |
-| `npm run build` | The gallery: `/`, `/designs/<slug>` for all 200, `/demo/<slug>` for built designs | `*.gallery.js` and `*.page.js` |
+| `npm run build` | The gallery: `/`, `/designs/<slug>` for all 200, `/demo/<slug>` for built designs, and `/catalog.json`, a list of all 200 designs with their tags for programs and agents | `*.gallery.js` and `*.page.js` |
 | `npm run build:site` | One person's site: the chosen design at `/` | `*.site.js` and `*.page.js` |
 
 ## Build a design

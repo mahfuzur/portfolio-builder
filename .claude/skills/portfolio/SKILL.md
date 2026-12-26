@@ -70,7 +70,7 @@ The format is JSON Resume plus one part of this project's own, `extras`. Leave o
 
 | Part | Fields | Needed in each entry |
 | :--- | :--- | :--- |
-| `basics` | `name`, `label` (what they do, in a few words), `summary`, `email`, `url`, `location` (`city`, `region`, `countryCode`), `profiles[]` (`network`, `username`, `url`) | `name`; each profile needs `network` and `url` |
+| `basics` | `name`, `label` (their headline: what they do, in a few words), `summary`, `email`, `url`, `location` (`city`, `region`, `countryCode`), `profiles[]` (`network`, `username`, `url`) | `name`; each profile needs `network` and `url` |
 | `work[]` | `name` (the employer), `position`, `url`, `startDate`, `endDate`, `summary`, `highlights[]` | `name` |
 | `projects[]` | `name`, `description`, `highlights[]`, `keywords[]`, `url`, `startDate`, `endDate` | `name` |
 | `skills[]` | `name` (the group), `keywords[]` | `name` |
@@ -78,38 +78,55 @@ The format is JSON Resume plus one part of this project's own, `extras`. Leave o
 | `interests[]` | `name`, `keywords[]` | `name` |
 | `extras` | `why`, `how`, `outside`, `next`, `sideProject` (`name`, `description`, `url`) | `name`, when there is a side project |
 
-`highlights` and `keywords` are lists of texts. Put lists newest first; nothing sorts them later. `content/resume.json` shows a complete file.
+`highlights` and `keywords` are lists of texts. `content/resume.json` shows a complete file.
+
+**Where things go:**
+
+- *Headline.* If the CV has none, use the title of the current job as `label`, because most designs show one, and tell the person. With no current job, leave it out.
+- *The text that introduces them,* under a heading such as Profile, Summary or About, is `basics.summary`. Keep the breaks between paragraphs as a blank line.
+- *A second text about them,* such as "About me" beside "Profile", or a part with a label such as "Why I do this:", goes in `extras`: why they do this work in `why`, how they work in `how`, life outside work in `outside`, what they want next in `next`. Keep the CV's words and use each sentence once. Drop a label that only repeats what the field means. A sentence that fits none of the four goes at the end of `basics.summary`.
+- *A side project* goes in `extras.sideProject` only, not in `projects` too. If there are more, the first goes there and the others in `projects`.
+- *Jobs and projects.* Plain text goes in `summary` for a job and `description` for a project. Bullet points go in `highlights`. A line of tags or tools under a project goes in its `keywords`.
+- *Two jobs at one employer* are two entries with the same `name`.
+- *Skills.* One list with no groups becomes one entry, named with the CV's own heading, such as "Skills". A skill that stands alone beside named groups is an entry of its own, with no `keywords`.
+- *Interests* have one entry each. Words in brackets after an interest are its `keywords`.
+- *A degree printed as one phrase,* "BSc Landscape Architecture", is `studyType` "BSc" and `area` "Landscape Architecture". If you cannot tell them apart, put the whole phrase in `studyType`.
+- *Places.* In "Port Halden, Westmark", the second part goes in `region`, unless it is clearly a country.
+- *Order.* Put the newest first in every list that has dates, schools too: what is still going on, then by end date, then by start date. Entries with no dates come last, in the order of the CV. Nothing sorts them later.
 
 **Use the CV's own words.** You may change the form of a value only in these ways:
 
 - write a date as `YYYY`, `YYYY-MM` or `YYYY-MM-DD` ("March 2020" becomes `2020-03`)
-- add `https://` in front of a link that has no scheme
+- add `https://` in front of a link that has a domain but no scheme (`example.com/park`)
+- write a country the CV names as its two-letter code in `countryCode` ("Germany" becomes `DE`); if it names no country, leave the field out
+- take a profile's `username` from the end of its link, when it is plainly a user name
 - leave out `endDate` for a job the CV marks as current, with a word such as "present" or "now"
 
 Repairing what a PDF did to the text, such as a word split over two lines, is not a change of form. Neither is writing a section heading like "SKILLS" as "Skills".
 
-**When a value does not fit,** ask in step 4. Without an answer, do what is written here and tell the person:
+**When a value does not fit,** ask in step 4. **No answer never deletes what the CV says:** keep the text as the CV has it, leave out only the value you would have to guess, and tell the person. Whole entries go in two cases only: a job that may have ended, and an entry without the field it needs. Both are below.
 
-- *A month you would have to guess.* "Summer 2020" has no month, and `03/04/2020` can be read two ways. Without an answer, write the year alone, `2020`, which the CV does say. If the year is not certain either, leave the date out.
-- *A job that may or may not have ended,* such as "2014 –" or "from 2012". Designs show a job that has a start and no end as "now". Without an answer, leave out the start date too.
+- *A job that may or may not have ended,* such as "2014 –", "from 2012", or a job with no dates. Some designs show every job with no `endDate` as the current one, even when it has no start date. So this question needs an answer: ask again if they skip it. If they still do not say, leave the whole job out and tell them. If it has ended, it needs at least the year it ended.
+- *A project or school with a start and no end,* such as "started 2020". Designs show it as "2020–now". Write `startDate` alone only if the CV says it is still going on. Without an answer, keep the entry and leave its date out.
+- *A month you would have to guess.* "Summer 2020" has no month, and `03/04/2020` can be read two ways. Without an answer, write the year alone, `2020`, which the CV does say. If the year is not certain either, leave the date out; for a job, that makes it the first case above.
+- *A link with no domain,* such as the bare word "kilnyard". Do not build an address from it. Without an answer, leave the link out.
 - *A profile with a name but no address*, such as "LinkedIn: jsmith". Look for the link behind the text in the PDF. Do not build the address yourself. Without an answer, leave the profile out.
 - *A name in capitals,* such as "ANNA MCDONALD". Ask whether to write it "Anna McDonald". Without an answer, keep the capitals.
-- *A job with no employer.* `work[].name` is required. Use "Freelance" or "Self-employed" if the CV says so. Otherwise, without an answer, leave the whole job out.
+- *A job with no employer.* `work[].name` is required. Use "Freelance" or "Self-employed" if the CV says so. Otherwise, without an answer, leave the whole job out. The same goes for any other entry without the field the table says it needs.
 
-**Three cases that are not guesses:**
+**Two cases that are not guesses:**
 
-- One date on something finished ("BSc, 2013") goes in `endDate`, with no `startDate`. It then shows as that year alone.
-- Skills in one list with no groups become one entry in `skills`, named with the CV's own heading, such as "Skills". Hobbies in one list become one entry in `interests` for each hobby.
-- Two jobs at one employer are two entries with the same `name`.
+- One date on something finished ("BSc, 2013", or a past job dated only "Summer 2020") goes in `endDate`, with no `startDate`. It then shows as that year alone.
+- A job the CV marks as current ("Present") with no start date is fine. It has no dates in the file, and it is the current job.
 
 ## Step 4. Ask once, before anything is built
 
-Send one message with these four parts, and wait for the answer. Skip a part that does not apply. Put part 2 first if the message gets long: it matters most.
+Send one message with these four parts, a line or two for each point, and wait for the answer. If you found nothing for part 1 or 3, say so in one line. Put part 2 first if the message gets long: it matters most.
 
-1. **What is missing or unclear.** Each value from step 3 you could not place, with the CV's own words beside it.
-2. **What may be public.** A CV is written for an employer; a website is for anyone. Ask which of these may appear: email, city, their own website, each profile link. Ask also whether anything else should stay private, and name what the CV itself marks as confidential, such as a client. Keep only what they say yes to: anything on this list that their reply does not mention comes out.
-3. **What will not appear.** The designs have no place for a phone number, street address, certifications, awards, publications, languages, volunteering, references, grades or the place of each job. List the ones this CV has. The check in step 5 does not mention them: it ignores any part it does not know. Offer to carry what matters into a field the designs read, in the CV's words or theirs, for example an award as a highlight of the job it belongs to, or languages as a skill group. If the CV does not say which job an award belongs to, ask. Do not suggest publishing a phone number or street address.
-4. **Five optional questions**, for `extras`. A design shows a scene for an answer only when there is one, so any can be skipped:
+1. **What is missing or unclear.** Each value from step 3 you could not place, with the CV's own words beside it, and what you will do if they do not answer.
+2. **What may be public.** A CV is written for an employer; a website is for anyone. Ask which of these may appear: email, city (with its region and country), their own website, each profile link. Links of a job, a project or a school are part of the CV's content: keep them. Ask also whether anything else should stay private, and name what the CV itself marks as confidential, such as a client. Keep only what they say yes to: anything on this list that their reply does not mention comes out.
+3. **What will not appear.** The designs have no place for a phone number, street address, certifications, awards, publications, languages, volunteering, references, grades or the place of each job. List the ones this CV has. The check in step 5 does not mention them: it ignores any part it does not know. Offer to carry what matters into a field the designs read, in the CV's words or theirs, for example an award as a highlight of the job it belongs to, or languages as a skill group. Without a yes, leave it out. If the CV does not say which job an award belongs to, ask. Do not suggest publishing a phone number or street address.
+4. **Five optional questions**, for `extras`. A design shows a scene for an answer only when there is one, so any can be skipped. Ask only the ones the CV does not already answer; what it says already is in the file from step 3:
    - Why do you do this work? (`why`)
    - How do you work? (`how`)
    - What is your life like outside work? (`outside`)
@@ -141,7 +158,7 @@ Ask these four questions. The person may answer "you choose" to any of them. If 
 | 3. A page people scroll, or something they explore? | `navigation` and `layout` | `briefs/_registry.tsv` |
 | 4. Must it be quick on old phones and slow connections? | `compute`: `light`, `medium` or `heavy` | the "Browser cost" column of `briefs/README.md` |
 
-`briefs/_registry.tsv` has one line for each design, with its columns separated by tabs. The first column, `slug`, is the name the commands use. (The gallery website serves the same data at `/catalog.json`, for programs that have no clone.) All 200 designs are built, so ignore the `origin` column. The "Build effort" column of `briefs/README.md` (`complexity` in each brief) runs from 1 to 3: prefer 1 and 2 for someone who wants a plain site, and 2 and 3 for someone who wants a site to explore.
+`briefs/_registry.tsv` has one line for each design, with its columns separated by tabs. The first column, `slug`, is the name the commands use. All 200 designs are built, so ignore the `origin` column. The "Build effort" column of `briefs/README.md` (`complexity` in each brief) runs from 1 to 3: prefer 1 and 2 for someone who wants a plain site, and 2 and 3 for someone who wants a site to explore.
 
 A guide to the values, not a rule:
 
@@ -156,25 +173,23 @@ Tell the person which twelve you chose, with a few words on each. Go on without 
 ## Step 7. Show the person in all twelve
 
 ```bash
-npm run fit -- --resume content/me.json --designs <slug>,<slug>,... --json
+npm run --silent fit -- --resume content/me.json --designs <slug>,<slug>,... --json
 ```
 
-Put the twelve slugs after `--designs`, separated by commas with no spaces. The command checks the file, builds those designs with this person's content and takes a picture of each. It can take several minutes, and it needs the network to download fonts. It writes:
+Put the twelve slugs after `--designs`, separated by commas with no spaces. Keep `--silent`: without it, npm prints its own lines before the JSON. The command checks the file, builds those designs with this person's content and takes a picture of each. It can take several minutes, and it needs the internet every time, to download the designs' fonts. It writes into `fitting-room/`, which git ignores; do not choose another folder:
 
 - `fitting-room/index.html`: the pictures side by side, with names
 - `fitting-room/contact-sheet.png`: the same in one image
-- `fitting-room/<slug>.png`: one picture of each design
+- one picture of each design
 
-With `--json` it prints one JSON object that lists each design's `picture` and `problems`. What to do next depends on the exit code:
+It prints one JSON object that lists each design's `picture` and `problems`. Take the path of a picture from its `picture` field, and do not build it from the slug: the design `contact-sheet`, for example, is in `contact-sheet-design.png`. What to do next depends on the exit code:
 
 | Exit code | Meaning | What to do |
 | :--- | :--- | :--- |
 | 0 | Every design has its picture | Show them |
-| 1 | The résumé file or a slug was refused | Fix what the message names and run it again |
-| 2 | The pictures were taken, and a design reported a problem with this content | Replace that design, as below |
+| 1 | Nothing was made: the résumé file, a slug or an option was refused, or the build failed | Read the message. Fix what it names and run it again. If a font could not be downloaded, check the internet connection and run the same command again |
+| 2 | A design reported a problem with this content, or a picture or the sheet could not be made | Look at `problems` in the JSON. Replace each design that has one, as below. If no design has one, or there is no JSON, run the same command once more |
 | 3 | The designs are built, and Chrome was not found | See "Without Chrome" |
-
-With any other failure, read the message. A font that could not be downloaded is a network problem: run the command again.
 
 **Look at the pictures yourself first,** if you can open images. A blank picture, or text that is cut off or overlaps, counts as a problem. If a picture was taken in the middle of an opening animation, run the command again with `--wait 8000`.
 
@@ -189,13 +204,19 @@ With any other failure, read the message. A font that could not be downloaded is
 
 ### The preview
 
-`npm run preview` serves the folder `out/` for looking at it on this computer. Tell the person that the address works only for them, and only while the preview runs, so it is not one to send to anyone. It does not end by itself, so start it in the background. When it is ready it prints one line, `preview: http://127.0.0.1:<port>`: read the address from that line, because the port can change, and give it to the person. **Stop it before the next build and when they have finished looking.**
+`npm run --silent preview` serves the folder `out/` for looking at it on this computer. Tell the person that the address works only for them, and only while the preview runs, so it is not one to send to anyone.
+
+Start it in the background, because it does not end by itself. Find the line that starts with `preview: `, such as `preview: http://127.0.0.1:3000`, and give the person the address from that line. Do not assume port 3000: when it is in use, the preview takes another.
+
+**Stop it before the next build and when they have finished looking.** If you may not be able to stop it, use `npm run --silent preview -- --for 600`, which stops by itself after ten minutes.
 
 ## Step 8. Choose and adjust
 
 Ask which design they want. If none is right, ask what is missing and repeat steps 6 and 7 with twelve others.
 
 Then read `designs/<slug>/README.md`. Its "Settings" part lists what can be changed, for example the colours, the theme or which sections show. Offer those settings and no others. To change one, edit only the `settings` in `designs/<slug>/design.json`. A value the design does not know is ignored, so use the values the README lists.
+
+Hiding a section only stops it being shown: its text is still inside the page's code, where anyone can read it. To keep something private, take it out of `content/me.json`. Tell the person this when they hide a section.
 
 If they want a change that no setting covers, say that the design does not offer it, and suggest another design that is closer.
 
@@ -213,10 +234,10 @@ They can stop here. The finished site is the folder `out/`; `npm run preview` sh
 
 ## Step 10. Publish
 
-Say first what will be public: everything on the site, to anyone. Then ask how they want to publish:
+Say first what will be public: everything in `content/me.json`, even a part this design does not show, because the whole file is inside the page's code. Then ask how they want to publish:
 
 - **With Netlify's command-line tool.** You do the work, and they sign in to their own account, which can be new. There are two questions, one before the draft and one before the real site.
-- **By hand.** They drag the folder `out/` onto https://app.netlify.com/drop, or upload what is in it to any host that serves it at the root of a domain. Give them the full path of `out/`. What they upload is public at once. To change the site later they upload the new folder to the same project, from the host's own page for it; starting again on the drop page makes a second site and leaves the old one online.
+- **By hand.** They drag the folder `out/` onto https://app.netlify.com/drop, or upload what is in it to any host that serves it at the root of a domain. Give them the full path of `out/`. Treat what they upload as public at once. If they drop it without signing in, Netlify puts it behind a temporary password until they sign in and claim it. A new account may also keep it private: see "If visitors cannot open it" below. To change the site later they upload the new folder to the same project, from the host's own page for it; starting again on the drop page makes a second site and leaves the old one online.
 
 A GitHub Pages project site, whose address ends in `/<repository-name>/`, does not work today: the site expects to be at the root of a domain.
 
@@ -224,16 +245,18 @@ A GitHub Pages project site, whose address ends in `/<repository-name>/`, does n
 
 1. The tool needs Node.js 22.13 or newer, which is newer than step 1 asks for. If theirs is older, suggest updating it, or publishing by hand.
 2. Agree on a project name. It becomes part of the public address, `https://<name>.netlify.app`, so it is their choice. Suggest one, for example from their name, in lowercase letters, digits and hyphens.
-3. Ask: "May I upload a draft to your Netlify account? A draft is not your real site yet, but anyone who has its link can open it."
+3. Ask: "May I upload a draft to your Netlify account? It is not your real site yet, but depending on your account's settings, anyone who has its link may be able to open it."
 4. After a yes, see who is signed in:
 
    ```bash
    npx -y netlify-cli status --json
    ```
 
-   - `"loggedIn": false`: run `npx -y netlify-cli login`. It opens the browser, where the person signs in or creates an account, and it waits for them. If it cannot open a browser, run `npx -y netlify-cli login --request "Publish my portfolio"`, give the person the address it prints, and after they approve run `npx -y netlify-cli login --check <ticket id>` with the ticket id it printed. Then run the status command again.
+   - `"loggedIn": false`: run `npx -y netlify-cli login`. It opens the browser, where the person signs in or creates an account, and it waits for them. If it cannot open a browser, run `npx -y netlify-cli login --request "Publish my portfolio"`, give the person the address it prints, and after they approve run `npx -y netlify-cli login --check <ticket id>` with the ticket id it printed. If it says they are already logged in, their sign-in has expired: run `npx -y netlify-cli logout`, then log in again. Then run the status command again.
    - `"loggedIn": true` with `"linked": false`: this is right for a first upload, even though the command ends with an error about the folder not being linked. Tell the person which account it is, and ask whether they already have a site made this way. If they have, never create a second one, because the old one would stay online: ask for its address, and use the name in it (`<name>.netlify.app`) as `<site id>` below.
-   - `"linked": true`: this folder already belongs to a project. Tell the person its name and ask whether to update that project. If yes, use its `site-id` as `<site id>` below. If no, stop and ask what they want.
+   - `"linked": true`: this folder already belongs to a project. Tell the person its name and ask whether to update that project. If yes, use its `site-id` as `<site id>` below. If no, and they want a new project, run `npx -y netlify-cli unlink` first. It only removes the link from this folder and changes nothing online. Without it, the upload goes to the old project even when you give a new name. Then go on as for `"linked": false`.
+
+   The status output lists the person's teams under `account.Teams`. If there is more than one, ask which to use before you upload, because the tool otherwise picks the default team without saying so. Run `npx -y netlify-cli teams:list --json` and add `--team <slug>`, with the `slug` of the team they chose, to the command below. It works only together with `--site-name`.
 
 5. Upload the draft, which also creates the project:
 
@@ -241,19 +264,21 @@ A GitHub Pages project site, whose address ends in `/<repository-name>/`, does n
    npx -y netlify-cli deploy --dir=out --no-build --site-name <name> --json
    ```
 
-   For a project that exists already, use `--site <site id>` in place of `--site-name <name>`. If the tool says there is more than one team, run `npx -y netlify-cli teams:list --json`, ask which team to use, and add `--team <team slug>` with the `slug` of that team.
+   For a project that exists already, use `--site <site id>` in place of `--site-name <name>`.
 
 6. From the output, keep `site_id` and `site_name`, and give the person `deploy_url`: that is the draft. If `site_name` is not the name they chose, the name was taken and the tool added some characters to it. Tell them, because it is in the address. If they do not like it, they can rename the project in Netlify before you publish the real site.
 
 ### The real site
 
-Ask again: "Shall I publish this at `https://<site name>.netlify.app`, where anyone can find it?" After a yes:
+Ask again: "Shall I publish this at `https://<site name>.netlify.app`? It is meant for anyone to find and read." After a yes:
 
 ```bash
 npx -y netlify-cli deploy --dir=out --no-build --site <site id> --prod --json
 ```
 
 Use the `site_id` from the draft. Do not pass `--site-name` again: that option is for creating a project. Give the person the `url` from the output.
+
+**If visitors cannot open it.** Newer Netlify accounts keep a new project private, so that only its owner and their team can see it. Ask the person to open the address in a private browser window, where they are not signed in. If Netlify says they have no access, tell them the site is uploaded but not public yet. They can change that themselves: in Netlify, open the project and choose **Make public**, or go to Project configuration > General > Visitor access > Project visibility. Previews have their own setting there. Do not say the site is public until the address opens this way.
 
 If an upload fails, show the message and stop. Do not try other flags, other accounts or other hosts without asking.
 
