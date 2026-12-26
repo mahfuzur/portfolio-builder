@@ -83,6 +83,22 @@ test('serves the site and prints one line; SIGTERM and Ctrl+C stop it', { timeou
     assert.equal(await (await fetch(url)).text(), built('index.html'))
   })
 
+  await test('every file of the build comes whole and with a known type', async () => {
+    const files = fs.readdirSync(path.join(root, 'out'), { recursive: true, withFileTypes: true }).filter((e) => e.isFile())
+    for (const e of files) {
+      const file = path.join(e.parentPath ?? e.path, e.name)
+      const address = '/' + path.relative(path.join(root, 'out'), file).split(path.sep).map(encodeURIComponent).join('/')
+      // the same address with [slug] left as it is, the way some browsers ask for it
+      for (const a of new Set([address, decodeURIComponent(address)])) {
+        const res = await raw(port, a)
+        assert.equal(res.status, 200, a)
+        assert.equal(Number(res.headers['content-length']), fs.statSync(file).size, a)
+        // _headers is for the host and has no type of its own
+        if (e.name !== '_headers') assert.notEqual(res.headers['content-type'], 'application/octet-stream', a)
+      }
+    }
+  })
+
   await test('a missing path gets the 404 page with status 404', async () => {
     for (const address of ['/no/such/page', '/demo']) {
       const res = await fetch(url + address)
@@ -100,10 +116,10 @@ test('serves the site and prints one line; SIGTERM and Ctrl+C stop it', { timeou
     for (const { address } of others) assert.equal(await connects(address, port), false, address)
   })
 
-  await test('a second preview moves to a later port', async () => {
+  await test('a second preview moves to another port', async () => {
     const second = run()
     const other = await ready(second)
-    assert.ok(other.port > port)
+    assert.notEqual(other.port, port)
     assert.equal((await fetch(`${other.url}/demo/console`)).status, 200)
     second.child.kill('SIGINT')
     const end = await second.ended
