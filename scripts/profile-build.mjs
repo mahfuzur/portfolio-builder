@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Finds the designs that are slow to build. It builds the whole gallery once for each test résumé and times
-// every page inside the build (lib/build-timing.mjs does the timing).
+// every page inside the build (lib/build-timing.mjs does the timing). It times the drawing of a page, which is
+// where a design's own work happens, not the reading of the résumé before it.
 //
 //   npm run profile                                  the sample résumé and every valid one in tests/fixtures/
 //   npm run profile -- tests/fixtures/dense.json     only the résumés named
@@ -119,7 +120,7 @@ function read(run) {
   const pause = Object.values(workers).sort((a, b) => b.pause - a.pause)[0] || { pause: 0, page: '' }
   const total = Object.values(pages).reduce((n, p) => n + p.ms, 0)
   const [slowest = ['', { ms: 0 }]] = Object.entries(pages).sort((a, b) => b[1].ms - a[1].ms)
-  // a worker draws one page at a time, so its later pages stood still while the slowest one was drawn
+  // a worker draws one page at a time: these are the pages the same worker drew after the slowest one
   const end = slowest[1].start + slowest[1].ms
   const behind = Object.entries(pages).filter(([, p]) => p.pid === slowest[1].pid && p.start >= end).sort((a, b) => a[1].start - b[1].start).map(([page]) => page)
   return { label: run.label, result: run.result, seconds: run.seconds, workers: Object.keys(workers).length, total, slowest: { page: slowest[0], ms: slowest[1].ms, behind }, pause: { ms: pause.pause, page: pause.page }, unfinished, pages }
@@ -158,8 +159,8 @@ for (const r of runs) {
 md.push('', `An ordinary build stops a worker that finishes no page for ${GIVES_UP} seconds, tries its pages again, and fails if that keeps happening. These builds let a worker stay quiet for ${limit} seconds instead, so that a slow page is measured and not cut off.`, '')
 const held = runs.filter((r) => r.slowest.ms >= 1000 && r.slowest.behind.length)
 if (held.length) {
-  md.push('A worker draws one page at a time, so one slow page holds up the pages queued behind it in the same worker. A page that only waited can then be reported as slow, or time out, without being slow itself:', '')
-  for (const r of held) md.push(`- ${r.label}: ${r.slowest.behind.length} page${r.slowest.behind.length > 1 ? 's' : ''} waited behind ${r.slowest.page}, first ${r.slowest.behind.slice(0, 7).join(', ')}`)
+  md.push('A worker draws one page at a time, so a slow page holds up what the same worker draws after it. The build can then report a page that only waited as slow, or stop it at the limit. Drawn later by the same worker:', '')
+  for (const r of held) md.push(`- ${r.label}: ${r.slowest.behind.length} page${r.slowest.behind.length > 1 ? 's' : ''} after ${r.slowest.page}, first ${r.slowest.behind.slice(0, 7).join(', ')}`)
   md.push('')
 }
 for (const r of runs.filter((x) => x.unfinished.length)) md.push(`Never finished with ${r.label}: ${r.unfinished.join(', ')}.`, '')
