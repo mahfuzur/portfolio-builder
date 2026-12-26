@@ -10,8 +10,15 @@ import { loadCards } from '../lib/briefs.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const out = path.join(root, 'out')
+// lib/briefs.mjs finds briefs/ from the working folder, so this works from any folder it is started in
+process.chdir(root)
 if (!fs.existsSync(path.join(out, 'index.html'))) {
   console.error('out/ is missing. Run `npm run build`: it builds the gallery and then writes the catalogue.')
+  process.exit(1)
+}
+// only the gallery has design pages; a person's own site must not get a catalogue of 200 designs
+if (!fs.existsSync(path.join(out, 'designs'))) {
+  console.error('out/ holds a person\'s own site, not the gallery, so no catalogue is written. Run `npm run build` for the gallery.')
   process.exit(1)
 }
 
