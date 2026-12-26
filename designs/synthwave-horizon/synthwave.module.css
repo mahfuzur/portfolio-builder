@@ -183,7 +183,7 @@
   display: grid;
   gap: 2px;
 }
-.board h3,
+.board header h3,
 .panel h2 {
   font-size: 25px;
   font-weight: 700;
@@ -708,7 +708,7 @@
     padding: 18px 20px 16px;
     background: linear-gradient(170deg, color-mix(in srgb, color-mix(in srgb, var(--dusk) 34%, var(--night)) 90%, transparent), color-mix(in srgb, var(--night) 87%, transparent) 60%);
   }
-  .board h3 {
+  .board header h3 {
     font-size: 24px;
   }
   .board[data-alone][data-kind='job'],

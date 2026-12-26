@@ -765,9 +765,17 @@
   .atlas .label[data-side='r'] {
     left: calc(50% + 206 * var(--k));
   }
-  .label .words,
   .label a.pick {
     display: none;
+  }
+  /* out of sight but still in the page: at this width the button shows only its number, and these words are its name for a screen reader */
+  .label .words {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .atlas .label .pick {
     justify-content: center;

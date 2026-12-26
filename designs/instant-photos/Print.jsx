@@ -7,7 +7,7 @@ import s from './print.module.css'
 const cx = (...list) => list.filter(Boolean).join(' ')
 
 export default function Print({ p, t, live, open, picked, keep, onTurn, onFocus, onKey, onBack }) {
-  const Title = p.kind === 'name' ? 'h1' : 'h3'
+  const Title = p.kind === 'name' ? 'h1' : p.kind === 'moment' ? 'h2' : 'h3'
   const { seed } = p.scene
   // the streak of light that got into the camera: a side, a slant and a strength of its own
   const leak = { '--from': seed % 2 ? '90deg' : '270deg', '--slant': `${(seed % 13) - 6}deg`, '--wide': `${16 + (seed % 5) * 5}%`, '--strong': 0.38 + (seed % 7) * 0.06 }

@@ -384,19 +384,19 @@
 .para {
   margin-bottom: 9px;
 }
-.para h3 {
+.para :is(h2, h3) {
   font-style: italic;
   font-size: 1em;
   color: var(--oxblood);
   break-after: avoid;
 }
 /* a side head runs into its paragraph, as in print */
-.para:not(:has(ol)) h3 {
+.para:not(:has(ol)) :is(h2, h3) {
   float: inline-start;
   margin-inline-end: 0.45em;
 }
-.para:not(:has(ol)) h3::after,
-.para h3::after {
+.para:not(:has(ol)) :is(h2, h3)::after,
+.para :is(h2, h3)::after {
   content: '.';
 }
 .points {
@@ -502,7 +502,7 @@
 .volume[dir='rtl'] :is(.head, .lead, .more p, .infobox dd, .see) {
   text-align: right;
 }
-.volume[dir='rtl'] .para h3 {
+.volume[dir='rtl'] .para :is(h2, h3) {
   float: none;
   unicode-bidi: plaintext;
   text-align: right;

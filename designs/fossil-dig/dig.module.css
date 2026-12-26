@@ -1124,7 +1124,15 @@
     flex-direction: column;
     padding: 0 14px 10px;
   }
-  .head,
+  /* no room for the heading, but it is still read out: the finds stand under it */
+  .head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .head p,
   .hint,
   .index {
     display: none;

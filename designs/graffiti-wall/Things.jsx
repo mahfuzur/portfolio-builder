@@ -18,12 +18,12 @@ export function Skin({ paint, box, colors }) {
   return <span ref={ref} className={s.skin} aria-hidden="true" style={{ inset: -EDGE }} />
 }
 
-function Body({ item: i, open }) {
+function Body({ item: i, open, head: Head }) {
   const quiet = open ? undefined : -1
   return (
     <>
       {i.when && <p className={s.when} dir="ltr">{i.when}</p>}
-      <h3 dir="auto">{i.url && !i.link ? <a href={i.url} tabIndex={quiet} draggable={false}>{i.title || i.say}</a> : i.title || i.say}</h3>
+      <Head dir="auto">{i.url && !i.link ? <a href={i.url} tabIndex={quiet} draggable={false}>{i.title || i.say}</a> : i.title || i.say}</Head>
       {i.sub && <p className={s.sub} dir="auto">{i.sub}</p>}
       {i.rows && (
         <ul className={s.rows}>
@@ -62,7 +62,7 @@ function Body({ item: i, open }) {
   )
 }
 
-export function Stencil({ item, down, live, onSpray, onFocus }) {
+export function Stencil({ item, down, live, head = 'h3', onSpray, onFocus }) {
   // a card with little to say says it larger
   const brief = item.look === 'square' && [item.title, item.link, ...item.text, ...item.points, ...item.words].join('').length < 90
   return (
@@ -71,20 +71,20 @@ export function Stencil({ item, down, live, onSpray, onFocus }) {
         <button type="button" className={s.press} onClick={(e) => e.detail === 0 && onSpray(item.id)} onFocus={onFocus} aria-label={`Spray the stencil: ${item.say}`} />
       )}
       <div className={s.cut} data-words="">
-        <Body item={item} open={down || !live} />
+        <Body item={item} open={down || !live} head={head} />
       </div>
       {live && <div className={s.host} data-host="" aria-hidden="true" />}
     </article>
   )
 }
 
-export function Poster({ item, box, colors, live, onFocus }) {
+export function Poster({ item, box, colors, live, head: Head = 'h3', onFocus }) {
   const art = item.big ? 132 : 88
   return (
     <article className={s.poster} data-big={item.big || undefined} style={{ '--art': `${art}px` }} onFocus={onFocus}>
       {box && <Skin box={box} colors={colors} paint={(at, c, w, h) => paintPoster(at, { w, h, seed: item.id, look: item.look, art }, c)} />}
       <div>
-        {item.title && <h3>{item.title}</h3>}
+        {item.title && <Head>{item.title}</Head>}
         {item.name && <p className={s.lead} dir="auto">{item.name}</p>}
         {item.text.map((t, n) => (
           <p key={n} dir="auto">{t}</p>

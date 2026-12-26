@@ -459,7 +459,7 @@ export default function ClassifiedAds({ resume, settings }) {
         {words.keys}
       </p>
 
-      <div className={s.sheet} ref={sheet} data-mode={mode}>
+      <main className={s.sheet} ref={sheet} data-mode={mode}>
         {laid ? (
           laid.map((col, i) => (
             <div className={s.column} key={i} style={{ '--pad': `${(col.pad / 2).toFixed(2)}px` }}>
@@ -508,7 +508,7 @@ export default function ClassifiedAds({ resume, settings }) {
           </div>
         )}
         {laid && !laid.length && <p className={s.none}>{tally}</p>}
-      </div>
+      </main>
     </div>
   )
 }

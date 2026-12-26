@@ -577,7 +577,7 @@ export default function GraffitiWall({ resume, settings }) {
 
   const vars = Object.fromEntries(Object.entries(colors).map(([k, v]) => [`--${k}`, v]))
 
-  const show = (item) => {
+  const show = (item, head) => {
     const box = plan?.at[item.id]
     const focus = (e) => {
       paint.current?.stopLight()
@@ -585,9 +585,9 @@ export default function GraffitiWall({ resume, settings }) {
     }
     const body =
       item.kind === 'stencil' ? (
-        <Stencil item={item} down={done.has(item.id)} live onSpray={spray} onFocus={focus} />
+        <Stencil item={item} down={done.has(item.id)} live head={head} onSpray={spray} onFocus={focus} />
       ) : item.kind === 'poster' ? (
-        <Poster item={item} box={box} colors={colors} live onFocus={focus} />
+        <Poster item={item} box={box} colors={colors} live head={head} onFocus={focus} />
       ) : item.kind === 'tags' ? (
         <Tags item={item} />
       ) : (
@@ -625,7 +625,7 @@ export default function GraffitiWall({ resume, settings }) {
                     ) : (
                       <h2 id={`gw-${x.id}`} className={s.sr}>{x.title}</h2>
                     )}
-                    {x.items.map(show)}
+                    {x.items.map((i) => show(i, x.id === 'about' ? 'h2' : 'h3'))}
                   </section>
                 ))}
               <div ref={can} className={s.can} aria-hidden="true" data-small={mode === 'phone' || undefined} data-away={tool === 'move' || undefined}>

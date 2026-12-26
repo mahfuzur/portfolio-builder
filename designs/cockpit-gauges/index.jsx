@@ -357,7 +357,7 @@ export default function CockpitGauges({ resume, settings }) {
   const size = [...m.name].length
 
   return (
-    <div ref={root} className={`${s.root} ${fonts}`} data-live={live || undefined} data-power={power} style={vars}>
+    <main ref={root} className={`${s.root} ${fonts}`} data-live={live || undefined} data-power={power} style={vars}>
       <noscript>
         <style>{`.${s.root} .${s.works}{display:none!important}.${s.printed}{animation-delay:0s!important}`}</style>
       </noscript>
@@ -635,7 +635,7 @@ job && !route.group && (
         {said}
       </p>
       {!live && <Printed m={m} />}
-    </div>
+    </main>
   )
 }
 

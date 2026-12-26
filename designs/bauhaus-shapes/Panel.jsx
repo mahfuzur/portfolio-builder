@@ -16,13 +16,13 @@ const Text = ({ b, full }) => (
   </>
 )
 
-function Face({ f, full }) {
+function Face({ f, full, as: Head }) {
   const paras = f.blocks.filter((b) => b.kind === 'p')
   const points = f.blocks.filter((b) => b.kind === 'li')
   const quiet = (b) => (!full && !b.text ? s.rest : undefined)
   return (
     <>
-      <h3 dir={dirOf(f.head)}>{f.head}</h3>
+      <Head dir={dirOf(f.head)}>{f.head}</Head>
       {f.sub && (
         <p className={s.sub} dir={dirOf(f.sub)}>
           {f.sub}
@@ -80,7 +80,8 @@ function Panel({ shape, face, full, spot, panelRef, on }) {
       {shape.section && <h2 className={s.section}>{shape.section}</h2>}
       {shape.faces.map((f, i) => (
         <article key={i} data-on={i === face ? '' : undefined} onFocus={() => i !== face && on.point(shape.id, i)}>
-          <Face f={f} full={full && i === face} />
+          {/* the first circle has no section heading over it, so its faces stand right under the name */}
+          <Face f={f} full={full && i === face} as={shape.id === 'about' ? 'h2' : 'h3'} />
         </article>
       ))}
       {open && (n > 1 || shape.faces[face].more) && (

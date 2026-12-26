@@ -573,7 +573,8 @@
 .panel article + article {
   margin-top: 28px;
 }
-.panel h3 {
+.panel h3,
+.panel article h2 {
   font-size: 27px;
   font-weight: 700;
   line-height: 1.08;

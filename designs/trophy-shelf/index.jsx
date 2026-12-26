@@ -250,7 +250,7 @@ export default function TrophyShelf({ resume, settings }) {
   }
 
   return (
-    <div
+    <main
       ref={root}
       className={`${s.root} ${text.variable} ${plate.variable}`}
       style={c.colours}
@@ -391,7 +391,7 @@ export default function TrophyShelf({ resume, settings }) {
         )}
       </div>
 
-      <main className={s.pane} ref={pane} tabIndex={ready ? 0 : undefined} aria-label={ready ? 'On show' : undefined}>
+      <section className={s.pane} ref={pane} tabIndex={ready ? 0 : undefined} aria-label={ready ? 'On show' : undefined}>
         <div className={s.bar}>
           <button type="button" ref={back} onClick={close}>
             <svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8" /></svg>
@@ -552,8 +552,8 @@ export default function TrophyShelf({ resume, settings }) {
             </div>
           </article>
         ))}
-      </main>
-    </div>
+      </section>
+    </main>
   )
 }
 

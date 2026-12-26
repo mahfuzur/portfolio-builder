@@ -432,7 +432,7 @@
 .facts dt,
 .declarations dt,
 .notify dt,
-.observations h3 {
+.observations h2 {
   font: 600 13px/1.3 var(--caps);
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -1702,7 +1702,7 @@
   .facts dt,
   .declarations dt,
   .notify dt,
-  .observations h3 {
+  .observations h2 {
     font-size: 14px;
   }
 

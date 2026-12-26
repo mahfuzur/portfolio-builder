@@ -560,8 +560,15 @@
   .root[data-live][dir='rtl'] .list {
     padding: 0 24px 12px 16px;
   }
+  /* no room for this heading; it stays for those who listen */
   .root[data-live] .list h2 {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .list h3 button {
     min-height: 44px;

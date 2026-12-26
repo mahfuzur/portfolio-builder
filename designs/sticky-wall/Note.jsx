@@ -15,6 +15,7 @@ export function Txt({ children, className = '' }) {
 function Front({ note, still }) {
   const f = note.front
   const size = f.f ? { '--f': f.f } : undefined
+  const Head = still ? 'h3' : 'h2' // on the wall it stands right under the name, in the Keep row under the row's own heading
   if (note.size === 'cream')
     return (
       <div className={s.me}>
@@ -69,10 +70,10 @@ function Front({ note, still }) {
   return (
     <div className={s.write} style={size}>
       {f.head && (
-        <h3 className={s.head}>
+        <Head className={s.head}>
           {f.head}
           <Underline seed={f.head.length} />
-        </h3>
+        </Head>
       )}
       {f.title && (
         <h3 className={s.title}>

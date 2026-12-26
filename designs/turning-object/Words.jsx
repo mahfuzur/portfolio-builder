@@ -30,7 +30,7 @@ function About({ side, name }) {
         )}
         {about.also.map(([title, text]) => (
           <div key={title}>
-            <h3 className={s.small}>{title}</h3>
+            <h2 className={s.small}>{title}</h2>
             <Paras of={text} />
           </div>
         ))}

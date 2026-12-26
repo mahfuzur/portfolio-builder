@@ -323,7 +323,7 @@ export default function Darkroom({ resume, settings }) {
   const ticks = Array.from({ length: Math.ceil(hold / every - 0.001) }, (_, i) => i * every)
 
   return (
-    <div
+    <main
       ref={root}
       className={`${s.room} ${fonts}`}
       data-light={white ? 'white' : 'red'}
@@ -543,7 +543,7 @@ export default function Darkroom({ resume, settings }) {
         }}
       />
       <Texts m={m} live={live} />
-    </div>
+    </main>
   )
 }
 

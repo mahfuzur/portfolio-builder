@@ -192,7 +192,8 @@ export default function SideScroller({ resume, settings }) {
         <style>{`.${s.page}{max-height:none!important;visibility:visible!important}.${s.walk}{display:none!important}`}</style>
       </noscript>
 
-      <div className={s.walk}>
+      {/* the page to read has a main of its own; the stylesheet never shows the two at once */}
+      <div className={s.walk} role="main">
         <div className={s.above}>
           <Caption id={parcel ? parcel.id : here} entries={entries}>
             {!parcel && walk.stops[here].kind === 'start' && (

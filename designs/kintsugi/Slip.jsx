@@ -42,17 +42,18 @@ const Work = ({ x }) => (
   </>
 )
 
-const About = ({ m }) => (
+// on the slip these stand right under the name; in the list they stand under its own heading
+const About = ({ m, as: Head = 'h3' }) => (
   <>
     {m.about.map(([title, text], i) => (
       <Fragment key={i}>
-        {title && <h3>{title}</h3>}
+        {title && <Head className={s.topic}>{title}</Head>}
         <Paras text={text} />
       </Fragment>
     ))}
     {m.side && (
       <>
-        <h3>On the side</h3>
+        <Head className={s.topic}>On the side</Head>
         <p dir="auto">
           <b>{m.side.name}</b>
           {m.side.description && <>. {m.side.description}</>}
@@ -199,7 +200,7 @@ function AboutRest({ m }) {
     const rest = text[0].replace(/\s+/g, ' ').trim().slice(m.line.length).trim()
     return [t, [rest, ...text.slice(1)].filter(Boolean)]
   })
-  return <About m={{ ...m, about: about.filter(([, text]) => text.length) }} />
+  return <About as="h2" m={{ ...m, about: about.filter(([, text]) => text.length) }} />
 }
 
 export function Words({ m }) {

@@ -129,7 +129,7 @@
 .side + .side {
   border-inline-start: 1px solid rgb(39 67 166 / 0.25);
 }
-.side h3 {
+.side :is(h2, h3) {
   position: relative;
   display: flex;
   align-items: center;
@@ -138,7 +138,7 @@
   margin-bottom: calc(4 * var(--u));
   font: calc(20 * var(--u)) / 1 var(--hand);
 }
-.side h3 b {
+.side :is(h2, h3) b {
   flex: none;
   display: grid;
   place-items: center;
@@ -149,11 +149,11 @@
   font: calc(35 * var(--u)) / 0.8 var(--title);
   -webkit-text-stroke: 0.03em currentColor;
 }
-.side[data-up] h3 b {
+.side[data-up] :is(h2, h3) b {
   background: var(--pen);
   color: var(--card);
 }
-.side h3 em {
+.side :is(h2, h3) em {
   position: absolute;
   inset-inline-end: 0;
   top: calc(2 * var(--u));
@@ -393,7 +393,7 @@
   color: var(--ink);
   font: 46px/1 var(--title);
 }
-.flat h3 {
+.flat section :is(h2, h3) {
   margin-top: 12px;
   color: #bb3420;
   font: 22px/1.2 var(--hand);

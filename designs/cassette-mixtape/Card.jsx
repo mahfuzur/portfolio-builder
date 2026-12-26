@@ -12,6 +12,7 @@ export default function Card({ tape, deck, rtl }) {
   const { state, refs } = deck
   const me = tape.kind === 'me'
   const Title = me ? 'h1' : 'h2'
+  const Side = me ? 'h2' : 'h3'
   const words = tape.title.split(/\s+/)
   let front = tape.title
   let rest = ''
@@ -56,11 +57,11 @@ export default function Card({ tape, deck, rtl }) {
       <div className={s.lists} style={{ '--share': `${share * 100}%` }}>
         {tape.sides.map((x, i) => (
           <div key={x.letter} className={s.side} data-up={i === state.side || undefined}>
-            <h3>
+            <Side>
               <b>{x.letter}</b>
               <span>{x.about}</span>
               {i === 1 && turn && <em>turn over!</em>}
-            </h3>
+            </Side>
             <ol>
               {x.tracks.map((k, n) => {
                 const now = i === state.side && n === state.track && !state.ended
@@ -104,6 +105,7 @@ export function Flat({ tapes, skills }) {
     <div className={s.flat}>
       {tapes.map((x) => {
         const Title = x.kind === 'me' ? 'h1' : 'h2'
+        const Side = x.kind === 'me' ? 'h2' : 'h3'
         return (
           <article key={x.id} data-pen={x.pen} dir="auto">
             <Title>
@@ -112,9 +114,9 @@ export function Flat({ tapes, skills }) {
             <p>{[x.role, x.years].filter(Boolean).join(', ')}</p>
             {x.sides.map((side) => (
               <section key={side.letter}>
-                <h3>
+                <Side>
                   {side.letter}. {side.about}
-                </h3>
+                </Side>
                 <ol>
                   {side.tracks.map((k, n) => (
                     <li key={n}>

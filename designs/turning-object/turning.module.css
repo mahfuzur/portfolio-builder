@@ -69,8 +69,9 @@
 .column h3 button[aria-pressed='true'] {
   text-decoration-style: solid;
 }
-.column h3.small {
+.column h2.small {
   font: 500 12px/1.5 var(--mono);
+  letter-spacing: normal;
   color: var(--soft);
   margin-bottom: 3px;
 }

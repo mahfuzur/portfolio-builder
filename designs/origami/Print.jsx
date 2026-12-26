@@ -27,7 +27,7 @@ function Part({ part, id, more, extra, children }) {
   )
 }
 
-function Line({ kind, text }) {
+function Line({ kind, text, head }) {
   if (kind === 'list')
     return (
       <ul className={s.list}>
@@ -36,14 +36,14 @@ function Line({ kind, text }) {
         ))}
       </ul>
     )
-  const Tag = kind === 'name' ? 'h3' : 'p'
+  const Tag = kind === 'name' ? head : 'p'
   return <Tag className={s[kind]} data-trim dir="auto">{text}</Tag>
 }
 
 // One thing the sheet says. When its reverse holds more, its regions turn the sheet over.
-export function Entry({ entry, more, onTurn }) {
+export function Entry({ entry, more, onTurn, head }) {
   return entry.parts.map((part, i) => {
-    const lines = part.lines.filter((l) => l[1]?.length).map(([kind, text], k) => <Line key={k} kind={kind} text={text} />)
+    const lines = part.lines.filter((l) => l[1]?.length).map(([kind, text], k) => <Line key={k} kind={kind} text={text} head={head} />)
     return (
       <Part part={part} id={entry.back ? entry.id : undefined} more={more && i === entry.parts.length - 1} extra={entry.more} key={i}>
         {part.diamond && (
@@ -61,10 +61,10 @@ export function Entry({ entry, more, onTurn }) {
   })
 }
 
-export function Back({ back }) {
+export function Back({ back, head: Head }) {
   return (
     <>
-      <h3 className={s.backTitle} dir="auto">{back.title}</h3>
+      <Head className={s.backTitle} dir="auto">{back.title}</Head>
       {back.sub && <p className={s.backSub} dir="auto">{back.sub}</p>}
       {back.text?.map((t, i) => <p key={i} dir="auto">{t}</p>)}
       {back.points?.length > 0 && (
@@ -79,7 +79,7 @@ export function Back({ back }) {
 }
 
 // The coloured face, once the sheet is turned over. The writing shrinks to 15px, then scrolls.
-export function Reverse({ back, onBack }) {
+export function Reverse({ back, onBack, head }) {
   const ref = useRef(null)
   useLayoutEffect(() => {
     const el = ref.current
@@ -93,19 +93,19 @@ export function Reverse({ back, onBack }) {
   return (
     <div className={s.reverse} role="group" aria-label={`Reverse of the sheet: ${back.title}`} onClick={press}>
       <div ref={ref} className={s.scroll} data-scroll tabIndex={0}>
-        <Back back={back} />
+        <Back back={back} head={head} />
       </div>
     </div>
   )
 }
 
 // Everything the sheets carry, as plain text under each of them. Only for a page without scripts.
-export function Overleaf({ entries }) {
+export function Overleaf({ entries, head }) {
   return (
     <div className={s.overleaf}>
       {entries.map((e) => (
         <section key={e.id}>
-          {e.back ? <Back back={e.back} /> : e.href ? <p>{e.parts[0].lines[0][1]}: <a className={s.out} href={e.href}>{e.parts[0].lines[1][1]}</a></p> : <p>{e.parts[0].lines[0][1]}</p>}
+          {e.back ? <Back back={e.back} head={head} /> : e.href ? <p>{e.parts[0].lines[0][1]}: <a className={s.out} href={e.href}>{e.parts[0].lines[1][1]}</a></p> : <p>{e.parts[0].lines[0][1]}</p>}
         </section>
       ))}
     </div>

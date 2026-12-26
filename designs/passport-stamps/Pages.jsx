@@ -103,7 +103,7 @@ function Identity({ model }) {
       </dl>
       {model.observation && (
         <div className={s.observations}>
-          <h3>Observations</h3>
+          <h2>Observations</h2>
           <p data-long={model.observation.length > 100 || undefined}>{model.observation}</p>
         </div>
       )}

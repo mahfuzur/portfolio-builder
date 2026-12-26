@@ -62,7 +62,7 @@ export default function Lobby({ m, ready, onTake, shut }) {
   }
   const strip = (c) => n <= c || n % c === 0
   return (
-    <div className={s.lobby} style={style} inert={shut || undefined} data-few={n < 4 || undefined} data-one={n === 1 || undefined}>
+    <div className={s.lobby} style={style} role={ready ? 'main' : undefined} inert={shut || undefined} data-few={n < 4 || undefined} data-one={n === 1 || undefined}>
       <Arch />
       <div className={s.wall}>
         <div className={s.lamp}>

@@ -102,7 +102,7 @@ export function Story({ story, section, place, open, onOpen, words, device }) {
     )
 
   const isName = story.kind === 'name'
-  const Head = isName ? 'h1' : 'h3'
+  const Head = isName ? 'h1' : section.key === 'profile' ? 'h2' : 'h3'
   return (
     <Plate {...plate}>
       {device && <span className={`${s.device} ${s[device]}`} style={{ '--shape': section.accent.bg }} data-device aria-hidden="true" />}
@@ -135,7 +135,7 @@ export function Story({ story, section, place, open, onOpen, words, device }) {
 export const Strip = ({ facts, paint, ...rest }) => (
   <Plate {...rest} id="s" paint={paint} label={rest.words.short} className={s.strip}>
     <div className={s.in} data-in>
-      <h3 className={s.kicker}>{rest.words.short}</h3>
+      <h2 className={s.kicker}>{rest.words.short}</h2>
       <ul className={`${s.head} ${s.facts}`} data-from="3" data-step="4">
         {facts.map((t, i) => (
           <li key={i}>{t}</li>
@@ -146,10 +146,10 @@ export const Strip = ({ facts, paint, ...rest }) => (
 )
 
 // the black block, on every page
-export const Index = ({ name, links, ...rest }) => (
+export const Index = ({ name, links, Heading = 'h3', ...rest }) => (
   <Plate {...rest} id="X" paint={{ bg: 'var(--ink)', fg: 'var(--paper)' }} label={name} className={s.index}>
     <div className={s.in} data-in>
-      <h3 className={s.kicker}>{name}</h3>
+      <Heading className={s.kicker}>{name}</Heading>
       <ul className={`${s.head} ${s.links}`} data-from="2" data-step="4">
         {links.map((l, i) => (
           <li key={i}>

@@ -520,7 +520,7 @@
 }
 
 /* writing that runs from right to left: everything starts at the right, Latin lines too */
-.root[dir='rtl'] :is(.region:not(.middle, .diamond, .floor, .end), .scroll) :is(h3, p, li) {
+.root[dir='rtl'] :is(.region:not(.middle, .diamond, .floor, .end), .scroll) :is(h2, h3, p, li) {
   text-align: right;
 }
 @media (min-width: 600px) {
@@ -528,7 +528,7 @@
     text-align: right;
   }
 }
-.root[dir='rtl'] .end :is(h3, p) {
+.root[dir='rtl'] .end :is(h2, h3, p) {
   text-align: left;
 }
 

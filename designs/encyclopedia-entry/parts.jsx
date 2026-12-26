@@ -119,6 +119,7 @@ export function Headword({ entry, looked }) {
 export function Entry({ entry, open, on, looked, volume, headRef }) {
   const { byId } = volume
   const H = open ? 'h1' : 'h2'
+  const Side = open ? 'h2' : 'h3'
   const longest = Math.max(...entry.main.split(/[\s-]+/).map((w) => [...w].length))
   return (
     <article id={entry.id} className={`${s.entry} ${open ? s.open : on ? s.after : s.away}`}>
@@ -140,7 +141,7 @@ export function Entry({ entry, open, on, looked, volume, headRef }) {
         {entry.body.map((b, i) =>
           b.points ? (
             <div key={i} className={s.para}>
-              {b.head && <h3>{b.head}</h3>}
+              {b.head && <Side>{b.head}</Side>}
               <ol className={s.points}>
                 {b.points.map((p, k) => (
                   <li key={k} dir="auto">
@@ -151,7 +152,7 @@ export function Entry({ entry, open, on, looked, volume, headRef }) {
             </div>
           ) : (
             <div key={i} className={s.para}>
-              {b.head && <h3>{b.head}</h3>}
+              {b.head && <Side>{b.head}</Side>}
               <p dir="auto">
                 <Run nodes={b.nodes} looked={looked} byId={byId} />
               </p>
@@ -160,7 +161,7 @@ export function Entry({ entry, open, on, looked, volume, headRef }) {
         )}
         {entry.outside?.length > 0 && (
           <div className={s.para}>
-            <h3>External references</h3>
+            <Side>External references</Side>
             <ol className={`${s.points} ${s.links}`}>
               {entry.outside.map(([label, link], i) => (
                 <li key={i} dir="auto">

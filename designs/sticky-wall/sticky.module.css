@@ -230,6 +230,7 @@
 
 .sheet p,
 .sheet h1,
+.sheet h2,
 .sheet h3 {
   overflow-wrap: anywhere;
 }

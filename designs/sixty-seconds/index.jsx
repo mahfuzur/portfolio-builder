@@ -546,7 +546,7 @@ export default function SixtySeconds({ resume, settings }) {
         </main>
       )}
 
-      <div id="sixty-text" className={tucked ? s.tucked : s.full} dir={rtl ? 'rtl' : undefined} role={mode === 'text' ? 'main' : undefined}>
+      <div id="sixty-text" className={tucked ? s.tucked : s.full} dir={rtl ? 'rtl' : undefined} role={mode === 'stage' ? undefined : 'main'}>
         {mode === 'text' && (
           <header className={s.top}>
             <div className={s.name}>

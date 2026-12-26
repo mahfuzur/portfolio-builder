@@ -226,7 +226,7 @@ export default function BlockDaily({ resume, settings }) {
                 {x.facts.length > 0 && <Strip facts={x.facts} paint={ed.strip} {...shared('s')} />}
                 {x.more.length > 0 && <More stories={x.more} {...shared('M')} />}
                 <Ornament kind={x.key === 'work' ? 'initial' : 'quarters'} section={x} initial={x.initial} place={blocks['#']} />
-                {links.length > 0 && <Index name={basics.name} links={links} {...shared('X')} />}
+                {links.length > 0 && <Index name={basics.name} links={links} Heading={x.key === 'profile' ? 'h2' : 'h3'} {...shared('X')} />}
               </div>
             </section>
           )

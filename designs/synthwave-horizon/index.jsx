@@ -101,7 +101,8 @@ function Words({ item, whole, head: Head = 'h3' }) {
           {item.links && <Links links={item.links} />}
           {item.rows && <Rows rows={item.rows} />}
           {item.places?.length > 0 && <Places places={item.places} />}
-          <Blocks blocks={blocks} />
+          {/* right under an h2: in the reading panel, and on the contact board, which has no title of its own */}
+          <Blocks blocks={blocks} as={Head === 'h2' || kind === 'contact' ? 'h3' : 'h4'} />
         </div>
       )}
       {item.tags?.length > 0 && (

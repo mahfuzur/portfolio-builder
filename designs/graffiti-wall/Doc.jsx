@@ -2,6 +2,9 @@
 // be drawn, and what is printed.
 import s from './wall.module.css'
 
+// what hangs by the name has no section title over it, so it stands one level higher
+const Title = ({ top, children }) => (top ? <h2 dir="auto">{children}</h2> : <h3 dir="auto">{children}</h3>)
+
 export default function Doc({ m, hidden }) {
   return (
     <div className={s.doc} data-hidden={hidden || undefined}>
@@ -28,7 +31,7 @@ export default function Doc({ m, hidden }) {
                   ) : (
                     <>
                       {i.when && <p>{i.when}</p>}
-                      {(i.title || i.rows) && <h3 dir="auto">{i.title || i.say}</h3>}
+                      {(i.title || i.rows) && <Title top={x.id === 'about'}>{i.title || i.say}</Title>}
                       {(i.sub || i.name) && <p dir="auto"><b>{i.sub || i.name}</b></p>}
                       {i.text?.map((t, n) => <p key={n} dir="auto">{t}</p>)}
                       {(i.points?.length > 0 || i.rows) && (

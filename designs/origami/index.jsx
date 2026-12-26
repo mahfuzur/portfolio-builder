@@ -460,6 +460,7 @@ export default function Origami({ resume, settings }) {
           {live && <canvas ref={canvasRef} className={s.canvas} aria-hidden="true" />}
           {list.map((scene, k) => {
             const Title = k ? 'h2' : 'h1'
+            const head = k ? 'h3' : 'h2' // what is on the sheet, one level under its title
             const left = last(k) - open[k]
             const model = shapes[scene.model]
             const next = list[k + 1]
@@ -501,17 +502,17 @@ export default function Origami({ resume, settings }) {
                   )}
                   <div className={s.print} data-print="main">
                     {scene.entries.map((entry) => (
-                      <Entry key={entry.id} entry={entry} more={live && entry.back && (entry.more || cut[k]?.has(entry.id))} onTurn={turnOver(k, entry)} />
+                      <Entry key={entry.id} entry={entry} head={head} more={live && entry.back && (entry.more || cut[k]?.has(entry.id))} onTurn={turnOver(k, entry)} />
                     ))}
                   </div>
                   {live && (
                     <button type="button" className={s.hit} tabIndex={-1} aria-hidden="true" onClick={onPress} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerEnter={hover(true)} onPointerLeave={hover(false)} />
                   )}
                   {shown && (
-                    <Reverse back={shown.back} onBack={() => setOver(null)} />
+                    <Reverse back={shown.back} head={head} onBack={() => setOver(null)} />
                   )}
                 </div>
-                {!live && <Overleaf entries={scene.entries} />}
+                {!live && <Overleaf entries={scene.entries} head={head} />}
               </section>
             )
           })}

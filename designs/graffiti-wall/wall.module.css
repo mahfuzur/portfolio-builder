@@ -133,7 +133,7 @@
   opacity: 1;
   transition: opacity 0.35s 0.2s;
 }
-.cut h3 {
+.cut :is(h2, h3) {
   font-weight: 700;
   font-size: 29px;
   line-height: 1.12;
@@ -195,7 +195,7 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 5px;
 }
-.stencil[data-look='label'] h3 {
+.stencil[data-look='label'] :is(h2, h3) {
   font-size: 41px;
 }
 .stencil[data-look='label'] .sub {
@@ -266,7 +266,7 @@
 .poster > .host {
   position: absolute;
 }
-.poster h3 {
+.poster :is(h2, h3) {
   font: 400 23px/1.15 var(--loud);
   text-transform: uppercase;
   margin-bottom: 8px;
@@ -618,7 +618,7 @@
   .all b {
     font-size: 14px;
   }
-  .stencil[data-look='label'] h3 {
+  .stencil[data-look='label'] :is(h2, h3) {
     font-size: 34px;
   }
   .stencil[data-look='label'] .sub {
@@ -694,10 +694,10 @@
     padding: 32px 24px 26px;
     font-size: 17.5px;
   }
-  .cut h3 {
+  .cut :is(h2, h3) {
     font-size: 26px;
   }
-  .stencil[data-look='label'] h3 {
+  .stencil[data-look='label'] :is(h2, h3) {
     font-size: 29px;
   }
   .stencil[data-look='label'] .sub {
@@ -794,8 +794,8 @@
 .doc section + section {
   margin-top: 44px;
 }
-.doc h1,
-.doc h2 {
+.doc section > h1,
+.doc section > h2 {
   display: inline-block;
   max-width: 100%;
   font: 400 clamp(34px, 8.5vw, 92px)/1 var(--loud);
@@ -806,7 +806,7 @@
     -2px -2px 0 var(--ink), 2px -2px 0 var(--ink), 2px 2px 0 var(--ink), -2px 2px 0 var(--ink),
     0 3px 0 var(--ink), 3px 0 0 var(--ink), -3px 3px 0 var(--ink), -4px 4px 0 var(--ink), -5px 5px 0 var(--ink), -6px 6px 0 var(--ink), -7px 7px 0 var(--ink);
 }
-.doc h2 {
+.doc section > h2 {
   font-size: clamp(27px, 5vw, 52px);
 }
 .doc [data-part='experience'] h2,
@@ -834,7 +834,7 @@
   overflow-wrap: anywhere;
   min-width: 0;
 }
-.doc article h3 {
+.doc article :is(h2, h3) {
   font-weight: 700;
   font-size: 25px;
   line-height: 1.15;

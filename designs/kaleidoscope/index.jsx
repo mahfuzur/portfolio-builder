@@ -278,7 +278,7 @@ export default function Kaleidoscope({ resume, settings }) {
   )
 
   return (
-    <div ref={root} className={`${fonts} ${s.root}`} style={vars}>
+    <main ref={root} className={`${fonts} ${s.root}`} style={vars}>
       <noscript>
         <style dangerouslySetInnerHTML={{ __html: unscripted }} />
       </noscript>
@@ -385,6 +385,6 @@ export default function Kaleidoscope({ resume, settings }) {
       </div>
 
       <Plain resume={resume} m={m} shown={page} id={id} onBack={noGlass ? null : close} backRef={fromPage} />
-    </div>
+    </main>
   )
 }
