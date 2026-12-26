@@ -56,11 +56,11 @@ briefs/                the 200 design briefs, their registry and a checker
 content/resume.json    the one file you edit (ships with an invented person)
 designs/<slug>/        one folder per built design: index.jsx, styles, design.json, README, and pictures at desktop, tablet and phone width
 designs/index.js       the list of built designs, written from the folders (not in git)
-scripts/               the résumé check, the design list, and the picture tool
-lib/                   reading and checking the résumé and the briefs, small text helpers
+scripts/               the résumé check, the design list, the picture tool, and the build profile
+lib/                   reading and checking the résumé and the briefs, small text helpers, the build's page timer
 src/gallery/           the gallery's own components and styles
 src/pages/             page files; each ends in .gallery.js, .site.js or .page.js (see below)
-tests/fixtures/        résumés used to test designs: almost empty, very full, and broken
+tests/fixtures/        résumés used to test designs: almost empty, very full, right to left, and broken
 ```
 
 One source tree makes two different sites:
@@ -84,7 +84,10 @@ npm run check:briefs    # do all 200 briefs still follow the template?
 npm run build           # does the gallery build to static files?
 npm run build:site      # does a person's own site build?
 npm run shot <slug>     # take a built design's pictures
+npm run profile         # which designs are slow to build, and with which résumé?
 ```
+
+`npm run profile` builds the gallery once for each résumé in `tests/fixtures/`, times every page inside the build, and writes the tables to `profile/build-times.md`. It takes a few minutes. Run it alone, because other heavy work on the computer makes every number larger.
 
 ## Licence
 

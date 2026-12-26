@@ -7,3 +7,4 @@ npm-debug.log*
 briefs/_tools/report.json
 designs/index.js
 designs/*/.look/
+profile/

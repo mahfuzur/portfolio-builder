@@ -74,7 +74,7 @@ Lists come newest first. Dates are `2024`, `2024-06` or `2024-06-30`; a job with
 6. **It uses only the installed libraries:** `react`, `next`, `three`, `gsap`, `ogl`, `lenis`, `motion`. Do not add a dependency. If one is truly needed, stop and report it instead.
 7. **It behaves inside a frame.** The gallery shows each design in an iframe. Do not take keyboard focus on load when framed (`window.self !== window.top`), and do not assume the window is the whole screen.
 8. **It is usable by everyone.** Real text in the page, semantic headings, every action reachable by keyboard with a visible focus mark, 44px touch targets on phone and tablet. With `prefers-reduced-motion`, nothing animates on its own. The content must be readable if scripts or graphics fail.
-9. **It is safe to run in the browser and during the build.** `window` and `document` only inside effects. Clean up listeners, timers, animation frames and WebGL contexts on unmount. Pause work that is off screen.
+9. **It is safe to run in the browser and during the build.** `window` and `document` only inside effects. Work done while the page is drawn also runs in the build, for every résumé: keep it well under a second, whatever the résumé holds (`npm run profile` measures it). Clean up listeners, timers, animation frames and WebGL contexts on unmount. Pause work that is off screen.
 10. **Its settings are real.** Put a setting in `design.json` only if the code honours it, and document each in the README. Colours and which sections show are the usual ones. Ignore values that are not valid.
 11. **Links are safe.** Use the résumé's links as given (they are already checked to be http or https) and `mailto:` for the email.
 

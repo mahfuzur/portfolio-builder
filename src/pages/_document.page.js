@@ -1,6 +1,7 @@
-import { Html, Head, Main, NextScript } from 'next/document'
+import Document, { Html, Head, Main, NextScript } from 'next/document'
+import { timed } from '../../lib/build-timing.mjs'
 
-export default function Document() {
+function Page() {
   return (
     <Html lang="en">
       <Head>
@@ -13,3 +14,6 @@ export default function Document() {
     </Html>
   )
 }
+
+// `npm run profile` times every page here; any other build gets the plain document above
+export default timed(Page, Document)

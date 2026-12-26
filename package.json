@@ -13,7 +13,8 @@
     "shot": "node scripts/shot.mjs",
     "preview": "npx serve out",
     "check:resume": "node scripts/check-resume.mjs",
-    "check:briefs": "node briefs/_tools/check.mjs"
+    "check:briefs": "node briefs/_tools/check.mjs",
+    "profile": "node scripts/profile-build.mjs"
   },
   "engines": {
     "node": ">=20.9.0"
