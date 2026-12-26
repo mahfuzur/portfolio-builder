@@ -96,13 +96,13 @@ Read from each tool's own documentation on 2026-12-27.
 |---|---|---|
 | Claude Code | `.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills), [Install plugins](https://code.claude.com/docs/en/plugins/install) |
 | Codex | `.agents/skills/` | [Build skills](https://learn.chatgpt.com/docs/build-skills) |
-| Cursor | `.agents/skills/`, `.cursor/skills/`, and `.claude/skills/` for compatibility | [Agent skills](https://cursor.com/docs/skills). This address now opens the Grok Build documentation. The folders are the ones it gives for the Agents Window. |
+| Cursor | `.agents/skills/`, `.cursor/skills/`, and `.claude/skills/` for compatibility | [Agent skills](https://docs.grok.com/build/agents-window/skills). Cursor's own address for this page now leads here, and the page calls the product Grok Build. The folders are the ones it gives for the Agents Window; its Terminal UI uses others. |
 | Gemini CLI | `.agents/skills/`, `.gemini/skills/` | [Agent Skills](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md) |
 | `skills` installer | finds `.claude/skills/` in this repository | [Creating skills](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md), [Supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) |
 
 ## For maintainers
 
-- `.claude-plugin/marketplace.json` lists one plugin, and its source is the skill's own folder. Do not change the source to `./`. Claude Code would then copy the whole repository, with all 200 designs, into its plugin folder and install the npm packages there too.
+- `.claude-plugin/marketplace.json` lists one plugin, and its source is the skill's own folder. Do not change the source to `./`. Claude Code downloads the repository once to read the list. With `./` it would also copy all of it, with all 200 designs, into its plugin folder and install the npm packages there.
 - `.claude-plugin/plugin.json` describes the repository itself as a plugin. It is for trying the skill without installing it: `claude --plugin-dir .`
 - Neither file has a `version`. Claude Code then uses the commit, so people get each change when they update. With a `version`, they stay on the old copy until someone changes that number.
 - After changing these files or the skill, run both checks. The first does not notice a broken heading block in `SKILL.md`; the second does.
