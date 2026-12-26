@@ -11,7 +11,7 @@
 //
 // Writes profile/browser-cost.md (the tables) and one small file per page in profile/browser-cost/, as it goes.
 // profile/ is not in git. One page is measured at a time. Run it alone: other heavy work spoils the numbers.
-// Headless Chrome draws 3D in software, so a design that draws 3D looks busier here than on a real graphics card.
+// The report says what drew 3D in this Chrome: the computer's graphics chip, or software.
 // Uses the Chrome already on this computer; set CHROME to its path if it is not in the usual place.
 import { spawn } from 'node:child_process'
 import fs from 'node:fs'
@@ -58,6 +58,7 @@ const fileOf = (slug) => path.join(dir, `${slug}.${size}.json`)
 
 const server = spawn(process.execPath, [path.join(root, 'tests/server.mjs'), String(port)], { stdio: 'ignore' })
 let browser = null
+const launch = async () => (browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }))
 const shut = async () => {
   await browser?.close().catch(() => {})
   browser = null
@@ -68,6 +69,24 @@ process.on('SIGINT', async () => {
   process.exit(130)
 })
 await new Promise((r) => setTimeout(r, 700))
+
+// what draws 3D in this Chrome: the computer's graphics chip, or software (SwiftShader)
+async function drawnBy() {
+  if (!browser) await launch()
+  const page = await browser.newPage()
+  try {
+    return await page.evaluate(() => {
+      const gl = document.createElement('canvas').getContext('webgl')
+      const info = gl && gl.getExtension('WEBGL_debug_renderer_info')
+      return !gl ? 'nothing: WebGL is not available' : info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : 'not reported'
+    })
+  } catch {
+    return 'not reported'
+  } finally {
+    await page.close().catch(() => {})
+  }
+}
+const gl = await drawnBy()
 
 // seconds of processor time Chrome's graphics process has used so far
 async function drawing() {
@@ -82,7 +101,7 @@ async function drawing() {
 }
 
 async function measure(slug) {
-  if (!browser) browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
+  if (!browser) await launch()
   const page = await browser.newPage()
   try {
     await page.setViewport(SIZES[size])
@@ -182,7 +201,7 @@ const HEAD = [row(['Design', 'Brief says', 'Busy', 'of it scripts', 'Drawing', '
 const line = (r) => row([r.slug, r.label, `${r.busy}%`, `${r.script}%`, r.draw === null ? '' : `${r.draw}%`, r.fps, r.long, kb(r.heap), kb(r.total), r.canvases])
 const md = ['# Browser cost', '']
 md.push(`Measured ${new Date().toISOString().slice(0, 10)} in headless Chrome at ${size} size (${SIZES[size].width}x${SIZES[size].height}). Each demo was loaded, left ${SETTLE / 1000} seconds to settle, then watched for ${watch} seconds with nobody touching it.`, '')
-md.push('"Busy" is the share of the watched time the page\'s main thread spent working: scripts, layout and style. A page at rest is near 0%. "Drawing" is the processor time of Chrome\'s graphics process over the same time: painting and 3D. Headless Chrome draws 3D in software, so that number is far higher here than on a real graphics card; read it as which designs draw the most, not as what a visitor\'s device spends. The numbers belong to this computer.', '')
+md.push(`"Busy" is the share of the watched time the page's main thread spent working: scripts, layout and style. "Drawing" is the processor time of Chrome's graphics process over the same time: painting and 3D. About 1% of each is this tool's own frame counter, so a page at rest reads about 1%. 3D was drawn by: ${gl}. When that names this computer's graphics chip, designs that draw 3D do better here than on a phone; when it names SwiftShader, 3D was drawn in software and they do worse. The numbers belong to this computer.`, '')
 md.push('## Measured, by what the brief says', '')
 md.push(row(['Brief says', 'Designs', 'Busy, middle', 'Busy, highest', 'Under 5% busy', '5% to 25%', 'Over 25%', 'Drawing, middle', 'Drawing, highest', 'Memory, middle', 'Download, middle']), row([':---', '---:', '---:', '---:', '---:', '---:', '---:', '---:', '---:', '---:', '---:']))
 for (const l of LABELS) {
@@ -207,7 +226,7 @@ if (under.length) md.push(...HEAD, ...under.map(line), '')
 const big = [...ok].sort((a, b) => b.total - a.total).slice(0, 10)
 md.push('## Largest downloads', '', ...HEAD, ...big.map(line), '')
 const slow = ok.filter((r) => r.fps < 50)
-md.push('## Could not keep up', '', `A page that draws fewer than 50 frames a second here is not keeping up with the screen: ${slow.length ? '' : 'none.'}`, '')
+md.push('## Could not keep up', '', `A page that draws fewer than 50 frames a second here is not keeping up with the screen: ${slow.length ? '' : 'none. That says little: this is a desktop computer with nothing slowed down, and a phone has far less to spare.'}`, '')
 if (slow.length) md.push(...HEAD, ...[...slow].sort((a, b) => a.fps - b.fps).map(line), '')
 const broken = rows.filter((r) => r.error)
 if (broken.length) md.push('## Pages that could not be measured', '', ...broken.map((r) => `- ${r.slug}: ${r.error}`), '')

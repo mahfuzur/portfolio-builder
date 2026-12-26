@@ -111,6 +111,24 @@ const end = async (code) => {
 process.on('SIGINT', () => end(130))
 await new Promise((r) => setTimeout(r, 700))
 
+// what draws 3D in this Chrome: the computer's graphics chip, or software (SwiftShader)
+async function drawnBy() {
+  if (!browser) await launch()
+  const page = await browser.newPage()
+  try {
+    return await page.evaluate(() => {
+      const gl = document.createElement('canvas').getContext('webgl')
+      const info = gl && gl.getExtension('WEBGL_debug_renderer_info')
+      return !gl ? 'nothing: WebGL is not available' : info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : 'not reported'
+    })
+  } catch {
+    return 'not reported'
+  } finally {
+    await page.close().catch(() => {})
+  }
+}
+const gl = await drawnBy()
+
 // one measurement; a page that does not finish in three minutes is given up on
 async function measure(address) {
   if (!browser) await launch()
@@ -185,7 +203,8 @@ const HEAD = [row(['Page', 'Performance', 'Accessibility', 'Best practices', 'Se
 
 const md = ['# Lighthouse baseline', '']
 md.push(`Measured ${new Date().toISOString().slice(0, 10)} with Lighthouse ${info.lighthouse || '?'} in headless Chrome ${info.chrome || '?'}, as a phone: 390x844, simulated slow 4G and a processor four times slower. Each page measured ${times === 1 ? 'once' : `${times} times, middle value shown`}. Lighthouse's speed figure for this computer: ${middle(ok.map((r) => r.first.benchmark)) ?? '?'}.`, '')
-md.push('Scores are out of 100. This is a baseline, not a test: nothing passes or fails. Headless Chrome draws 3D in software, so designs that draw 3D score lower here than on a real phone.', '')
+md.push(`Scores are out of 100. This is a baseline, not a test: nothing passes or fails. 3D was drawn by: ${gl}. When that names this computer's graphics chip, designs that draw 3D do better here than on a phone; when it names SwiftShader, 3D was drawn in software and they do worse.`, '')
+md.push('The checks are automatic and look at each page as it first appears. A score of 100 for accessibility means none of those checks failed, not that the design has been found accessible.', '')
 md.push('## The gallery', '', ...HEAD, ...ok.filter((r) => !r.page.startsWith('/demo/')).map(line), '')
 if (demo.length) {
   md.push(`## The ${demo.length} demos`, '')
