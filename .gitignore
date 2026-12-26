@@ -4,6 +4,7 @@ out/
 .DS_Store
 npm-debug.log*
 .env*
+.netlify/
 briefs/_tools/report.json
 designs/index.js
 designs/built.js
