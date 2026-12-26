@@ -35,6 +35,8 @@ Make my portfolio website from my CV. Clone https://github.com/OWNER/REPO, open 
 
 This works once the repository is public; until then, only people with access can clone it. If you have a clone already, open your agent in it and ask for a portfolio from your CV. The steps are in [the skill file](.claude/skills/portfolio/SKILL.md), and you can read them first.
 
+To install the skill as a Claude Code plugin, or for another agent, see [Installing the portfolio skill](docs/agents/installing.md).
+
 **With a chat app** that cannot run commands, paste this together with your CV. It asks you a few questions, then gives you the résumé file:
 
 <!-- BEGIN:convert-prompt -->
@@ -73,7 +75,7 @@ What the fields mean:
 - extras holds my answers to question 4, in this order: why, how, outside, next, sideProject.
 
 Rules:
-- Never invent anything. Every value comes from my CV or from my answers, in my own words. Do not improve, shorten or translate the text. You may write a name that is all in capitals in normal letters.
+- Never invent anything. Every value comes from my CV or from my answers, in my own words. Do not improve, shorten or translate the text. If my name is all in capitals, ask me how to write it, and keep it as it is if I do not answer.
 - Leave out every field you have nothing for. Only basics.name is required.
 - An entry needs its first field: name, or institution for a school. A profile needs both network and url.
 - Write dates as 2024, 2024-06 or 2024-06-30. Do not guess a month: ask me about "Summer 2020", and write 2020 if I do not answer.
