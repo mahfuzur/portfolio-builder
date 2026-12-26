@@ -82,9 +82,10 @@ function keep(lhr, seconds) {
   const failed = {}
   for (const id of CATEGORIES.slice(1))
     failed[id] = (lhr.categories[id]?.auditRefs || [])
-      .map((ref) => a[ref.id])
+      .map((ref) => a[ref.id] && { ...a[ref.id], weight: ref.weight })
       .filter((x) => x && x.score !== null && x.score < 1 && !['informative', 'notApplicable', 'manual'].includes(x.scoreDisplayMode))
-      .map((x) => ({ id: x.id, title: x.title, items: x.details?.items?.length || 0, where: (x.details?.items || []).slice(0, 6).map((i) => element(i.node, i.subItems)).filter(Boolean) }))
+      // weight 0: Lighthouse runs the check and leaves it out of the score (it marks such checks experimental)
+      .map((x) => ({ id: x.id, title: x.title, weight: x.weight, items: x.details?.items?.length || 0, where: (x.details?.items || []).slice(0, 6).map((i) => element(i.node, i.subItems)).filter(Boolean) }))
   // what moved while the page loaded, largest first, and what Lighthouse says caused it
   const moved = (a['layout-shifts']?.details?.items || [])
     .slice(0, 4)
@@ -218,7 +219,7 @@ const HEAD = [row(['Page', 'Performance', 'Accessibility', 'Best practices', 'Se
 const md = ['# Lighthouse baseline', '']
 md.push(`Measured ${new Date().toISOString().slice(0, 10)} with Lighthouse ${info.lighthouse || '?'} in headless Chrome ${info.chrome || '?'}, as a phone: 390x844, simulated slow 4G and a processor four times slower. Each page measured ${times === 1 ? 'once' : `${times} times, middle value shown`}. Lighthouse's speed figure for this computer: ${middle(ok.map((r) => r.first.benchmark)) ?? '?'}.`, '')
 md.push(`Scores are out of 100. This is a baseline, not a test: nothing passes or fails. 3D was drawn by: ${gl}. When that names this computer's graphics chip, designs that draw 3D do better here than on a phone; when it names SwiftShader, 3D was drawn in software and they do worse.`, '')
-md.push('The checks are automatic and look at each page as it first appears. A score of 100 for accessibility means none of those checks failed, not that the design has been found accessible.', '')
+md.push('The checks are automatic and look at each page as it first appears, at phone size only. A score of 100 for accessibility means none of the checks that count towards the score failed, not that the design has been found accessible. Lighthouse also runs checks that it leaves out of the score; they are listed below and marked.', '')
 md.push('## The gallery', '', ...HEAD, ...ok.filter((r) => !r.page.startsWith('/demo/')).map(line), '')
 if (demo.length) {
   md.push(`## The ${demo.length} demos`, '')
@@ -235,7 +236,7 @@ if (demo.length) {
   md.push(`### Largest downloads`, '', ...HEAD, ...heavy.map(line), '')
   for (const c of CATEGORIES.slice(1)) {
     const by = {}
-    for (const r of demo) for (const f of r.failed[c] || []) (by[f.id] ||= { title: f.title, in: [] }).in.push(r.name)
+    for (const r of demo) for (const f of r.failed[c] || []) (by[f.id] ||= { title: f.title, weight: f.weight, in: [] }).in.push(r.name)
     const list = Object.entries(by).sort((a, b) => b[1].in.length - a[1].in.length)
     md.push(`### ${NAMES[c]}: checks that fail`, '')
     if (!list.length) {
@@ -243,7 +244,7 @@ if (demo.length) {
       continue
     }
     md.push(row(['Check', 'Designs', 'Which']), row([':---', '---:', ':---']))
-    for (const [id, x] of list) md.push(row([`${x.title.replace(/\|/g, '/')} (\`${id}\`)`, x.in.length, x.in.slice(0, 8).join(', ') + (x.in.length > 8 ? `, and ${x.in.length - 8} more` : '')]))
+    for (const [id, x] of list) md.push(row([`${x.title.replace(/\|/g, '/')} (\`${id}\`)${x.weight === 0 ? ' Not counted in the score.' : ''}`, x.in.length, x.in.slice(0, 8).join(', ') + (x.in.length > 8 ? `, and ${x.in.length - 8} more` : '')]))
     md.push('')
   }
 }
@@ -252,9 +253,10 @@ if (demo.length) {
 const el = ['# Lighthouse: the elements behind the findings', '', `From the same measurements as lighthouse.md. Class names are the built ones; the part before the underscore changes with each build.`, '']
 for (const c of CATEGORIES.slice(1)) {
   const by = {}
-  for (const r of demo) for (const f of r.failed[c] || []) (by[f.id] ||= { title: f.title, in: [] }).in.push([r.name, f])
+  for (const r of demo) for (const f of r.failed[c] || []) (by[f.id] ||= { title: f.title, weight: f.weight, in: [] }).in.push([r.name, f])
   for (const [id, x] of Object.entries(by).sort((a, b) => b[1].in.length - a[1].in.length)) {
     el.push(`## ${x.title} (\`${id}\`), ${x.in.length} ${x.in.length === 1 ? 'design' : 'designs'}`, '')
+    if (x.weight === 0) el.push('Lighthouse leaves this check out of the score.', '')
     for (const [name, f] of x.in) {
       el.push(`- **${name}**: ${f.items} ${f.items === 1 ? 'element' : 'elements'}`)
       for (const w of f.where || []) el.push(`  - \`${w.snippet.replace(/\`/g, "'")}\` “${w.label}”${w.why ? `: ${w.why}` : ''}${w.related ? ` Related: ${w.related.map((t) => `\`${t.replace(/\`/g, "'")}\``).join(', ')}` : ''}`)
