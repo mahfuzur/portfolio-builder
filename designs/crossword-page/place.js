@@ -28,33 +28,54 @@ export function place(pool, size, most) {
   const area = size * size
   const cellsOf = (e) => pool[e.p].cands[e.c].cells
 
+  // Worked out once, because fill() below runs 18,000 times and asks about every form of every word each time:
+  // a form's letters as one string, whether it holds a digit, and its letters as numbers (0 is kept for an
+  // empty square), which compare and index faster than strings.
+  const text = pool.map((p) => p.cands.map((c) => c.cells.join('')))
+  const digit = text.map((forms) => forms.map((w) => /\d/.test(w)))
+  const numbers = new Map()
+  const numberOf = (g) => numbers.get(g) || numbers.set(g, numbers.size + 1).size
+  const codes = pool.map((p) => p.cands.map((c) => c.cells.map(numberOf)))
+
   // lays the words of `keep` down again, then adds as many others as will cross them
   const fill = (keep) => {
-    const grid = new Array(area).fill('')
+    const grid = new Int16Array(area) // the letter in each square, as its number
     const runs = new Uint8Array(area) // 1: part of an Across word, 2: part of a Down word
+    const nth = new Int16Array(area) // how many squares were filled before this one
+    const held = Array.from({ length: numbers.size + 1 }, () => []) // by letter: the squares that hold it, oldest first
+    const seen = [new Int16Array(pool.length), new Int16Array(pool.length)] // by direction and word: how many squares were filled when it was last tried
+    const tried = new Int32Array(area)
     const put = []
     const done = new Set()
     const used = []
+    let filled = 0
+    let mark = 0
     let crossings = 0
 
     const lay = (e) => {
       const step = e.d === 'a' ? 1 : size
-      cellsOf(e).forEach((g, n) => {
+      const word = codes[e.p][e.c]
+      for (let n = 0; n < word.length; n++) {
         const k = e.row * size + e.col + n * step
         if (grid[k]) crossings++
-        grid[k] = g
+        else {
+          grid[k] = word[n]
+          nth[k] = filled++
+          held[word[n]].push(k)
+        }
         runs[k] |= e.d === 'a' ? 1 : 2
-      })
-      used.push(cellsOf(e).join(''))
+      }
+      used.push(text[e.p][e.c])
       done.add(e.p)
       put.push(e)
     }
-    // how many letters a word would share with the grid there, or -1 when it cannot stand there
-    const fits = (cells, row, col, d) => {
-      const n = cells.length
+    // how many letters a word would share with the grid from square `at`, or -1 when it cannot stand there
+    const fits = (word, at, d) => {
+      const n = word.length
       const step = d === 'a' ? 1 : size
       const side = d === 'a' ? size : 1
-      const at = row * size + col
+      const row = Math.floor(at / size)
+      const col = at % size
       const along = d === 'a' ? col : row
       const across = d === 'a' ? row : col
       if (along > 0 && grid[at - step]) return -1
@@ -63,16 +84,36 @@ export function place(pool, size, most) {
       for (let i = 0; i < n; i++) {
         const k = at + i * step
         if (grid[k]) {
-          if (grid[k] !== cells[i] || runs[k] & (d === 'a' ? 1 : 2)) return -1
+          if (grid[k] !== word[i] || runs[k] & (d === 'a' ? 1 : 2)) return -1
           crossed++
         } else if ((across > 0 && grid[k - side]) || (across < size - 1 && grid[k + side])) return -1
       }
       return crossed
     }
     // the same word twice, or a word and its plural
-    const twin = (cells) => {
-      const w = cells.join('')
-      return used.some((u) => u === w || (!/\d/.test(w) && w.length > 5 && u.length > 5 && (u.startsWith(w.slice(0, -1)) || w.startsWith(u.slice(0, -1)))))
+    const twin = (w, hasDigit) => used.some((u) => u === w || (!hasDigit && w.length > 5 && u.length > 5 && (u.startsWith(w.slice(0, -1)) || w.startsWith(u.slice(0, -1)))))
+    // The squares a word could start from, in reading order: only those where it would share a letter with the
+    // grid, and of those only the ones that cross a square filled since the word was last tried (`from`).
+    // Trying every square every time finds the same places. A word needs a shared letter, and one that found no
+    // place before can only have gained one where a new letter now lies: filling squares never frees a place.
+    const starts = (word, d, from) => {
+      const n = word.length
+      const step = d === 'a' ? 1 : size
+      const out = []
+      mark++
+      for (let i = 0; i < n; i++) {
+        const squares = held[word[i]]
+        for (let j = squares.length - 1; j >= 0 && nth[squares[j]] >= from; j--) {
+          const k = squares[j]
+          const along = (d === 'a' ? k % size : Math.floor(k / size)) - i
+          if (along < 0 || along > size - n) continue
+          const at = k - i * step
+          if (tried[at] === mark) continue
+          tried[at] = mark
+          out.push(at)
+        }
+      }
+      return out.sort((a, b) => a - b)
     }
 
     keep.forEach(lay)
@@ -83,32 +124,35 @@ export function place(pool, size, most) {
         if (done.has(i) || put.length >= most) continue
         const p = pool[i]
         if (round === 2 && !p.must && p.dir && put.length >= 5) continue
+        const dirs = p.dir && round < 2 ? [p.dir] : ['a', 'd']
+        const now = filled
         let spot = null
         p.cands.forEach((cand, c) => {
-          const n = cand.cells.length
-          if (n > size || twin(cand.cells)) return
-          for (const d of p.dir && round < 2 ? [p.dir] : ['a', 'd']) {
-            const rows = d === 'a' ? size : size - n + 1
-            const cols = d === 'a' ? size - n + 1 : size
+          const word = codes[i][c]
+          const n = word.length
+          if (n > size || twin(text[i][c], digit[i][c])) return
+          for (const d of dirs) {
             if (!put.length) {
+              const rows = d === 'a' ? size : size - n + 1
+              const cols = d === 'a' ? size - n + 1 : size
               const v = cand.w + rnd()
               if (!spot || v > spot.v) spot = { c, row: Math.floor(rnd() * rows), col: Math.floor(rnd() * cols), d, v }
               continue
             }
-            for (let row = 0; row < rows; row++)
-              for (let col = 0; col < cols; col++) {
-                const x = fits(cand.cells, row, col, d)
-                if (x < 1) continue
-                const v = x * 1.1 + cand.w * 2 + rnd() * 1.8
-                if (!spot || v > spot.v) spot = { c, row, col, d, v }
-              }
+            for (const at of starts(word, d, seen[d === 'a' ? 0 : 1][i])) {
+              const x = fits(word, at, d)
+              if (x < 1) continue
+              const v = x * 1.1 + cand.w * 2 + rnd() * 1.8
+              if (!spot || v > spot.v) spot = { c, row: Math.floor(at / size), col: at % size, d, v }
+            }
           }
         })
+        for (const d of dirs) seen[d === 'a' ? 0 : 1][i] = now
         if (spot) lay({ p: i, c: spot.c, row: spot.row, col: spot.col, d: spot.d })
       }
     }
     // fuller pages look better, and a short word is needed for the pencilled-in answer
-    let score = crossings * 1.6 + grid.filter(Boolean).length * 0.16
+    let score = crossings * 1.6 + filled * 0.16
     for (const e of put) {
       const p = pool[e.p]
       score += 1.5 + p.weight * p.cands[e.c].w - (p.dir && p.dir !== e.d ? 2 : 0)

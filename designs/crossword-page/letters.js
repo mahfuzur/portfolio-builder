@@ -40,8 +40,13 @@ export const isRtl = (text) => {
 const NOSPACE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u
 
 // The words of a name, each with its place in the text, so one can be blanked out of it.
+// Each text is split once and the answer kept: writing the clues asks about the same sentences once for every
+// skill, and splitting is the slow part. Callers read the list; they must not change it.
+const split = new Map()
 export function words(name) {
+  if (split.has(name)) return split.get(name)
   const out = []
+  split.set(name, out)
   for (const m of name.matchAll(/[\p{L}\p{N}\p{M}'’]+/gu)) {
     const add = (text, start) => {
       const cells = squares(text)
