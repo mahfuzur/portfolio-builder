@@ -6,6 +6,8 @@ npm-debug.log*
 .env*
 briefs/_tools/report.json
 designs/index.js
+designs/built.js
+designs/site.js
 designs/*/.look/
 profile/
 test-results/

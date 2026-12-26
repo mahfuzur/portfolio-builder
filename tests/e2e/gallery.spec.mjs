@@ -15,6 +15,16 @@ const behind = (page) => page.evaluate(() => getComputedStyle(document.body).bac
 const LIGHT = 'rgb(250, 250, 247)'
 const DARK = 'rgb(15, 15, 13)'
 
+// A page that imports the list of every design (designs/index.js) is built with every design's fonts, and asks
+// each visitor's browser to fetch all of them first: about 900 files. The gallery's own pages use two.
+test('the gallery pages ask for their own fonts only', async ({ request }) => {
+  for (const address of ['/', '/designs/console']) {
+    const html = await (await request.get(address)).text()
+    const fonts = html.match(/<link[^>]+rel="preload"[^>]+as="font"/g) || []
+    expect(fonts.length, `${address} asks for ${fonts.length} fonts before anything else`).toBeLessThan(10)
+  }
+})
+
 for (const [size, s] of Object.entries(SIZES)) {
   test.describe(`gallery, ${size}`, () => {
     test.use(sized(s))

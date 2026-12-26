@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Writes designs/index.js, the list of built designs, from the folders in designs/.
+// Writes the lists of built designs (designs/index.js, built.js and site.js) from the folders in designs/.
 // It runs before every dev and build command, so adding a design is adding a folder: nothing to register.
 // ONLY=slug (or ONLY=slug,other) lists just those designs. A build then skips every other design and its fonts,
 // which is much faster on a first build. It also drops the other designs' fonts from the build cache, so the
@@ -39,18 +39,40 @@ if (unknown.length) {
 }
 if (only.length) slugs.splice(0, slugs.length, ...slugs.filter((s) => only.includes(s)))
 slugs.sort((a, b) => order.indexOf(a) - order.indexOf(b))
-const lines = ['// Written by scripts/list-designs.mjs from the folders in designs/. Do not edit: it is rewritten on every dev and build.', "import dynamic from 'next/dynamic'"]
+const NOTE = '// Written by scripts/list-designs.mjs from the folders in designs/. Do not edit: it is rewritten on every dev and build.'
+const has = (slug, file) => fs.existsSync(path.join(dir, slug, file))
+const write = (name, lines) => {
+  const out = path.join(dir, name)
+  const text = lines.join('\n')
+  if (!fs.existsSync(out) || fs.readFileSync(out, 'utf8') !== text) fs.writeFileSync(out, text)
+}
+
+// index.js: every design, each loaded when it is asked for. Only the demo pages import it. A page that imports
+// it is built with the code and the fonts of every design within reach.
+const lines = [NOTE, "import dynamic from 'next/dynamic'"]
 slugs.forEach((slug, i) => {
   lines.push(`import info${i} from './${slug}/design.json'`)
-  if (fs.existsSync(path.join(dir, slug, 'preview.webp'))) lines.push(`import preview${i} from './${slug}/preview.webp'`)
+  if (has(slug, 'preview.webp')) lines.push(`import preview${i} from './${slug}/preview.webp'`)
 })
 lines.push('', 'export const DESIGNS = [')
 slugs.forEach((slug, i) => {
-  const preview = fs.existsSync(path.join(dir, slug, 'preview.webp')) ? `preview: preview${i}, ` : ''
+  const preview = has(slug, 'preview.webp') ? `preview: preview${i}, ` : ''
   lines.push(`  { ...info${i}, ${preview}Component: dynamic(() => import('./${slug}')) },`)
 })
 lines.push(']', '', 'export const findDesign = (slug) => DESIGNS.find((d) => d.slug === slug)', '')
-const out = path.join(dir, 'index.js')
-const text = lines.join('\n')
-if (!fs.existsSync(out) || fs.readFileSync(out, 'utf8') !== text) fs.writeFileSync(out, text)
+write('index.js', lines)
+
+// built.js: which designs are built and their pictures, with none of their code. The gallery's own pages
+// import this one, so they do not carry the designs or their fonts.
+const built = [NOTE]
+slugs.forEach((slug, i) => has(slug, 'preview.webp') && built.push(`import preview${i} from './${slug}/preview.webp'`))
+built.push('', 'export const BUILT = [')
+slugs.forEach((slug, i) => built.push(`  { slug: '${slug}', preview: ${has(slug, 'preview.webp') ? `preview${i}` : 'null'} },`))
+built.push(']', '', 'export const findBuilt = (slug) => BUILT.find((d) => d.slug === slug)', '')
+write('built.js', built)
+
+// site.js: the one design of a person's own site, so that `npm run build:site` builds that design and no other.
+// DESIGN=<slug> chooses it; without it, the first design in the catalogue.
+const chosen = slugs.includes(process.env.DESIGN) ? process.env.DESIGN : slugs[0]
+write('site.js', [NOTE, `import info from './${chosen}/design.json'`, `import Component from './${chosen}'`, '', 'export const DESIGN = { ...info, Component }', `export const SLUGS = ${JSON.stringify(slugs)}`, ''])
 console.log(only.length ? `designs: ${slugs.length} of ${all} listed because ONLY is set (${slugs.join(', ')})` : `designs: ${slugs.length} built (${slugs.join(', ')})`)

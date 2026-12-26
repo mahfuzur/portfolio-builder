@@ -1,10 +1,9 @@
 // One design filled with one résumé, and the page head that goes with it.
 // The gallery's demo pages and a person's own site both render this.
+// The page that renders it chooses the design, so this file does not import the list of them.
 import Head from 'next/head'
-import { findDesign } from '../designs'
 
-export default function DesignPage({ slug, resume }) {
-  const design = findDesign(slug)
+export default function DesignPage({ design, resume }) {
   const { name, label, summary } = resume.basics
   const title = label ? `${name} · ${label}` : name
   // one line for search results: whole words, 160 characters at most

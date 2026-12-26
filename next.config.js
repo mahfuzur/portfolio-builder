@@ -13,5 +13,8 @@ module.exports = {
   output: 'export',
   pageExtensions: site ? ['page.js', 'site.js'] : ['page.js', 'gallery.js'],
   turbopack: { root: __dirname },
+  // A site build compiles one design. It leaves the saved build cache alone, because writing to it would drop
+  // every other design's downloaded fonts, and the next gallery build would have to fetch all of them again.
+  ...(site ? { experimental: { turbopackFileSystemCacheForBuild: false } } : {}),
   ...profile,
 }

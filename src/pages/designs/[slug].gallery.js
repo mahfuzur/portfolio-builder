@@ -1,7 +1,7 @@
 // One design in the catalogue: its brief, and its live demo when it has been built.
 import Head from 'next/head'
 import Link from 'next/link'
-import { findDesign } from '../../../designs'
+import { findBuilt } from '../../../designs/built'
 import { FAMILIES, briefSlugs, loadBrief, loadCards } from '../../../lib/briefs.mjs'
 import Brief from '../../gallery/Brief'
 import Card from '../../gallery/Card'
@@ -33,7 +33,7 @@ const EFFORT = { 1: 'Small', 2: 'Medium', 3: 'Large' }
 const capital = (word) => word[0].toUpperCase() + word.slice(1)
 
 export default function Design({ brief, family, related }) {
-  const design = findDesign(brief.slug)
+  const design = findBuilt(brief.slug)
   return (
     <>
       <Head>
@@ -126,7 +126,7 @@ export default function Design({ brief, family, related }) {
               <h2>More in {family}</h2>
               <ul className={s.grid}>
                 {related.map((c) => {
-                  const d = findDesign(c.slug)
+                  const d = findBuilt(c.slug)
                   return <Card key={c.slug} card={c} preview={d?.preview} built={Boolean(d)} />
                 })}
               </ul>
