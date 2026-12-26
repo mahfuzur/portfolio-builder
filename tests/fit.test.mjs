@@ -54,6 +54,65 @@ test('what cannot work is refused before a build starts', () => {
   }
 })
 
+test('a folder that cannot be used is refused before a build starts, and nothing is written', () => {
+  const at = (name) => path.join(temp, 'refused', name)
+  const put = (name, text = 'mine') => {
+    fs.mkdirSync(path.dirname(at(name)), { recursive: true })
+    fs.writeFileSync(at(name), text)
+  }
+  put('a-file')
+  put('site/index.html', '<!doctype html><title>My own page</title>')
+  for (const name of ['picture/console.png', 'sheet/contact-sheet.png', 'page/index.html']) fs.mkdirSync(at(name), { recursive: true })
+  fs.symlinkSync(path.join(root, 'designs'), at('link'))
+  fs.symlinkSync(root, at('home'))
+  const cases = [
+    ['.', /cannot be the folder of this repository/],
+    [root, /cannot be the folder of this repository/],
+    [at('home'), /cannot be the folder of this repository/],
+    [at('link'), /cannot be inside designs/],
+    [at('link/fit-test-room'), /cannot be inside designs/],
+    [at('home/out/fit-test-room'), /cannot be inside out/],
+    [at('site'), /index\.html was not written by this command/],
+    [at('a-file'), /cannot be used: a file is in the way/],
+    [at('a-file/room'), /cannot be used: a file is in the way/],
+    [at('picture'), /console\.png is a folder/],
+    [at('sheet'), /contact-sheet\.png is a folder/],
+    [at('page'), /index\.html is a folder/],
+  ]
+  // on a disk that ignores case, these are the same folders under another spelling
+  if (fs.existsSync(path.join(root, 'PACKAGE.JSON'))) cases.push(['Designs/fit-test-room', /cannot be inside designs/], ['OUT/fit-test-room', /cannot be inside out/])
+  const all = () => fs.readdirSync(at(''), { recursive: true }).sort()
+  const before = all()
+  for (const [out, says] of cases) {
+    const r = pretend([...minimal, '--designs', 'console', '--out', out, '--json'])
+    assert.equal(r.status, 1, `${out}\n${r.stderr}`)
+    assert.match(r.stderr, says)
+    assert.doesNotMatch(r.stderr, /^\s+at /m, 'a plain message, no stack trace')
+    assert.equal(r.stdout, '', 'nothing on stdout')
+    assert.ok(!fs.existsSync(asked), `no build for ${out}`)
+  }
+  assert.deepEqual(all(), before)
+  assert.equal(fs.readFileSync(at('site/index.html'), 'utf8'), '<!doctype html><title>My own page</title>')
+  for (const f of ['designs/fit-test-room', 'out/fit-test-room', 'index.html', 'console.png']) assert.ok(!fs.existsSync(path.join(root, f)), f)
+})
+
+test('FIT=1 turns the saved build cache off, and without it the config is the one on origin/main', (t) => {
+  // the config reads its settings when it is loaded, so each case gives it an environment of its own
+  const load = (text, env) => {
+    const module = {}
+    new Function('module', '__dirname', 'process', text)(module, root, { env })
+    return module.exports
+  }
+  const text = fs.readFileSync(path.join(root, 'next.config.js'), 'utf8')
+  const plain = load(text, {})
+  const fit = load(text, { FIT: '1' })
+  assert.equal(fit.experimental.turbopackFileSystemCacheForBuild, false)
+  assert.notEqual(plain.experimental?.turbopackFileSystemCacheForBuild, false)
+  const main = spawnSync('git', ['show', 'origin/main:next.config.js'], { cwd: root, encoding: 'utf8' })
+  if (main.status !== 0) return t.diagnostic('origin/main is not here, so the config was not compared with it')
+  assert.deepEqual(plain, load(main.stdout, {}))
+})
+
 test('the build gets the résumé, the designs and FIT=1, and a failed build ends the run', () => {
   const r = pretend([...minimal, '--designs', 'console, blackboard,console', '--out', path.join(temp, 'failed')], 1, { SITE: '1' })
   assert.equal(r.status, 1)
@@ -112,6 +171,36 @@ test('after a real build', async (t) => {
     } finally {
       fs.writeFileSync(demo, good)
     }
+  })
+
+  await t.test('a name that holds HTML is shown as text', () => {
+    const resume = JSON.parse(fs.readFileSync(path.join(root, 'tests/fixtures/minimal.json'), 'utf8'))
+    resume.basics.name = '<img src=x onerror=alert(1)> "Q" </title><script>alert(2)</script>'
+    const file = path.join(temp, 'html.json')
+    fs.writeFileSync(file, JSON.stringify(resume))
+    // the same folder as the real run: a page that fit wrote itself may be replaced
+    const r = pretend(['--resume', file, ...designs, '--out', out, '--wait', '100'])
+    assert.equal(r.status, 0, r.stderr)
+    const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8')
+    const safe = '&lt;img src=x onerror=alert(1)&gt; &quot;Q&quot; &lt;/title&gt;&lt;script&gt;alert(2)&lt;/script&gt;'
+    for (const text of [`<title>Fitting room: ${safe}</title>`, `<bdi>${safe}</bdi>`, `alt="${safe} in the design Console"`]) assert.ok(html.includes(text), text)
+    assert.doesNotMatch(html, /<script|<img src=x/i)
+  })
+
+  await t.test('without a contact sheet the pictures and the page stay, and the exit code is 2', () => {
+    // the sheet page asks for console.png and is told that it is not there
+    const lose = path.join(temp, 'lose.mjs')
+    const picture = path.join(out, 'console.png')
+    fs.writeFileSync(lose, `import fs from 'node:fs'\nconst has = fs.existsSync\nfs.existsSync = (p) => p !== ${JSON.stringify(picture)} && has(p)\n`)
+    assert.ok(fs.existsSync(path.join(out, 'contact-sheet.png')), 'a sheet from the run before')
+    const r = pretend([...minimal, ...designs, '--out', out, '--wait', '100', '--json'], 0, { NODE_OPTIONS: `--import=${lose}` })
+    assert.equal(r.status, 2, r.stderr)
+    assert.match(r.stderr, /The contact sheet could not be made/)
+    const said = JSON.parse(r.stdout)
+    assert.deepEqual([said.sheet, said.page, said.designs.map((d) => d.problems)], [null, path.join(out, 'index.html'), [[], []]])
+    assert.deepEqual(size(picture), [1280, 960])
+    assert.ok(!fs.existsSync(path.join(out, 'contact-sheet.png')), 'the earlier sheet does not pass for this one')
+    assert.ok(!fs.readFileSync(said.page, 'utf8').includes('contact-sheet.png'), 'the page does not lead to it')
   })
 
   await t.test('without Chrome the exit code is 3, and the message says how to look anyway', () => {
