@@ -43,6 +43,13 @@ If you installed from the shell, start a new session, or type `/reload-plugins` 
 
 If the repository is private, git on your computer must already be able to clone it. Claude Code does not ask for a password. `gh auth login` is one way to set this up.
 
+Claude Code downloads the repository to read the list, and gives up after 120 seconds. On a slow connection, add the marketplace with only the two folders it needs, then install as above:
+
+```bash
+claude plugin marketplace add OWNER/REPO --sparse .claude-plugin .claude
+claude plugin install portfolio-builder@portfolio-builder
+```
+
 ### Why you may see the skill twice
 
 If you installed the plugin and you also open Claude Code inside a clone, both of these appear:
@@ -59,8 +66,11 @@ claude plugin marketplace update portfolio-builder
 claude plugin update portfolio-builder@portfolio-builder
 ```
 
+To remove it, uninstall the plugin and then remove the marketplace, which holds the downloaded copy of the repository:
+
 ```bash
 claude plugin uninstall portfolio-builder@portfolio-builder
+claude plugin marketplace remove portfolio-builder
 ```
 
 ## Other agents, with the `skills` installer
@@ -102,12 +112,13 @@ Read from each tool's own documentation on 2026-12-27.
 
 ## For maintainers
 
-- `.claude-plugin/marketplace.json` lists one plugin, and its source is the skill's own folder. Do not change the source to `./`. Claude Code downloads the repository once to read the list. With `./` it would also copy all of it, with all 200 designs, into its plugin folder and install the npm packages there.
+- `.claude-plugin/marketplace.json` lists one plugin, and its source is the skill's own folder. Do not change the source to `./`. Claude Code downloads the repository when the marketplace is added, and again when it is updated and there are new commits. With `./` it would also copy all of it, with all 200 designs, into its plugin folder and install the npm packages there.
 - `.claude-plugin/plugin.json` describes the repository itself as a plugin. It is for trying the skill without installing it: `claude --plugin-dir .`
 - Neither file has a `version`. Claude Code then uses the commit, so people get each change when they update. With a `version`, they stay on the old copy until someone changes that number.
-- After changing these files or the skill, run both checks. The first does not notice a broken heading block in `SKILL.md`; the second does.
+- After changing these files or the skill, run all three checks. The first does not notice a broken heading block in `SKILL.md`. The second notices most of them. The third is the `skills` installer, which is stricter: it refuses a description that has a colon followed by a space and no quotes around it.
 
 ```bash
 claude plugin validate .
 claude plugin validate .claude/skills
+npx skills@latest add . --list
 ```
