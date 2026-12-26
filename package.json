@@ -16,7 +16,7 @@
     "check:briefs": "node briefs/_tools/check.mjs",
     "profile": "node scripts/profile-build.mjs",
     "test": "playwright test --project=chromium --project=webkit",
-    "test:firefox": "playwright test --project=firefox",
+    "test:firefox": "playwright test --project=firefox --max-failures=20",
     "test:resumes": "node scripts/test-resumes.mjs"
   },
   "engines": {

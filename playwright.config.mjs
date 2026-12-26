@@ -22,6 +22,7 @@ export default defineConfig({
     // the same graphics flags as scripts/shot.mjs, so a design takes the path its pictures were taken on
     { name: 'chromium', use: { browserName: 'chromium', channel: 'chromium', launchOptions: { args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } } },
     { name: 'webkit', use: { browserName: 'webkit' } },
-    { name: 'firefox', use: { browserName: 'firefox' } },
+    // a Firefox that cannot start is given up on quickly
+    { name: 'firefox', use: { browserName: 'firefox', launchOptions: { timeout: 30000 } } },
   ],
 })

@@ -8,7 +8,10 @@ import { SIZES, root, sideways, sized, watch } from './helpers.mjs'
 const total = fs.readFileSync(path.join(root, 'briefs/_registry.tsv'), 'utf8').trim().split('\n').length - 1
 const cards = (page) => page.getByRole('region', { name: 'Designs' }).locator('ul > li')
 const heading = (page) => page.getByRole('region', { name: 'Designs' }).getByRole('heading', { level: 2 })
-const background = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+// the gallery's own ground: the wrapper round the bar, painted by the stylesheet before any script runs
+const background = (page) => page.locator('header').first().evaluate((bar) => getComputedStyle(bar.parentElement).backgroundColor)
+// the page behind it, which a script colours to match once the page is running
+const behind = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor)
 const LIGHT = 'rgb(250, 250, 247)'
 const DARK = 'rgb(15, 15, 13)'
 
@@ -97,22 +100,23 @@ for (const [size, s] of Object.entries(SIZES)) {
       await page.emulateMedia({ colorScheme: 'light' })
       await page.goto('/')
       const theme = page.getByRole('group', { name: 'Theme' })
-      await expect.poll(() => background(page)).toBe(LIGHT)
+      expect(await background(page)).toBe(LIGHT)
 
       await theme.getByRole('button', { name: 'Dark theme' }).click()
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-      await expect.poll(() => background(page)).toBe(DARK)
+      expect(await background(page)).toBe(DARK)
       await page.reload()
-      await expect.poll(() => background(page)).toBe(DARK)
+      expect(await background(page)).toBe(DARK)
+      await expect.poll(() => behind(page)).toBe(DARK)
       await expect(theme.getByRole('button', { name: 'Dark theme' })).toHaveAttribute('aria-pressed', 'true')
 
       await page.emulateMedia({ colorScheme: 'dark' })
       await theme.getByRole('button', { name: 'Light theme' }).click()
-      await expect.poll(() => background(page)).toBe(LIGHT)
+      expect(await background(page)).toBe(LIGHT)
 
       await theme.getByRole('button', { name: 'Follow this device' }).click()
       await expect(page.locator('html')).not.toHaveAttribute('data-theme')
-      await expect.poll(() => background(page)).toBe(DARK)
+      expect(await background(page)).toBe(DARK)
     })
 
     test('the chosen card size survives a reload', async ({ page }) => {
