@@ -224,6 +224,83 @@
   text-wrap: pretty;
 }
 
+/* the prompt for an AI agent, before the designs */
+.ask {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px 40px;
+  margin-bottom: clamp(24px, 3vw, 36px);
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.ask h2 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.ask p {
+  margin-top: 6px;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 15px;
+}
+@media (min-width: 861px) {
+  .ask {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+}
+
+/* a text to copy: its box, its button, and what the button did */
+.copyBox {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* a text of many pages: the first lines show, and the rest scrolls inside the box */
+.copyLong {
+  height: 120px;
+  overflow-y: auto;
+}
+.copyRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+.copyRow button {
+  flex: none;
+  cursor: pointer;
+}
+.copyRow span {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+/* a phone has no room beside the button: the note gets a line of its own, kept free so nothing below it moves */
+@media (max-width: 560px) {
+  .copyRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .copyRow span {
+    min-height: 20px;
+  }
+}
+@media (max-width: 380px) {
+  .copyRow span {
+    min-height: 40px;
+  }
+}
+
 /* Small screens: search and the load picker on one row, the families as one row that swipes and stays at the top. */
 .browse {
   display: grid;
@@ -651,7 +728,7 @@
   }
 }
 
-/* ---- how it works, and the three steps on a design's page */
+/* ---- how it works */
 .how {
   margin-top: clamp(56px, 8vw, 112px);
   padding-top: clamp(36px, 5vw, 64px);
@@ -893,8 +970,78 @@
   margin-top: clamp(40px, 6vw, 72px);
   scroll-margin-top: calc(var(--bar) + 16px);
 }
-.use .howSteps {
+/* the two ways with an AI, side by side when there is room, and the steps by hand below them */
+.ways {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
   margin-top: 20px;
+}
+.way {
+  padding: 22px 24px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.way h3,
+.byHand h3 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.way p {
+  margin-top: 6px;
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 15px;
+}
+.way .copy {
+  margin-top: 14px;
+}
+.way .wayNote {
+  margin-top: 4px;
+  font-size: 14px;
+}
+.wayNote a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.byHand {
+  margin-top: 28px;
+}
+.byHand ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 14px 32px;
+  margin-top: 12px;
+  counter-reset: step;
+}
+.byHand li {
+  counter-increment: step;
+  font-size: 14px;
+}
+.byHand h4 {
+  font-weight: 600;
+}
+.byHand h4::before {
+  content: counter(step) '. ';
+}
+.byHand p {
+  margin-top: 2px;
+  color: var(--muted);
+}
+@media (min-width: 861px) {
+  .ways {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  /* the two cards share their rows, so both boxes begin at the same height whichever text above them is longer */
+  .way {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
 }
 
 /* the brief */

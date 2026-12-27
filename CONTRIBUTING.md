@@ -100,9 +100,9 @@ One design per pull request, on a branch named `design/<slug>`, touching only `d
 The description says what the design is and what a visitor does in it, shows its three pictures in the order desktop, tablet, phone, lists its settings, says which résumés and widths it was looked at with, and lists anything not done. Embed pictures with their address on the main branch, which starts working once the pull request is merged:
 
 ```
-![Desktop](https://github.com/OWNER/REPO/blob/main/designs/<slug>/preview.webp?raw=true)
-![Tablet](https://github.com/OWNER/REPO/blob/main/designs/<slug>/tablet.webp?raw=true)
-![Phone](https://github.com/OWNER/REPO/blob/main/designs/<slug>/phone.webp?raw=true)
+![Desktop](https://github.com/mahfuzur/portfolio-builder/blob/main/designs/<slug>/preview.webp?raw=true)
+![Tablet](https://github.com/mahfuzur/portfolio-builder/blob/main/designs/<slug>/tablet.webp?raw=true)
+![Phone](https://github.com/mahfuzur/portfolio-builder/blob/main/designs/<slug>/phone.webp?raw=true)
 ```
 
 Commits must not carry a personal email address. Use the no-reply address of your GitHub account.

@@ -2,14 +2,12 @@
 
 The skill is a set of written steps that a coding agent follows to turn your CV into a website. It lives in one file, `.claude/skills/portfolio/SKILL.md`. Every way of installing below uses that file.
 
-`OWNER/REPO` stands for this repository's address on GitHub.
-
 ## Recommended: clone the repository
 
 A clone is all you need. The skill runs this repository's own commands, so it has to work inside a clone in any case.
 
 ```bash
-git clone https://github.com/OWNER/REPO.git portfolio-builder
+git clone https://github.com/mahfuzur/portfolio-builder.git portfolio-builder
 cd portfolio-builder
 ```
 
@@ -23,19 +21,19 @@ Then start your agent in that folder.
 Use this if you want the skill in every folder. Type this in Claude Code:
 
 ```text
-/plugin install portfolio-builder --marketplace OWNER/REPO
+/plugin install portfolio-builder --marketplace mahfuzur/portfolio-builder
 ```
 
 Or run this in your shell:
 
 ```bash
-claude plugin install portfolio-builder --marketplace OWNER/REPO
+claude plugin install portfolio-builder --marketplace mahfuzur/portfolio-builder
 ```
 
 The first needs Claude Code 2.1.275 or newer, the second 2.1.292 or newer. On an older version, run two commands in your shell:
 
 ```bash
-claude plugin marketplace add OWNER/REPO
+claude plugin marketplace add mahfuzur/portfolio-builder
 claude plugin install portfolio-builder@portfolio-builder
 ```
 
@@ -46,7 +44,7 @@ If the repository is private, git on your computer must already be able to clone
 Claude Code downloads the repository to read the list, and gives up after 120 seconds. On a slow connection, add the marketplace with only the two folders it needs, then install as above:
 
 ```bash
-claude plugin marketplace add OWNER/REPO --sparse .claude-plugin .claude
+claude plugin marketplace add mahfuzur/portfolio-builder --sparse .claude-plugin .claude
 claude plugin install portfolio-builder@portfolio-builder
 ```
 
@@ -78,10 +76,10 @@ claude plugin marketplace remove portfolio-builder
 [`skills`](https://github.com/vercel-labs/skills) is a separate tool that copies a skill to the place each agent looks. It needs Node 22.20 or newer, which is newer than this project needs. Run the line for your agent in the folder where you want to work:
 
 ```bash
-npx skills add OWNER/REPO --skill portfolio -a codex
-npx skills add OWNER/REPO --skill portfolio -a cursor
-npx skills add OWNER/REPO --skill portfolio -a gemini-cli
-npx skills add OWNER/REPO --skill portfolio -a claude-code
+npx skills add mahfuzur/portfolio-builder --skill portfolio -a codex
+npx skills add mahfuzur/portfolio-builder --skill portfolio -a cursor
+npx skills add mahfuzur/portfolio-builder --skill portfolio -a gemini-cli
+npx skills add mahfuzur/portfolio-builder --skill portfolio -a claude-code
 ```
 
 Add `-g` to install it for every folder. The first three put the skill in `.agents/skills/`. The last one puts it in `.claude/skills/`.

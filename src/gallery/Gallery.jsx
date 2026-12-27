@@ -1,7 +1,9 @@
 // The catalogue: every design as a card, with search and filters kept in the address so a view can be shared.
 import { useRouter } from 'next/router'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { agentPrompt } from '../../lib/agent-prompt.mjs'
 import Card from './Card'
+import Copy from './Copy'
 import { Dots, Search, Tiles } from './Icons'
 import { DENSITY } from './Shell'
 import s from './gallery.module.css'
@@ -92,6 +94,16 @@ export default function Gallery({ cards, families, built }) {
         <p>
           {allBuilt ? `${cards.length} open-source designs, each with a live demo.` : `${cards.length} open-source designs, ${ready} of them with a live demo so far.`} Pick one, add your résumé and host it for free.
         </p>
+      </section>
+
+      <section className={s.ask} aria-labelledby="ask">
+        <div>
+          <h2 id="ask">Have an AI agent? Give it your CV.</h2>
+          <p>
+            For Claude Code, Codex, Cursor or another agent with a terminal. It shows you your own details in finished designs and builds the one you pick. Each design’s page has a prompt for that design, and one for AI chat apps.
+          </p>
+        </div>
+        <Copy text={agentPrompt()} label="Prompt for a coding agent" button="Copy the agent prompt" quiet />
       </section>
 
       <div className={s.browse} id="designs">
