@@ -132,6 +132,8 @@ Dates are written `2024`, `2024-06` or `2024-06-30`. Leave out `endDate` for a j
 
 To build from another file without touching the sample: `RESUME=path/to/file.json DESIGN=console npm run build:site`.
 
+If your site will not be at the top of its address but under a path, such as `https://example.com/me/`, give the path when you build: `BASE_PATH=/me DESIGN=console npm run build:site`. The files in `out/` then expect to be served from that path.
+
 ## Change how a design looks
 
 Each design has a `design.json` in its folder with the settings it supports, and a README that explains them. For Console that is the opening theme, which commands exist and in what order, and two colours per theme. Past those settings the code is yours to change.
@@ -177,6 +179,7 @@ npm run profile         # which designs are slow to build, and with which résum
 npm test                # browser tests of the built site, in Chromium and WebKit
 npm run test:firefox    # the same tests in Firefox (reported, not yet required)
 npm run test:resumes    # the demo tests again, with the site built from other résumés
+npm run test:tools      # tests of the fitting room, the preview server, the base path setting and the conversion prompt
 npm run lighthouse      # Lighthouse scores for the gallery and every demo, as a phone loads them
 npm run cost            # how hard each design works the browser, beside what its brief says
 ```
@@ -184,6 +187,8 @@ npm run cost            # how hard each design works the browser, beside what it
 `npm run profile` builds the gallery once for each résumé in `tests/fixtures/`, times every page inside the build, and writes the tables to `profile/build-times.md`. It takes a few minutes. Run it alone, because other heavy work on the computer makes every number larger.
 
 `npm test` needs `npm run build` first and the browsers that [Playwright](https://playwright.dev) downloads with `npx playwright install`. It opens every design's demo at phone, tablet and desktop width and fails if a page has a script error, a file that does not load, almost no text, or sideways scrolling on a phone or tablet. It also walks through the gallery: search, families, a design page, the theme and the card size. It takes about fifteen minutes. `ONLY=console,blackboard npm test` tests only those designs' demos.
+
+`npm run test:tools` needs `npm run build` first and Chrome on the computer. One of its tests builds two designs itself, which replaces `out/`, so run `npm run build` again afterwards. The test of the catalogue file is not in it, because its small gallery build can drop the other designs' downloaded fonts from the build cache: run `node --test tests/catalog.test.mjs` in a copy of the repository.
 
 `npm run lighthouse` and `npm run cost` also need `npm run build` first, and use the Chrome already on the computer. They measure one page at a time and write their tables to `profile/lighthouse.md` and `profile/browser-cost.md`. `npm run lighthouse` also writes `profile/lighthouse-elements.md`: for each check that fails, the elements it points at in each design, and for each page whose layout shifts, what moved. Both record a baseline: nothing passes or fails. `npm run lighthouse` takes about fifteen minutes for all 200 demos and `npm run cost` about thirty. Give either some design names to measure only those.
 

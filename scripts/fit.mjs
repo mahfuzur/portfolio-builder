@@ -119,7 +119,7 @@ const FULL = 'out/ now holds only these designs. `npm run build` brings the full
 // the gallery build, limited to these designs. With --json its messages go to stderr.
 say(`Building ${slugs.length} design${slugs.length > 1 ? 's' : ''} with ${file}`)
 const building = Date.now()
-const built = spawnSync('npm run build', { cwd: root, shell: true, env: { ...process.env, RESUME: file, ONLY: slugs.join(','), FIT: '1', SITE: '' }, stdio: ['ignore', given.json ? 2 : 'inherit', 'inherit'] })
+const built = spawnSync('npm run build', { cwd: root, shell: true, env: { ...process.env, RESUME: file, ONLY: slugs.join(','), FIT: '1', SITE: '', BASE_PATH: '' }, stdio: ['ignore', given.json ? 2 : 'inherit', 'inherit'] })
 // every fitting build downloads its designs' fonts again, because it does not save them, so a slow answer can end it
 if (built.status !== 0) {
   unmake()

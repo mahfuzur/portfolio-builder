@@ -23,7 +23,7 @@ export default function Card({ card, preview, built, as: Heading = 'h3' }) {
       </div>
       <p className={s.line}>{card.line}</p>
       {built && (
-        <a className={s.demo} href={`/demo/${card.slug}`} tabIndex={-1} aria-label={`Open the live demo of ${card.name}`}>
+        <a className={s.demo} href={`${process.env.BASE_PATH}/demo/${card.slug}`} tabIndex={-1} aria-label={`Open the live demo of ${card.name}`}>
           Live demo <Out />
         </a>
       )}

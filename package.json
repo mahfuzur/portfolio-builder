@@ -19,6 +19,7 @@
     "test": "playwright test --project=chromium --project=webkit",
     "test:firefox": "playwright test --project=firefox --max-failures=20",
     "test:resumes": "node scripts/test-resumes.mjs",
+    "test:tools": "node --test tests/convert-prompt.test.mjs tests/base-path-config.test.mjs tests/preview.test.mjs tests/fit.test.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
     "cost": "node scripts/browser-cost.mjs"
   },

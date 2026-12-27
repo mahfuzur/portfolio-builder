@@ -37,14 +37,14 @@ export default function Frame({ slug, name }) {
         <span className={s.frameSize} aria-hidden="true">
           {w} × {h}
         </span>
-        <a className={s.open} href={`/demo/${slug}`}>
+        <a className={s.open} href={`${process.env.BASE_PATH}/demo/${slug}`}>
           Open full screen <Out />
         </a>
       </div>
       <div ref={box} className={s.stage}>
         {scale > 0 && (
           <div className={s.screen} style={{ width: w * scale, height: h * scale }}>
-            <iframe src={`/demo/${slug}`} title={`${name}, live demo`} style={{ width: w, height: h, transform: `scale(${scale})` }} />
+            <iframe src={`${process.env.BASE_PATH}/demo/${slug}`} title={`${name}, live demo`} style={{ width: w, height: h, transform: `scale(${scale})` }} />
           </div>
         )}
       </div>

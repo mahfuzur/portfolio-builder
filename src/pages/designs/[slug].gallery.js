@@ -58,7 +58,7 @@ export default function Design({ brief, family, related }) {
               <p className={s.lede}>{brief.lede}</p>
               {design && (
                 <p className={s.actions}>
-                  <a className={s.primary} href={`/demo/${brief.slug}`}>
+                  <a className={s.primary} href={`${process.env.BASE_PATH}/demo/${brief.slug}`}>
                     Open live demo <Out />
                   </a>
                   <a className={s.secondary} href="#use">
