@@ -77,15 +77,17 @@ async function draw(design, resume, { page, query }) {
   return new Response(stream).text()
 }
 
-// Every file the design needs, and no other design's: Map of path -> bytes. The demo page's own scripts name the files
-// of all the designs, so they are taken along but not searched. The scripts that came with this design are searched
-// for what they load later.
-async function collect(pages) {
-  const shared = new Set()
-  for (const html of pages)
-    for (const [, start] of html.matchAll(/\.push\((\{"otherChunks":.*?\})\)/g)) for (const path of JSON.parse(start).otherChunks) shared.add(`_next/${path}`)
-  if (!shared.size) throw new Error('the demo page does not say which scripts it starts with')
+// the scripts and styles a page starts with, whichever design it shows
+const startsWith = (html) => {
+  const paths = [...html.matchAll(/\.push\((\{"otherChunks":.*?\})\)/g)].flatMap(([, start]) => JSON.parse(start).otherChunks)
+  if (!paths.length) throw new Error('a page does not say which scripts it starts with')
+  return paths.map((path) => `_next/${path}`)
+}
 
+// Every file the design needs, and no other design's: Map of path -> bytes. The demo page's own scripts name the files
+// of all the designs, so they are taken along but not searched. The scripts every page has, and the ones that came
+// with this design, are searched for what they load later.
+async function collect(demoPage, notFound) {
   const files = new Map()
   const queue = []
   const want = (path, search) => {
@@ -93,12 +95,13 @@ async function collect(pages) {
     files.set(path, null)
     queue.push({ path, search })
   }
-  for (const path of shared) want(path, path.endsWith('.css'))
+  for (const path of startsWith(notFound)) want(path, true)
+  for (const path of startsWith(demoPage)) want(path, path.endsWith('.css'))
   // Next goes by this list when it opens a page by its name, which it does for its error page
   const { [DEMO]: demo, '/_error': error } = window.__BUILD_MANIFEST || {}
   if (!demo || !error) throw new Error("Next's list of pages does not have the demo page")
   for (const path of [...demo, ...error]) want(`_next/${path}`, false)
-  for (const html of pages) for (const [, path] of html.matchAll(/(?:src|href)="\/(_next\/static\/[^"]+|favicon\.svg)"/g)) want(path, /^_next\/static\/chunks\/(?!turbopack-)/.test(path))
+  for (const html of [notFound, demoPage]) for (const [, path] of html.matchAll(/(?:src|href)="\/(_next\/static\/[^"]+|favicon\.svg)"/g)) want(path, /^_next\/static\/chunks\/(?!turbopack-)/.test(path))
 
   const fetchOne = async ({ path, search }) => {
     const bytes = await get(path)
@@ -124,7 +127,7 @@ export async function packSite(slug, resume) {
   const [demo, notFound] = await Promise.all([get(`demo/${slug}`).then(textOf), getNotFound()])
   const old = JSON.parse(demo.match(DATA)?.[1] || '{}')
   if (old.page !== DEMO || old.query?.slug !== slug) throw new Error(`/demo/${slug} is not the page that was expected`)
-  const files = await collect([demo, notFound])
+  const files = await collect(demo, notFound)
 
   const { title, description } = pageHead(resume.basics)
   const head = `<title data-next-head="">${escape(title)}</title>` + (description ? `<meta name="description" content="${escape(description)}" data-next-head=""/>` : '')
