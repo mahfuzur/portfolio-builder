@@ -1,0 +1,11 @@
+# Read by hosts that take a _headers file, such as Netlify and Cloudflare. Other hosts ignore it.
+#
+# The scripts, styles, fonts and pictures under /_next/static/ have a hash of their contents in their names. The
+# few files that do not are in a folder named after the build, and every build makes a new folder. Either way a
+# file that changes gets a new address, so a browser can keep its copy for a year without asking again.
+# This is the header `next start` sends for the same files.
+#
+# Nothing else is listed on purpose. Pages keep the host's own rule and are checked on every visit, so a new
+# deploy shows at once.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

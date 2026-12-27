@@ -1,3 +1,7 @@
+## Making someone's portfolio from their CV
+
+When the request is to turn a CV or résumé into a portfolio site, follow [.claude/skills/portfolio/SKILL.md](.claude/skills/portfolio/SKILL.md) step by step. It uses the finished designs and needs no code changes. The rest of this file is for work on the code of this repository.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

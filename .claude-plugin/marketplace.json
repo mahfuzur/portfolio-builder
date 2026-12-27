@@ -1,0 +1,19 @@
+{
+  "name": "portfolio-builder",
+  "description": "The Portfolio Builder skill for coding agents.",
+  "owner": {
+    "name": "Portfolio Builder contributors"
+  },
+  "plugins": [
+    {
+      "name": "portfolio-builder",
+      "source": "./.claude/skills/portfolio",
+      "description": "Turn a CV into a portfolio website: see your own name and work in finished designs, pick one, and publish it to your own hosting account.",
+      "author": {
+        "name": "Portfolio Builder contributors"
+      },
+      "license": "MIT",
+      "keywords": ["portfolio", "resume", "cv", "website"]
+    }
+  ]
+}
