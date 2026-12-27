@@ -2,10 +2,13 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import { findBuilt } from '../../../designs/built'
+import { agentPrompt, installGuide } from '../../../lib/agent-prompt.mjs'
 import { FAMILIES, briefSlugs, loadBrief, loadCards } from '../../../lib/briefs.mjs'
+import { CONVERT_PROMPT } from '../../../lib/convert-prompt.mjs'
 import Brief from '../../gallery/Brief'
 import Card from '../../gallery/Card'
 import Chip from '../../gallery/Chip'
+import Copy from '../../gallery/Copy'
 import Frame from '../../gallery/Frame'
 import { Out } from '../../gallery/Icons'
 import Shell from '../../gallery/Shell'
@@ -34,6 +37,7 @@ const capital = (word) => word[0].toUpperCase() + word.slice(1)
 
 export default function Design({ brief, family, related }) {
   const design = findBuilt(brief.slug)
+  const guide = installGuide()
   return (
     <>
       <Head>
@@ -90,28 +94,55 @@ export default function Design({ brief, family, related }) {
           {design ? (
             <>
               <Frame slug={brief.slug} name={brief.name} />
-              <section className={s.use} id="use">
+              {/* the key empties the "Copied" notes when the visitor goes on to another design */}
+              <section className={s.use} id="use" key={brief.slug}>
                 <h2>Use this design</h2>
-                <ol className={s.howSteps}>
-                  <li>
-                    <h3>Get the code</h3>
+                <div className={s.ways}>
+                  <div className={s.way}>
+                    <h3>Ask your coding agent</h3>
                     <p>
-                      Get the repository and run <code>npm install</code>.
+                      For Claude Code, Codex, Cursor or another agent that can run commands on your computer. Paste this and add your CV. The agent asks about anything unclear, shows you the result, and asks before it puts anything online.
                     </p>
-                  </li>
-                  <li>
-                    <h3>Add your résumé</h3>
+                    <Copy text={agentPrompt(brief)} label="Prompt for a coding agent" button="Copy the agent prompt" />
+                    {guide ? (
+                      <p className={s.wayNote}>
+                        In Claude Code you can also <a href={guide}>install the steps as a plugin</a>.
+                      </p>
+                    ) : (
+                      <p className={s.wayNote}>Start the agent in your copy of the repository, or tell it where to find one.</p>
+                    )}
+                  </div>
+                  <div className={s.way}>
+                    <h3>Only have an AI chat app?</h3>
                     <p>
-                      Put your details in <code>content/resume.json</code>.
+                      For ChatGPT, Claude or Gemini in a browser. Paste this together with your CV: the chat app turns the CV into the résumé file this project reads. Building the site from that file still needs a computer with Node.js, or a coding agent.
                     </p>
-                  </li>
-                  <li>
-                    <h3>Build and host</h3>
-                    <p>
-                      Run <code>DESIGN={brief.slug} npm run build:site</code>. Your site is in the <code>out</code> folder, ready for any static host.
-                    </p>
-                  </li>
-                </ol>
+                    <Copy text={CONVERT_PROMPT} label="Prompt for an AI chat app" button="Copy the chat prompt" />
+                  </div>
+                </div>
+                <div className={s.byHand}>
+                  <h3>By hand</h3>
+                  <ol>
+                    <li>
+                      <h4>Get the code</h4>
+                      <p>
+                        Get the repository and run <code>npm install</code>.
+                      </p>
+                    </li>
+                    <li>
+                      <h4>Add your résumé</h4>
+                      <p>
+                        Put your details in <code>content/resume.json</code>.
+                      </p>
+                    </li>
+                    <li>
+                      <h4>Build and host</h4>
+                      <p>
+                        Run <code>DESIGN={brief.slug} npm run build:site</code>. Your site is in the <code>out</code> folder, ready for any static host.
+                      </p>
+                    </li>
+                  </ol>
+                </div>
               </section>
             </>
           ) : (

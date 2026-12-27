@@ -27,11 +27,15 @@ An AI agent can do the work with you: it turns your CV into the résumé file, s
 
 **With a coding agent** that can run commands on your computer (Claude Code, Cursor, Codex or similar), paste this and add your CV:
 
-<!-- STUB (needs the owner): the public address of this repository, in place of OWNER/REPO here and in .claude/skills/portfolio/SKILL.md. -->
+<!-- STUB (needs the owner): the public address of this repository, in place of OWNER/REPO. Change it in lib/agent-prompt.mjs first, then here and in .claude/skills/portfolio/SKILL.md; tests/agent-prompt.test.mjs checks that they agree. -->
+
+<!-- BEGIN:agent-prompt -->
 
 ```text
 Make my portfolio website from my CV. Clone https://github.com/OWNER/REPO, open the clone, then read .claude/skills/portfolio/SKILL.md and follow it step by step. My CV is here: <path to the file, or paste the text>
 ```
+
+<!-- END:agent-prompt -->
 
 This works once the repository is public; until then, only people with access can clone it. If you have a clone already, open your agent in it and ask for a portfolio from your CV. The steps are in [the skill file](.claude/skills/portfolio/SKILL.md), and you can read them first.
 
