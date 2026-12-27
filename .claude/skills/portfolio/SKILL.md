@@ -39,7 +39,7 @@ If the address above still says `OWNER/REPO`, ask the person where they found th
 
 **Check Node.js.** `node --version` must be 20.9 or newer. If it is older or missing, ask the person to install the current LTS version from https://nodejs.org and stop until they have. (Publishing with Netlify's tool in step 10 needs 22.13, which the LTS version covers.)
 
-**Install.** Run `npm install`. It needs the network.
+**Install.** Run `npm install`. It needs the network. A warning that an install script was not run can be ignored.
 
 **Chrome** is used to take the pictures in step 7. You do not need to check for it now: the command in step 7 says when it is missing, and step 7 says what to do then.
 
@@ -84,7 +84,7 @@ The format is JSON Resume plus one part of this project's own, `extras`. Leave o
 
 - *Headline.* If the CV has none, use the title of the current job as `label`, because most designs show one, and tell the person. With no current job, leave it out.
 - *The text that introduces them,* under a heading such as Profile, Summary or About, is `basics.summary`. Keep the breaks between paragraphs as a blank line.
-- *A second text about them,* such as "About me" beside "Profile", or a part with a label such as "Why I do this:", goes in `extras`: why they do this work in `why`, how they work in `how`, life outside work in `outside`, what they want next in `next`. Keep the CV's words, and do not put one sentence in two fields. (If the CV itself repeats a sentence, keep each copy where it is.) Drop a label that only repeats what the field means, and leave the rest as it is, even if it now starts with a small letter. A sentence that fits none of the four goes at the end of `basics.summary`.
+- *A second text about them,* such as "About me" beside "Profile", or a part with a label such as "Why I do this:", goes in `extras`: why they do this work in `why`, how they work in `how`, life outside work in `outside`, what they want next in `next`. Keep the CV's words, and do not put one sentence in two fields. (If the CV itself repeats a sentence, keep each copy where it is.) Drop a label that only repeats what the field means, start what is left with a capital letter, and change nothing else. When one paragraph has no labels, give each sentence to the field it answers; that is your reading of it, so show the person the result in the summary of step 5. A sentence that fits none of the four goes at the end of `basics.summary`.
 - *A side project,* one the CV itself calls that, goes in `extras.sideProject` only, not in `projects` too. If there are more, the first goes there and the others in `projects`. What is under a plain heading such as "Projects" stays in `projects`.
 - *Jobs and projects.* Plain text goes in `summary` for a job and `description` for a project. Bullet points go in `highlights`. A line of tags or tools under a project goes in its `keywords`.
 - *Two jobs at one employer* are two entries with the same `name`.
@@ -116,7 +116,8 @@ Repairing what a PDF did to the text, such as a word split over two lines, is no
 
 **Two cases that are not guesses:**
 
-- One date on something finished ("BSc, 2013", or the year 2020 for a past job dated only "Summer 2020") goes in `endDate`, with no `startDate`. It then shows as that year alone.
+- One date on a degree or course that is finished ("BSc, 2013") goes in `endDate`, with no `startDate`.
+- A past job or project that the CV dates to one year or one season ("2020", "Summer 2020") gets that year in both `startDate` and `endDate`. It then shows as that year alone. With only an end date, some designs print "until 2020", which says more than the CV does.
 - A job the CV marks as current ("Present") with no start date is fine. It has no dates in the file, and it is the current job.
 
 ## Step 4. Ask once, before anything is built
@@ -163,7 +164,7 @@ Ask these four questions. The person may answer "you choose" to any of them. If 
 A guide to the values, not a rule:
 
 - **Serious:** `print`, `movement`, `paper`, `science`. **Technical:** `screen`, `machine`. **Warm:** `craft`, `nature`, `place`, `art`. **Playful:** `game`, `stage`, `spatial`.
-- **Calm:** `still`, `fade`, `press`, `wipe`, `counter`. **Full of movement:** `camera`, `fluid`, `particle`, `physics`, `parallax`, `zoomcont`, `morph`, `spin`, `bounce`. The others lie between; the "Motion" section of a design's brief says exactly what moves.
+- **Calm:** `still`, `fade`, `press`, `wipe`, `counter`. **Full of movement:** `camera`, `fluid`, `particle`, `physics`, `parallax`, `zoomcont`, `morph`, `spin`, `bounce`. The others lie between; the "Motion" section of a design's brief says exactly what moves. For someone who wants little movement, take the calm ones first. One that lies between is fine when its brief says the movement is slow or happens once: say so when you show it.
 - **Scrolled:** the navigation `scroll`. With any other value the visitor does something to move on; the brief's "Layout and navigation" section says what.
 
 Choose exactly twelve that fit the answers and still differ from each other: at least four families, no more than three from one, and no more than two with `heavy` browser cost, because 3D scenes can look worse in a picture than live. Read the brief of any design you are unsure about: it is the file in `briefs/` whose name ends in `-<slug>.md`. If the CV is short, or has no projects, read the "Any person's content" section too.
@@ -193,7 +194,7 @@ It prints one JSON object that lists each design's `picture` and `problems`. Tak
 
 If the command was stopped before it ended, it had too little time: run it again with a longer limit.
 
-**Look at the pictures yourself first,** if you can open images. A blank picture, or text that is cut off or overlaps, counts as a problem. If a picture was taken in the middle of an opening animation, run the command again with `--wait 8000`.
+**Look at the pictures yourself first,** if you can open images. A blank picture, or text that overlaps or is cut off in the middle of the screen, counts as a problem. A picture shows only the first screen of a design, so a long page that ends at the bottom edge of the picture is not a problem. If a picture was taken in the middle of an opening animation, run the command again with `--wait 8000`.
 
 **Replacing a design.** Drop each design that has a problem, choose another from step 6 and run the command again with all twelve slugs, because each run builds only the designs it is given. Do this twice at most, then go on with the designs that work. Tell the person which designs you dropped and why.
 
