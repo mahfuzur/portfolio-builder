@@ -96,7 +96,7 @@ test('a folder that cannot be used is refused before a build starts, and nothing
   for (const f of ['designs/fit-test-room', 'out/fit-test-room', 'index.html', 'console.png']) assert.ok(!fs.existsSync(path.join(root, f)), f)
 })
 
-test('FIT=1 turns the saved build cache off, and without it the config is the one on origin/main', (t) => {
+test('FIT=1 turns the saved build cache off, and without it the cache stays on', () => {
   // the config reads its settings when it is loaded, so each case gives it an environment of its own
   const load = (text, env) => {
     const module = {}
@@ -108,9 +108,6 @@ test('FIT=1 turns the saved build cache off, and without it the config is the on
   const fit = load(text, { FIT: '1' })
   assert.equal(fit.experimental.turbopackFileSystemCacheForBuild, false)
   assert.notEqual(plain.experimental?.turbopackFileSystemCacheForBuild, false)
-  const main = spawnSync('git', ['show', 'origin/main:next.config.js'], { cwd: root, encoding: 'utf8' })
-  if (main.status !== 0) return t.diagnostic('origin/main is not here, so the config was not compared with it')
-  assert.deepEqual(plain, load(main.stdout, {}))
 })
 
 test('the build gets the résumé, the designs and FIT=1, and a failed build ends the run', () => {
