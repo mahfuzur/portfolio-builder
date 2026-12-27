@@ -1,7 +1,7 @@
 // "Use this design" on a design's page and the short block on the home page: the prompts a visitor copies for an
-// AI agent or a chat app. The texts are read from lib/, so these tests hold with the placeholder address and the real one.
+// AI agent or a chat app. The texts are read from lib/.
 import { expect, test } from '@playwright/test'
-import { agentPrompt, installGuide } from '../../lib/agent-prompt.mjs'
+import { INSTALL_GUIDE, REPOSITORY, agentPrompt } from '../../lib/agent-prompt.mjs'
 import { CONVERT_PROMPT } from '../../lib/convert-prompt.mjs'
 import { SIZES, sideways, sized, watch } from './helpers.mjs'
 
@@ -10,7 +10,8 @@ const section = (page) => page.locator('#use')
 const agentButton = (within) => within.getByRole('button', { name: 'Copy the agent prompt' })
 const chatButton = (within) => within.getByRole('button', { name: 'Copy the chat prompt' })
 const copied = (page) => page.evaluate(() => window.copied)
-const selected = (page) => page.evaluate(() => document.activeElement.value?.slice(document.activeElement.selectionStart, document.activeElement.selectionEnd))
+const selected = (page) => page.evaluate(() => (document.activeElement.getAttribute('role') === 'textbox' ? window.getSelection().toString() : null))
+const hidden = (box) => box.evaluate((el) => el.scrollHeight - el.clientHeight)
 const levels = (page) => page.locator('main :is(h1, h2, h3, h4, h5, h6)').evaluateAll((list) => list.map((h) => Number(h.tagName[1])))
 
 // a clipboard of our own, because WebKit gives a test no permission to use the real one
@@ -30,12 +31,14 @@ for (const [size, s] of Object.entries(SIZES)) {
       await expect(section(page).getByRole('heading', { level: 2 })).toHaveText('Use this design')
       await expect(section(page).getByRole('heading', { level: 3 })).toHaveText(['Ask your coding agent', 'Only have an AI chat app?', 'By hand'])
       await expect(section(page).getByRole('heading', { level: 4 })).toHaveText(['Get the code', 'Add your résumé', 'Build and host'])
-      await expect(section(page).getByLabel('Prompt for an AI chat app')).toHaveValue(CONVERT_PROMPT)
+      expect(await section(page).getByLabel('Prompt for an AI chat app').textContent()).toBe(CONVERT_PROMPT)
 
       const box = section(page).getByLabel('Prompt for a coding agent')
-      await expect(box).toHaveValue(agentPrompt(CONSOLE))
-      await expect(box).toHaveValue(/with the design "Console" \(console\)/)
-      await expect(box).toHaveAttribute('readonly')
+      expect(await box.textContent()).toBe(agentPrompt(CONSOLE))
+      await expect(box).toContainText('with the design "Console" (console)')
+      await expect(box).toContainText(`Clone ${REPOSITORY},`)
+      // all of it shows without a press or a scroll inside the box
+      expect(await hidden(box)).toBe(0)
     })
 
     test('each button copies its own prompt and says so', async ({ page }) => {
@@ -67,7 +70,9 @@ for (const [size, s] of Object.entries(SIZES)) {
     test('the home page has the general prompt before the designs', async ({ page }) => {
       await page.goto('/')
       const block = page.getByRole('region', { name: 'Have an AI agent? Give it your CV.' })
-      await expect(block.getByLabel('Prompt for a coding agent')).toHaveValue(agentPrompt())
+      const box = block.getByLabel('Prompt for a coding agent')
+      expect(await box.textContent()).toBe(agentPrompt())
+      expect(await hidden(box)).toBe(0)
       await agentButton(block).click()
       await expect(block.locator('[aria-live="polite"]')).toHaveText('Copied')
       expect(await copied(page)).toBe(agentPrompt())
@@ -116,15 +121,11 @@ test('going on to the next design changes the prompt and forgets the last copy',
   await expect(section(page).locator('[aria-live="polite"]').first()).toHaveText('Copied')
   await page.getByRole('navigation', { name: 'Neighbouring designs' }).getByRole('link', { name: 'Blackboard' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Blackboard')
-  await expect(section(page).getByLabel('Prompt for a coding agent')).toHaveValue(agentPrompt({ name: 'Blackboard', slug: 'blackboard' }))
+  await expect(section(page).getByLabel('Prompt for a coding agent')).toHaveText(agentPrompt({ name: 'Blackboard', slug: 'blackboard' }))
   await expect(section(page).locator('[aria-live="polite"]')).toHaveText(['', ''])
 })
 
-test('the placeholder address is never shown, and the plugin link only with a real one', async ({ page, request }) => {
-  for (const address of ['/', '/designs/console']) expect(await (await request.get(address)).text()).not.toContain('OWNER/REPO')
+test('the plugin line links to the install guide in the repository', async ({ page }) => {
   await page.goto('/designs/console')
-  const link = section(page).getByRole('link', { name: 'install the steps as a plugin' })
-  const guide = installGuide()
-  if (guide) await expect(link).toHaveAttribute('href', guide)
-  else await expect(link).toHaveCount(0)
+  await expect(section(page).getByRole('link', { name: 'install the steps as a plugin' })).toHaveAttribute('href', INSTALL_GUIDE)
 })

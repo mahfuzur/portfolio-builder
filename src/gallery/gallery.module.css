@@ -253,18 +253,21 @@
 }
 
 /* a text to copy: its box, its button, and what the button did */
-.copy textarea {
-  display: block;
-  width: 100%;
+.copyBox {
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--bg);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  /* smaller letters make a phone zoom in when the box is tapped */
-  font-size: 16px;
+  font-size: 13px;
   line-height: 1.5;
-  resize: vertical;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* a text of many pages: the first lines show, and the rest scrolls inside the box */
+.copyLong {
+  height: 120px;
+  overflow-y: auto;
 }
 .copyRow {
   display: flex;
@@ -295,17 +298,6 @@
 @media (max-width: 380px) {
   .copyRow span {
     min-height: 40px;
-  }
-}
-@media (max-width: 640px) {
-  /* on the home page the designs should not be far down: three lines show, the rest scrolls */
-  .ask textarea {
-    height: 94px;
-  }
-}
-@media (min-width: 641px) {
-  .copy textarea {
-    font-size: 13px;
   }
 }
 

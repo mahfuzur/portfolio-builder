@@ -2,7 +2,7 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import { findBuilt } from '../../../designs/built'
-import { agentPrompt, installGuide } from '../../../lib/agent-prompt.mjs'
+import { INSTALL_GUIDE, agentPrompt } from '../../../lib/agent-prompt.mjs'
 import { FAMILIES, briefSlugs, loadBrief, loadCards } from '../../../lib/briefs.mjs'
 import { CONVERT_PROMPT } from '../../../lib/convert-prompt.mjs'
 import Brief from '../../gallery/Brief'
@@ -37,7 +37,6 @@ const capital = (word) => word[0].toUpperCase() + word.slice(1)
 
 export default function Design({ brief, family, related }) {
   const design = findBuilt(brief.slug)
-  const guide = installGuide()
   return (
     <>
       <Head>
@@ -104,20 +103,16 @@ export default function Design({ brief, family, related }) {
                       For Claude Code, Codex, Cursor or another agent that can run commands on your computer. Paste this and add your CV. The agent asks about anything unclear, shows you the result, and asks before it puts anything online.
                     </p>
                     <Copy text={agentPrompt(brief)} label="Prompt for a coding agent" button="Copy the agent prompt" />
-                    {guide ? (
-                      <p className={s.wayNote}>
-                        In Claude Code you can also <a href={guide}>install the steps as a plugin</a>.
-                      </p>
-                    ) : (
-                      <p className={s.wayNote}>Start the agent in your copy of the repository, or tell it where to find one.</p>
-                    )}
+                    <p className={s.wayNote}>
+                      In Claude Code you can also <a href={INSTALL_GUIDE}>install the steps as a plugin</a>.
+                    </p>
                   </div>
                   <div className={s.way}>
                     <h3>Only have an AI chat app?</h3>
                     <p>
                       For ChatGPT, Claude or Gemini in a browser. Paste this together with your CV: the chat app turns the CV into the résumé file this project reads. Building the site from that file still needs a computer with Node.js, or a coding agent.
                     </p>
-                    <Copy text={CONVERT_PROMPT} label="Prompt for an AI chat app" button="Copy the chat prompt" />
+                    <Copy text={CONVERT_PROMPT} label="Prompt for an AI chat app" button="Copy the chat prompt" long />
                   </div>
                 </div>
                 <div className={s.byHand}>
