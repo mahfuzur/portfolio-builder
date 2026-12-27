@@ -1,0 +1,151 @@
+/* "Try with your résumé": a strip under the bar, and the window it opens. Colours come from gallery.module.css. */
+.strip {
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 14px;
+}
+.stripIn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  width: 100%;
+  max-width: 1480px;
+  min-height: 52px;
+  margin: 0 auto;
+  padding: 4px var(--pad);
+}
+.status {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.status b {
+  font-weight: 600;
+}
+.small {
+  flex: none;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.small:hover {
+  border-color: var(--ink);
+}
+
+.dialog {
+  width: min(640px, 100% - 24px);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: clamp(18px, 4vw, 28px);
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+}
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.head h2 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.028em;
+}
+.note {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.drop {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 16px;
+  border: 1.5px dashed var(--muted);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.drop[data-over] {
+  border-color: var(--ink);
+  background: var(--panel);
+}
+.drop label {
+  font-weight: 600;
+}
+.dialog textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* smaller letters make a phone zoom in when the box is tapped */
+  font-size: 16px;
+  resize: vertical;
+}
+.drop [role='alert'] {
+  width: 100%;
+}
+.errors {
+  padding: 10px 14px;
+  border-left: 3px solid var(--ink);
+  background: var(--panel);
+}
+.errors p {
+  font-weight: 600;
+}
+.errors ul {
+  padding-left: 1.1em;
+  list-style: disc;
+  overflow-wrap: anywhere;
+}
+.drop button,
+.copy button {
+  cursor: pointer;
+}
+.drop button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.convert {
+  margin-top: 24px;
+}
+.convert h3 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.convert p {
+  margin: 4px 0 10px;
+  color: var(--muted);
+}
+.copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 10px;
+}
+@media (min-width: 641px) {
+  .dialog textarea {
+    font-size: 13px;
+  }
+}

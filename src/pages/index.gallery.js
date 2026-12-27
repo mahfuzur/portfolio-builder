@@ -4,6 +4,7 @@ import { BUILT } from '../../designs/built'
 import { FAMILIES, loadCards } from '../../lib/briefs.mjs'
 import Gallery from '../gallery/Gallery'
 import Shell from '../gallery/Shell'
+import TryOn from '../gallery/TryOn'
 
 export function getStaticProps() {
   const cards = loadCards()
@@ -23,6 +24,7 @@ export default function Home({ cards, families }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       <Shell>
+        <TryOn />
         <Gallery cards={cards} families={families} built={built} />
       </Shell>
     </>
