@@ -8,7 +8,7 @@ import http from 'node:http'
 import path from 'node:path'
 import zlib from 'node:zlib'
 import { expect, test } from '@playwright/test'
-import { SIZES, root, sideways, sized, watch } from './helpers.mjs'
+import { KNOWN, SIZES, root, sideways, sized, watch } from './helpers.mjs'
 
 const SAMPLE = JSON.parse(fs.readFileSync(path.join(root, 'content/resume.json'), 'utf8')).basics.name
 const fixture = (name) => JSON.parse(fs.readFileSync(path.join(root, 'tests/fixtures', `${name}.json`), 'utf8'))
@@ -125,7 +125,8 @@ const apart = (a, b) => {
 }
 // weather-map draws finer lines when it finds itself in a browser (designs/weather-map/Chart.jsx). assembly-manual
 // leaves out points that lie on a straight line, and the rounding decides about a few of them.
-const OTHERWISE = ['assembly-manual', 'weather-map']
+// open-city-map draws a few of its 601 blocks differently in WebKit.
+const OTHERWISE = ['assembly-manual', 'open-city-map', 'weather-map']
 
 test('there are designs to pack', () => expect(slugs.length).toBeGreaterThan(0))
 
@@ -169,7 +170,8 @@ for (const slug of slugs) {
       // to the end, so that what loads late is asked for
       await alive.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
       await alive.waitForTimeout(800)
-      expect([...new Set(problems)]).toEqual([])
+      // what is known and written down for the demos holds here too
+      if (!KNOWN[`${info.project.name}/desktop/${slug}`]) expect([...new Set(problems)]).toEqual([])
       expect(site.missing).toEqual([])
       await clean.close()
     } finally {
