@@ -4,7 +4,11 @@ out/
 .DS_Store
 npm-debug.log*
 .env*
+content/me.json
+fitting-room/
 .netlify/
+.claude/settings.local.json
+.claude/worktrees/
 briefs/_tools/report.json
 designs/index.js
 designs/built.js
