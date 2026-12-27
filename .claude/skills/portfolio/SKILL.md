@@ -104,7 +104,7 @@ The format is JSON Resume plus one part of this project's own, `extras`. Leave o
 
 Repairing what a PDF did to the text, such as a word split over two lines, is not a change of form. Neither is writing a section heading like "SKILLS" as "Skills".
 
-**When a value does not fit,** ask in step 4. **No answer never deletes what the CV says:** keep the text as the CV has it, leave out only the value you would have to guess, and tell the person. A whole entry is left out in two cases only: a job that may have ended, and an entry without the field it needs. Both are below. (Contact details are different: they need a yes, see part 2 of step 4.)
+**When a value does not fit,** ask in step 4. **No answer never deletes what the CV says:** keep the text as the CV has it, leave out only the value you would have to guess, and tell the person. A whole entry is left out in two cases only: a job that may have ended, and an entry without the field it needs. Both are below. (Contact details, and anything the CV marks as confidential, are different: they need a yes, see part 2 of step 4.)
 
 - *A job that may or may not have ended,* such as "2014 –", "from 2012", or a job with no dates. Some designs show every job with no `endDate` as the current one, even when it has no start date. So this question needs an answer: ask again if they skip it. If they still do not say, leave the whole job out and tell them. If it has ended, it needs at least the year it ended.
 - *A project or school with a start and no end,* such as "started 2020". Designs show it as "2020–now". Write `startDate` alone only if the CV says it is still going on. Without an answer, keep the entry and leave its date out.
@@ -188,8 +188,8 @@ It prints one JSON object that lists each design's `picture` and `problems`. Tak
 | :--- | :--- | :--- |
 | 0 | Every design has its picture | Show them |
 | 1 | Nothing was made: the résumé file, a slug or an option was refused, or the build failed | Read the message. Fix what it names and run it again. If a font could not be downloaded, check the internet connection and run the same command again. If it still fails after two tries, show the person the message and stop |
-| 2 | A design reported a problem with this content, or a picture or the sheet could not be made | Look at `problems` in the JSON. Replace each design that has one, as below. If no design has one, or there is no JSON, run the same command once more; if that does not help, show the person the pictures there are |
-| 3 | The designs are built, and Chrome was not found | See "Without Chrome" |
+| 2 | A design reported a problem with this content, or a picture or the sheet could not be made | Look at `problems` in the JSON. Replace each design that has one, as below. If no design has one, the contact sheet could not be made (`"sheet": null`): run the same command once more; if that does not help, show the person `fitting-room/index.html` |
+| 3 | The designs are built, but Chrome was not found or could not be started: the message says which | See "Without Chrome" |
 
 If the command was stopped before it ended, it had too little time: run it again with a longer limit.
 
