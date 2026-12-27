@@ -10,7 +10,7 @@ import zlib from 'node:zlib'
 import { expect, test } from '@playwright/test'
 import { KNOWN, SIZES, root, sideways, sized, watch } from './helpers.mjs'
 
-const SAMPLE = JSON.parse(fs.readFileSync(path.join(root, 'content/resume.json'), 'utf8')).basics.name
+const { name: SAMPLE, email: SAMPLE_EMAIL } = JSON.parse(fs.readFileSync(path.join(root, 'content/resume.json'), 'utf8')).basics
 const fixture = (name) => JSON.parse(fs.readFileSync(path.join(root, 'tests/fixtures', `${name}.json`), 'utf8'))
 const FULL = fixture('many')
 const LINKED = structuredClone(fixture('minimal'))
@@ -42,7 +42,8 @@ async function give(page, resume) {
   await expect(page.getByRole('complementary', { name: 'Try with your résumé' })).toContainText(resume.basics.name)
 }
 
-// Reads a zip by its index, the way unzip does: Map of path -> Buffer
+// Reads a zip by its index, the way unzip does: Map of path -> Buffer. Checks what an unzip program checks: that every
+// entry says the same as its line in the index, and that its bytes add up to the sum written there.
 function unzip(zip) {
   const end = zip.lastIndexOf(Buffer.from([0x50, 0x4b, 5, 6]))
   const files = new Map()
@@ -56,9 +57,16 @@ function unzip(zip) {
     const body = zip.subarray(from, from + zip.readUInt32LE(at + 20))
     const bytes = zip.readUInt16LE(at + 10) === 8 ? zlib.inflateRawSync(body) : body
     expect(bytes.length, name).toBe(zip.readUInt32LE(at + 24))
+    expect(zlib.crc32(bytes), `the sum of ${name}`).toBe(zip.readUInt32LE(at + 16))
+    expect(zip.readUInt32LE(entry)).toBe(0x04034b50)
+    // version, flags, method, time, day, sum, sizes and the length of the name
+    expect(zip.toString('hex', entry + 4, entry + 28), `the entry of ${name}`).toBe(zip.toString('hex', at + 6, at + 30))
+    expect(zip.toString('utf8', entry + 30, entry + 30 + names)).toBe(name)
+    expect(files.has(name), `${name} is there twice`).toBe(false)
     files.set(name, bytes)
     at += 46 + names + extra + note
   }
+  expect(at, 'the index ends where the end record begins').toBe(end)
   return files
 }
 
@@ -69,20 +77,22 @@ async function download(page, slug) {
   return unzip(fs.readFileSync(await file.path()))
 }
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webp': 'image/webp' }
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.json': 'application/json' }
 
 // A host of its own for the files of one zip, on a free port, so nothing the gallery keeps is there
 async function host(files) {
   const missing = []
+  const asked = []
   const server = http.createServer((req, res) => {
     const name = decodeURIComponent(new URL(req.url, 'http://x').pathname).slice(1) || 'index.html'
+    asked.push(name)
     const found = files.has(name)
     if (!found) missing.push(name)
     res.writeHead(found ? 200 : 404, { 'content-type': TYPES[path.extname(found ? name : '404.html')] || 'application/octet-stream' })
     res.end(files.get(found ? name : '404.html'))
   })
   await new Promise((done) => server.listen(0, '127.0.0.1', done))
-  return { url: `http://127.0.0.1:${server.address().port}`, missing, close: () => server.close() }
+  return { url: `http://127.0.0.1:${server.address().port}`, asked, missing, close: () => server.close() }
 }
 
 // what the page holds in words, without its scripts and styles
@@ -114,19 +124,23 @@ const parts = (html) => ({
   description: html.match(/<meta name="description" content="([^"]*)"/)?.[1],
   resume: JSON.parse(html.match(/<script id="__NEXT_DATA__" type="application\/json">(.*?)<\/script>/s)[1]).props.pageProps.resume,
 })
-// Node and a browser round some sines differently, which moves a drawn line by far less than a pixel. Gives null when
-// more than that differs, otherwise the largest distance between two numbers.
+// How far apart the numbers in two texts are at most, or Infinity when anything but a number differs
 const NUMBER = /-?\d+(?:\.\d+)?(?:e-?\d+)?/g
 const apart = (a, b) => {
-  if (a.replace(NUMBER, '#') !== b.replace(NUMBER, '#')) return null
+  if (a === b) return 0
+  if (a.replace(NUMBER, '#') !== b.replace(NUMBER, '#')) return Infinity
   const [x, y] = [a.match(NUMBER), b.match(NUMBER)]
-  const most = x.reduce((m, n, i) => (n === y[i] ? m : Math.max(m, Math.abs(n - y[i]))), 0)
-  return most <= 0.11 ? most : null
+  return x.reduce((most, n, i) => (n === y[i] ? most : Math.max(most, Math.abs(n - y[i]))), 0)
 }
+// Node and a browser round some sines differently. That may move a point of a drawn line (the d of a path) by one step
+// of the last digit a design writes, 0.1 of a pixel, and any other number by next to nothing.
+const PATH = /(?<=<path\b[^>]*? d=")[^"]*/g
+const compare = (mine, theirs) => ({ lines: apart((mine.match(PATH) || []).join('\n'), (theirs.match(PATH) || []).join('\n')), rest: apart(mine.replace(PATH, ''), theirs.replace(PATH, '')) })
+// Designs whose lines are known to differ by more. Everything but the lines is still compared.
 // weather-map draws finer lines when it finds itself in a browser (designs/weather-map/Chart.jsx). assembly-manual
-// leaves out points that lie on a straight line, and the rounding decides about a few of them.
-// open-city-map draws a few of its 601 blocks differently in WebKit.
-const OTHERWISE = ['assembly-manual', 'open-city-map', 'weather-map']
+// leaves out points that lie on a straight line, and the rounding decides about a few of them. open-city-map draws a
+// few of its 601 blocks differently.
+const OTHER_LINES = { chromium: ['assembly-manual', 'weather-map'], webkit: ['open-city-map', 'weather-map'] }
 
 test('there are designs to pack', () => expect(slugs.length).toBeGreaterThan(0))
 
@@ -143,6 +157,8 @@ for (const slug of slugs) {
     for (const [file, bytes] of files) if (/\.(js|html)$/.test(file)) for (const mark of [...PACKER, 'Portfolio Builder']) expect(bytes.includes(mark), `${file} holds "${mark}"`).toBe(false)
     const html = files.get('index.html').toString('utf8')
     expect(html).not.toContain('tryon')
+    // nothing of the sample person is left anywhere, also not in the data or the head
+    for (const [file, bytes] of files) if (/\.(html|json)$/.test(file)) for (const mark of [SAMPLE, SAMPLE_EMAIL]) expect(bytes.toString('utf8').toLowerCase().includes(mark.toLowerCase()), `${file} holds "${mark}"`).toBe(false)
     // no other design came along: the largest of these needs about 60 files, and all the designs have thousands
     if (PICKS.includes(slug)) expect(files.size).toBeLessThan(120)
 
@@ -170,21 +186,23 @@ for (const slug of slugs) {
       // to the end, so that what loads late is asked for
       await alive.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
       await alive.waitForTimeout(800)
-      // what is known and written down for the demos holds here too
-      if (!KNOWN[`${info.project.name}/desktop/${slug}`]) expect([...new Set(problems)]).toEqual([])
+      // the one message that is known and written down for this design's demo is let through, and nothing else
+      const known = /ResizeObserver loop/.test(KNOWN[`${info.project.name}/desktop/${slug}`])
+      expect([...new Set(problems)].filter((p) => !(known && p === 'page error: ResizeObserver loop completed with undelivered notifications.'))).toEqual([])
       expect(site.missing).toEqual([])
       await clean.close()
     } finally {
       site.close()
     }
 
-    const real = process.env.SITES && path.join(process.env.SITES, slug, 'index.html')
-    if (!real || !fs.existsSync(real)) return
-    const [mine, theirs] = [parts(html), parts(fs.readFileSync(real, 'utf8'))]
-    const far = apart(mine.body, theirs.body)
-    info.annotations.push({ type: 'build:site', description: mine.body === theirs.body ? 'same HTML' : far === null ? 'other HTML' : `same HTML, with numbers up to ${far} apart` })
+    if (!process.env.SITES) return
+    // a missing file fails here
+    const [mine, theirs] = [parts(html), parts(fs.readFileSync(path.join(process.env.SITES, slug, 'index.html'), 'utf8'))]
+    const { lines, rest } = compare(mine.body, theirs.body)
+    info.annotations.push({ type: 'build:site', description: mine.body === theirs.body ? 'same HTML' : `lines ${lines} apart, the rest ${rest}` })
     expect({ ...mine, body: '' }).toEqual({ ...theirs, body: '' })
-    if (!OTHERWISE.includes(slug)) expect(far, 'the HTML differs from the one build:site makes').not.toBeNull()
+    expect(rest, 'the HTML differs from the one build:site makes').toBeLessThan(1e-6)
+    if (!OTHER_LINES[info.project.name]?.includes(slug)) expect(lines, 'the drawn lines differ from the ones build:site makes').toBeLessThan(0.11)
   })
 }
 
@@ -248,6 +266,48 @@ test('the site works at other addresses, and never looks in the storage', async 
   site.close()
 })
 
+// After some ways of going back Next's router opens the page anew and asks for the page's data as a file. Without that
+// file it loads the whole page again, or stops with an error.
+const BACK = {
+  'dense-spec-sheet': async (visit, wait) => {
+    // the design writes the filter into the address
+    await visit.locator('input[type="checkbox"]').first().click({ force: true })
+    await expect.poll(() => visit.evaluate(() => location.search)).not.toBe('')
+    await visit.locator('a[href="#notes"]').first().evaluate((a) => a.click())
+    await wait()
+    await visit.evaluate(() => history.back())
+    await wait()
+  },
+  console: async (visit, wait) => {
+    for (const step of ['#a', 'back', 'forward', 'back', '#b', 'back']) {
+      await visit.evaluate((s) => (s[0] === '#' ? void (location.hash = s) : history[s]()), step)
+      await wait()
+    }
+  },
+}
+for (const [slug, act] of Object.entries(BACK)) {
+  test(`going back in the site of ${slug} never loads the page again`, async ({ page, browser }) => {
+    test.skip(!built.includes(slug), `${slug} is not in this build: add it to ONLY`)
+    await give(page, FULL)
+    const site = await host(await download(page, slug))
+    const context = await browser.newContext()
+    const visit = await context.newPage()
+    const problems = watch(visit)
+    await visit.goto(site.url, { waitUntil: 'networkidle' })
+    await visit.evaluate(() => (window.same = true))
+    await act(visit, () => visit.waitForTimeout(700))
+    // Next only wants the head of index.json. Chromium calls that request broken off although it was answered, on a site
+    // made by build:site too. Were the file not there, `missing` would say so.
+    const real = problems.filter((p) => !/^failed to load \/_next\/data\/[^/]+\/index\.json$/.test(p))
+    expect({ missing: site.missing, problems: real, loadedAgain: !(await visit.evaluate(() => window.same)) }).toEqual({ missing: [], problems: [], loadedAgain: false })
+    // it did ask for the data, so this went the way that needs the file
+    expect(site.asked.filter((f) => f.startsWith('_next/data/')).length).toBeGreaterThan(0)
+    await expectPerson(visit, FULL.basics.name)
+    await context.close()
+    site.close()
+  })
+}
+
 test('the résumé does not leave the browser, and the code for the zip is loaded on the press only', async ({ page, context, baseURL }) => {
   expect(packerFiles.length).toBeGreaterThan(0)
   const { name, email, image } = LINKED.basics
@@ -301,13 +361,48 @@ for (const [size, s] of Object.entries(SIZES)) {
       await expect(status).toBeEmpty()
       await Promise.all([page.waitForEvent('download'), button(page).click()])
       await expect(status).toContainText(new RegExp(`Done: my-portfolio-${slugs[0]}\\.zip, .* MB, \\d+ files`))
-      await expect(card(page).getByRole('listitem')).toHaveCount(4)
+      await expect(card(page).getByRole('listitem')).toHaveCount(5)
+      await expect(card(page)).toContainText('Do this on a computer')
+      await expect(card(page).getByRole('listitem').nth(3)).toContainText('Check that your site is public')
       await expect(card(page).getByRole('link', { name: 'app.netlify.com/drop' })).toHaveAttribute('href', 'https://app.netlify.com/drop')
       expect(await sideways(page)).toBeLessThanOrEqual(1)
       expect(problems).toEqual([])
     })
   })
 }
+
+test('a photo that is only a file name is left out, and the card says so', async ({ page }) => {
+  const me = structuredClone(LINKED)
+  me.basics.image = 'me.jpg'
+  await give(page, me)
+  const files = await download(page, slugs[0])
+  await expect(card(page)).toContainText('Your photo is left out')
+  await expect(card(page)).not.toContainText('Your photo is a link')
+  const html = files.get('index.html').toString('utf8')
+  expect(html).not.toContain('me.jpg')
+  expect(parts(html).resume.basics).toMatchObject({ name: me.basics.name, email: me.basics.email, image: '' })
+
+  // one that is written into the file goes along
+  me.basics.image = 'data:image/png;base64,iVBORw0KGgo='
+  await page.evaluate(() => localStorage.clear())
+  await give(page, me)
+  const whole = await download(page, slugs[0])
+  await expect(card(page)).not.toContainText('Your photo')
+  expect(parts(whole.get('index.html').toString('utf8')).resume.basics.image).toBe(me.basics.image)
+})
+
+test('no zip is made when the gallery was updated after the page was opened', async ({ page }) => {
+  await give(page, FULL)
+  await page.goto(`/designs/${slugs[0]}`)
+  await page.route(`**/demo/${slugs[0]}`, async (route) => {
+    const answer = await route.fetch()
+    await route.fulfill({ response: answer, body: (await answer.text()).replace(/"buildId":"[^"]+"/, '"buildId":"a-later-one"') })
+  })
+  await button(page).click()
+  const status = card(page).getByRole('status')
+  await expect(status).toContainText('Reload this page and try again')
+  await expect(status).toContainText('the gallery was updated after this page was opened')
+})
 
 test('a zip that cannot be made says so, and the button works again', async ({ page }) => {
   await give(page, FULL)

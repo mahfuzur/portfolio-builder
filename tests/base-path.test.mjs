@@ -135,6 +135,10 @@ async function checkGallery(browser, slugs, problems) {
   await page.waitForURL(`${site}designs/${slugs[0]}`)
   const frame = page.frameLocator('iframe')
   await frame.locator('main').first().waitFor()
+  // the zip a visitor can download only works at the top of an address, so a gallery under a path does not offer it
+  const use = await page.locator('#use').innerText()
+  if (/Download (your site|the zip)|download your site below/.test(use)) problems.push('a design page offers the zip')
+  if (!use.includes('Building the site from that file still needs a computer with Node.js, or a coding agent.')) problems.push('a design page does not say what the résumé file still needs')
   await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Designs' }).click()
   await page.getByPlaceholder('Search designs').waitFor()
   await page.goBack()
