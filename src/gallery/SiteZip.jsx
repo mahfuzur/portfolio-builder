@@ -116,7 +116,7 @@ export default function SiteZip({ slug, design }) {
               </a>{' '}
               and drop the folder there. Netlify puts it online and shows its address.
             </li>
-            <li>Sign up or log in at Netlify to keep the site. Until then a temporary password protects it, so others cannot open it.</li>
+            <li>Sign up or log in at Netlify within an hour, to keep the site. Until then a temporary password protects it, so others cannot open it.</li>
             <li>To change something later, make a new zip and drop its folder under “Production deploys” on your project’s page at Netlify.</li>
           </ol>
         </div>

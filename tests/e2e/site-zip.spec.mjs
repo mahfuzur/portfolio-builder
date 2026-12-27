@@ -192,7 +192,10 @@ test('the check for a page that React draws again can fail', async ({ page, brow
 test('the site works at other addresses, and never looks in the storage', async ({ page, browser }) => {
   test.setTimeout(180000)
   const slug = slugs.includes('lab-notebook') ? 'lab-notebook' : slugs[0]
-  await give(page, FULL)
+  // signs that mean something in HTML, in a script and in a replacement
+  const tricky = structuredClone(FULL)
+  tricky.basics.label = `Baker's "bread" & <b>rolls</b> $& $1 </script><!--`
+  await give(page, tricky)
   const files = await download(page, slug)
   const site = await host(files)
   const context = await browser.newContext()
@@ -204,6 +207,7 @@ test('the site works at other addresses, and never looks in the storage', async 
     await visit.goto(site.url + address, { waitUntil: 'networkidle' })
     await visit.waitForTimeout(800)
     await expectPerson(visit, FULL.basics.name)
+    await expect(visit).toHaveTitle(`${FULL.basics.name} · ${tricky.basics.label}`)
     expect(problems, address).toEqual([])
     expect(await visit.evaluate(() => location.pathname + location.search), address).toBe(address.split('#')[0])
     // within the page and back again
