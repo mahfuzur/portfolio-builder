@@ -149,13 +149,14 @@ for (const slug of slugs) {
     const { name } = FULL.basics
     await give(page, FULL)
     const files = await download(page, slug)
+    const html = files.get('index.html').toString('utf8')
     info.annotations.push({ type: 'files', description: String(files.size) }, { type: 'bytes', description: String([...files.values()].reduce((n, b) => n + b.length, 0)) })
 
-    for (const file of ['index.html', '404.html', '_headers', 'favicon.svg']) expect([...files.keys()]).toContain(file)
-    expect([...files.keys()].filter((f) => /resume|catalog|^designs|^demo/.test(f))).toEqual([])
+    // beside Next's own files there is nothing but these: no resume.json, no list of designs, no page of the gallery
+    const build = html.match(/"buildId":"([^"]+)"/)[1]
+    expect([...files.keys()].filter((f) => !f.startsWith('_next/static/')).sort()).toEqual(['404.html', '_headers', 'favicon.svg', 'index.html', `_next/data/${build}/demo/${slug}.json`, `_next/data/${build}/index.json`].sort())
     // the code that made the zip is not in it, and neither is any page of the gallery
     for (const [file, bytes] of files) if (/\.(js|html)$/.test(file)) for (const mark of [...PACKER, 'Portfolio Builder']) expect(bytes.includes(mark), `${file} holds "${mark}"`).toBe(false)
-    const html = files.get('index.html').toString('utf8')
     expect(html).not.toContain('tryon')
     // nothing of the sample person is left anywhere, also not in the data or the head
     for (const [file, bytes] of files) if (/\.(html|json)$/.test(file)) for (const mark of [SAMPLE, SAMPLE_EMAIL]) expect(bytes.toString('utf8').toLowerCase().includes(mark.toLowerCase()), `${file} holds "${mark}"`).toBe(false)
