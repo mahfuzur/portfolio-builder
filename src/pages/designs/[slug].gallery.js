@@ -2,7 +2,7 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import { findBuilt } from '../../../designs/built'
-import { INSTALL_GUIDE, agentPrompt } from '../../../lib/agent-prompt.mjs'
+import { INSTALL_GUIDE, REPOSITORY, agentPrompt } from '../../../lib/agent-prompt.mjs'
 import { FAMILIES, briefSlugs, loadBrief, loadCards } from '../../../lib/briefs.mjs'
 import { CONVERT_PROMPT } from '../../../lib/convert-prompt.mjs'
 import Brief from '../../gallery/Brief'
@@ -121,7 +121,7 @@ export default function Design({ brief, family, related }) {
                     <li>
                       <h4>Get the code</h4>
                       <p>
-                        Get the repository and run <code>npm install</code>.
+                        Get <a href={REPOSITORY}>the repository</a> and run <code>npm install</code>.
                       </p>
                     </li>
                     <li>

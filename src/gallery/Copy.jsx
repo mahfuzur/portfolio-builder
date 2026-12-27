@@ -23,6 +23,8 @@ export default function Copy({ text, label, button, quiet = false, long = false 
       box.current.focus()
       window.getSelection().selectAllChildren(box.current)
       setSaid('Not copied. The text is selected: copy it.')
+      // longer than after a copy, because the person still has something to do
+      timer.current = setTimeout(() => setSaid(''), 12000)
     }
   }
 
