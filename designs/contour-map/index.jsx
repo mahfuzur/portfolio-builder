@@ -45,8 +45,8 @@ function drawStill(land, story) {
 export default function ContourMap({ resume, settings }) {
   const story = useMemo(() => makeStory(resume, settings), [resume, settings])
   const land = useMemo(() => makeLand(story), [story])
-  // the browser keeps the drawing the server sent, so it is not worked out a second time
-  const still = useMemo(() => (typeof window === 'undefined' ? drawStill(land, story) : ''), [land, story])
+  // a page that already holds the drawing keeps it, so it is not worked out a second time
+  const still = useMemo(() => (typeof document !== 'undefined' && document.getElementsByClassName(s.still).length ? '' : drawStill(land, story)), [land, story])
   const colors = useMemo(() => Object.fromEntries(Object.entries(COLORS).map(([k, v]) => [k, HEX.test(settings?.colors?.[k] || '') ? settings.colors[k] : v])), [settings])
   const drifts = settings?.drift !== false
   const { stops, contact } = story
