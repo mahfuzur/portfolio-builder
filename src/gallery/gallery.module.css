@@ -970,26 +970,29 @@
   margin-top: clamp(40px, 6vw, 72px);
   scroll-margin-top: calc(var(--bar) + 16px);
 }
-/* the two ways with an AI, side by side when there is room, and the steps by hand below them */
+/* the two ways with an AI, side by side when there is room, then the download, and the steps by hand below them */
 .ways {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   margin-top: 20px;
 }
-.way {
+.way,
+.zip {
   padding: 22px 24px 18px;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface);
 }
 .way h3,
+.zip h3,
 .byHand h3 {
   font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.012em;
 }
-.way p {
+.way p,
+.zip p {
   margin-top: 6px;
   max-width: 68ch;
   color: var(--muted);
@@ -1002,10 +1005,66 @@
   margin-top: 4px;
   font-size: 14px;
 }
-.wayNote a {
+.wayNote a,
+.zip a {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.zip {
+  margin-top: 16px;
+}
+.zip b {
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.zipRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 14px;
+}
+.zipRow button {
+  flex: none;
+  cursor: pointer;
+}
+.zipRow button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.zipRow button[aria-disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+.zipRow span {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.zip .zipNote {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.zipSteps {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.zipSteps h4 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.zipSteps ol {
+  margin-top: 6px;
+  padding-left: 1.4em;
+  max-width: 68ch;
+  list-style: decimal;
+  font-size: 15px;
+}
+.zipSteps li + li {
+  margin-top: 6px;
 }
 .byHand {
   margin-top: 28px;

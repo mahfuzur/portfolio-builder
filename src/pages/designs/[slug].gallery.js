@@ -12,6 +12,7 @@ import Copy from '../../gallery/Copy'
 import Frame from '../../gallery/Frame'
 import { Out } from '../../gallery/Icons'
 import Shell from '../../gallery/Shell'
+import SiteZip from '../../gallery/SiteZip'
 import s from '../../gallery/gallery.module.css'
 
 export function getStaticPaths() {
@@ -110,11 +111,13 @@ export default function Design({ brief, family, related }) {
                   <div className={s.way}>
                     <h3>Only have an AI chat app?</h3>
                     <p>
-                      For ChatGPT, Claude or Gemini in a browser. Paste this together with your CV: the chat app turns the CV into the résumé file this project reads. Building the site from that file still needs a computer with Node.js, or a coding agent.
+                      For ChatGPT, Claude or Gemini in a browser. Paste this together with your CV: the chat app turns the CV into the résumé file this project reads. {process.env.BASE_PATH ? 'Building the site from that file still needs a computer with Node.js, or a coding agent.' : 'With that file you can download your site below.'}
                     </p>
                     <Copy text={CONVERT_PROMPT} label="Prompt for an AI chat app" button="Copy the chat prompt" long />
                   </div>
                 </div>
+                {/* the files in the zip expect to be at the top of their address, and so must the ones it is made from */}
+                {!process.env.BASE_PATH && <SiteZip slug={brief.slug} design={brief.name} />}
                 <div className={s.byHand}>
                   <h3>By hand</h3>
                   <ol>

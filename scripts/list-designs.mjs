@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Writes the lists of built designs (designs/index.js, built.js and site.js) from the folders in designs/.
+// Writes the lists of built designs (designs/index.js, built.js, load.js and site.js) from the folders in designs/.
 // It runs before every dev and build command, so adding a design is adding a folder: nothing to register.
 // ONLY=slug (or ONLY=slug,other) lists just those designs. A build then skips every other design and its fonts,
 // which is much faster on a first build. It also drops the other designs' fonts from the build cache, so the
@@ -70,6 +70,13 @@ built.push('', 'export const BUILT = [')
 slugs.forEach((slug, i) => built.push(`  { slug: '${slug}', preview: ${has(slug, 'preview.webp') ? `preview${i}` : 'null'} },`))
 built.push(']', '', 'export const findBuilt = (slug) => BUILT.find((d) => d.slug === slug)', '')
 write('built.js', built)
+
+// load.js: a way to fetch each design and its settings, for the zip a visitor downloads (src/gallery/site-zip/pack.js).
+// Unlike the Component in index.js, what it gives is there to be drawn at once.
+const loaders = [NOTE, 'const both = async (info, code) => ({ ...(await info).default, Component: (await code).default })', '', 'export const LOADERS = {']
+slugs.forEach((slug) => loaders.push(`  '${slug}': () => both(import('./${slug}/design.json'), import('./${slug}')),`))
+loaders.push('}', '')
+write('load.js', loaders)
 
 // site.js: the one design of a person's own site, so that `npm run build:site` builds that design and no other.
 // DESIGN=<slug> chooses it; without it, the first design in the catalogue.

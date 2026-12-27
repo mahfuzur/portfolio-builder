@@ -20,7 +20,7 @@ designs/<slug>/
 └── anything else it needs: components, helpers, drawings, images
 ```
 
-There is nothing to register. `designs/index.js` is written from the folders by `scripts/list-designs.mjs` before every dev and build command, with two shorter lists beside it: `built.js` for the gallery's own pages and `site.js` for a person's own site. Import `designs/index.js` only in a page that draws any design by name: a page that imports it is built with every design's code and fonts within reach.
+There is nothing to register. `designs/index.js` is written from the folders by `scripts/list-designs.mjs` before every dev and build command, with three shorter lists beside it: `built.js` for the gallery's own pages, `load.js` for the zip a visitor downloads, and `site.js` for a person's own site. Import `designs/index.js` only in a page that draws any design by name: a page that imports it is built with every design's code and fonts within reach.
 
 `design.json`:
 

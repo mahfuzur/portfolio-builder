@@ -12,6 +12,7 @@ fitting-room/
 briefs/_tools/report.json
 designs/index.js
 designs/built.js
+designs/load.js
 designs/site.js
 designs/*/.look/
 profile/
