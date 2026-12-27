@@ -44,6 +44,10 @@ export default function SiteZip({ slug, design }) {
     }
   }, [])
 
+  const photo = person?.resume.basics.image || ''
+  const linked = /^https?:\/\//i.test(photo)
+  // The name of a file on the person's own computer: the zip cannot hold it, and the site would ask for it in vain.
+  const lost = photo && !linked && !/^data:image\//i.test(photo)
   const folder = `my-portfolio-${slug}`
   const download = async () => {
     if (busy) return
@@ -53,7 +57,8 @@ export default function SiteZip({ slug, design }) {
     setError('')
     try {
       const { packSite } = await import('./site-zip/pack')
-      const { blob, count } = await packSite(slug, person.resume)
+      const { resume } = person
+      const { blob, count } = await packSite(slug, lost ? { ...resume, basics: { ...resume.basics, image: '' } } : resume)
       if (mine !== turn.current) return
       save(blob, `${folder}.zip`)
       setMade({ size: size(blob.size), count })
@@ -65,7 +70,6 @@ export default function SiteZip({ slug, design }) {
     setBusy(false)
   }
 
-  const linked = /^https?:/i.test(person?.resume.basics.image || '')
   return (
     <div className={s.zip}>
       <h3>Download your site</h3>
@@ -73,6 +77,7 @@ export default function SiteZip({ slug, design }) {
       {person ? (
         <p>
           <b>Your whole résumé goes into the site’s code</b>, also the parts this design does not show, and every visitor of the site can read it there. Take out what should stay private first.{linked && ' Your photo is a link, so your site will load it from that address.'}
+          {lost && ' Your photo is left out, because your résumé file only has its file name, not a web address or the picture itself.'}
         </p>
       ) : (
         <p>
@@ -107,6 +112,7 @@ export default function SiteZip({ slug, design }) {
       {made && (
         <div className={s.zipSteps}>
           <h4>Put it online with Netlify</h4>
+          <p>Do this on a computer: dragging a folder does not work well on a phone.</p>
           <ol>
             <li>Unzip the file, if your browser has not done so already. You get a folder with your site. It only works on a host, not by opening its files on your computer.</li>
             <li>
@@ -117,6 +123,7 @@ export default function SiteZip({ slug, design }) {
               and drop the folder there. Netlify puts it online and shows its address.
             </li>
             <li>Sign up or log in at Netlify within an hour, to keep the site. Until then a temporary password protects it, so others cannot open it.</li>
+            <li>Check that your site is public before you send anyone its address. In newer Netlify accounts a new project starts as private, and then only you can open the site. If yours is private, make it public under “Project configuration”, “General”, “Visitor access”, “Project visibility”, and save.</li>
             <li>To change something later, make a new zip and drop its folder under “Production deploys” on your project’s page at Netlify.</li>
           </ol>
         </div>

@@ -114,7 +114,12 @@ In the gallery, press "Try with your résumé" on the home page and add your ré
 
 The zip is made in your browser and your résumé is not uploaded. All of it is inside the code of the finished site, even a part your design does not show. Take out what should stay private before you add the file.
 
-The site is the same page `npm run build:site` makes, with two differences: its scripts also carry the names and settings of the other designs, and it only works at the top of an address, not under a path. A gallery built with `BASE_PATH` does not offer the button.
+The page looks and works like the one `npm run build:site` makes. These things differ:
+
+- Its scripts also carry the names and settings of all the designs, and the code of "Try with your résumé", which never runs there.
+- Next's list of pages inside it still names the gallery's pages, though they are not in the zip.
+- It only works at the top of an address, not under a path. A gallery built with `BASE_PATH` does not offer the button.
+- A few drawn lines differ slightly, because a browser drew them: in Weather Map, in Assembly Manual, and in Safari also in Open City Map.
 
 ## Use your own details
 

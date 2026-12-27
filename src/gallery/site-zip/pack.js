@@ -127,6 +127,8 @@ export async function packSite(slug, resume) {
   const [demo, notFound] = await Promise.all([get(`demo/${slug}`).then(textOf), getNotFound()])
   const old = JSON.parse(demo.match(DATA)?.[1] || '{}')
   if (old.page !== DEMO || old.query?.slug !== slug) throw new Error(`/demo/${slug} is not the page that was expected`)
+  // the design's code belongs to the build this page is from, so everything else must be from that build too
+  if ([demo, notFound].some((page) => JSON.parse(page.match(DATA)[1]).buildId !== window.__NEXT_DATA__.buildId)) throw new Error('the gallery was updated after this page was opened')
   const files = await collect(demo, notFound)
 
   const { title, description } = pageHead(resume.basics)
@@ -137,6 +139,11 @@ export async function packSite(slug, resume) {
   html = swap(html, /<title data-next-head="">.*?<\/title>/s, head, 'the title')
   html = swap(html, /<body>.*<script id="__NEXT_DATA__" type="application\/json">.*?<\/script>/s, `<body>${await draw(design, resume, old)}<script id="__NEXT_DATA__" type="application/json">${data(own)}</script>`, 'the body')
 
-  const site = new Map([['index.html', bytesOf(html)], ['404.html', bytesOf(notFound)], ['_headers', bytesOf(HEADERS)], ...files])
+  // After some ways of going back Next's router reads the page's data from a file, as a build writes it. It takes the
+  // one named after the page, and then checks the one named after the address (getRouteInfo in
+  // next/dist/shared/lib/router/router.js).
+  const props = bytesOf(JSON.stringify(own.props))
+  const again = [`demo/${slug}`, 'index'].map((name) => [`_next/data/${old.buildId}/${name}.json`, props])
+  const site = new Map([['index.html', bytesOf(html)], ['404.html', bytesOf(notFound)], ['_headers', bytesOf(HEADERS)], ...again, ...files])
   return { blob: await zip(site), count: site.size }
 }
