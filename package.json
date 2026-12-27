@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "node scripts/list-designs.mjs && next dev",
-    "build": "node scripts/list-designs.mjs && node scripts/check-resume.mjs && next build",
+    "build": "node scripts/list-designs.mjs && node scripts/check-resume.mjs && next build && node scripts/write-catalog.mjs",
     "dev:site": "node scripts/list-designs.mjs && SITE=1 next dev",
     "build:site": "node scripts/list-designs.mjs && node scripts/check-resume.mjs && SITE=1 next build",
     "designs": "node scripts/list-designs.mjs",
