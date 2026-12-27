@@ -47,24 +47,57 @@ export function store(text) {
   if (errors.length) return { ok: false, errors }
   try {
     window.localStorage.setItem(KEY, text)
-  } catch {
+  } catch (e) {
+    if (e?.name === 'QuotaExceededError') return { ok: false, errors: ['this file is too large for the browser to keep; use a smaller photo in basics.image, or leave the photo out'] }
     return { ok: false, errors: ['this browser did not let the page keep the résumé; allow storage for this site, or leave private browsing, and try again'] }
   }
   tell()
   return { ok: true, resume }
 }
 
+// Removes what designs kept in storage for this person: which card was moved, which letter was opened.
+// Only the keys those designs write are touched, never another program's.
+async function forget(resume) {
+  const { name } = resume.basics
+  const slug = slugify(name)
+  const keys = [`kanban-board:${slug}`, `sticky-wall:${slug}`, `passport-stamps:${name}`, `letter-box:${name}`]
+  try {
+    for (const key of keys) window.localStorage.removeItem(key)
+    // these two name their keys with a sum over the résumé, so each design is asked for its own
+    const [paperback, paperbackInfo, bento, bentoInfo] = await Promise.all([
+      import('../designs/pulp-paperback/model'),
+      import('../designs/pulp-paperback/design.json'),
+      import('../designs/bento-grid/model'),
+      import('../designs/bento-grid/design.json'),
+    ])
+    const { storeKey } = paperback.bind(resume, paperbackInfo.default.settings)
+    const { key } = bento.model(resume, bentoInfo.default.settings)
+    for (const k of [storeKey, `${storeKey}:large`, key]) window.localStorage.removeItem(k)
+  } catch {
+    // storage is switched off, or the designs' code did not load: what is left are choices, not the résumé
+  }
+}
+
 export function clear() {
-  const name = readStored()?.name
+  const text = kept()
   try {
     window.localStorage.removeItem(KEY)
-    // some designs remember what was moved or opened under the person's name, as "kanban-board:their-name"
-    const theirs = name ? [name, slugify(name)].filter(Boolean) : []
-    for (const key of Object.keys(window.localStorage)) if (theirs.includes(key.slice(key.indexOf(':') + 1))) window.localStorage.removeItem(key)
   } catch {
     // storage is switched off, so there is nothing to remove
   }
   tell()
+  try {
+    // a résumé that no longer passes the check still names its person
+    const { resume } = checkResume(JSON.parse(text))
+    if (resume?.basics.name) forget(resume)
+  } catch {
+    // what was kept is not JSON
+  }
+}
+
+// Removes a kept text that no longer passes the check: no demo can show it, and the control could not name it.
+export function clearInvalid() {
+  if (kept() !== null && !readStored()) clear()
 }
 
 // Calls fn when the résumé changes, in this tab or another. Returns a function that stops listening.

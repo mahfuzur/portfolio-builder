@@ -37,9 +37,35 @@ const fontsReady = (resume) => {
   return Promise.race([Promise.allSettled([...faces].map((face) => document.fonts.load(face, letters))), new Promise((done) => setTimeout(done, PATIENCE))])
 }
 
-// Stands before the design, so its effect runs before any of the design's own.
-function Opening({ fresh }) {
+// A design may write what the visitor chose into the address. The part after "?" is sent to the server when the page
+// is loaded again, and a choice can be a word of the résumé, so that part is left out while one is shown.
+// The part after "#" is never sent. Returns a function that puts the browser's own way of writing back.
+const keepAddressBare = () => {
+  const { history, location } = window
+  const { pushState, replaceState } = history
+  const bare = (address) => {
+    const url = new URL(address, location.href)
+    url.search = ''
+    return url.href
+  }
+  const wrap = (write) => (state, unused, address) => {
+    // Next keeps the address a second time in the state, and goes by it when the Back button is used
+    const clean = typeof state?.as === 'string' ? { ...state, as: state.as.replace(/\?[^#]*/, '') } : state
+    return write.call(history, clean, unused, address === undefined || address === null ? address : bare(address))
+  }
+  history.pushState = wrap(pushState)
+  history.replaceState = wrap(replaceState)
+  if (location.search) history.replaceState(history.state, '', location.href)
+  return () => {
+    history.pushState = pushState
+    history.replaceState = replaceState
+  }
+}
+
+// Stands before the design, so its effects run before any of the design's own.
+function Opening({ fresh, visitor }) {
   const done = useRef(false)
+  useLayoutEffect(() => (visitor ? keepAddressBare() : undefined), [visitor])
   useLayoutEffect(() => {
     if (done.current) return
     done.current = true
@@ -90,7 +116,7 @@ export default function VisitorDemo({ design, resume }) {
         <div key={turn} {...stage} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: '' }} />
       ) : (
         <div key={turn} {...stage}>
-          <Opening fresh={turn > 0} />
+          <Opening fresh={turn > 0} visitor={Boolean(visitor)} />
           <DesignPage design={design} resume={visitor || resume} />
         </div>
       )}

@@ -12,7 +12,7 @@ const fixture = (name) => fs.readFileSync(path.join(root, 'tests/fixtures', `${n
 const nameIn = (text) => JSON.parse(text).basics.name
 
 // different families: a terminal, a slate, a 3D island, and designs that prepare their first look with a script
-const PICKS = ['console', 'blackboard', 'island-realm', 'crossword-page', 'transit-map', 'trophy-shelf', 'sketchbook', 'contact-sheet', 'phone-home-screen', 'plain-text', 'kanban-board', 'bento-grid']
+const PICKS = ['console', 'blackboard', 'dense-spec-sheet', 'island-realm', 'crossword-page', 'transit-map', 'trophy-shelf', 'sketchbook', 'contact-sheet', 'phone-home-screen', 'plain-text', 'kanban-board', 'bento-grid']
 const out = path.join(root, 'out/demo')
 const built = fs.existsSync(out) ? fs.readdirSync(out).filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5)) : []
 const slugs = built.filter((slug) => process.env.TRYON === 'all' || PICKS.includes(slug)).sort()
@@ -76,10 +76,12 @@ for (const which of ['minimal', 'right-to-left-long']) {
       await expect(page).toHaveTitle(new RegExp(nameIn(text)))
       await page.waitForTimeout(1500)
       const held = plain(await words(page))
-      expect(held).toContain(plain(nameIn(text)))
-      expect(held).not.toContain(plain(SAMPLE))
+      // word by word: a reference work puts the family name first
+      for (const word of nameIn(text).split(' ')) expect(held).toContain(plain(word))
+      for (const word of SAMPLE.split(' ')) expect(held).not.toContain(plain(word))
       expect(await page.evaluate(() => window.sampleSeen), 'the sample person was on screen').toEqual([])
       expect(await page.locator('meta[name="viewport"]').count()).toBe(1)
+      expect(await page.evaluate(() => location.search), 'the address holds something a reload would send').toBe('')
       expect([...new Set(problems)]).toEqual([])
     })
   }
@@ -210,15 +212,29 @@ test('an open demo is drawn again when the résumé changes in another tab', asy
   expect(problems).toEqual([])
 })
 
-test('removing the résumé also removes what designs kept under that name', async ({ page }) => {
-  await page.goto('/')
-  await page.evaluate(() => {
-    for (const key of ['kanban-board:tobias-wrenfield-aldersgate', 'letter-box:Tobias Wrenfield-Aldersgate', 'kanban-board:linnea-okafor', 'portfolio-builder-theme']) localStorage.setItem(key, 'dark')
-  })
+test('removing the résumé also removes what designs kept for that person, and nothing else', async ({ page }) => {
+  test.skip(!built.includes('bento-grid') || !built.includes('pulp-paperback'), 'bento-grid or pulp-paperback is not in this build: add both to ONLY')
+  const name = nameIn(fixture('minimal'))
+  const theirs = ['kanban-board:tobias-wrenfield-aldersgate', 'sticky-wall:tobias-wrenfield-aldersgate', `passport-stamps:${name}`, `letter-box:${name}`]
+  // the sample person's, another program's, and the gallery's own
+  const foreign = ['kanban-board:linnea-okafor', 'bento-grid:1', 'pulp-paperback:1', `otherapp:${name}`, 'session:tobias-wrenfield-aldersgate', name, 'tobias-wrenfield-aldersgate', 'portfolio-builder-theme'].sort()
+  const keys = () => page.evaluate(() => Object.keys(localStorage).sort())
   await openWindow(page)
   await paste(page, fixture('minimal'))
+  await expect(control(page)).toContainText(name)
+  await page.evaluate((list) => list.forEach((key) => localStorage.setItem(key, 'dark')), [...theirs, ...foreign])
+
+  // two designs name their keys with a sum, so they are made to write them
+  await page.goto('/demo/pulp-paperback', { waitUntil: 'networkidle' })
+  await page.locator('[data-slip="large"]').click()
+  await expect.poll(async () => (await keys()).some((k) => /^pulp-paperback:.+:large$/.test(k))).toBe(true)
+  await page.goto('/demo/bento-grid', { waitUntil: 'networkidle' })
+  await page.getByRole('button', { name: /^RESIZE/i }).first().click()
+  await expect.poll(async () => (await keys()).filter((k) => k.startsWith('bento-grid:')).length).toBe(2)
+
+  await page.goto('/', { waitUntil: 'networkidle' })
   await page.getByRole('button', { name: 'Remove résumé' }).click()
-  expect(await page.evaluate(() => Object.keys(localStorage).sort())).toEqual(['kanban-board:linnea-okafor', 'portfolio-builder-theme'])
+  await expect.poll(keys).toEqual(foreign)
 })
 
 test('a dropped file is used', async ({ page }) => {
@@ -245,8 +261,31 @@ test('a broken file is refused with its problems, and nothing is kept', async ({
   expect(await stored(page)).toBeNull()
 })
 
+test('a file too large to keep says so', async ({ page }) => {
+  await openWindow(page)
+  const me = JSON.parse(fixture('minimal'))
+  me.basics.image = `data:image/png;base64,${'A'.repeat(6 * 1024 * 1024)}`
+  await dropFiles(page, [['me.json', JSON.stringify(me)]])
+  await expect(page.getByRole('dialog').getByRole('alert')).toContainText('too large for the browser to keep; use a smaller photo')
+  expect(await stored(page)).toBeNull()
+})
+
+test('a kept résumé that no longer passes the check is removed by the gallery', async ({ page }) => {
+  await page.goto('/404')
+  for (const text of [fixture('broken'), 'not JSON']) {
+    await page.evaluate(([key, value]) => localStorage.setItem(key, value), [KEY, text])
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await expect(control(page).getByRole('button', { name: 'Try with your résumé' })).toBeVisible()
+    expect(await stored(page)).toBeNull()
+  }
+})
+
 test('the keyboard alone is enough', async ({ page, browserName }) => {
   test.skip(browserName === 'webkit', 'Safari leaves buttons out of the Tab order unless its user turns them on')
+  await page.addInitScript(() => {
+    window.focusRead = []
+    addEventListener('focusin', (e) => e.target.tagName === 'P' && window.focusRead.push(e.target.textContent))
+  })
   await page.goto('/', { waitUntil: 'networkidle' })
   const opener = page.getByRole('button', { name: 'Try with your résumé' })
   await opener.focus()
@@ -267,11 +306,16 @@ test('the keyboard alone is enough', async ({ page, browserName }) => {
   await page.keyboard.press('Tab')
   await expect(strip.getByRole('button', { name: 'Remove résumé' })).toBeFocused()
   await page.keyboard.press('Enter')
+  await expect(strip.locator('p').first()).toBeFocused()
+  // what a screen reader was given each time: the words the line held at the moment it got the focus
+  expect(await page.evaluate(() => window.focusRead)).toEqual([`The live demos show the résumé of ${nameIn(fixture('minimal'))}.`, 'See the live demos with your own details.'])
   expect(await stored(page)).toBeNull()
 })
 
 test('the prompt is copied, and a refusal leaves it selected', async ({ page }) => {
   const { CONVERT_PROMPT } = await import('../../lib/convert-prompt.mjs')
+  expect(CONVERT_PROMPT).not.toMatch(/placeholder/i)
+  for (const part of ['"basics"', '"work"', '"highlights"', '"extras"']) expect(CONVERT_PROMPT).toContain(part)
   await page.addInitScript(() => {
     window.refuse = false
     Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (text) => (window.refuse ? Promise.reject(new Error('no')) : void (window.copied = text)) } })
@@ -288,6 +332,8 @@ test('the prompt is copied, and a refusal leaves it selected', async ({ page }) 
 })
 
 test('no request carries any part of the résumé', async ({ page, context, baseURL }) => {
+  // contact-sheet is the design that would fetch a photo from the address in the résumé, so without it this proves little
+  test.skip(!slugs.includes('contact-sheet'), 'contact-sheet is not in this build: add it to ONLY')
   test.setTimeout(240000)
   const me = JSON.parse(fixture('minimal'))
   Object.assign(me.basics, { email: 'tobias.private@example.com', image: 'https://photos.example.com/tobias-portrait.jpg', url: 'https://tobias.example.com' })
@@ -321,4 +367,26 @@ test('no request carries any part of the résumé', async ({ page, context, base
   // the check itself works: a request that does carry the name is caught
   await page.evaluate((name) => fetch(`/?q=${encodeURIComponent(name)}`), me.basics.name)
   await expect.poll(() => leaks.length).toBe(1)
+})
+
+test('a choice made in a design does not put a word of the résumé in a request', async ({ page, context }) => {
+  test.skip(!slugs.includes('dense-spec-sheet'), 'dense-spec-sheet is not in this build: add it to ONLY')
+  const me = JSON.parse(fixture('minimal'))
+  me.skills = [{ name: 'Baking', keywords: ['zebra-secret', 'rye'] }]
+  me.work[0].highlights = ['Used zebra-secret every day']
+  const sent = []
+  context.on('request', (r) => sent.push(`${r.url()} ${r.headers().referer || ''}`))
+  const problems = watch(page)
+  await keep(page, JSON.stringify(me))
+  await page.goto('/demo/dense-spec-sheet', { waitUntil: 'networkidle' })
+  await expect(page).toHaveTitle(new RegExp(me.basics.name))
+  const tag = page.getByRole('checkbox', { name: /zebra-secret/ }).first()
+  await tag.click({ force: true })
+  await expect(tag).toBeChecked()
+  expect(await page.evaluate(() => location.search + JSON.stringify(history.state))).not.toContain('zebra')
+  await page.reload({ waitUntil: 'networkidle' })
+  await expect(page).toHaveTitle(new RegExp(me.basics.name))
+  expect(sent.length).toBeGreaterThan(0)
+  expect(sent.filter((x) => x.includes('zebra'))).toEqual([])
+  expect(problems).toEqual([])
 })

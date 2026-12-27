@@ -1,8 +1,9 @@
 // "Try with your résumé": the visitor drops or pastes a résumé file and every demo is drawn with it.
 // The résumé stays in this browser (src/tryon.js). Nothing here sends it anywhere.
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { CONVERT_PROMPT } from '../../lib/convert-prompt.mjs'
-import { clear, onChange, readStored, store } from '../tryon'
+import { clear, clearInvalid, onChange, readStored, store } from '../tryon'
 import g from './gallery.module.css'
 import s from './tryon.module.css'
 
@@ -22,7 +23,9 @@ export default function TryOn() {
   useEffect(() => {
     const read = () => setName(readStored()?.name || '')
     read()
-    return onChange(read)
+    const stop = onChange(read)
+    clearInvalid()
+    return stop
   }, [])
 
   const open = () => {
@@ -32,7 +35,11 @@ export default function TryOn() {
   }
 
   const use = (given) => {
-    const result = store(given)
+    let result
+    // the line in the strip must hold its new words before it gets the focus, or a screen reader reads the old ones
+    flushSync(() => {
+      result = store(given)
+    })
     setErrors(result.ok ? [] : result.errors)
     if (!result.ok) return input.current.focus()
     setText('')
@@ -42,7 +49,7 @@ export default function TryOn() {
   }
 
   const remove = () => {
-    clear()
+    flushSync(clear)
     status.current.focus()
   }
 
