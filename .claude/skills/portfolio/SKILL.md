@@ -146,6 +146,8 @@ The check reads the form, not the facts. So compare the file with the CV once mo
 
 ## Step 6. Choose twelve designs
 
+**A design named in advance.** If the person has already named a design, as the prompt on a design's page in the gallery does, check that its slug is in `briefs/_registry.tsv` and make it the first of the twelve. Choose the other eleven as described below, so the person sees their choice beside others before they decide, and tell them their design comes first. If the slug is not in the file, say so and choose all twelve.
+
 Ask these four questions. The person may answer "you choose" to any of them. If the conversation already answers one, do not ask it.
 
 | Question | What it filters | Where to look |
