@@ -194,7 +194,7 @@ It prints one JSON object that lists each design's `picture` and `problems`. Tak
 
 If the command was stopped before it ended, it had too little time: run it again with a longer limit.
 
-**Look at the pictures yourself first,** if you can open images. A blank picture, or text that overlaps or is cut off in the middle of the screen, counts as a problem. A picture shows only the first screen of a design, so a long page that ends at the bottom edge of the picture is not a problem. If a picture was taken in the middle of an opening animation, run the command again with `--wait 8000`.
+**Look at the pictures yourself first,** if you can open images. A blank picture, or text that overlaps or is cut off in the middle of the screen, counts as a problem. A picture shows only the first screen of a design, so a long page that ends at the bottom edge of the picture is not a problem. A number that counts up when the page opens may be caught part-way: compare it with the résumé, and take the pictures again with `--wait 8000` if it is wrong. If the CV is written from right to left, check that each design sets the text from the right; one that sets it from the left counts as a problem. Tell the person that each design's own words, such as its headings, stay in English. If a picture was taken in the middle of an opening animation, run the command again with `--wait 8000`.
 
 **Replacing a design.** Drop each design that has a problem, choose another from step 6 and run the command again with all twelve slugs, because each run builds only the designs it is given. Do this twice at most, then go on with the designs that work. Tell the person which designs you dropped and why.
 
