@@ -11,6 +11,7 @@
     "build:site": "node scripts/list-designs.mjs && node scripts/check-resume.mjs && SITE=1 next build",
     "designs": "node scripts/list-designs.mjs",
     "shot": "node scripts/shot.mjs",
+    "fit": "node scripts/fit.mjs",
     "preview": "node scripts/preview.mjs",
     "check:resume": "node scripts/check-resume.mjs",
     "check:briefs": "node briefs/_tools/check.mjs",
