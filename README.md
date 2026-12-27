@@ -108,6 +108,14 @@ Everything in `content/me.json` is inside the code of the finished site, even a 
 
 Git ignores `content/me.json`, so your CV does not end up in a public repository by accident. Your agent or chat app reads the CV itself, so the company that runs it receives it. This project does not.
 
+## Download your site without a terminal
+
+In the gallery, press "Try with your résumé" on the home page and add your résumé file. Every design's page then has a button, "Download the zip", under "Download your site". The zip holds your own site in that design, ready for a host. After the download the page lists the steps to put it online with Netlify, which takes the unzipped folder by drag and drop.
+
+The zip is made in your browser and your résumé is not uploaded. All of it is inside the code of the finished site, even a part your design does not show. Take out what should stay private before you add the file.
+
+The site is the same page `npm run build:site` makes, with two differences: its scripts also carry the names and settings of the other designs, and it only works at the top of an address, not under a path. A gallery built with `BASE_PATH` does not offer the button.
+
 ## Use your own details
 
 To have an AI agent or a chat app do this with you, see [Ask your agent](#ask-your-agent).
@@ -147,7 +155,8 @@ briefs/                the 200 design briefs, their registry and a checker
 content/resume.json    the one file you edit (ships with an invented person)
 designs/<slug>/        one folder per built design: index.jsx, styles, design.json, README, and pictures at desktop, tablet and phone width
 designs/index.js       the lists of built designs, written from the folders (not in git): index.js for the demo pages,
-                       built.js for the gallery's own pages, site.js for a person's own site
+                       built.js for the gallery's own pages, load.js for the zip a visitor downloads,
+                       site.js for a person's own site
 scripts/               the résumé check, the design list, the picture tool, the build profile, the tests with other résumés, and the two browser measurements
 lib/                   reading and checking the résumé and the briefs, small text helpers, the build's page timer
 src/gallery/           the gallery's own components and styles
@@ -189,6 +198,8 @@ npm run cost            # how hard each design works the browser, beside what it
 `npm run profile` builds the gallery once for each résumé in `tests/fixtures/`, times every page inside the build, and writes the tables to `profile/build-times.md`. It takes a few minutes. Run it alone, because other heavy work on the computer makes every number larger.
 
 `npm test` needs `npm run build` first and the browsers that [Playwright](https://playwright.dev) downloads with `npx playwright install`. It opens every design's demo at phone, tablet and desktop width and fails if a page has a script error, a file that does not load, almost no text, or sideways scrolling on a phone or tablet. It also walks through the gallery: search, families, a design page, the theme and the card size. It takes about fifteen minutes. `ONLY=console,blackboard npm test` tests only those designs' demos.
+
+The tests of the downloaded zip try a few designs. `ZIPS=all npx playwright test site-zip --project=chromium` packs every design in `out/` and opens each as a site of its own. `tests/e2e/site-zip.spec.mjs` says how to compare them with real `build:site` builds.
 
 `npm run test:tools` needs `npm run build` first and Chrome on the computer. One of its tests builds two designs itself, which replaces `out/`, so run `npm run build` again afterwards. The test of the catalogue file is not in it, because its small gallery build can drop the other designs' downloaded fonts from the build cache: run `node --test tests/catalog.test.mjs` in a copy of the repository.
 

@@ -26,10 +26,10 @@ for (const [size, s] of Object.entries(SIZES)) {
   test.describe(`the prompts, ${size}`, () => {
     test.use(sized(s))
 
-    test('a design page puts the agent first, then the chat app, then the steps by hand', async ({ page }) => {
+    test('a design page puts the agent first, then the chat app, then the download, then the steps by hand', async ({ page }) => {
       await page.goto('/designs/console')
       await expect(section(page).getByRole('heading', { level: 2 })).toHaveText('Use this design')
-      await expect(section(page).getByRole('heading', { level: 3 })).toHaveText(['Ask your coding agent', 'Only have an AI chat app?', 'By hand'])
+      await expect(section(page).getByRole('heading', { level: 3 })).toHaveText(['Ask your coding agent', 'Only have an AI chat app?', 'Download your site', 'By hand'])
       await expect(section(page).getByRole('heading', { level: 4 })).toHaveText(['Get the code', 'Add your résumé', 'Build and host'])
       expect(await section(page).getByLabel('Prompt for an AI chat app').textContent()).toBe(CONVERT_PROMPT)
 
