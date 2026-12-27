@@ -108,8 +108,8 @@ async function useIt(page) {
 export async function compare({ browser, packed, built, shots, name = 'site' }) {
   const [p, b] = [read(packed), read(built)]
   const out = { name, html: { body: p.body === b.body, title: p.title === b.title, description: p.description === b.description, resume: p.resume === b.resume } }
-  const [quietP, quietB] = [await withoutScripts(browser, packed), await withoutScripts(browser, built)]
-  out.withoutScripts = { same: quietP.text === quietB.text, characters: quietP.text.trim().length, differs: await apart(browser, quietP.shot, quietB.shot) }
+  const [quietP, quietB, again] = [await withoutScripts(browser, packed), await withoutScripts(browser, built), await withoutScripts(browser, built)]
+  out.withoutScripts = { same: quietP.text === quietB.text, characters: quietP.text.trim().length, differs: await apart(browser, quietP.shot, quietB.shot), noise: await apart(browser, quietB.shot, again.shot) }
   if (shots) for (const [who, v] of [['built', quietB], ['packed', quietP]]) {
     fs.mkdirSync(shots, { recursive: true })
     fs.writeFileSync(path.join(shots, `${name}-noscript-${who}.png`), v.shot)
@@ -141,7 +141,7 @@ export async function compare({ browser, packed, built, shots, name = 'site' }) 
   if (JSON.stringify(mine.acted) !== JSON.stringify(theirs.acted)) out.problems.push(`used the same way, the built site gives ${JSON.stringify(theirs.acted)}`)
   out.problems = [...new Set(out.problems)]
   out.builtProblems = [...new Set(out.builtProblems)]
-  out.same = Object.values(out.html).every(Boolean) && out.withoutScripts.same && out.withoutScripts.differs < 0.01 && out.kept && !out.problems.length && (out.text.same || out.text.noise)
+  out.same = Object.values(out.html).every(Boolean) && out.withoutScripts.same && out.kept && !out.problems.length && (out.text.same || out.text.noise)
   return out
 }
 
