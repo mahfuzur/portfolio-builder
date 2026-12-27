@@ -42,6 +42,18 @@ async function give(page, resume) {
   await expect(page.getByRole('complementary', { name: 'Try with your résumé' })).toContainText(resume.basics.name)
 }
 
+// zlib.crc32 came with Node 20.15 and 22.2; the project allows 20.9, so the sum is worked out here where it is missing
+const SUMS = Array.from({ length: 256 }, (_, n) => {
+  for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1
+  return n >>> 0
+})
+const slowSum = (bytes) => {
+  let c = 0xffffffff
+  for (const b of bytes) c = SUMS[(c ^ b) & 0xff] ^ (c >>> 8)
+  return (c ^ 0xffffffff) >>> 0
+}
+const sum = zlib.crc32 || slowSum
+
 // Reads a zip by its index, the way unzip does: Map of path -> Buffer. Checks what an unzip program checks: that every
 // entry says the same as its line in the index, and that its bytes add up to the sum written there.
 function unzip(zip) {
@@ -57,7 +69,7 @@ function unzip(zip) {
     const body = zip.subarray(from, from + zip.readUInt32LE(at + 20))
     const bytes = zip.readUInt16LE(at + 10) === 8 ? zlib.inflateRawSync(body) : body
     expect(bytes.length, name).toBe(zip.readUInt32LE(at + 24))
-    expect(zlib.crc32(bytes), `the sum of ${name}`).toBe(zip.readUInt32LE(at + 16))
+    expect(sum(bytes), `the sum of ${name}`).toBe(zip.readUInt32LE(at + 16))
     expect(zip.readUInt32LE(entry)).toBe(0x04034b50)
     // version, flags, method, time, day, sum, sizes and the length of the name
     expect(zip.toString('hex', entry + 4, entry + 28), `the entry of ${name}`).toBe(zip.toString('hex', at + 6, at + 30))
