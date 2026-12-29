@@ -417,6 +417,37 @@ test('no zip is made when the gallery was updated after the page was opened', as
   await expect(status).toContainText('the gallery was updated after this page was opened')
 })
 
+// A host may add things of its own to every page it hands out. The first and the last are what Netlify added to the
+// gallery's own pages in December 2026: a comment after the first tag of the head, and the script of its badge after
+// the end of the page. The one in the middle is where other hosts put a script that counts visits.
+const ADDED = {
+  head: '\n<!-- This site is hosted on a host. Anyone can deploy a site\n     like this one: https://host.example/new -->',
+  body: '<script defer src="https://static.host.example/beacon.min.js" data-site="0000"></script>',
+  end: '<script async src="/.host/scripts/badge?variant=public" data-site-id="0000" data-account-tier="free"></script>\n',
+}
+const withAdded = (html) => html.replace(/(<head><meta charSet="utf-8"[^>]*>)/, `$1${ADDED.head}`).replace('</body>', `${ADDED.body}</body>`) + ADDED.end
+
+test('what a host adds to the pages it hands out stays out of the zip', async ({ page }) => {
+  const slug = slugs[0]
+  await give(page, FULL)
+  const plainly = await download(page, slug)
+  // the zip's 404 page is the build's own file, so there is something to compare with
+  expect(plainly.get('404.html').equals(fs.readFileSync(path.join(out, '404.html')))).toBe(true)
+
+  const changed = new Set()
+  await page.route(/\/(demo\/[^/.]+|404\.html)$/, async (route) => {
+    const answer = await route.fetch()
+    const html = withAdded(await answer.text())
+    for (const part of Object.values(ADDED)) expect(html).toContain(part)
+    changed.add(new URL(route.request().url()).pathname)
+    await route.fulfill({ response: answer, body: html })
+  })
+  const files = await download(page, slug)
+  expect([...changed].sort()).toEqual(['/404.html', `/demo/${slug}`])
+  expect([...files.keys()].sort()).toEqual([...plainly.keys()].sort())
+  for (const name of ['index.html', '404.html']) expect(files.get(name).toString('utf8'), name).toBe(plainly.get(name).toString('utf8'))
+})
+
 test('a zip that cannot be made says so, and the button works again', async ({ page }) => {
   await give(page, FULL)
   await page.goto(`/designs/${slugs[0]}`)

@@ -37,9 +37,21 @@ async function get(path) {
   return new Uint8Array(await res.arrayBuffer())
 }
 
+// A host may add things of its own to a page it hands out. Netlify puts a comment into the head and, after the end of
+// the page, the script of its badge, which names the gallery's project there. None of that belongs in someone else's
+// site, so a page is cut back to what the build wrote: nothing after </html>, no comment before <body>, and no script
+// from outside /_next/. The build writes none of these, so its own page comes out as it went in.
+function asBuilt(html, what) {
+  const body = html.indexOf('<body>')
+  const end = html.indexOf('</html>')
+  if (body < 0 || end < body) throw new Error(`${what} is not the page that was expected`)
+  const head = html.slice(0, body).replace(/\s*<!--.*?-->/gs, '')
+  return (head + html.slice(body, end + '</html>'.length)).replace(/<script\b[^>]*\ssrc="(?!\/_next\/)[^"]*"[^>]*><\/script>/g, '')
+}
+
 // a host may hand this page out with the status 404, so its contents are looked at instead
 async function getNotFound() {
-  const html = await (await fetch('/404.html')).text()
+  const html = asBuilt(await (await fetch('/404.html')).text(), '/404.html')
   if (JSON.parse(html.match(DATA)?.[1] || '{}').page !== '/_error') throw new Error('/404.html is not the page that was expected')
   return html
 }
@@ -124,7 +136,7 @@ const data = (value) => JSON.stringify(value).replace(/[&<>\u2028\u2029]/g, (c) 
 export async function packSite(slug, resume) {
   if (process.env.NODE_ENV !== 'production') throw new Error('this works on the built gallery only: npm run build, then npm run preview')
   const design = await LOADERS[slug]()
-  const [demo, notFound] = await Promise.all([get(`demo/${slug}`).then(textOf), getNotFound()])
+  const [demo, notFound] = await Promise.all([get(`demo/${slug}`).then((bytes) => asBuilt(textOf(bytes), `/demo/${slug}`)), getNotFound()])
   const old = JSON.parse(demo.match(DATA)?.[1] || '{}')
   if (old.page !== DEMO || old.query?.slug !== slug) throw new Error(`/demo/${slug} is not the page that was expected`)
   // the design's code belongs to the build this page is from, so everything else must be from that build too
