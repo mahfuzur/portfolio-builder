@@ -35,18 +35,41 @@ export function readStored() {
   }
 }
 
-// Keeps the text when it holds a valid résumé: { ok: true, resume }, or { ok: false, errors } with nothing kept.
-export function store(text) {
-  let data
+// The JSON in what a person pasted: { json, data }. A chat app's whole answer may be pasted, and then the file sits
+// in a code block with other words around it. So when the text as a whole is not JSON, the first code block is tried,
+// then everything from the first { to the last }. Throws the first error when none of them is JSON.
+export function findJson(text) {
   try {
-    data = JSON.parse(text)
+    return { json: text, data: JSON.parse(text) }
+  } catch (whole) {
+    const block = text.match(/```[^\n`]*\n([\s\S]*?)```/)?.[1]
+    const from = text.indexOf('{')
+    const to = text.lastIndexOf('}')
+    for (const json of [block, from >= 0 && to > from && text.slice(from, to + 1)]) {
+      if (!json) continue
+      try {
+        return { json, data: JSON.parse(json) }
+      } catch {
+        // not this part
+      }
+    }
+    throw whole
+  }
+}
+
+// Keeps the JSON in the text when it holds a valid résumé: { ok: true, resume }, or { ok: false, errors } with nothing kept.
+export function store(text) {
+  let found
+  try {
+    found = findJson(text)
   } catch (e) {
     return { ok: false, errors: [`this is not complete JSON; copy everything from the first { to the last } (${e.message})`] }
   }
-  const { resume, errors } = checkResume(data)
+  const { resume, errors } = checkResume(found.data)
   if (errors.length) return { ok: false, errors }
   try {
-    window.localStorage.setItem(KEY, text)
+    // only the JSON is kept: whatever reads it back expects nothing else
+    window.localStorage.setItem(KEY, found.json)
   } catch (e) {
     if (e?.name === 'QuotaExceededError') return { ok: false, errors: ['this file is too large for the browser to keep; use a smaller photo in basics.image, or leave the photo out'] }
     return { ok: false, errors: ['this browser did not let the page keep the résumé; allow storage for this site, or leave private browsing, and try again'] }
