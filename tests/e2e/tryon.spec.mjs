@@ -244,6 +244,39 @@ test('a dropped file is used', async ({ page }) => {
   await expect(control(page)).toContainText(nameIn(fixture('right-to-left-long')))
 })
 
+// The prompt's answer is the file in a code block with a list under it, and a person may paste all of it.
+for (const [what, around] of [
+  ['a code block and a list under it', (json) => `\`\`\`json\n${json}\n\`\`\`\n\n1. Left out until you say yes: your email {private}.\n2. "2014 -" was unclear.\n\nThe file is ready to use as it is.`],
+  ['words around it and no code block', (json) => `Here is your file:\n\n${json}\n\nTell me which links may be public.`],
+]) {
+  test(`a chat app's whole answer is used: ${what}`, async ({ page }) => {
+    const json = fixture('right-to-left-long')
+    await openWindow(page)
+    await paste(page, around(json))
+    await expect(page.getByRole('dialog')).toBeHidden()
+    await expect(control(page)).toContainText(nameIn(json))
+    // only the file is kept, so the pages that read it back find JSON and nothing else
+    expect(JSON.parse(await stored(page))).toEqual(JSON.parse(json))
+    await page.reload({ waitUntil: 'networkidle' })
+    await expect(control(page)).toContainText(nameIn(json))
+  })
+}
+
+test('an answer whose code block is not a résumé is refused with its problems', async ({ page }) => {
+  await openWindow(page)
+  await paste(page, `\`\`\`json\n${fixture('broken')}\n\`\`\`\nThe file is ready.`)
+  await expect(page.getByRole('dialog').getByRole('alert')).toContainText('basics.name is missing')
+  expect(await stored(page)).toBeNull()
+})
+
+test('a design page says where the chat answer goes, and its link leads there', async ({ page }) => {
+  await page.goto('/designs/console', { waitUntil: 'networkidle' })
+  const note = page.locator('#use p', { hasText: 'Its first answer already holds the file.' })
+  await expect(note).toContainText('Paste that answer into “Try with your résumé” on the home page')
+  await note.getByRole('link', { name: 'the home page' }).click()
+  await expect(control(page).getByRole('button', { name: 'Try with your résumé' })).toBeVisible()
+})
+
 test('a broken file is refused with its problems, and nothing is kept', async ({ page }) => {
   await openWindow(page)
   await dropFiles(page, [['broken.json', fixture('broken')]])

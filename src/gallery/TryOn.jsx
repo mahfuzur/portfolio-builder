@@ -149,7 +149,7 @@ export default function TryOn() {
 
         <div className={s.convert}>
           <h3 id="tryon-convert">No résumé file yet?</h3>
-          <p id="tryon-how">Copy this prompt into an AI chat app together with your CV. Paste its answer in the box above.</p>
+          <p id="tryon-how">Copy this prompt into an AI chat app and send it in one message with your CV. Its first answer already holds your résumé file: paste that answer in the box above. The questions under the file can wait.</p>
           <textarea ref={prompt} readOnly rows={4} value={CONVERT_PROMPT} aria-labelledby="tryon-convert" aria-describedby="tryon-how" />
           <div className={s.copy}>
             <button type="button" className={g.secondary} onClick={copy}>
