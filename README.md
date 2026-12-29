@@ -35,7 +35,7 @@ Make my portfolio website from my CV. Clone https://github.com/mahfuzur/portfoli
 
 <!-- END:agent-prompt -->
 
-This works once the repository is public; until then, only people with access can clone it. If you have a clone already, open your agent in it and ask for a portfolio from your CV. The steps are in [the skill file](.claude/skills/portfolio/SKILL.md), and you can read them first.
+If you have a clone already, open your agent in it and ask for a portfolio from your CV. The steps are in [the skill file](.claude/skills/portfolio/SKILL.md), and you can read them first.
 
 To install the skill as a Claude Code plugin, or for another agent, see [Installing the portfolio skill](docs/agents/installing.md).
 
