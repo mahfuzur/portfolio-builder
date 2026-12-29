@@ -113,6 +113,9 @@ export default function Design({ brief, family, related }) {
                       For ChatGPT, Claude or Gemini in a browser. Paste this together with your CV: the chat app turns the CV into the résumé file this project reads. Building the site from that file still needs a computer with Node.js, or a coding agent.
                     </p>
                     <Copy text={CONVERT_PROMPT} label="Prompt for an AI chat app" button="Copy the chat prompt" long />
+                    <p className={s.wayNote}>
+                      Its first answer already holds the file. Paste that answer into “Try with your résumé” on <Link href="/">the home page</Link> to see the designs with your own name and work.
+                    </p>
                   </div>
                 </div>
                 <div className={s.byHand}>

@@ -269,6 +269,14 @@ test('an answer whose code block is not a résumé is refused with its problems'
   expect(await stored(page)).toBeNull()
 })
 
+test('a design page says where the chat answer goes, and its link leads there', async ({ page }) => {
+  await page.goto('/designs/console', { waitUntil: 'networkidle' })
+  const note = page.locator('#use p', { hasText: 'Its first answer already holds the file.' })
+  await expect(note).toContainText('Paste that answer into “Try with your résumé” on the home page')
+  await note.getByRole('link', { name: 'the home page' }).click()
+  await expect(control(page).getByRole('button', { name: 'Try with your résumé' })).toBeVisible()
+})
+
 test('a broken file is refused with its problems, and nothing is kept', async ({ page }) => {
   await openWindow(page)
   await dropFiles(page, [['broken.json', fixture('broken')]])
